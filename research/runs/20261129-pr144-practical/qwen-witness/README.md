@@ -1,0 +1,1 @@
+Qwen 0.5B proposed bounded JSON test inputs. 15 real TypeScript predicate comparisons matched old/new; three suggested shell inputs missed known defect; independently added empty-string control reproduced old skip and new run. Predicate slices only, not end-to-end proof or new defect. No model-generated code executed. Runtime source d005c7731ced5d02c5412cecefceb23a6ad2461d.

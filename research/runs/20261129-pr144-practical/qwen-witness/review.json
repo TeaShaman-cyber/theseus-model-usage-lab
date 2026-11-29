@@ -1,0 +1,132 @@
+{
+  "model": "qwen",
+  "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "source_sha": "d005c7731ced5d02c5412cecefceb23a6ad2461d",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": [
+    {
+      "id": "rotation",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "```json\n[\n    -100,\n    0,\n    100,\n    -100.5,\n    100.5\n]\n```"
+              }
+            }
+          ],
+          "created": 1795995483,
+          "model": "/tmp/mul-pr144-witness.HA0UH9/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 72,
+            "total_tokens": 111,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-fGjC2TZFjZCZwVYQO5Jblb2Y0MyzLlgf",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 72,
+            "prompt_ms": 570.663,
+            "prompt_per_token_ms": 7.9258750000000004,
+            "prompt_per_second": 126.16903496459382,
+            "predicted_n": 39,
+            "predicted_ms": 1325.565,
+            "predicted_per_token_ms": 34.883289473684215,
+            "predicted_per_second": 28.667021232455593
+          }
+        }
+      ]
+    },
+    {
+      "id": "wake",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "```json\n[\n    null,\n    -1,\n    0.5,\n    1.2,\n    2.5\n]\n```"
+              }
+            }
+          ],
+          "created": 1795995485,
+          "model": "/tmp/mul-pr144-witness.HA0UH9/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 88,
+            "total_tokens": 120,
+            "prompt_tokens_details": {
+              "cached_tokens": 28
+            }
+          },
+          "id": "chatcmpl-75t8QvXCMu8LrdkmANOYSvWnSiPAHfGn",
+          "timings": {
+            "cache_n": 28,
+            "prompt_n": 60,
+            "prompt_ms": 471.04,
+            "prompt_per_token_ms": 7.850666666666667,
+            "prompt_per_second": 127.37771739130436,
+            "predicted_n": 32,
+            "predicted_ms": 1094.472,
+            "predicted_per_token_ms": 35.30554838709677,
+            "predicted_per_second": 28.324159960236535
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "```json\n[\n  \"0000000000000000000000000000000000000000\",\n  \"0000000000000000000000000000000000000001\",\n  \"0000000000000000000000000000000000000002\"\n]\n```"
+              }
+            }
+          ],
+          "created": 1795995491,
+          "model": "/tmp/mul-pr144-witness.HA0UH9/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 136,
+            "prompt_tokens": 179,
+            "total_tokens": 315,
+            "prompt_tokens_details": {
+              "cached_tokens": 27
+            }
+          },
+          "id": "chatcmpl-hBSuSoM8AdltoziUXaC4f9iEsgMf3K5W",
+          "timings": {
+            "cache_n": 27,
+            "prompt_n": 152,
+            "prompt_ms": 1085.893,
+            "prompt_per_token_ms": 7.144032894736842,
+            "prompt_per_second": 139.97695905581858,
+            "predicted_n": 136,
+            "predicted_ms": 5063.021,
+            "predicted_per_token_ms": 37.50385925925926,
+            "predicted_per_second": 26.66392258692982
+          }
+        }
+      ]
+    }
+  ]
+}
