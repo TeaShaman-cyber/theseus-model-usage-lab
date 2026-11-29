@@ -28,7 +28,7 @@ jobs:
         env:
           SPECD_DIFF_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [ "$SPECD_DIFF_BASE" = "0000000000000000000000000000000000000000" ]; then
+          if [ -z "$SPECD_DIFF_BASE" ] || [ "$SPECD_DIFF_BASE" = "0000000000000000000000000000000000000000" ]; then
             SPECD_DIFF_BASE="$(git merge-base HEAD origin/main)"
             export SPECD_DIFF_BASE
           fi
