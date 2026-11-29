@@ -1,0 +1,224 @@
+{
+  "name": "cpu-review-pilot",
+  "createdAt": "2026-11-29T22:54:08.298Z",
+  "description": "Issue #28: bounded offline reviewer evidence and evaluation",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:reviewer/packet"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:72cf9211028012976bfb704088868bad4529114e3773ef38c6593a78b66e89a0"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/packet",
+          "filename": "specs/default/reviewer/packet/spec.md",
+          "state": "complete",
+          "validatedHash": "sha256:e596ebcdbf879ca51841013ad1d11d0a3fea89af5cb684a1f66884d57213a9c2"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/packet",
+          "filename": "specs/default/reviewer/packet/verify.md",
+          "state": "complete",
+          "validatedHash": "sha256:61cc073cf7f0b628df7b56387a95bd906695765800defa08df4cedb38d149a9d"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:a487e7ff6fc1d263fe4ae258be651cf9e141d862cd2f4eba465be2fb9f388371"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:04a234672457dfbb9753aa7398528ccc6a52c92de42a2e39d211c8985ea3eb1f"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-11-29T22:54:08.298Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:reviewer/packet"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-11-29T22:54:08.318Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:reviewer/packet"
+        },
+        {
+          "type": "verify",
+          "key": "default:reviewer/packet"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:54:48.929Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:55:16.656Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:55:16.986Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:56:46.235Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:56:46.679Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:57:07.467Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:57:07.905Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-11-29T22:57:07.913Z",
+  "archivedBy": {
+    "name": "Theseus Jester",
+    "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+  }
+}

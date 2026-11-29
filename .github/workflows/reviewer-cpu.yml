@@ -1,0 +1,68 @@
+name: Local reviewer CPU pilot
+on:
+  push:
+    branches: [research/28-reviewer-foundation]
+    paths:
+      - 'src/reviewer/**'
+      - 'tests/test_pilot.py'
+      - '.github/workflows/reviewer-cpu.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Native contract
+        run: python -m unittest discover -s tests -v
+      - name: Resource preflight
+        run: |
+          echo "HF_HOME=$RUNNER_TEMP/reviewer-hf" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/reviewer-receipt"
+          free -b | tee "$RUNNER_TEMP/reviewer-receipt/memory.txt"
+          df -B1 "$RUNNER_TEMP" | tee "$RUNNER_TEMP/reviewer-receipt/disk.txt"
+          lscpu > "$RUNNER_TEMP/reviewer-receipt/cpu.txt"
+          python - <<'PY'
+          import os, shutil
+          if shutil.disk_usage(os.environ["RUNNER_TEMP"]).free < 8 * 1024**3:
+              raise SystemExit("insufficient free disk")
+          with open("/proc/meminfo") as stream:
+              available = next(int(line.split()[1]) for line in stream if line.startswith("MemAvailable:"))
+          if available < 8 * 1024**2:
+              raise SystemExit("insufficient available RAM")
+          PY
+      - name: Install pinned CPU runtime
+        run: |
+          python -m venv "$RUNNER_TEMP/reviewer-venv"
+          source "$RUNNER_TEMP/reviewer-venv/bin/activate"
+          python -m pip install --no-cache-dir --only-binary :all: --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          python -m pip install --no-cache-dir --only-binary :all: 'transformers==5.9.0'
+          python -m pip check
+          python -m pip freeze > "$RUNNER_TEMP/reviewer-receipt/runtime.txt"
+      - name: Actual local generation and independent offline replay
+        run: |
+          source "$RUNNER_TEMP/reviewer-venv/bin/activate"
+          /usr/bin/time -v -o "$RUNNER_TEMP/reviewer-receipt/time.txt" python -m reviewer.pilot run
+          python -m reviewer.pilot verify | tee "$RUNNER_TEMP/reviewer-receipt/summary.json"
+          df -B1 "$RUNNER_TEMP" > "$RUNNER_TEMP/reviewer-receipt/disk-after.txt"
+          cd "$RUNNER_TEMP/reviewer-receipt"
+          sha256sum -- *.txt *.json > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewer-cpu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reviewer-receipt
+          if-no-files-found: error
+          retention-days: 7
