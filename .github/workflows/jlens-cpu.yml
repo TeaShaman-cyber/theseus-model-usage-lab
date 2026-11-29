@@ -1,0 +1,65 @@
+name: J-lens CPU pilot
+on:
+  pull_request:
+    paths:
+      - 'research/jlens-cpu/**'
+      - '.github/workflows/jlens-cpu.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s research/jlens-cpu -p 'test_*.py'
+  smoke:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      HF_HOME: ${{ runner.temp }}/jlens-hf
+      RECEIPT_DIR: ${{ runner.temp }}/jlens-receipt
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resource gate
+        run: |
+          mkdir -p "$RECEIPT_DIR"
+          free -b | tee "$RECEIPT_DIR/memory.txt"
+          df -B1 "$RUNNER_TEMP" | tee "$RECEIPT_DIR/disk.txt"
+          python3 - <<'PY'
+          import os, shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          mem = next(int(s.split()[1]) for s in open('/proc/meminfo') if s.startswith('MemAvailable:'))
+          assert mem >= 8*1024**2
+          PY
+      - name: Pinned CPU environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/jlens-venv"
+          source "$RUNNER_TEMP/jlens-venv/bin/activate"
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          printf 'torch==2.8.0\ntransformers==5.9.0\n' > "$RUNNER_TEMP/jlens-constraints.txt"
+          python -m pip install --no-cache-dir -c "$RUNNER_TEMP/jlens-constraints.txt" 'git+https://github.com/TransformerLensOrg/TransformerLens.git@402647fd4d12cf6e3cc94c785e59f427f7491225'
+          python -m pip check
+          python -m pip freeze > "$RECEIPT_DIR/runtime.txt"
+      - name: Decomposition smoke
+        run: |
+          source "$RUNNER_TEMP/jlens-venv/bin/activate"
+          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/jlens-cpu/run.py
+      - name: Upload compact evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jlens-cpu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.RECEIPT_DIR }}
+          if-no-files-found: error
+          retention-days: 7
