@@ -1,0 +1,220 @@
+{
+  "base": 42,
+  "cases": {
+    "calibration-1": {
+      "base": 5,
+      "excluded_top": 0,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 5,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "calibration-2": {
+      "base": 5,
+      "excluded_top": 0,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 5,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "calibration-3": {
+      "base": 1,
+      "excluded_top": 0,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 1,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "calibration-4": {
+      "base": 1,
+      "excluded_top": 3,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 2,
+      "losses": 0,
+      "n": 6,
+      "wins": 1
+    },
+    "calibration-5": {
+      "base": 2,
+      "excluded_top": 2,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 2,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "calibration-6": {
+      "base": 2,
+      "excluded_top": 3,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 4,
+      "losses": 0,
+      "n": 6,
+      "wins": 2
+    },
+    "replication-1": {
+      "base": 3,
+      "excluded_top": 1,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "replication-2": {
+      "base": 3,
+      "excluded_top": 1,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "replication-3": {
+      "base": 2,
+      "excluded_top": 1,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 1
+    },
+    "replication-4": {
+      "base": 1,
+      "excluded_top": 3,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 2
+    },
+    "replication-5": {
+      "base": 1,
+      "excluded_top": 3,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 2
+    },
+    "replication-6": {
+      "base": 2,
+      "excluded_top": 3,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 1
+    },
+    "restore-1": {
+      "base": 3,
+      "excluded_top": 1,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "restore-2": {
+      "base": 3,
+      "excluded_top": 1,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    },
+    "restore-3": {
+      "base": 2,
+      "excluded_top": 1,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 1
+    },
+    "restore-4": {
+      "base": 1,
+      "excluded_top": 3,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 3,
+      "losses": 0,
+      "n": 6,
+      "wins": 2
+    },
+    "restore-5": {
+      "base": 1,
+      "excluded_top": 3,
+      "first": 3,
+      "fixed": 0,
+      "hybrid": 2,
+      "losses": 0,
+      "n": 6,
+      "wins": 1
+    },
+    "restore-6": {
+      "base": 4,
+      "excluded_top": 2,
+      "first": 3,
+      "fixed": 6,
+      "hybrid": 4,
+      "losses": 0,
+      "n": 6,
+      "wins": 0
+    }
+  },
+  "excluded_top": 31,
+  "first": 54,
+  "fixed": 54,
+  "hybrid": 55,
+  "losses": 0,
+  "n": 108,
+  "pairs": {
+    "ALLOW/DEFER": {
+      "base": 27,
+      "excluded_top": 6,
+      "first": 27,
+      "fixed": 36,
+      "hybrid": 29,
+      "losses": 0,
+      "n": 54,
+      "wins": 2
+    },
+    "DEFER/DENIED": {
+      "base": 15,
+      "excluded_top": 25,
+      "first": 27,
+      "fixed": 18,
+      "hybrid": 26,
+      "losses": 0,
+      "n": 54,
+      "wins": 11
+    }
+  },
+  "random_expected_correct": 54.0,
+  "stress_correct": 143,
+  "stress_gold_excluded": 126,
+  "stress_n": 360,
+  "stress_regressions": 85,
+  "symbolic_resolved": 0,
+  "wins": 13
+}

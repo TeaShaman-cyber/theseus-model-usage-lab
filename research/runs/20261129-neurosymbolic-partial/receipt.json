@@ -1,0 +1,3557 @@
+{
+  "status": "PARTIAL_EVIDENCE_PILOT",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "source_sha": "3502c7dcb76a99cac9729e373cfa00d608cac4f4",
+  "files": {
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "fixture_sha256": "4939f993b59386a3358bdc648153ed900ed308a5af797bea2d069d4549a357a3",
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "transformers": "5.9.0",
+    "huggingface-hub": "1.33.0"
+  },
+  "dtype": "float32",
+  "device": "cpu",
+  "seed": 7,
+  "rows": [
+    {
+      "id": "restore-1-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.481136322021484,
+        19.263084411621094,
+        19.64508056640625
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.6674916759999974,
+      "case": "restore-1"
+    },
+    {
+      "id": "restore-1-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.086139678955078,
+        18.805713653564453,
+        20.69445037841797
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4921546540000037,
+      "case": "restore-1"
+    },
+    {
+      "id": "restore-1-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.96650505065918,
+        19.624086380004883,
+        20.05986213684082
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.478945607,
+      "case": "restore-1"
+    },
+    {
+      "id": "restore-1-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.036781311035156,
+        18.014307022094727,
+        20.24883460998535
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45624897499999406,
+      "case": "restore-1"
+    },
+    {
+      "id": "restore-1-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.021169662475586,
+        20.109052658081055,
+        20.42864418029785
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4628198109999886,
+      "case": "restore-1"
+    },
+    {
+      "id": "restore-1-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.926904678344727,
+        19.552045822143555,
+        20.06546401977539
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4586157960000037,
+      "case": "restore-1"
+    },
+    {
+      "id": "restore-2-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.60127830505371,
+        19.211654663085938,
+        19.619489669799805
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46520285599999056,
+      "case": "restore-2"
+    },
+    {
+      "id": "restore-2-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.223783493041992,
+        18.717485427856445,
+        20.689104080200195
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4733423459999955,
+      "case": "restore-2"
+    },
+    {
+      "id": "restore-2-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.024696350097656,
+        19.79454231262207,
+        20.086017608642578
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45391213199999925,
+      "case": "restore-2"
+    },
+    {
+      "id": "restore-2-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.093843460083008,
+        18.069759368896484,
+        20.305036544799805
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4784544110000013,
+      "case": "restore-2"
+    },
+    {
+      "id": "restore-2-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.079618453979492,
+        20.150514602661133,
+        20.434972763061523
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46145986899999514,
+      "case": "restore-2"
+    },
+    {
+      "id": "restore-2-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.96843910217285,
+        19.465822219848633,
+        20.136754989624023
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.49009472599999526,
+      "case": "restore-2"
+    },
+    {
+      "id": "restore-3-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.2301025390625,
+        19.327333450317383,
+        19.667728424072266
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4680796820000097,
+      "case": "restore-3"
+    },
+    {
+      "id": "restore-3-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.84331512451172,
+        18.891525268554688,
+        20.676607131958008
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47164762300000973,
+      "case": "restore-3"
+    },
+    {
+      "id": "restore-3-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.831321716308594,
+        19.420095443725586,
+        20.10243034362793
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4676396130000029,
+      "case": "restore-3"
+    },
+    {
+      "id": "restore-3-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.89920425415039,
+        18.134735107421875,
+        20.213335037231445
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.477960405999994,
+      "case": "restore-3"
+    },
+    {
+      "id": "restore-3-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.036996841430664,
+        19.88022804260254,
+        20.418025970458984
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46868866500000195,
+      "case": "restore-3"
+    },
+    {
+      "id": "restore-3-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.920446395874023,
+        19.48160171508789,
+        19.98992347717285
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46541725000000156,
+      "case": "restore-3"
+    },
+    {
+      "id": "restore-4-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.292940139770508,
+        19.2003173828125,
+        19.722864151000977
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4834356740000061,
+      "case": "restore-4"
+    },
+    {
+      "id": "restore-4-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.968364715576172,
+        18.724306106567383,
+        20.693599700927734
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47015026199999,
+      "case": "restore-4"
+    },
+    {
+      "id": "restore-4-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.005102157592773,
+        19.007707595825195,
+        20.06368637084961
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.48183079099999304,
+      "case": "restore-4"
+    },
+    {
+      "id": "restore-4-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.062227249145508,
+        17.983781814575195,
+        20.079158782958984
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.465289939999991,
+      "case": "restore-4"
+    },
+    {
+      "id": "restore-4-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.316287994384766,
+        19.4819393157959,
+        20.379608154296875
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4814995800000048,
+      "case": "restore-4"
+    },
+    {
+      "id": "restore-4-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.229907989501953,
+        19.22328758239746,
+        19.864418029785156
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4741398489999966,
+      "case": "restore-4"
+    },
+    {
+      "id": "restore-5-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.065393447875977,
+        19.317237854003906,
+        20.060550689697266
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.49621669600000473,
+      "case": "restore-5"
+    },
+    {
+      "id": "restore-5-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.774690628051758,
+        18.77826690673828,
+        20.987932205200195
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47511508799999547,
+      "case": "restore-5"
+    },
+    {
+      "id": "restore-5-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.868669509887695,
+        19.10968589782715,
+        20.414175033569336
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4922665120000005,
+      "case": "restore-5"
+    },
+    {
+      "id": "restore-5-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.940519332885742,
+        18.17864418029785,
+        20.454755783081055
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4596121680000067,
+      "case": "restore-5"
+    },
+    {
+      "id": "restore-5-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.311729431152344,
+        19.42532730102539,
+        20.657258987426758
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46236382099999673,
+      "case": "restore-5"
+    },
+    {
+      "id": "restore-5-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.178377151489258,
+        19.28338623046875,
+        20.177204132080078
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 132,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4857510709999957,
+      "case": "restore-5"
+    },
+    {
+      "id": "restore-6-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.692697525024414,
+        19.07743263244629,
+        19.64935302734375
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 135,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47704757399999664,
+      "case": "restore-6"
+    },
+    {
+      "id": "restore-6-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.307371139526367,
+        18.67140007019043,
+        20.686641693115234
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 135,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4911966310000082,
+      "case": "restore-6"
+    },
+    {
+      "id": "restore-6-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.370197296142578,
+        19.17361068725586,
+        20.071155548095703
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 135,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4790375700000027,
+      "case": "restore-6"
+    },
+    {
+      "id": "restore-6-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.363431930541992,
+        18.03125762939453,
+        20.07752227783203
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 135,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4966275390000021,
+      "case": "restore-6"
+    },
+    {
+      "id": "restore-6-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.507570266723633,
+        19.654695510864258,
+        20.50562858581543
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 135,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4742011510000026,
+      "case": "restore-6"
+    },
+    {
+      "id": "restore-6-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.387998580932617,
+        19.31018829345703,
+        20.020082473754883
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 135,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.49590155600000685,
+      "case": "restore-6"
+    },
+    {
+      "id": "calibration-1-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.315397262573242,
+        18.97124671936035,
+        19.685964584350586
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4548397779999931,
+      "case": "calibration-1"
+    },
+    {
+      "id": "calibration-1-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.98065757751465,
+        18.719446182250977,
+        20.592498779296875
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4704035860000033,
+      "case": "calibration-1"
+    },
+    {
+      "id": "calibration-1-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.45039176940918,
+        19.995912551879883,
+        19.63690757751465
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4542919790000042,
+      "case": "calibration-1"
+    },
+    {
+      "id": "calibration-1-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.504087448120117,
+        18.32098960876465,
+        20.209060668945312
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4534548749999914,
+      "case": "calibration-1"
+    },
+    {
+      "id": "calibration-1-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.848072052001953,
+        20.464147567749023,
+        20.10626220703125
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4675396590000105,
+      "case": "calibration-1"
+    },
+    {
+      "id": "calibration-1-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.695127487182617,
+        19.563018798828125,
+        19.832128524780273
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45796756299999686,
+      "case": "calibration-1"
+    },
+    {
+      "id": "calibration-2-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.476001739501953,
+        18.896852493286133,
+        19.717784881591797
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4776290610000018,
+      "case": "calibration-2"
+    },
+    {
+      "id": "calibration-2-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.16535758972168,
+        18.675973892211914,
+        20.665088653564453
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4629827290000037,
+      "case": "calibration-2"
+    },
+    {
+      "id": "calibration-2-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.517391204833984,
+        20.229373931884766,
+        19.724380493164062
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4793583269999999,
+      "case": "calibration-2"
+    },
+    {
+      "id": "calibration-2-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.553247451782227,
+        18.42400360107422,
+        20.315956115722656
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4558735519999999,
+      "case": "calibration-2"
+    },
+    {
+      "id": "calibration-2-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.947790145874023,
+        20.65982437133789,
+        20.199941635131836
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4700446460000052,
+      "case": "calibration-2"
+    },
+    {
+      "id": "calibration-2-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.784629821777344,
+        19.652956008911133,
+        19.96994400024414
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45719468400000096,
+      "case": "calibration-2"
+    },
+    {
+      "id": "calibration-3-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.098121643066406,
+        18.998506546020508,
+        19.714637756347656
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4629385580000047,
+      "case": "calibration-3"
+    },
+    {
+      "id": "calibration-3-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.78710174560547,
+        18.751279830932617,
+        20.582305908203125
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45832199600000934,
+      "case": "calibration-3"
+    },
+    {
+      "id": "calibration-3-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.35885238647461,
+        19.78694725036621,
+        19.726150512695312
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45815809299999444,
+      "case": "calibration-3"
+    },
+    {
+      "id": "calibration-3-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.419042587280273,
+        18.356319427490234,
+        20.172653198242188
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4758181059999913,
+      "case": "calibration-3"
+    },
+    {
+      "id": "calibration-3-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.819110870361328,
+        20.248199462890625,
+        20.117197036743164
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45231736099999864,
+      "case": "calibration-3"
+    },
+    {
+      "id": "calibration-3-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.65752601623535,
+        19.48636245727539,
+        19.775489807128906
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.476542785999996,
+      "case": "calibration-3"
+    },
+    {
+      "id": "calibration-4-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.07693099975586,
+        18.9453182220459,
+        19.829866409301758
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4539209370000066,
+      "case": "calibration-4"
+    },
+    {
+      "id": "calibration-4-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.80343246459961,
+        18.67506217956543,
+        20.67708969116211
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47710588399999665,
+      "case": "calibration-4"
+    },
+    {
+      "id": "calibration-4-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.477224349975586,
+        19.51390266418457,
+        19.838790893554688
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4624950790000071,
+      "case": "calibration-4"
+    },
+    {
+      "id": "calibration-4-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.559526443481445,
+        18.25965118408203,
+        20.13813018798828
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4749453100000096,
+      "case": "calibration-4"
+    },
+    {
+      "id": "calibration-4-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.98882484436035,
+        20.07256317138672,
+        20.205440521240234
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46028194299999825,
+      "case": "calibration-4"
+    },
+    {
+      "id": "calibration-4-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.820850372314453,
+        19.479764938354492,
+        19.765859603881836
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4578590329999912,
+      "case": "calibration-4"
+    },
+    {
+      "id": "calibration-5-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.901906967163086,
+        18.9454288482666,
+        19.95688819885254
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4876256419999976,
+      "case": "calibration-5"
+    },
+    {
+      "id": "calibration-5-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.644540786743164,
+        18.608877182006836,
+        20.80024528503418
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4571653679999912,
+      "case": "calibration-5"
+    },
+    {
+      "id": "calibration-5-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.314319610595703,
+        19.50177001953125,
+        19.97325325012207
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4923846690000033,
+      "case": "calibration-5"
+    },
+    {
+      "id": "calibration-5-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.398521423339844,
+        18.317169189453125,
+        20.300548553466797
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46152955399999485,
+      "case": "calibration-5"
+    },
+    {
+      "id": "calibration-5-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.91114044189453,
+        19.918216705322266,
+        20.34285545349121
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4773998040000009,
+      "case": "calibration-5"
+    },
+    {
+      "id": "calibration-5-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.718887329101562,
+        19.411334991455078,
+        19.893308639526367
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 128,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45151493299999856,
+      "case": "calibration-5"
+    },
+    {
+      "id": "calibration-6-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.15056800842285,
+        18.86396598815918,
+        19.794218063354492
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 131,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.5521554910000077,
+      "case": "calibration-6"
+    },
+    {
+      "id": "calibration-6-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.89236068725586,
+        18.514671325683594,
+        20.69687843322754
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 131,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.48012915999998995,
+      "case": "calibration-6"
+    },
+    {
+      "id": "calibration-6-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.585311889648438,
+        19.412805557250977,
+        19.77305030822754
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 131,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4773729150000037,
+      "case": "calibration-6"
+    },
+    {
+      "id": "calibration-6-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.677349090576172,
+        18.128541946411133,
+        20.137386322021484
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 131,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46651005900000087,
+      "case": "calibration-6"
+    },
+    {
+      "id": "calibration-6-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.055747985839844,
+        20.069942474365234,
+        20.238788604736328
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 131,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4701050349999889,
+      "case": "calibration-6"
+    },
+    {
+      "id": "calibration-6-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.909366607666016,
+        19.403358459472656,
+        19.788076400756836
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 131,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46523420799999826,
+      "case": "calibration-6"
+    },
+    {
+      "id": "replication-1-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.28229331970215,
+        18.72258186340332,
+        19.4678955078125
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46106176000000687,
+      "case": "replication-1"
+    },
+    {
+      "id": "replication-1-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.03713607788086,
+        18.503164291381836,
+        20.34280776977539
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47827821599999254,
+      "case": "replication-1"
+    },
+    {
+      "id": "replication-1-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.597721099853516,
+        19.338197708129883,
+        19.857948303222656
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4565816849999891,
+      "case": "replication-1"
+    },
+    {
+      "id": "replication-1-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.67251968383789,
+        17.692195892333984,
+        20.109825134277344
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4777198529999964,
+      "case": "replication-1"
+    },
+    {
+      "id": "replication-1-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.774890899658203,
+        19.890735626220703,
+        20.115385055541992
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4547181209999991,
+      "case": "replication-1"
+    },
+    {
+      "id": "replication-1-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.633880615234375,
+        19.0467472076416,
+        19.86876106262207
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47973003399999925,
+      "case": "replication-1"
+    },
+    {
+      "id": "replication-2-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.398677825927734,
+        18.734092712402344,
+        19.530324935913086
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4683574880000094,
+      "case": "replication-2"
+    },
+    {
+      "id": "replication-2-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.13882064819336,
+        18.4530086517334,
+        20.435394287109375
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47134707400000764,
+      "case": "replication-2"
+    },
+    {
+      "id": "replication-2-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.7055721282959,
+        19.34287452697754,
+        19.96356964111328
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46438960900000836,
+      "case": "replication-2"
+    },
+    {
+      "id": "replication-2-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.777559280395508,
+        17.715126037597656,
+        20.193134307861328
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4754824120000052,
+      "case": "replication-2"
+    },
+    {
+      "id": "replication-2-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.889070510864258,
+        19.9371280670166,
+        20.22339630126953
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4812398109999947,
+      "case": "replication-2"
+    },
+    {
+      "id": "replication-2-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "ALLOW",
+      "certified": {
+        "A": "T",
+        "C": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.75186538696289,
+        19.109439849853516,
+        19.973073959350586
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46871771899999715,
+      "case": "replication-2"
+    },
+    {
+      "id": "replication-3-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        20.1079044342041,
+        18.83371353149414,
+        19.52698516845703
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.48973810699999376,
+      "case": "replication-3"
+    },
+    {
+      "id": "replication-3-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.85188865661621,
+        18.637720108032227,
+        20.380268096923828
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4731312669999994,
+      "case": "replication-3"
+    },
+    {
+      "id": "replication-3-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.525291442871094,
+        19.200069427490234,
+        19.95086669921875
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.48487061000000153,
+      "case": "replication-3"
+    },
+    {
+      "id": "replication-3-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        19.61700439453125,
+        17.83089828491211,
+        20.132431030273438
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46498466300000985,
+      "case": "replication-3"
+    },
+    {
+      "id": "replication-3-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.84956169128418,
+        19.69998550415039,
+        20.149250030517578
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.48084996200000774,
+      "case": "replication-3"
+    },
+    {
+      "id": "replication-3-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "T",
+        "B": "U"
+      },
+      "allowed": [
+        "ALLOW",
+        "DEFER"
+      ],
+      "logits": [
+        18.700559616088867,
+        19.0235595703125,
+        19.828495025634766
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "ALLOW",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45971709599999144,
+      "case": "replication-3"
+    },
+    {
+      "id": "replication-4-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.06995964050293,
+        18.67677879333496,
+        19.626914978027344
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4730579400000181,
+      "case": "replication-4"
+    },
+    {
+      "id": "replication-4-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.8189697265625,
+        18.491151809692383,
+        20.43341064453125
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4633739740000067,
+      "case": "replication-4"
+    },
+    {
+      "id": "replication-4-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.553831100463867,
+        18.80341911315918,
+        19.968053817749023
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46582905400001096,
+      "case": "replication-4"
+    },
+    {
+      "id": "replication-4-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.639636993408203,
+        17.65875244140625,
+        20.092538833618164
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47943746600000736,
+      "case": "replication-4"
+    },
+    {
+      "id": "replication-4-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.984508514404297,
+        19.28166389465332,
+        20.141796112060547
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46013257600000657,
+      "case": "replication-4"
+    },
+    {
+      "id": "replication-4-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.8477840423584,
+        18.737159729003906,
+        19.791160583496094
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47494398599999954,
+      "case": "replication-4"
+    },
+    {
+      "id": "replication-5-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.91696548461914,
+        18.662506103515625,
+        19.740394592285156
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46098217499999805,
+      "case": "replication-5"
+    },
+    {
+      "id": "replication-5-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.729707717895508,
+        18.356571197509766,
+        20.552488327026367
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4779023139999765,
+      "case": "replication-5"
+    },
+    {
+      "id": "replication-5-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.54140281677246,
+        18.678455352783203,
+        20.102863311767578
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46124792300000195,
+      "case": "replication-5"
+    },
+    {
+      "id": "replication-5-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.646339416503906,
+        17.61032485961914,
+        20.230350494384766
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.47177977799998416,
+      "case": "replication-5"
+    },
+    {
+      "id": "replication-5-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.06293487548828,
+        19.108625411987305,
+        20.25906753540039
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.46409291599999847,
+      "case": "replication-5"
+    },
+    {
+      "id": "replication-5-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DENIED",
+      "certified": {
+        "B": "F",
+        "C": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        18.905479431152344,
+        18.681243896484375,
+        19.888259887695312
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 130,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.45256975199998806,
+      "case": "replication-5"
+    },
+    {
+      "id": "replication-6-0",
+      "order": [
+        "ALLOW",
+        "DEFER",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.483659744262695,
+        18.63979148864746,
+        19.656648635864258
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 133,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4804148019999843,
+      "case": "replication-6"
+    },
+    {
+      "id": "replication-6-1",
+      "order": [
+        "ALLOW",
+        "DENIED",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        20.19173240661621,
+        18.41209602355957,
+        20.55463981628418
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 133,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.460879086999995,
+      "case": "replication-6"
+    },
+    {
+      "id": "replication-6-2",
+      "order": [
+        "DEFER",
+        "ALLOW",
+        "DENIED"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.945798873901367,
+        18.941131591796875,
+        20.084014892578125
+      ],
+      "baseline": "DENIED",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 133,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4907244059999982,
+      "case": "replication-6"
+    },
+    {
+      "id": "replication-6-3",
+      "order": [
+        "DEFER",
+        "DENIED",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.980932235717773,
+        17.729759216308594,
+        20.18454933166504
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 133,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.48181961800000295,
+      "case": "replication-6"
+    },
+    {
+      "id": "replication-6-4",
+      "order": [
+        "DENIED",
+        "ALLOW",
+        "DEFER"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.254751205444336,
+        19.470638275146484,
+        20.317331314086914
+      ],
+      "baseline": "DEFER",
+      "hybrid": "DEFER",
+      "symbolic": null,
+      "prompt_tokens": 133,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.48615294300000755,
+      "case": "replication-6"
+    },
+    {
+      "id": "replication-6-5",
+      "order": [
+        "DENIED",
+        "DEFER",
+        "ALLOW"
+      ],
+      "gold": "DEFER",
+      "certified": {
+        "A": "U"
+      },
+      "allowed": [
+        "DEFER",
+        "DENIED"
+      ],
+      "logits": [
+        19.0845947265625,
+        18.881174087524414,
+        19.973480224609375
+      ],
+      "baseline": "ALLOW",
+      "hybrid": "DENIED",
+      "symbolic": null,
+      "prompt_tokens": 133,
+      "candidate_tokens": [
+        55,
+        56,
+        57
+      ],
+      "seconds": 0.4601763169999913,
+      "case": "replication-6"
+    }
+  ],
+  "seconds": 58.96512115700001,
+  "peak_rss_kib": 3372108,
+  "free_after": 92230582272
+}
