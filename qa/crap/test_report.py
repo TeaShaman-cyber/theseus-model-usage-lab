@@ -38,3 +38,18 @@ class ReportTests(unittest.TestCase):
         for path in ("tests/test_packet.py", "research/jlens-cpu/test_receipt.py",
                      "research/runs/old/replay.py", "qa/crap/report.py", "README.md"):
             self.assertFalse(is_measured_source(path))
+
+    def test_source_read_rejects_traversal_and_symlinks(self):
+        import tempfile
+        from pathlib import Path
+        from report import safe_source
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "src").mkdir()
+            (root / "src/a.py").write_text("def f(): return 1\n")
+            self.assertEqual(safe_source(root, "src/a.py"), root / "src/a.py")
+            (root / "src/b.py").symlink_to(root / "src/a.py")
+            for path in ("src/b.py", "../outside.py", "/etc/passwd", "src/missing.py"):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    safe_source(root, path)

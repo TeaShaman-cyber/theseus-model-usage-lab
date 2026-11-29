@@ -32,7 +32,7 @@ python -m coverage combine
 python -m coverage lcov -o "$out/python.lcov"
 python -m coverage json -o "$out/python.json"
 export PYTHONPATH="$CRAPPER_SOURCE/src"
-python qa/crap/report.py --root "$PWD" --python-lcov "$out/python.lcov" --output "$out/report.json" >"$out/summary.txt"
+python qa/crap/report.py --python-lcov "$out/python.lcov" --output "$out/report.json" >"$out/summary.txt"
 cat "$out/summary.txt"
 # Cobertura for Sonar: retain the same measured data and repository-relative filenames.
 # Preserve source discovery, including zero-coverage modules.

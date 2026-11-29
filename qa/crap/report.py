@@ -77,6 +77,16 @@ def source_roots(root):
     return ",".join(sorted(roots))
 
 
+def safe_source(root, path):
+    relative = Path(path)
+    if relative.is_absolute() or ".." in relative.parts or not is_measured_source(path):
+        raise ValueError("unsafe source path")
+    candidate = root.resolve() / relative
+    if candidate.resolve() != candidate or not candidate.is_file():
+        raise ValueError("missing or nonregular source file")
+    return candidate
+
+
 def report(root, python_lcov):
     from crapper.languages import functions_in_file
 
@@ -87,10 +97,10 @@ def report(root, python_lcov):
     entries = []
     sources = source_paths(root)
     for path in sources:
-        p = Path(path)
+        source = safe_source(root, path)
         lang = "python"
         cov = py.get(path)
-        for f in functions_in_file(lang, (root / p).read_text(), path, str(root)):
+        for f in functions_in_file(lang, source.read_text(), path, str(root)):
             hit, total, kind, risk = score(f.complexity, f.start_line, f.end_line, cov)
             entries.append(
                 dict(
@@ -131,11 +141,10 @@ def report(root, python_lcov):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root", type=Path, default=Path.cwd())
     p.add_argument("--python-lcov", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
-    result = report(a.root.resolve(), a.python_lcov)
+    result = report(Path(__file__).resolve().parents[2], a.python_lcov)
     with a.output.open("x") as f:
         json.dump(result, f, indent=2, allow_nan=False)
     for lang in ("python",):
