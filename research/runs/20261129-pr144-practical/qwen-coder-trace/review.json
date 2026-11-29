@@ -1,0 +1,173 @@
+{
+  "model": "qwen-coder",
+  "weight_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "source_sha": "4c71f3aa18a58bc14f53b428b199fd6668790d37",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": [
+    {
+      "id": "summary-admission",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OLD: no\nNEW: yes"
+              }
+            }
+          ],
+          "created": 1795995623,
+          "model": "/tmp/mul-pr144-coder.qtxypS/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 436,
+            "total_tokens": 444,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-3ENfoxwUZBvgHvyAPIxavIcFW17yJnA9",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 436,
+            "prompt_ms": 7396.115,
+            "prompt_per_token_ms": 16.963566513761467,
+            "prompt_per_second": 58.949867599408606,
+            "predicted_n": 8,
+            "predicted_ms": 430.165,
+            "predicted_per_token_ms": 61.45214285714286,
+            "predicted_per_second": 16.272825543686725
+          }
+        }
+      ]
+    },
+    {
+      "id": "completion-stop",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OLD: No\nNEW: Yes"
+              }
+            }
+          ],
+          "created": 1795995630,
+          "model": "/tmp/mul-pr144-coder.qtxypS/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 427,
+            "total_tokens": 435,
+            "prompt_tokens_details": {
+              "cached_tokens": 68
+            }
+          },
+          "id": "chatcmpl-scoPekZJnbJuYEThLO1d3BFRgNpBZTqP",
+          "timings": {
+            "cache_n": 68,
+            "prompt_n": 359,
+            "prompt_ms": 6460.851,
+            "prompt_per_token_ms": 17.996799442896936,
+            "prompt_per_second": 55.565435574973016,
+            "predicted_n": 8,
+            "predicted_ms": 461.819,
+            "predicted_per_token_ms": 65.97414285714287,
+            "predicted_per_second": 15.157453461204499
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-64bf6e0",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "YES\nThe condition that decides is that if SPECD_DIFF_BASE is not empty, the script will execute check-diff.py with the value of SPECD_DIFF_BASE as an argument."
+              }
+            }
+          ],
+          "created": 1795995635,
+          "model": "/tmp/mul-pr144-coder.qtxypS/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 237,
+            "total_tokens": 275,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            }
+          },
+          "id": "chatcmpl-GTqsA3t4Q8LpLKYjHgSOArqASt0P76nE",
+          "timings": {
+            "cache_n": 64,
+            "prompt_n": 173,
+            "prompt_ms": 2993.063,
+            "prompt_per_token_ms": 17.300942196531793,
+            "prompt_per_second": 57.80032027391338,
+            "predicted_n": 38,
+            "predicted_ms": 2230.841,
+            "predicted_per_token_ms": 60.293,
+            "predicted_per_second": 16.585673295407428
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-cec639c",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "NO\nThe condition `if [ -n \"${SPECD_DIFF_BASE:-}\" ]; then` checks if `SPECD_DIFF_BASE` is not empty. Since `SPECD_DIFF_BASE` is the empty string, this condition is false, and the `python3 tools/specd/check-diff.py \"$SPECD_DIFF_BASE\"` command is not executed."
+              }
+            }
+          ],
+          "created": 1795995642,
+          "model": "/tmp/mul-pr144-coder.qtxypS/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 76,
+            "prompt_tokens": 249,
+            "total_tokens": 325,
+            "prompt_tokens_details": {
+              "cached_tokens": 115
+            }
+          },
+          "id": "chatcmpl-8dHpTRyUZC112svETRy9r6saHnMpeZAL",
+          "timings": {
+            "cache_n": 115,
+            "prompt_n": 134,
+            "prompt_ms": 2352.768,
+            "prompt_per_token_ms": 17.55797014925373,
+            "prompt_per_second": 56.95419182851858,
+            "predicted_n": 76,
+            "predicted_ms": 4871.092,
+            "predicted_per_token_ms": 64.94789333333333,
+            "predicted_per_second": 15.39695821799301
+          }
+        }
+      ]
+    }
+  ]
+}
