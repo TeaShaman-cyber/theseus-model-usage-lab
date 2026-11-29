@@ -1,0 +1,68 @@
+name: Compact evidence generation CPU
+on:
+  push:
+    branches: [research/compact-generation-25]
+    paths:
+      - 'research/compact-generation/**'
+      - '.github/workflows/compact-generation-cpu.yml'
+  pull_request:
+    paths:
+      - 'research/compact-generation/**'
+      - '.github/workflows/compact-generation-cpu.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s research/compact-generation -p 'test_*.py'
+  cpu:
+    if: github.event_name == 'push'
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resource gate
+        run: |
+          echo "HF_HOME=$RUNNER_TEMP/ns-hf" >> "$GITHUB_ENV"
+          echo "RECEIPT_DIR=$RUNNER_TEMP/ns-receipt" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/ns-receipt"
+          free -b | tee "$RUNNER_TEMP/ns-receipt/memory.txt"
+          df -B1 "$RUNNER_TEMP" | tee "$RUNNER_TEMP/ns-receipt/disk.txt"
+          python3 - <<'PY2'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          mem=next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))
+          assert mem>=8*1024**2
+          PY2
+      - name: Pinned CPU environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ns-venv"
+          source "$RUNNER_TEMP/ns-venv/bin/activate"
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          python -m pip install --no-cache-dir 'transformers==5.9.0'
+          python -m pip check
+          python -m pip freeze > "$RECEIPT_DIR/runtime.txt"
+      - name: Model forward and deterministic replay
+        run: |
+          source "$RUNNER_TEMP/ns-venv/bin/activate"
+          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/compact-generation/run.py
+          python -B research/compact-generation/verify.py "$RECEIPT_DIR/receipt.json" | tee "$RECEIPT_DIR/summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compact-generation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ns-receipt
+          if-no-files-found: error
+          retention-days: 7
