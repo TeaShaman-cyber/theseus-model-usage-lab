@@ -1,0 +1,43 @@
+{
+  "model": "qwen",
+  "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "source_sha": "75a5852e13bdb2d933ab49bf65592dc7d7bbff92",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "### Findings\n\n1. **Pooled Summary Admission Precedes Completion Custody:**\n   - **Issue:** The `validPooledSummary` function checks if the next outcome has passed the criteria before proceeding with the next step. This is a synchronous validation that ensures the next outcome is valid before proceeding with the next step.\n   - **Regressions Introduced:** The `validPooledSummary` function is not supported by the code, as it relies on the `next` outcome being valid before proceeding with the next step. This means that the `validPooledSummary` function is not a valid validator for the `PooledOutcome` type.\n\n2. **Pooled Work Stop Function:**\n   - **Issue:** The `pooledWorkStop` function checks if the next outcome has passed the criteria before stopping the traversal. This is a synchronous validation that ensures the next outcome is valid before stopping the traversal.\n   - **Regressions Introduced:** The `pooledWorkStop` function is not supported by the code, as it relies on the `next` outcome being valid before stopping the traversal. This means that the `pooledWorkStop` function is not a valid validator for the `PooledOutcome` type.\n\n### Summary\n\nThe code introduces"
+        }
+      }
+    ],
+    "created": 1795995058,
+    "model": "/tmp/mul-pr144.Aimpux/reviewer-matrix/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 1638,
+      "total_tokens": 1894,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-EBVPTWgiMujXVoI5rPwGILVQqx6m4BEA",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1638,
+      "prompt_ms": 13558.747,
+      "prompt_per_token_ms": 8.27762332112332,
+      "prompt_per_second": 120.80762330029465,
+      "predicted_n": 256,
+      "predicted_ms": 11510.384,
+      "predicted_per_token_ms": 45.138760784313725,
+      "predicted_per_second": 22.15390902684046
+    }
+  }
+}
