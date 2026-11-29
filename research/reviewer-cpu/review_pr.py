@@ -7,6 +7,7 @@ from pathlib import Path
 
 from reviewer.matrix import ROSTER, request, verify_file, wait_ready
 from reviewer.pilot import source_sha
+from review_response import complete_review, focused_prompt
 
 key = sys.argv[1]
 model = ROSTER[key]
@@ -27,10 +28,20 @@ with (root / "receipt" / "server.log").open("w") as log:
     )
     try:
         wait_ready(process)
-        response = request("/v1/chat/completions", {
-            "messages": [{"role": "user", "content": text}],
-            "temperature": 0, "seed": 7, "max_tokens": 256, "stream": False,
-        }, timeout=180)
+        def send(prompt, limit):
+            return request("/v1/chat/completions", {
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0, "seed": 7, "max_tokens": limit, "stream": False,
+            }, timeout=180)
+
+        if key == "qwen":
+            tasks = json.loads((scope / "focused.json").read_text())
+            response = [
+                {"id": task["id"], "attempts": complete_review(send, focused_prompt(task))}
+                for task in tasks
+            ]
+        else:
+            response = send(text, 512)
     finally:
         process.terminate()
         try:
