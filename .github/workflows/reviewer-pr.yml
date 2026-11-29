@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        model: [granite, phi3, smol]
+        model: [granite, phi3, smol, qwen]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -52,7 +52,11 @@ jobs:
       - name: Review real PR
         run: |
           root="$RUNNER_TEMP/reviewer-matrix"
-          /usr/bin/time -v -o "$root/receipt/time.txt" python research/reviewer-cpu/review_pr.py "$MODEL_KEY"
+          if [ "$MODEL_KEY" = qwen ]; then
+            /usr/bin/time -v -o "$root/receipt/time.txt" python research/reviewer-cpu/review_pr.py "$MODEL_KEY" witness
+          else
+            /usr/bin/time -v -o "$root/receipt/time.txt" python research/reviewer-cpu/review_pr.py "$MODEL_KEY"
+          fi
           df -B1 "$root" > "$root/receipt/disk-after.txt"
           cd "$root/receipt"
           sha256sum -- *.txt *.json server.log > SHA256SUMS
