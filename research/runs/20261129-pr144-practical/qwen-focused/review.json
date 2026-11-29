@@ -1,0 +1,209 @@
+{
+  "model": "qwen",
+  "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "source_sha": "ed3928805eadc9dd165ea0c0dd0a01676aa4628f",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": [
+    {
+      "id": "summary-admission",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**Result:** The old code does not match the new code in terms of the predicates and their arguments. The old code checks for `next.workFingerprint !== entry.workFingerprint` and `next.decision === 'DEFERRED'`, while the new code checks for `next.workFingerprint !== fingerprint` and `next.decision === 'DEFERRED'`. The old code also checks for `next.nextRotation < 0` and `next.decision === 'DEFERRED'`, while the new code checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`. The old code also checks for `next.wakeAtMs !== null` and `next.wakeAtMs !== undefined`, while the new code checks for `next.wakeAtMs === null` and `next.wakeAtMs !== undefined`. The old code also checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`, while the new code checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`. The old code also checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`, while the new code checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`. The old code also checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`, while the new code checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`. The old code also checks for `next.decision === 'DEFERRED'` and `next.decision === 'DEFERRED'`, while"
+              }
+            }
+          ],
+          "created": 1795995319,
+          "model": "/tmp/mul-pr144-focused.KwYRyh/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 412,
+            "total_tokens": 796,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-K7HueAubwIGnz9BIoC7W3Ah7f5KEDIGz",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 412,
+            "prompt_ms": 3084.024,
+            "prompt_per_token_ms": 7.485495145631067,
+            "prompt_per_second": 133.5916970814754,
+            "predicted_n": 384,
+            "predicted_ms": 15066.573,
+            "predicted_per_token_ms": 39.33831070496084,
+            "predicted_per_second": 25.420512016899927
+          }
+        },
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**Result:** The old predicate `if(next.workFingerprint!==entry.workFingerprint||next.attemptedPasses!==used` and its arguments are not provided in the code snippet. The new predicate `if(!validPooledSummary(next,entry.workFingerprint,used,budget-before))` is identical to the old one, with only the new predicate name and argument being different.\n\n**Condition Supporting:** The new predicate `if(!validPooledSummary(next,entry.workFingerprint,used,budget-before))` is identical to the old one, with only the new predicate name and argument being different."
+              }
+            }
+          ],
+          "created": 1795995324,
+          "model": "/tmp/mul-pr144-focused.KwYRyh/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 125,
+            "prompt_tokens": 412,
+            "total_tokens": 537,
+            "prompt_tokens_details": {
+              "cached_tokens": 411
+            }
+          },
+          "id": "chatcmpl-SaY7oKiW4FVzsa1tkuLpiUaRKF9ZbyKb",
+          "timings": {
+            "cache_n": 411,
+            "prompt_n": 1,
+            "prompt_ms": 38.288,
+            "prompt_per_token_ms": 38.288,
+            "prompt_per_second": 26.117843710823237,
+            "predicted_n": 125,
+            "predicted_ms": 4812.931,
+            "predicted_per_token_ms": 38.813959677419355,
+            "predicted_per_second": 25.76392638913793
+          }
+        }
+      ]
+    },
+    {
+      "id": "completion-stop",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "The refactor changes the behavior of the `pooledWorkStop` function to return `null` instead of `result('STORAGE_UNKNOWN')`. This change ensures that the function will return `null` if the decision to stop the loop or the returned status is not `COMMITTED`, `ALREADY_PROCESSED`, `BUDGET_EXHAUSTED`, `DEFERRED`, or `INSUFFICIENT_ELIGIBILITY`. The original behavior of returning `result('STORAGE_UNKNOWN')` was incorrect and should be corrected."
+              }
+            }
+          ],
+          "created": 1795995331,
+          "model": "/tmp/mul-pr144-focused.KwYRyh/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 108,
+            "prompt_tokens": 418,
+            "total_tokens": 526,
+            "prompt_tokens_details": {
+              "cached_tokens": 65
+            }
+          },
+          "id": "chatcmpl-iWzEJruex2YqtQgpZfs4M9WgR09jA1iE",
+          "timings": {
+            "cache_n": 65,
+            "prompt_n": 353,
+            "prompt_ms": 2482.671,
+            "prompt_per_token_ms": 7.033062322946175,
+            "prompt_per_second": 142.1855735214211,
+            "predicted_n": 108,
+            "predicted_ms": 4065.639,
+            "predicted_per_token_ms": 37.9966261682243,
+            "predicted_per_second": 26.31812612974246
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-64bf6e0",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**Result:** The code checks the `SPECD_DIFF_BASE` field to ensure it is not empty. If it is, it proceeds to the `./tools/dev/specd-check` script to run the `check-diff.py` command. If the `SPECD_DIFF_BASE` field is empty, the code skips the `./tools/dev/specd-check` script and does not run the `check-diff.py` command."
+              }
+            }
+          ],
+          "created": 1795995335,
+          "model": "/tmp/mul-pr144-focused.KwYRyh/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 251,
+            "total_tokens": 341,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            }
+          },
+          "id": "chatcmpl-5LWPE8nssiwQ6BiIfbChlKGljw3sgoc9",
+          "timings": {
+            "cache_n": 64,
+            "prompt_n": 187,
+            "prompt_ms": 1366.204,
+            "prompt_per_token_ms": 7.305903743315508,
+            "prompt_per_second": 136.87560569285407,
+            "predicted_n": 90,
+            "predicted_ms": 3440.031,
+            "predicted_per_token_ms": 38.652033707865165,
+            "predicted_per_second": 25.871859875681352
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-cec639c",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**Result:** The code checks the `SPECD_DIFF_BASE` field, which is `0000000000000000000000000000000000000000` when the `github.event.pull_request.base.sha` or `github.event.before` fields are absent. The `SPECD_DIFF_BASE` field is set to `0000000000000000000000000000000000000000` when the `github.event.pull_request.base.sha` or `github.event.before` fields are absent. The code then checks if the `SPECD_DIFF_BASE` field is not empty. If it is not empty, the code runs the `python3 tools/specd/check-diff.py` script with the `SPECD_DIFF_BASE` field as an argument. If the `SPECD_DIFF_BASE` field is empty, the code does not run the `python3 tools/specd/check-diff.py` script."
+              }
+            }
+          ],
+          "created": 1795995345,
+          "model": "/tmp/mul-pr144-focused.KwYRyh/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 241,
+            "prompt_tokens": 263,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 129
+            }
+          },
+          "id": "chatcmpl-qyLC2lDsNApcv32KVlBjA6fLCKOISFnv",
+          "timings": {
+            "cache_n": 129,
+            "prompt_n": 134,
+            "prompt_ms": 907.461,
+            "prompt_per_token_ms": 6.772097014925373,
+            "prompt_per_second": 147.66474812691675,
+            "predicted_n": 241,
+            "predicted_ms": 8864.3,
+            "predicted_per_token_ms": 36.93458333333333,
+            "predicted_per_second": 27.074895930868767
+          }
+        }
+      ]
+    }
+  ]
+}
