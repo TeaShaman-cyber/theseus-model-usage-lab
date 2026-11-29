@@ -1,0 +1,173 @@
+{
+  "model": "qwen",
+  "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "source_sha": "4f476e11b80ec9a29f6b5f3dfb857f920ed35787",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": [
+    {
+      "id": "summary-admission",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OLD: yes\nNEW: no\nThe code is designed to check if the `validPooledSummary` function returns `STORAGE_UNKNOWN` when the `next` object's `workFingerprint`, `attemptedPasses`, `nextRotation`, and `wakeAtMs` are all valid and the `budget-before` is greater than the `remaining`."
+              }
+            }
+          ],
+          "created": 1795995400,
+          "model": "/tmp/mul-pr144-trace.dfIZdj/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 436,
+            "total_tokens": 510,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "id": "chatcmpl-zf5g0w5jUinAs4Ynq6iPkXcgEXnFnirO",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 436,
+            "prompt_ms": 3741.674,
+            "prompt_per_token_ms": 8.58182110091743,
+            "prompt_per_second": 116.52538409278841,
+            "predicted_n": 74,
+            "predicted_ms": 3094.712,
+            "predicted_per_token_ms": 42.39331506849315,
+            "predicted_per_second": 23.5886247250148
+          }
+        }
+      ]
+    },
+    {
+      "id": "completion-stop",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OLD: OLD=yes/no\nNEW: NEW=yes/no\nResult: STORAGE_UNKNOWN"
+              }
+            }
+          ],
+          "created": 1795995404,
+          "model": "/tmp/mul-pr144-trace.dfIZdj/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 427,
+            "total_tokens": 444,
+            "prompt_tokens_details": {
+              "cached_tokens": 68
+            }
+          },
+          "id": "chatcmpl-thtpwS6YSIcTj73iZ68PXXaKFfPbtM4J",
+          "timings": {
+            "cache_n": 68,
+            "prompt_n": 359,
+            "prompt_ms": 3286.791,
+            "prompt_per_token_ms": 9.15540668523677,
+            "prompt_per_second": 109.2250769823819,
+            "predicted_n": 17,
+            "predicted_ms": 821.536,
+            "predicted_per_token_ms": 51.346,
+            "predicted_per_second": 19.47571378491022
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-64bf6e0",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**Result:** YES\n\n**Condition:** The shell statements are executed, and the `SPECD_DIFF_BASE` variable is set to the SHA of the merge base."
+              }
+            }
+          ],
+          "created": 1795995407,
+          "model": "/tmp/mul-pr144-trace.dfIZdj/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 237,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            }
+          },
+          "id": "chatcmpl-RsdO6TdKSjNQf4cuxX89FUFzYkjN8X5Y",
+          "timings": {
+            "cache_n": 64,
+            "prompt_n": 173,
+            "prompt_ms": 1631.468,
+            "prompt_per_token_ms": 9.430450867052024,
+            "prompt_per_second": 106.03946874839102,
+            "predicted_n": 35,
+            "predicted_ms": 1420.783,
+            "predicted_per_token_ms": 41.787735294117645,
+            "predicted_per_second": 23.930466510367875
+          }
+        }
+      ]
+    },
+    {
+      "id": "dispatch-cec639c",
+      "attempts": [
+        {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "**Result:** YES\n\n**Condition:** The shell statements are executed, and the `SPECD_DIFF_BASE` variable is set to the SHA of the merge base."
+              }
+            }
+          ],
+          "created": 1795995410,
+          "model": "/tmp/mul-pr144-trace.dfIZdj/reviewer-matrix/weights.gguf",
+          "system_fingerprint": "b12849-84250b88e",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 249,
+            "total_tokens": 284,
+            "prompt_tokens_details": {
+              "cached_tokens": 115
+            }
+          },
+          "id": "chatcmpl-EUzDfC6cnAi60HgNsFfsFgeHun1JVvdG",
+          "timings": {
+            "cache_n": 115,
+            "prompt_n": 134,
+            "prompt_ms": 1170.499,
+            "prompt_per_token_ms": 8.735067164179105,
+            "prompt_per_second": 114.48108883476192,
+            "predicted_n": 35,
+            "predicted_ms": 1270.492,
+            "predicted_per_token_ms": 37.36741176470588,
+            "predicted_per_second": 26.761286178897624
+          }
+        }
+      ]
+    }
+  ]
+}
