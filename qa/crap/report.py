@@ -53,6 +53,30 @@ def score(cc, start, end, coverage):
     return 0, 0, "unknown", None
 
 
+def is_measured_source(path):
+    p = Path(path)
+    if not p.parts or p.suffix != ".py":
+        return False
+    if p.parts[0] not in ("src", "scripts", "research"):
+        return False
+    if p.parts[0] == "research" and (len(p.parts) < 3 or p.parts[1] == "runs"):
+        return False
+    return "tests" not in p.parts and not p.name.startswith("test_")
+
+
+def source_paths(root):
+    paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\x00")
+    return sorted(path for path in paths if is_measured_source(path))
+
+
+def source_roots(root):
+    roots = set()
+    for path in source_paths(root):
+        p = Path(path)
+        roots.add(str(p.parent) if p.parts[0] == "research" else p.parts[0])
+    return ",".join(sorted(roots))
+
+
 def report(root, python_lcov):
     from crapper.languages import functions_in_file
 
@@ -60,30 +84,11 @@ def report(root, python_lcov):
     sha = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=root, text=True
     ).strip()
-    paths = (
-        subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
-        .decode()
-        .split("\x00")
-    )
     entries = []
-    sources = []
-    for path in paths:
+    sources = source_paths(root)
+    for path in sources:
         p = Path(path)
-        if (
-            not p.parts
-            or p.parts[0] not in ("src", "scripts")
-            or p.suffix != ".py"
-        ):
-            continue
-        if (
-            "tests" in p.parts
-            or p.name.startswith("test_")
-            or p.name.endswith(".test.mjs")
-            or p.parts[:2] == ("experiments", "crap")
-        ):
-            continue
         lang = "python"
-        sources.append(path)
         cov = py.get(path)
         for f in functions_in_file(lang, (root / p).read_text(), path, str(root)):
             hit, total, kind, risk = score(f.complexity, f.start_line, f.end_line, cov)

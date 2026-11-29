@@ -51,3 +51,56 @@ class PilotTests(unittest.TestCase):
                      [{**good[0], "seconds": float("nan")}, *good[1:]]):
             with self.subTest(size=len(rows)), self.assertRaises(ValueError):
                 summarize(fixtures(), rows)
+
+    def test_cp03_receipt_replay_identity_and_summary(self):
+        import contextlib
+        import io
+        import json
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from reviewer.pilot import MODEL, REVISION, WEIGHT_SHA, fixture_sha, verify
+
+        revision = "b" * 40
+        cases = fixtures()
+        rows = self.completed_rows()
+        good = dict(schema="theseus.cpu-reviewer.v1", source_sha=revision, model=MODEL,
+                    revision=REVISION, files={"model.safetensors": WEIGHT_SHA},
+                    fixture_sha256=fixture_sha(cases), device="cpu", dtype="float32",
+                    max_input=MAX_INPUT, max_output=MAX_OUTPUT, rows=rows,
+                    summary=summarize(cases, rows))
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.dict(os.environ, {"RUNNER_TEMP": directory}), \
+                patch("reviewer.pilot.source_sha", return_value=revision):
+            target = Path(directory, "reviewer-receipt")
+            target.mkdir()
+            path = target / "receipt.json"
+            path.write_text(json.dumps(good))
+            with contextlib.redirect_stdout(io.StringIO()) as stdout:
+                verify()
+            self.assertEqual(json.loads(stdout.getvalue()), good["summary"])
+            for field, value in (
+                ("schema", "other"), ("source_sha", "c" * 40), ("model", "other"),
+                ("revision", "other"), ("files", {}), ("fixture_sha256", "other"),
+                ("device", "gpu"), ("dtype", "float16"), ("max_input", 0),
+                ("max_output", 0), ("summary", {}),
+            ):
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    path.write_text(json.dumps({**good, field: value}))
+                    verify()
+
+    def test_cp03_reject_symlink_receipt_directory(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from reviewer.pilot import receipt_path
+
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.dict(os.environ, {"RUNNER_TEMP": directory}):
+            root = Path(directory)
+            (root / "other").mkdir()
+            (root / "reviewer-receipt").symlink_to(root / "other", target_is_directory=True)
+            with self.assertRaises(ValueError):
+                receipt_path()

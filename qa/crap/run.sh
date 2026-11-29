@@ -8,11 +8,13 @@ test -z "$(git -C "$CRAPPER_SOURCE" status --porcelain)"
 test -z "$(git status --porcelain --untracked-files=no)"
 mkdir -p "$out"
 test -z "$(ls -A "$out")"
+sources=$(PYTHONPATH=qa/crap python -c 'from pathlib import Path; from report import source_roots; print(source_roots(Path.cwd()))')
 export COVERAGE_RCFILE="$out/coverage.ini"
 cat >"$COVERAGE_RCFILE" <<CFG
 [run]
 branch = True
-source = src
+source = $sources
+omit = */test_*.py, */tests/*
 patch = subprocess
 parallel = True
 relative_files = True
@@ -21,7 +23,7 @@ CFG
 export PYTHONPATH="$CRAPPER_SOURCE/src"
 python -m unittest discover -s qa/crap -v
 export PYTHONPATH="$PWD/src"
-python -m coverage run -m unittest discover -s tests -p 'test_*.py' >"$out/tests.log" 2>&1 || {
+./tools/dev/unit --coverage >"$out/tests.log" 2>&1 || {
     cat "$out/tests.log"
     exit 1
 }

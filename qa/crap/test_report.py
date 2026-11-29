@@ -29,3 +29,12 @@ class ReportTests(unittest.TestCase):
         f = functions_in_file("python", source, "fixture.py", ".")[0]
         self.assertEqual(f.complexity, 2)
         self.assertEqual((f.start_line, f.end_line), (1, 4))
+
+    def test_active_research_scope_and_archive_exclusions(self):
+        from report import is_measured_source
+        for path in ("src/reviewer/packet.py", "research/neurosymbolic/run.py",
+                     "research/sandboxes/nous-route-diagnostic/stub_server.py"):
+            self.assertTrue(is_measured_source(path))
+        for path in ("tests/test_packet.py", "research/jlens-cpu/test_receipt.py",
+                     "research/runs/old/replay.py", "qa/crap/report.py", "README.md"):
+            self.assertFalse(is_measured_source(path))
