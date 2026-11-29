@@ -37,6 +37,10 @@ class Model:
 
 
 ROSTER = {
+    "qwen-coder": Model("Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+                        "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+                        "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf", 1117320768,
+                        "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"),
     "qwen": Model("Qwen/Qwen2.5-0.5B-Instruct-GGUF",
                   "9217f5db79a29953eb74d5343926648285ec7e67",
                   "qwen2.5-0.5b-instruct-q4_k_m.gguf", 491400032,
