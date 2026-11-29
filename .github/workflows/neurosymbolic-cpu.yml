@@ -57,8 +57,8 @@ jobs:
       - name: Model forward and deterministic replay
         run: |
           source "$RUNNER_TEMP/ns-venv/bin/activate"
-          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/neurosymbolic/run.py
-          python -B research/neurosymbolic/verify.py "$RECEIPT_DIR/receipt.json" | tee "$RECEIPT_DIR/summary.json"
+          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/neurosymbolic/run_partial.py
+          python -B research/neurosymbolic/verify_partial.py "$RECEIPT_DIR/receipt.json" | tee "$RECEIPT_DIR/summary.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

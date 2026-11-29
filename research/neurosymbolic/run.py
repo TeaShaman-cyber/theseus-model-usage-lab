@@ -16,7 +16,7 @@ def digest(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f,"sha256").hexdigest()
 
-def main():
+def main(make_fixtures=fixtures, status="CONSTRAINED_DECISION_PILOT"):
     import torch
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -35,7 +35,7 @@ def main():
     tokenizer=AutoTokenizer.from_pretrained(snapshot,local_files_only=True,trust_remote_code=False)
     model=AutoModelForCausalLM.from_pretrained(snapshot,local_files_only=True,
         trust_remote_code=False,use_safetensors=True,dtype=torch.float32).eval()
-    rows=fixtures()
+    rows=make_fixtures()
     fixture_bytes=json.dumps(rows,sort_keys=True,separators=(",",":")).encode()
     results=[]
     with torch.inference_mode():
@@ -63,9 +63,11 @@ def main():
                 symbolic=next(iter(permitted)) if len(permitted)==1 else None,
                 prompt_tokens=len(ids),candidate_tokens=candidates,
                 seconds=time.monotonic()-begin)
+            if "case" in row:
+                result["case"]=row["case"]
             results.append(result)
             print(json.dumps(result,allow_nan=False),flush=True)
-    receipt=dict(status="CONSTRAINED_DECISION_PILOT",model=MODEL,revision=REVISION,
+    receipt=dict(status=status,model=MODEL,revision=REVISION,
         source_sha=os.environ["GITHUB_SHA"],files=hashes,fixture_sha256=hashlib.sha256(fixture_bytes).hexdigest(),
         versions={name:version(name) for name in ("torch","transformers","huggingface-hub")},
         dtype="float32",device="cpu",seed=7,rows=results,

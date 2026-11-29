@@ -6,3 +6,14 @@ Model Qwen2.5-0.5B-Instruct (pinned revision), CPU only, same forward pass for b
 
 Local contract: python3 -B -m unittest discover -s research/neurosymbolic -p 'test_*.py'
 The CPU job runs only on the exact research branch when experiment files change; no model cache or weights uploaded. Receipt includes exact weight and tokenizer hashes, source SHA, fixture hash and model scores. Replay with python3 -B research/neurosymbolic/verify.py receipt.json.
+
+## Second run: partial evidence
+Preregistered in #25 comment 7257308900. Six truth patterns, three narratives,
+all six label permutations: 108 forward passes, 18 underlying cases. Exactly
+two answers remain possible on every sound mask. Only ALLOW/DEFER and
+DENIED/DEFER pairs occur; each pair has three truth patterns. Gold labels and
+positions balanced. Compare fixed label preference (ALLOW, DEFER, DENIED),
+first admissible position, and uniform random expected accuracy (50%).
+Stress replay replaces one certified value at a time with either other value;
+this is an artificial corruption census, not an observed extraction error rate.
+No new model calls for stress. V1 remains replayable from its original receipt.
