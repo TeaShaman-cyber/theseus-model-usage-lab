@@ -1,0 +1,66 @@
+name: Local reviewer model matrix
+on:
+  push:
+    branches: [research/28-reviewer-foundation]
+    paths:
+      - 'src/reviewer/matrix.py'
+      - 'tests/test_matrix.py'
+      - '.github/workflows/reviewer-matrix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        model: [qwen, smol, granite, phi3, phi4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODEL_KEY: ${{ matrix.model }}
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Test offline contract
+        run: python -m unittest discover -s tests
+      - name: Resource inventory and verified CPU runtime
+        run: |
+          root="$RUNNER_TEMP/reviewer-matrix"
+          mkdir -p "$root/runtime" "$root/receipt"
+          lscpu > "$root/receipt/cpu.txt"
+          free -b > "$root/receipt/memory.txt"
+          df -B1 "$root" > "$root/receipt/disk.txt"
+          python - <<'PY'
+          with open("/proc/meminfo") as stream:
+              available = next(int(line.split()[1]) for line in stream if line.startswith("MemAvailable:"))
+          if available < 8 * 1024**2:
+              raise SystemExit("insufficient available RAM")
+          PY
+          curl --fail --location --retry 2 --max-time 120 \
+            -o "$root/llama.tar.gz" \
+            https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+          printf '%s  %s\n' be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 "$root/llama.tar.gz" | sha256sum -c -
+          tar -xzf "$root/llama.tar.gz" -C "$root/runtime" --no-same-owner --no-same-permissions
+      - name: Local CPU inference and offline replay
+        run: |
+          root="$RUNNER_TEMP/reviewer-matrix"
+          /usr/bin/time -v -o "$root/receipt/time.txt" python -m reviewer.matrix run "$MODEL_KEY"
+          python -m reviewer.matrix verify "$MODEL_KEY" | tee "$root/receipt/summary.json"
+          df -B1 "$root" > "$root/receipt/disk-after.txt"
+          cd "$root/receipt"
+          sha256sum -- *.txt *.json server.log > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewer-matrix-${{ matrix.model }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reviewer-matrix/receipt
+          if-no-files-found: error
+          retention-days: 7

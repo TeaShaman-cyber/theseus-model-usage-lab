@@ -18,6 +18,7 @@ HELPER_SPEC = {
     "src/reviewer/__init__.py": "default:reviewer/packet",
     "src/reviewer/packet.py": "default:reviewer/packet",
     "src/reviewer/pilot.py": "default:reviewer/cpu-pilot",
+    "src/reviewer/matrix.py": "default:reviewer/model-matrix",
 }
 
 
