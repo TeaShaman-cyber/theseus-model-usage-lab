@@ -1,0 +1,18 @@
+{
+  "verbose": {
+    "correct": 4,
+    "valid": 12,
+    "input_tokens": 6510,
+    "output_tokens": 24,
+    "seconds": 20.52479742999998
+  },
+  "compact": {
+    "correct": 5,
+    "valid": 12,
+    "input_tokens": 4911,
+    "output_tokens": 24,
+    "seconds": 14.741708345000006
+  },
+  "wins": 2,
+  "losses": 1
+}
