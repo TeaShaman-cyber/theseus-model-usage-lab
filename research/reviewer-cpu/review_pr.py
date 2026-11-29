@@ -35,9 +35,12 @@ with (root / "receipt" / "server.log").open("w") as log:
             }, timeout=180)
 
         if key == "qwen":
-            tasks = json.loads((scope / "focused.json").read_text())
+            mode = sys.argv[2] if len(sys.argv) == 3 else "focused"
+            if mode not in ("focused", "witness"):
+                raise ValueError("unknown mode")
+            tasks = json.loads((scope / (mode + ".json")).read_text())
             response = [
-                {"id": task["id"], "attempts": complete_review(send, focused_prompt(task))}
+                {"id": task["id"], "attempts": complete_review(send, focused_prompt(task) if mode == "focused" else task["question"] + "\n" + task["evidence"])}
                 for task in tasks
             ]
         else:
