@@ -1,0 +1,338 @@
+{
+  "edges": [
+    [
+      "batch.py",
+      "scratch.py",
+      "imports"
+    ],
+    [
+      "batch.py",
+      "slice.py",
+      "imports"
+    ],
+    [
+      "batch.py",
+      "test_batch.py",
+      "tested_by_candidate"
+    ],
+    [
+      "batch.py",
+      "test_io_boundary.py",
+      "tested_by_candidate"
+    ],
+    [
+      "batch.py",
+      "test_verify_trace.py",
+      "tested_by_candidate"
+    ],
+    [
+      "budget.py",
+      "test_budget.py",
+      "tested_by_candidate"
+    ],
+    [
+      "compact.py",
+      "test_compact.py",
+      "tested_by_candidate"
+    ],
+    [
+      "scratch.py",
+      "test_io_boundary.py",
+      "tested_by_candidate"
+    ],
+    [
+      "slice.py",
+      "test_slice.py",
+      "tested_by_candidate"
+    ],
+    [
+      "test_batch.py",
+      "batch.py",
+      "imports"
+    ],
+    [
+      "test_budget.py",
+      "budget.py",
+      "imports"
+    ],
+    [
+      "test_compact.py",
+      "compact.py",
+      "imports"
+    ],
+    [
+      "test_io_boundary.py",
+      "batch.py",
+      "imports"
+    ],
+    [
+      "test_io_boundary.py",
+      "scratch.py",
+      "imports"
+    ],
+    [
+      "test_io_boundary.py",
+      "tokenizer_setup.py",
+      "imports"
+    ],
+    [
+      "test_slice.py",
+      "slice.py",
+      "imports"
+    ],
+    [
+      "test_trace.py",
+      "trace_batch.py",
+      "imports"
+    ],
+    [
+      "test_verify_budget.py",
+      "verify_budget.py",
+      "imports"
+    ],
+    [
+      "test_verify_budget.py",
+      "verify_token.py",
+      "imports"
+    ],
+    [
+      "test_verify_token.py",
+      "verify_token.py",
+      "imports"
+    ],
+    [
+      "test_verify_trace.py",
+      "batch.py",
+      "imports"
+    ],
+    [
+      "test_verify_trace.py",
+      "verify_trace.py",
+      "imports"
+    ],
+    [
+      "tokenizer_setup.py",
+      "scratch.py",
+      "imports"
+    ],
+    [
+      "tokenizer_setup.py",
+      "test_io_boundary.py",
+      "tested_by_candidate"
+    ],
+    [
+      "trace_batch.py",
+      "batch.py",
+      "imports"
+    ],
+    [
+      "trace_batch.py",
+      "budget.py",
+      "imports"
+    ],
+    [
+      "trace_batch.py",
+      "compact.py",
+      "imports"
+    ],
+    [
+      "trace_batch.py",
+      "scratch.py",
+      "imports"
+    ],
+    [
+      "trace_batch.py",
+      "slice.py",
+      "imports"
+    ],
+    [
+      "trace_batch.py",
+      "test_trace.py",
+      "tested_by_candidate"
+    ],
+    [
+      "trace_batch.py",
+      "tokenizer_setup.py",
+      "imports"
+    ],
+    [
+      "verify_budget.py",
+      "batch.py",
+      "imports"
+    ],
+    [
+      "verify_budget.py",
+      "budget.py",
+      "imports"
+    ],
+    [
+      "verify_budget.py",
+      "test_verify_budget.py",
+      "tested_by_candidate"
+    ],
+    [
+      "verify_budget.py",
+      "verify_trace.py",
+      "imports"
+    ],
+    [
+      "verify_token.py",
+      "batch.py",
+      "imports"
+    ],
+    [
+      "verify_token.py",
+      "compact.py",
+      "imports"
+    ],
+    [
+      "verify_token.py",
+      "test_verify_budget.py",
+      "tested_by_candidate"
+    ],
+    [
+      "verify_token.py",
+      "test_verify_token.py",
+      "tested_by_candidate"
+    ],
+    [
+      "verify_token.py",
+      "tokenizer_setup.py",
+      "imports"
+    ],
+    [
+      "verify_trace.py",
+      "batch.py",
+      "imports"
+    ],
+    [
+      "verify_trace.py",
+      "test_verify_trace.py",
+      "tested_by_candidate"
+    ]
+  ],
+  "fix": "47f13b44d6e50dddc81d092ad1802894b4ee3f08",
+  "graph_scope": "file import and reverse test-import candidates only",
+  "head": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+  "mutation": [
+    {
+      "covers_review_line": false,
+      "receipt": {
+        "compileError": 79,
+        "disposition": "NO_SURVIVORS",
+        "ignored": 1,
+        "killed": 119,
+        "mutationScore": 100,
+        "noCoverage": 0,
+        "schema": "theseus.dreaming-worker.mutation-receipt.v1",
+        "scope": [
+          "src/dreaming/source-batch-run.ts:1-102"
+        ],
+        "shard": "source-batch-fixed",
+        "survived": 0,
+        "timeout": 0,
+        "totalMutants": 199
+      },
+      "sha256": "5e7d2369de4be5f6498854f95d5ad4b33e3bcaae06eddaf3c86cb801e15ec4a3"
+    },
+    {
+      "covers_review_line": false,
+      "receipt": {
+        "compileError": 118,
+        "disposition": "NO_SURVIVORS",
+        "ignored": 0,
+        "killed": 219,
+        "mutationScore": 100,
+        "noCoverage": 0,
+        "schema": "theseus.dreaming-worker.mutation-receipt.v1",
+        "scope": [
+          "src/dreaming/proposal-ledger-postgres.ts"
+        ],
+        "shard": "ledger-postgres",
+        "survived": 0,
+        "timeout": 0,
+        "totalMutants": 337
+      },
+      "sha256": "322afb70785c2c071628d6ca26cc181a434ece68a9d9e250cd53943a86a2343d"
+    },
+    {
+      "covers_review_line": false,
+      "receipt": {
+        "compileError": 101,
+        "disposition": "NO_SURVIVORS",
+        "ignored": 5,
+        "killed": 121,
+        "mutationScore": 100,
+        "noCoverage": 0,
+        "schema": "theseus.dreaming-worker.mutation-receipt.v1",
+        "scope": [
+          "src/dreaming/source-batch-run.ts:103-203"
+        ],
+        "shard": "source-batch-pooled",
+        "survived": 0,
+        "timeout": 0,
+        "totalMutants": 227
+      },
+      "sha256": "b8ebc85ae1f2a6783c80c903c67d9a82a29da9ba9c374615dbdc8a466a203a1e"
+    }
+  ],
+  "qa": {
+    "crap_sha256": "bfefb60b50bbab258735cb0d948efd6f1c2a465706887ac812405ebeca787ad9",
+    "lcov_sha256": "8a93fc413ee0d6579787e0baa239beae951fda5d19167d4c12e7c78aa1591d33",
+    "reported_files": 40,
+    "source_commit": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "target_crap": "UNKNOWN",
+    "target_in_crap_files": false,
+    "target_in_lcov": false
+  },
+  "reachable": [
+    "batch.py",
+    "budget.py",
+    "compact.py",
+    "scratch.py",
+    "slice.py",
+    "test_batch.py",
+    "test_budget.py",
+    "test_compact.py",
+    "test_io_boundary.py",
+    "test_slice.py",
+    "test_verify_budget.py",
+    "test_verify_token.py",
+    "test_verify_trace.py",
+    "tokenizer_setup.py",
+    "verify_budget.py",
+    "verify_token.py",
+    "verify_trace.py"
+  ],
+  "seed": "verify_budget.py",
+  "source_files": {
+    "batch.py": "6fdb3af61a0e0034a9cecdabcb875543427e68c3a74b48863679d97b9a77f619",
+    "budget.py": "98c54a0cc20beaad422a77432880d480aabf490b53f6d40d0b811a4686158516",
+    "compact.py": "b73cb467600911f2af6d3262350f4e3c9dfe2c0cafae5645e61760554e9f84b9",
+    "scratch.py": "85de5fc2af68d2d932c32d7a5efda863195a907c4929b600d4564abad873c18b",
+    "slice.py": "0c3396944854b2e1304bda7e04b71f74087214176802fcf103aae60b74f28da4",
+    "test_batch.py": "b5535deef631ff82adb01b51d832517de9254b437e3601b4419fc21d3862dfe7",
+    "test_budget.py": "d1b4586d6381dd86429c08695f5648789ca829c111f88799cc81a2416beb09fb",
+    "test_compact.py": "0453659dbeb8d4f3245e172ab96f22d4019391eed8c827a32bc4b6e7cac8f744",
+    "test_io_boundary.py": "b66aa013632aff2be52fd47cf08b36be822800f55099e6e3aacdf1b902366deb",
+    "test_slice.py": "b2073f7dd107d1c9b4ee9eaa4efa6ff1ef5c0e576c274339c7b9272782ccd29f",
+    "test_trace.py": "236ecd2a908f2507efe479ce2a3ffeafa81f72b223a2eca347dac04891781da6",
+    "test_verify_budget.py": "5e20c0569824433ec0832d184f25d87ae697574a81ebeeb0543bd60e0b3196a9",
+    "test_verify_metric.py": "c0ad4cbe559088c5364b2cbb525e3dcfd93474fd702b378dd2831432d0430649",
+    "test_verify_token.py": "8d564f99b86a75987f5bfc90352fd9e5df8d1c6d3c01946b0d5eb757bf7c29ab",
+    "test_verify_trace.py": "72dd9c6e338a4c2c41f06ca0cea098dea998ad9a3640039dbc5a3374115336ac",
+    "tokenizer_setup.py": "f061651a4959035788e3f3e8020d851c84c883a8a2214a4587f155a3e0308dbd",
+    "trace_batch.py": "5eae38e079b2c0bca5b036e27ee9a74096bda003991eb083e8516ec533e24291",
+    "verify_budget.py": "f824ba263f3502d37b721dd67a661f29406036833ee50c4bac5eac2fef703983",
+    "verify_token.py": "3aa2c4273078fae4dae2a4847dd3305bbb196e6a5ab688ee45823f667ecaebb8",
+    "verify_trace.py": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26"
+  },
+  "witness_after": {
+    "status": "REJECTED"
+  },
+  "witness_before": {
+    "changed": 102.5,
+    "original": 102,
+    "status": "ACCEPTED"
+  }
+}
