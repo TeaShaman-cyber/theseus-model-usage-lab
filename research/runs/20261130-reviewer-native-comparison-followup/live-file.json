@@ -1,0 +1,80 @@
+{
+  "arm": "file",
+  "exit": 1,
+  "facts": {
+    "budget_exhausted": 0,
+    "completed": false,
+    "correlated": false,
+    "incomplete_streams": 0,
+    "model_calls": 1,
+    "process_timeout": false,
+    "timeouts": 0,
+    "tool_errors": 0,
+    "tool_observed": 0,
+    "tool_requested": 1,
+    "tool_results": 0,
+    "transport_errors": 1,
+    "usage_unknown": 0
+  },
+  "mock": false,
+  "requests": [
+    {
+      "cached_tokens": 512,
+      "estimated_cost": 3.080728e-05,
+      "finish": "tool_calls",
+      "http": 200,
+      "max_tokens": 2048,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 6,
+      "outcome": "transport_error",
+      "output_chars": 0,
+      "provider": "deepinfra",
+      "reasoning_chars": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 2122,
+      "stream_done": true,
+      "tool_policy_rejection": "path",
+      "tools": [
+        "read"
+      ],
+      "transport_error": true,
+      "transport_error_class": "ToolPolicyError",
+      "usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 640,
+        "total_tokens": 697
+      }
+    }
+  ],
+  "seconds": 3.483,
+  "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+  "status": "INCOMPLETE",
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": false,
+      "correlated": false,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 1,
+      "tool_results": 0,
+      "transport_errors": 1,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 0,
+      "tool_call_integrity": 0
+    },
+    "trace_id": "20aa1b2011a3dcfd8cc7737acce73d2b"
+  },
+  "unchanged": true,
+  "validation_error": "ValueError"
+}
