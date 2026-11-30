@@ -44,6 +44,7 @@ jobs:
           binary=$(readlink -f "$runtime/node_modules/.bin/dsh")
           sudo -n -u nobody -- test -x "$binary"
           python3 -B research/deepseek-harness/historical_keyless.py "$binary"
+          python3 -B research/deepseek-harness/packet_keyless.py "$binary"
       - name: Probe existing private provider route without a key
         if: always()
         run: |

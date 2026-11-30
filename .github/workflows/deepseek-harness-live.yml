@@ -62,7 +62,11 @@ jobs:
           if result["http"] != 200 or not result["model_present"]:
               raise SystemExit(1)
           PY
-          python3 -B research/deepseek-harness/historical.py "$DSH_BINARY"
+          if jq -e '.experiment == "20261130-openrca-packet-01"' research/deepseek-harness/live-request.json >/dev/null; then
+            python3 -B research/deepseek-harness/packet.py "$DSH_BINARY"
+          else
+            python3 -B research/deepseek-harness/historical.py "$DSH_BINARY"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

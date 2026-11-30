@@ -84,11 +84,11 @@ def relay(key, budget):
         thread.join(timeout=3)
 
 
-def plain(port, source, checker):
+def plain(port, source, checker, *, prompt=None):
     payload = {"model": MODEL, "stream": True, "max_tokens": 2048,
                "thinking": {"type": "disabled"}, "stream_options": {"include_usage": True},
-               "messages": [{"role": "user", "content": PROMPT + "\nreviewer-qa.yml:\n" +
-                             source + "\ntools/dev/specd-check:\n" + checker}]}
+               "messages": [{"role": "user", "content": prompt if prompt is not None else
+                             PROMPT + "\nreviewer-qa.yml:\n" + source + "\ntools/dev/specd-check:\n" + checker}]}
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=60)
     try:
         conn.request("POST", "/v1/chat/completions", json.dumps(payload),
@@ -125,7 +125,7 @@ def project_events(events):
     return rows
 
 
-def agent(binary, port, source, checker, trace):
+def agent(binary, port, source, checker, trace, *, packet=None):
     with tempfile.TemporaryDirectory(prefix="dsh-historical-", ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         root.chmod(0o755)
@@ -138,7 +138,10 @@ def agent(binary, port, source, checker, trace):
         home.mkdir(mode=0o700)
         subprocess.run(["sudo", "-n", "chown", "nobody", str(home)], check=True)
         patch = root / "review.patch.yml"
-        patch.write_text((ROOT / "live.patch.yml").read_text().replace("MOCK_PORT", str(port)))
+        profile = (ROOT / "live.patch.yml").read_text().replace("MOCK_PORT", str(port))
+        if packet is not None:
+            profile = profile.replace("    read: true", "    read: false")
+        patch.write_text(profile)
         node = shutil.which("node")
         env = {"PATH": str(Path(node).parent) + ":/usr/bin:/bin", "HOME": str(home),
                "DSH_HOME": str(home / ".dsh"), "DSH_MOCK_KEY": "loopback-only",
@@ -149,7 +152,7 @@ def agent(binary, port, source, checker, trace):
                                    *[f"{k}={v}" for k, v in env.items()], binary, "headless",
                                    "--patch", str(patch), "--json", "--permission-mode",
                                    "read-only", "--approval-policy", "never",
-                                   PROMPT + " Read reviewer-qa.yml and tools/dev/specd-check once each, using their exact relative paths with read. Then immediately return the final JSON; do not search or reread."],
+                                   packet if packet is not None else PROMPT + " Read reviewer-qa.yml and tools/dev/specd-check once each, using their exact relative paths with read. Then immediately return the final JSON; do not search or reread."],
                                   cwd=repo, env={"PATH": os.environ["PATH"]},
                                   capture_output=True, text=True, timeout=190)
         finally:
