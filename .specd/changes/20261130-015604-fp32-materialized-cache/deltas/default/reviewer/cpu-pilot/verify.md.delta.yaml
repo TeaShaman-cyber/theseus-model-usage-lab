@@ -1,0 +1,18 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: 'Requirement: CP-03 Reproducible paired receipts'
+  content: |
+    ### Requirement: CP-04 Materialized snapshot reuse
+    #### Scenario: Warm offline reuse
+    - **GIVEN** a complete hash-verified materialized snapshot
+    - **WHEN** the pilot loads it again
+    - **THEN** no downloader is called and the exact files are loaded
+    #### Scenario: Missing or corrupt data
+    - **GIVEN** a missing or corrupt file in an existing snapshot
+    - **WHEN** the pilot attempts reuse
+    - **THEN** it fails before inference

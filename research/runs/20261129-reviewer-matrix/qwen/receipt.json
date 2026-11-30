@@ -1,0 +1,469 @@
+{
+  "schema": "theseus.reviewer-matrix.v1",
+  "source_sha": "ab3959abc0ef48ba534e9ae275203deedb88b1f1",
+  "model_key": "qwen",
+  "model": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "size": 491400032,
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "runtime": "b12849",
+  "runtime_sha": "be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7",
+  "fixture_sha256": "78da458be01e554b961241286d0a65b9bde0f327350c02cb0dcc1e9f7d8bd505",
+  "device": "cpu",
+  "threads": 4,
+  "download_seconds": 1.4910015210000012,
+  "load_seconds": 1.0093255700000014,
+  "peak_child_rss_kib": 789684,
+  "elapsed_seconds": 24.49139145999999,
+  "rows": [
+    {
+      "id": "sign-preserve",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5453353710000073,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5532501550000006,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5509049930000032,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 171,
+      "output_tokens": 2,
+      "seconds": 0.6608973289999938,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 171,
+      "output_tokens": 2,
+      "seconds": 0.6499256820000028,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 171,
+      "output_tokens": 2,
+      "seconds": 0.638582447999994,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 170,
+      "output_tokens": 2,
+      "seconds": 0.6460230449999926,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 170,
+      "output_tokens": 2,
+      "seconds": 0.6472786239999948,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 170,
+      "output_tokens": 2,
+      "seconds": 0.6326305960000127,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5530911239999909,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5566085549999968,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5573266300000057,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 147,
+      "output_tokens": 2,
+      "seconds": 0.5550351859999978,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 147,
+      "output_tokens": 2,
+      "seconds": 0.5627587040000037,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 147,
+      "output_tokens": 2,
+      "seconds": 0.5550884419999988,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 172,
+      "output_tokens": 2,
+      "seconds": 0.6433731070000022,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 172,
+      "output_tokens": 2,
+      "seconds": 0.6534957800000143,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 172,
+      "output_tokens": 2,
+      "seconds": 0.6449133360000019,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 178,
+      "output_tokens": 2,
+      "seconds": 0.6860422350000022,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 178,
+      "output_tokens": 2,
+      "seconds": 0.6941850000000045,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 178,
+      "output_tokens": 2,
+      "seconds": 0.6747842169999956,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 147,
+      "output_tokens": 2,
+      "seconds": 0.5679496479999955,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 147,
+      "output_tokens": 2,
+      "seconds": 0.5641953999999885,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 147,
+      "output_tokens": 2,
+      "seconds": 0.556868215999998,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5574545019999846,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5668160300000125,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5636429490000125,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 0.6787700050000183,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 0.6561028079999858,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 0.6634535990000074,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 0.658546599999994,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 0.6671554049999884,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 0.6725786050000124,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.556978732999994,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": "A",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5647159490000035,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": "BUG",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 2,
+      "seconds": 0.5590438260000212,
+      "reasoning": null
+    }
+  ],
+  "summary": {
+    "raw/original": {
+      "tp": 3,
+      "tn": 0,
+      "fp": 3,
+      "fn": 0,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "raw/forward": {
+      "tp": 3,
+      "tn": 0,
+      "fp": 3,
+      "fn": 0,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "raw/reverse": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "enriched/original": {
+      "tp": 3,
+      "tn": 0,
+      "fp": 3,
+      "fn": 0,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "enriched/forward": {
+      "tp": 3,
+      "tn": 0,
+      "fp": 3,
+      "fn": 0,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "enriched/reverse": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "abstained": 0,
+      "invalid": 0
+    }
+  }
+}

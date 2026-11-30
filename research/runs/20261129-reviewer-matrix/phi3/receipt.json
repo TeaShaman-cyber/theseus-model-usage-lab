@@ -1,0 +1,469 @@
+{
+  "schema": "theseus.reviewer-matrix.v1",
+  "source_sha": "ab3959abc0ef48ba534e9ae275203deedb88b1f1",
+  "model_key": "phi3",
+  "model": {
+    "repo": "microsoft/Phi-3-mini-4k-instruct-gguf",
+    "revision": "a64113399c2f6b8ad3e11c394733a2ddadaa7f33",
+    "filename": "Phi-3-mini-4k-instruct-q4.gguf",
+    "size": 2393231072,
+    "sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef"
+  },
+  "runtime": "b12849",
+  "runtime_sha": "be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7",
+  "fixture_sha256": "78da458be01e554b961241286d0a65b9bde0f327350c02cb0dcc1e9f7d8bd505",
+  "device": "cpu",
+  "threads": 4,
+  "download_seconds": 8.027761446999996,
+  "load_seconds": 3.1087297009999943,
+  "peak_child_rss_kib": 4665596,
+  "elapsed_seconds": 138.980237885,
+  "rows": [
+    {
+      "id": "sign-preserve",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 145,
+      "output_tokens": 4,
+      "seconds": 3.3074223970000034,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.1688272889999993,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.1224691689999986,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 176,
+      "output_tokens": 4,
+      "seconds": 3.9180550670000045,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 170,
+      "output_tokens": 2,
+      "seconds": 3.7493983459999995,
+      "reasoning": null
+    },
+    {
+      "id": "sign-preserve",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 170,
+      "output_tokens": 2,
+      "seconds": 3.7259373380000014,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 169,
+      "output_tokens": 2,
+      "seconds": 3.6886334759999997,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 169,
+      "output_tokens": 2,
+      "seconds": 3.752943812000005,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 175,
+      "output_tokens": 4,
+      "seconds": 4.012297967999999,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.1459134699999964,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.214992074999998,
+      "reasoning": null
+    },
+    {
+      "id": "sign-change",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 145,
+      "output_tokens": 4,
+      "seconds": 3.4840720549999986,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 4,
+      "seconds": 3.389713893000007,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": " C",
+      "finish": "stop",
+      "input_tokens": 140,
+      "output_tokens": 2,
+      "seconds": 3.1610098350000015,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": " C",
+      "finish": "stop",
+      "input_tokens": 140,
+      "output_tokens": 2,
+      "seconds": 3.1312195380000105,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 178,
+      "output_tokens": 4,
+      "seconds": 4.01537384400001,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 172,
+      "output_tokens": 2,
+      "seconds": 3.824068562000008,
+      "reasoning": null
+    },
+    {
+      "id": "index-preserve",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 172,
+      "output_tokens": 2,
+      "seconds": 3.7625052359999955,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 178,
+      "output_tokens": 2,
+      "seconds": 3.8301011249999988,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 178,
+      "output_tokens": 2,
+      "seconds": 3.890011670000007,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 184,
+      "output_tokens": 4,
+      "seconds": 4.175008868999996,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": " C",
+      "finish": "stop",
+      "input_tokens": 140,
+      "output_tokens": 2,
+      "seconds": 3.1814293679999963,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": " C",
+      "finish": "stop",
+      "input_tokens": 140,
+      "output_tokens": 2,
+      "seconds": 3.1109551620000104,
+      "reasoning": null
+    },
+    {
+      "id": "index-change",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 146,
+      "output_tokens": 4,
+      "seconds": 3.3788741900000048,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 145,
+      "output_tokens": 4,
+      "seconds": 3.31070364899999,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.1376462210000113,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.1367420179999783,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 178,
+      "output_tokens": 4,
+      "seconds": 4.012894270000004,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 172,
+      "output_tokens": 2,
+      "seconds": 3.7965832969999838,
+      "reasoning": null
+    },
+    {
+      "id": "order-preserve",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 172,
+      "output_tokens": 2,
+      "seconds": 3.74655254999999,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "enriched",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 3.768714597000013,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "enriched",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 173,
+      "output_tokens": 2,
+      "seconds": 3.8021401340000125,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "enriched",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 179,
+      "output_tokens": 4,
+      "seconds": 4.057900692000004,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "raw",
+      "formulation": "reverse",
+      "raw": " A",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.152515692999998,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "raw",
+      "formulation": "forward",
+      "raw": " B",
+      "finish": "stop",
+      "input_tokens": 139,
+      "output_tokens": 2,
+      "seconds": 3.1792800430000057,
+      "reasoning": null
+    },
+    {
+      "id": "order-change",
+      "mode": "raw",
+      "formulation": "original",
+      "raw": " CLEAN",
+      "finish": "stop",
+      "input_tokens": 145,
+      "output_tokens": 4,
+      "seconds": 3.372423423999976,
+      "reasoning": null
+    }
+  ],
+  "summary": {
+    "raw/original": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "raw/forward": {
+      "tp": 0,
+      "tn": 2,
+      "fp": 0,
+      "fn": 2,
+      "abstained": 2,
+      "invalid": 0
+    },
+    "raw/reverse": {
+      "tp": 0,
+      "tn": 2,
+      "fp": 0,
+      "fn": 2,
+      "abstained": 2,
+      "invalid": 0
+    },
+    "enriched/original": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "enriched/forward": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "abstained": 0,
+      "invalid": 0
+    },
+    "enriched/reverse": {
+      "tp": 0,
+      "tn": 3,
+      "fp": 0,
+      "fn": 3,
+      "abstained": 0,
+      "invalid": 0
+    }
+  }
+}

@@ -104,3 +104,47 @@ class PilotTests(unittest.TestCase):
             (root / "reviewer-receipt").symlink_to(root / "other", target_is_directory=True)
             with self.assertRaises(ValueError):
                 receipt_path()
+
+    def test_cp04_materialized_snapshot_reuses_bytes_without_fetch(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import Mock
+        from reviewer.pilot import materialized_snapshot
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'source'
+            source.mkdir()
+            (source / 'config.json').write_bytes(b'config')
+            (root / 'weights').write_bytes(b'weights')
+            (source / 'model.safetensors').symlink_to(root / 'weights')
+            pins = {name: hashlib.sha256((source / name).read_bytes()).hexdigest()
+                    for name in ('config.json', 'model.safetensors')}
+            fetch = Mock(return_value=source)
+            path = root / 'snapshot'
+            self.assertEqual(materialized_snapshot(path, fetch, pins), path)
+            self.assertFalse((path / 'model.safetensors').is_symlink())
+            self.assertEqual(materialized_snapshot(path, fetch, pins), path)
+            fetch.assert_called_once()
+            (path / 'model.safetensors').unlink()
+            with self.assertRaises(ValueError):
+                materialized_snapshot(path, fetch, pins)
+            fetch.assert_called_once()
+
+    def test_cp04_corrupt_cold_snapshot_not_published(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from reviewer.pilot import materialized_snapshot
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / 'source'
+            source.mkdir()
+            (source / 'model.safetensors').write_bytes(b'bad')
+            pins = {'model.safetensors': hashlib.sha256(b'good').hexdigest()}
+            path = root / 'snapshot'
+            with self.assertRaises(ValueError):
+                materialized_snapshot(path, lambda: source, pins)
+            self.assertFalse(path.exists())

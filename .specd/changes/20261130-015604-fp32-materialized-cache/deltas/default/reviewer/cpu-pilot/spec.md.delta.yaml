@@ -1,0 +1,11 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: 'Requirement: CP-03 Reproducible paired receipts'
+  content: |
+    ### Requirement: CP-04 Materialized snapshot reuse
+    The FP32 pilot MUST reuse a complete revision-specific snapshot of regular files with pinned SHA-256 hashes. A warm run MUST NOT contact Hugging Face for model acquisition. An incomplete or corrupt snapshot MUST fail closed; cold acquisition MUST publish only verified files.

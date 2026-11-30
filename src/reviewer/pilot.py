@@ -6,6 +6,8 @@ import json
 import math
 import os
 import resource
+import shutil
+import tempfile
 import subprocess
 import sys
 import time
@@ -18,6 +20,7 @@ from reviewer.packet import Case, evaluate, packet
 MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
 REVISION = "7ae557604adf67be50417f59c2c2f167def9a775"
 WEIGHT_SHA = "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+MODEL_FILES = {'config.json': '18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45', 'generation_config.json': 'e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6', 'merges.txt': '599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3', 'model.safetensors': 'fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe', 'tokenizer.json': 'c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539', 'tokenizer_config.json': '5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583', 'vocab.json': 'ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910'}
 MAX_INPUT = 1024
 MAX_OUTPUT = 12
 MODES = ("raw", "enriched")
@@ -141,6 +144,33 @@ def receipt_path():
     return path / "receipt.json"
 
 
+def verify_snapshot(path, pins):
+    if path.is_symlink() or not path.is_dir() or {p.name for p in path.iterdir()} != set(pins):
+        raise ValueError("incomplete model snapshot")
+    for name, expected in pins.items():
+        file = path / name
+        if file.is_symlink() or not file.is_file() or digest(file) != expected:
+            raise ValueError("model snapshot hash mismatch: " + name)
+
+
+def materialized_snapshot(path, fetch, pins):
+    if path.exists() or path.is_symlink():
+        verify_snapshot(path, pins)
+        print("fp32_cache=hit", file=sys.stderr)
+        return path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    source = Path(fetch())
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        staging = Path(tmp) / "snapshot"
+        staging.mkdir()
+        for name in pins:
+            shutil.copyfile(source / name, staging / name)
+        verify_snapshot(staging, pins)
+        staging.rename(path)
+    print("fp32_cache=miss", file=sys.stderr)
+    return path
+
+
 def load_model():
     import torch
     from huggingface_hub import snapshot_download
@@ -148,11 +178,10 @@ def load_model():
 
     torch.set_num_threads(4)
     torch.manual_seed(7)
-    snap = Path(snapshot_download(MODEL, revision=REVISION,
-                                 allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"]))
-    hashes = {path.name: digest(path) for path in sorted(snap.iterdir()) if path.is_file()}
-    if snap.name != REVISION or hashes.get("model.safetensors") != WEIGHT_SHA:
-        raise ValueError("wrong model snapshot or weights")
+    root = Path(os.environ.get("REVIEWER_FP32_CACHE", Path.home() / ".cache/theseus-reviewer/fp32"))
+    snap = materialized_snapshot(root / REVISION, lambda: snapshot_download(
+        MODEL, revision=REVISION, allow_patterns=list(MODEL_FILES)), MODEL_FILES)
+    hashes = dict(MODEL_FILES)
     tokenizer = AutoTokenizer.from_pretrained(snap, local_files_only=True, trust_remote_code=False)
     model = AutoModelForCausalLM.from_pretrained(
         snap, local_files_only=True, trust_remote_code=False,

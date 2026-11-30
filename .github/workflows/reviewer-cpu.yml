@@ -47,8 +47,8 @@ jobs:
         id: fp32-cache
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
-          path: ${{ runner.temp }}/reviewer-hf/hub/models--Qwen--Qwen2.5-0.5B-Instruct
-          key: reviewer-fp32-v1-7ae557604adf67be50417f59c2c2f167def9a775-fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
+          path: ~/.cache/theseus-reviewer/fp32/7ae557604adf67be50417f59c2c2f167def9a775
+          key: reviewer-fp32-v2-7ae557604adf67be50417f59c2c2f167def9a775-fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
       - name: Install pinned CPU runtime
         run: |
           python -m venv "$RUNNER_TEMP/reviewer-venv"
@@ -71,8 +71,8 @@ jobs:
         if: steps.fp32-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
-          path: ${{ runner.temp }}/reviewer-hf/hub/models--Qwen--Qwen2.5-0.5B-Instruct
-          key: reviewer-fp32-v1-7ae557604adf67be50417f59c2c2f167def9a775-fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
+          path: ~/.cache/theseus-reviewer/fp32/7ae557604adf67be50417f59c2c2f167def9a775
+          key: reviewer-fp32-v2-7ae557604adf67be50417f59c2c2f167def9a775-fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
