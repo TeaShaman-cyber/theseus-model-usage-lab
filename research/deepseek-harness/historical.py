@@ -42,23 +42,32 @@ def source_case(case):
     return data.decode()
 
 
+class ReviewValidationError(ValueError):
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
 def parse_review(text):
     raw = text.strip()
     if raw.startswith("```json\n") and raw.endswith("```"):
         raw = raw[8:-3].strip()
-    x = json.loads(raw)
+    try:
+        x = json.loads(raw)
+    except json.JSONDecodeError:
+        raise ReviewValidationError("json") from None
     if not isinstance(x, dict) or set(x) != {"verdict", "findings"}:
-        raise ValueError("invalid review")
+        raise ReviewValidationError("shape")
     findings = x["findings"]
     if (x["verdict"] not in ("BUG", "CLEAN") or not isinstance(findings, list)
             or len(findings) > 3 or bool(findings) != (x["verdict"] == "BUG")):
-        raise ValueError("invalid verdict")
+        raise ReviewValidationError("verdict")
     for f in findings:
         if (not isinstance(f, dict) or set(f) != {"line", "trigger", "expected", "observed"}
                 or type(f["line"]) is not int or f["line"] < 1
                 or any(not isinstance(f[k], str) or not 0 < len(f[k].strip()) <= 1500
                        for k in ("trigger", "expected", "observed"))):
-            raise ValueError("invalid finding")
+            raise ReviewValidationError("finding")
     return x
 
 
@@ -190,10 +199,12 @@ def run(binary):
                 raise ValueError("unsafe or incomplete response")
             result = parse_review(raw)
             if any(f["line"] > len(source.splitlines()) for f in result["findings"]):
-                raise ValueError("out of range line")
+                raise ReviewValidationError("line_range")
             row.update(status="COMPLETED", review=result, reads=reads)
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, http.client.HTTPException) as exc:
             row["failure_class"] = type(exc).__name__
+            if isinstance(exc, ReviewValidationError):
+                row["review_rejection"] = exc.code
         row["seconds"] = round(time.monotonic()-start, 3)
         rows.append(row)
         (RECEIPT / "historical.json").write_text(json.dumps(rows, indent=2)+"\n")

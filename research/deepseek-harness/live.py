@@ -20,11 +20,17 @@ MAX_BODY = 65536
 MAX_STREAM = 2 * 1024 * 1024
 
 
+class ToolPolicyError(ValueError):
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
 def unique_fields(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ValueError("duplicate tool argument")
+            raise ToolPolicyError("duplicate_argument")
         result[key] = value
     return result
 
@@ -33,17 +39,26 @@ def check_tool_calls(events, allowed_paths):
     calls = {}
     for event in events:
         for choice in event.get("choices", []):
-            for call in choice.get("delta", {}).get("tool_calls", []):
+            delta = choice.get("delta", {})
+            if "function_call" in delta:
+                raise ToolPolicyError("legacy_function_call")
+            for call in delta.get("tool_calls", []):
                 index = (choice.get("index", 0), call["index"])
                 item = calls.setdefault(index, {"name": "", "arguments": ""})
                 function = call.get("function", {})
                 item["name"] += function.get("name", "")
                 item["arguments"] += function.get("arguments", "")
     for call in calls.values():
-        args = json.loads(call["arguments"], object_pairs_hook=unique_fields)
-        if (call["name"] != "read" or not isinstance(args, dict)
-                or set(args) != {"file_path"} or args["file_path"] not in allowed_paths):
-            raise ValueError("tool outside fixture allowlist")
+        if call["name"] != "read":
+            raise ToolPolicyError("tool_name")
+        try:
+            args = json.loads(call["arguments"], object_pairs_hook=unique_fields)
+        except json.JSONDecodeError:
+            raise ToolPolicyError("argument_json") from None
+        if not isinstance(args, dict) or set(args) != {"file_path"}:
+            raise ToolPolicyError("argument_shape")
+        if not isinstance(args["file_path"], str) or args["file_path"] not in allowed_paths:
+            raise ToolPolicyError("path")
 
 
 class Budget:
@@ -182,9 +197,11 @@ def make_server(key, budget):
                     for line in buffered:
                         self.wfile.write(line)
                     self.wfile.flush()
-            except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
+            except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
                 if row is not None:
                     row["transport_error"] = True
+                    if isinstance(exc, ToolPolicyError):
+                        row["tool_policy_rejection"] = exc.code
                 if not sent:
                     self.send_error(400 if row is None else 502, "bounded relay rejected request")
             finally:

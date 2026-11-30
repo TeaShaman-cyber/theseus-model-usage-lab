@@ -31,3 +31,14 @@ class HistoricalTests(unittest.TestCase):
         rows = project_events(events)
         self.assertEqual(rows[0], {"tool":"read","file":"specd-check","status":"completed","matched":True})
         self.assertEqual(rows[1], {"tool":"read","file":"OTHER","status":"error","matched":False})
+
+    def test_invalid_review_has_safe_diagnostic(self):
+        from historical import ReviewValidationError
+        for raw, reason in (
+                ("private response", "json"),
+                ('{"verdict":"BUG","findings":[]}', "verdict"),
+                ('{"verdict":"CLEAN","findings":[],"other":"private"}', "shape")):
+            with self.assertRaises(ReviewValidationError) as caught:
+                parse_review(raw)
+            self.assertEqual(caught.exception.code, reason)
+            self.assertNotIn("private", str(caught.exception))

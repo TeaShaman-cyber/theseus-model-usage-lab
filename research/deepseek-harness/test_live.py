@@ -63,3 +63,17 @@ class LiveContractTests(unittest.TestCase):
                 check_tool_calls([chunk(tool, json.dumps({"file_path": path}), "c")], allowed)
         with self.assertRaises(ValueError):
             check_tool_calls([chunk("read", '{"file_path":"reviewer-qa.yml","file_path":"/etc/passwd"}', "c")], allowed)
+
+    def test_tool_rejection_has_safe_reason_not_arguments(self):
+        from live import check_tool_calls, ToolPolicyError
+        import json
+        for name, args, expected in (
+                ("grep", {"file_path": "private-path"}, "tool_name"),
+                ("read", {"file_path": "private-path"}, "path"),
+                ("read", {"file_path": "reviewer-qa.yml", "offset": 1}, "argument_shape")):
+            event = {"choices": [{"index": 0, "delta": {"tool_calls": [
+                {"index": 0, "function": {"name": name, "arguments": json.dumps(args)}}]}}]}
+            with self.assertRaises(ToolPolicyError) as caught:
+                check_tool_calls([event], {"reviewer-qa.yml"})
+            self.assertEqual(caught.exception.code, expected)
+            self.assertNotIn("private-path", str(caught.exception))
