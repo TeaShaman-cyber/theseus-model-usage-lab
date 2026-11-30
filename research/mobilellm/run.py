@@ -14,7 +14,31 @@ sys.path.insert(0, str(ROOT.parent / 'reviewer-swarm'))
 from swarm import build_prompt  # noqa: E402
 
 
+def format_prompt(question):
+    return ('<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\n' + question
+            + '<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n')
+
+
+def completion_body(role, tokens):
+    if (tokens[:2] != [128000, 128006] or tokens.count(128006) != 2
+            or tokens.count(128007) != 2 or tokens.count(128009) != 1):
+        raise ValueError('Unexpected Llama 3 special-token framing')
+    kinds = {'dispatch': 'string', 'rotation': 'number', 'wake': ['number', 'null'], 'budget': 'number'}
+    items = {'type': kinds[role]}
+    if role == 'dispatch':
+        items['maxLength'] = 128
+    return {'prompt': tokens, 'temperature': 0, 'seed': 7, 'n_predict': 128,
+            'cache_prompt': False, 'json_schema': {'type': 'array', 'minItems': 1,
+                                                  'maxItems': 6, 'items': items}}
+
+
+def finish_reason(response):
+    return {'eos': 'stop', 'limit': 'length'}.get(response.get('stop_type'), 'unknown')
+
+
 def run(key, server, destination):
+    if os.environ.get('CODESPACES') != 'true':
+        raise RuntimeError('MobileLLM weight execution is restricted to Codespaces')
     pin = json.loads((ROOT / 'models.json').read_text())[key]
     model = Model(**{name: pin[name] for name in Model.__dataclass_fields__})
     cache = Path.home() / '.cache/theseus-reviewer/mobilellm-nc'
@@ -30,19 +54,19 @@ def run(key, server, destination):
             wait_ready(proc)
             for role, task in tasks['tasks'].items():
                 start = time.monotonic()
-                response = request('/v1/chat/completions', {
-                    'messages': [{'role': 'user', 'content': build_prompt(task)}],
-                    'temperature': 0, 'seed': 7, 'max_tokens': 128, 'stream': False,
-                    'cache_prompt': False,
-                }, timeout=90)
-                choice = response['choices'][0]
+                prompt = format_prompt(build_prompt(task))
+                tokens = request('/tokenize', {'content': prompt, 'add_special': False,
+                                               'parse_special': True})['tokens']
+                body = completion_body(role, tokens)
+                response = request('/completion', body, timeout=90)
                 row = {'worker': key+'-'+role, 'model': key, 'role': role,
                        'source_sha': source_sha(), 'weight_sha256': model.sha256,
                        'target': tasks['target'], 'target_head': tasks['head'],
-                       'finish': choice['finish_reason'], 'output': choice['message'].get('content') or '',
-                       'seconds': time.monotonic()-start, 'raw': response}
+                       'finish': finish_reason(response), 'output': response['content'],
+                       'seconds': time.monotonic()-start, 'raw': response,
+                       'request': body, 'text_prompt': prompt}
                 (destination / (role+'.json')).write_text(json.dumps(row, indent=2))
-                print(role, row['finish'], response.get('usage'), flush=True)
+                print(role, row['finish'], response.get('tokens_predicted'), flush=True)
         finally:
             proc.terminate()
             try:
