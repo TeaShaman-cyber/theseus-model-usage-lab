@@ -1,0 +1,51 @@
+{
+  "target": "Theseus real change witness pilot",
+  "head": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "models": [
+    "qwen",
+    "smol",
+    "granite",
+    "phi3",
+    "phi4"
+  ],
+  "fixtures": {
+    "dispatch": {
+      "repo": "TeaShaman-cyber/theseus-model-usage-lab",
+      "before": "64bf6e0",
+      "after": "cec639c",
+      "expected": "known repair; an observed difference is not a new bug"
+    },
+    "validators": {
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "base": "fee6934137e8cb67dbf148f4e57899b59bcd0590",
+      "head": "91dbca837db6a10612ec484e3a3a50897f281053",
+      "expected": "preserve behavior on tested inputs"
+    }
+  },
+  "tasks": {
+    "dispatch": {
+      "path": "pr144/dispatch.sh",
+      "question": "Suggest up to 5 string values for SPECD_DIFF_BASE. Requirement: manual and push runs must execute the diff check when a merge base is available. Return only a JSON array of strings.",
+      "code": "Initial state: SPECD_DIFF_BASE is the empty string. git merge-base succeeds and returns a nonempty SHA.\n          if [ \"$SPECD_DIFF_BASE\" = \"0000000000000000000000000000000000000000\" ]; then\n            SPECD_DIFF_BASE=\"$(git merge-base HEAD origin/main)\"\n            export SPECD_DIFF_BASE\n          fi\n          ./tools/dev/specd-check\nif [ -n \"${SPECD_DIFF_BASE:-}\" ]; then\n  python3 tools/specd/check-diff.py \"$SPECD_DIFF_BASE\"\nfi\n--- revised ---\nInitial state: SPECD_DIFF_BASE is the empty string. git merge-base succeeds and returns a nonempty SHA.\n          if [ -z \"$SPECD_DIFF_BASE\" ] || [ \"$SPECD_DIFF_BASE\" = \"0000000000000000000000000000000000000000\" ]; then\n            SPECD_DIFF_BASE=\"$(git merge-base HEAD origin/main)\"\n            export SPECD_DIFF_BASE\n          fi\n          ./tools/dev/specd-check\nif [ -n \"${SPECD_DIFF_BASE:-}\" ]; then\n  python3 tools/specd/check-diff.py \"$SPECD_DIFF_BASE\"\nfi",
+      "format": "values"
+    },
+    "rotation": {
+      "path": "pr144/predicates.mts",
+      "question": "Suggest up to 6 numbers for nextRotation to check preservation of validation behavior across this refactor. Other fields valid, used=1, remaining=2. Return only a JSON array of numbers.",
+      "code": "OLD:\nif(next.workFingerprint!==entry.workFingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>budget-before)return result('STORAGE_UNKNOWN');\nNEW:\nfunction validPooledSummary(next: PooledOutcome, fingerprint: string, used: number, remaining: number) {\n  return !(next.workFingerprint!==fingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>remaining);\n}\nCall: if(!validPooledSummary(next,entry.workFingerprint,used,budget-before))return result('STORAGE_UNKNOWN');",
+      "format": "values"
+    },
+    "wake": {
+      "path": "pr144/predicates.mts",
+      "question": "Suggest up to 6 numbers or null for wakeAtMs to check preservation of validation for DEFERRED and COMMITTED. Other fields valid. Return only a JSON array.",
+      "code": "OLD:\nif(next.workFingerprint!==entry.workFingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>budget-before)return result('STORAGE_UNKNOWN');\nNEW:\nfunction validPooledSummary(next: PooledOutcome, fingerprint: string, used: number, remaining: number) {\n  return !(next.workFingerprint!==fingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>remaining);\n}\nCall: if(!validPooledSummary(next,entry.workFingerprint,used,budget-before))return result('STORAGE_UNKNOWN');",
+      "format": "values"
+    },
+    "budget": {
+      "path": "pr144/predicates.mts",
+      "question": "Suggest up to 6 numbers for used and attemptedPasses (both set to the same proposed value), remaining=2, other fields valid. Check whether refactoring changes validation behavior. Return only a JSON array of numbers.",
+      "code": "OLD:\nif(next.workFingerprint!==entry.workFingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>budget-before)return result('STORAGE_UNKNOWN');\nNEW:\nfunction validPooledSummary(next: PooledOutcome, fingerprint: string, used: number, remaining: number) {\n  return !(next.workFingerprint!==fingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>remaining);\n}\nCall: if(!validPooledSummary(next,entry.workFingerprint,used,budget-before))return result('STORAGE_UNKNOWN');",
+      "format": "values"
+    }
+  }
+}

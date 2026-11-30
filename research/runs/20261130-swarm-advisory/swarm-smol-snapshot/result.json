@@ -1,0 +1,46 @@
+{
+  "worker": "smol-snapshot",
+  "model": "smol",
+  "role": "snapshot",
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "finish": "stop",
+  "output": "Finding:\n\nIn the `verify_snapshot` function, the `verify_snapshot` function checks if the path is a directory or a symbolic link. If it is not, it raises a `ValueError` with the message \"incomplete model snapshot\".\n\nTriggering condition:\n- The path is not a directory or a symbolic link.\n\nImpact:\n- The function raises an error if the path is not a directory or a symbolic link.\n\nExample:\n- If the path is a directory or a symbolic link, the function will not raise an error and will continue to the next part of the code.\n- If the path is not a directory or a symbolic link, the function will raise an error with the message \"incomplete model snapshot\".",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Finding:\n\nIn the `verify_snapshot` function, the `verify_snapshot` function checks if the path is a directory or a symbolic link. If it is not, it raises a `ValueError` with the message \"incomplete model snapshot\".\n\nTriggering condition:\n- The path is not a directory or a symbolic link.\n\nImpact:\n- The function raises an error if the path is not a directory or a symbolic link.\n\nExample:\n- If the path is a directory or a symbolic link, the function will not raise an error and will continue to the next part of the code.\n- If the path is not a directory or a symbolic link, the function will raise an error with the message \"incomplete model snapshot\"."
+        }
+      }
+    ],
+    "created": 1796005261,
+    "model": "/home/runner/.cache/theseus-reviewer/decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 160,
+      "prompt_tokens": 377,
+      "total_tokens": 537,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-wbn0qx6fGP46TTtBmFltZduo4jS1dqzB",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 377,
+      "prompt_ms": 1968.045,
+      "prompt_per_token_ms": 5.22027851458886,
+      "prompt_per_second": 191.56066045237785,
+      "predicted_n": 160,
+      "predicted_ms": 9669.187,
+      "predicted_per_token_ms": 60.81249685534591,
+      "predicted_per_second": 16.443988517338635
+    }
+  }
+}

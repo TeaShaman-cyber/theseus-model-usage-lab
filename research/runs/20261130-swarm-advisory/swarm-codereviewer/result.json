@@ -1,0 +1,40 @@
+{
+  "worker": "codereviewer-review-diff",
+  "model": "codereviewer",
+  "role": "review-diff",
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "finish": "stop",
+  "output": "<msg>You can use `path` instead of `shutil` here.\n<msg>This file is missing the model files, and it also shouldn't be in the `MODEL_FILES` list.\n<msg>can we add a check to ensure that the file is present and has the correct attributes?\n<msg>This is not right. The model files are not uploaded as part of the model cache.",
+  "raw": [
+    {
+      "input": "<del>6,6 +6,8 @@ import json<keep>import math<keep>import os<keep>import resource<add>import shutil<add>import tempfile<keep>import subprocess<keep>import sys<keep>import time",
+      "output": "<msg>You can use `path` instead of `shutil` here.",
+      "input_tokens": 37,
+      "output_tokens": 17,
+      "finish": "stop"
+    },
+    {
+      "input": "<del>18,6 +20,7 @@ from reviewer.packet import Case, evaluate, packet<keep>MODEL = \"Qwen/Qwen2.5-0.5B-Instruct\"<keep>REVISION = \"7ae557604adf67be50417f59c2c2f167def9a775\"<keep>WEIGHT_SHA = \"fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe\"<add>MODEL_FILES = {'config.json': '18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45', 'generation_config.json': 'e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6', 'merges.txt': '599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3', 'model.safetensors': 'fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe', 'tokenizer.json': 'c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539', 'tokenizer_config.json': '5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583', 'vocab.json': 'ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910'}<keep>MAX_INPUT = 1024<keep>MAX_OUTPUT = 12<keep>MODES = (\"raw\", \"enriched\")",
+      "output": "<msg>This file is missing the model files, and it also shouldn't be in the `MODEL_FILES` list.",
+      "input_tokens": 502,
+      "output_tokens": 26,
+      "finish": "stop"
+    },
+    {
+      "input": "<del>141,6 +144,33 @@ def receipt_path():<keep>    return path / \"receipt.json\"<keep><keep><add>def verify_snapshot(path, pins):<add>    if path.is_symlink() or not path.is_dir() or {p.name for p in path.iterdir()} != set(pins):<add>        raise ValueError(\"incomplete model snapshot\")<add>    for name, expected in pins.items():<add>        file = path / name<add>        if file.is_symlink() or not file.is_file() or digest(file) != expected:<add>            raise ValueError(\"model snapshot hash mismatch: \" + name)<add><add><add>def materialized_snapshot(path, fetch, pins):<add>    if path.exists() or path.is_symlink():<add>        verify_snapshot(path, pins)<add>        print(\"fp32_cache=hit\", file=sys.stderr)<add>        return path<add>    path.parent.mkdir(parents=True, exist_ok=True)<add>    source = Path(fetch())<add>    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:<add>        staging = Path(tmp) / \"snapshot\"<add>        staging.mkdir()<add>        for name in pins:<add>            shutil.copyfile(source / name, staging / name)<add>        verify_snapshot(staging, pins)<add>        staging.rename(path)<add>    print(\"fp32_cache=miss\", file=sys.stderr)<add>    return path<add><add><keep>def load_model():<keep>    import torch<keep>    from huggingface_hub import snapshot_download",
+      "output": "<msg>can we add a check to ensure that the file is present and has the correct attributes?",
+      "input_tokens": 350,
+      "output_tokens": 21,
+      "finish": "stop"
+    },
+    {
+      "input": "<del>148,11 +178,10 @@ def load_model():<keep><keep>    torch.set_num_threads(4)<keep>    torch.manual_seed(7)<del>    snap = Path(snapshot_download(MODEL, revision=REVISION,<del>                                 allow_patterns=[\"*.json\", \"*.safetensors\", \"*.txt\", \"*.jinja\"]))<del>    hashes = {path.name: digest(path) for path in sorted(snap.iterdir()) if path.is_file()}<del>    if snap.name != REVISION or hashes.get(\"model.safetensors\") != WEIGHT_SHA:<del>        raise ValueError(\"wrong model snapshot or weights\")<add>    root = Path(os.environ.get(\"REVIEWER_FP32_CACHE\", Path.home() / \".cache/theseus-reviewer/fp32\"))<add>    snap = materialized_snapshot(root / REVISION, lambda: snapshot_download(<add>        MODEL, revision=REVISION, allow_patterns=list(MODEL_FILES)), MODEL_FILES)<add>    hashes = dict(MODEL_FILES)<keep>    tokenizer = AutoTokenizer.from_pretrained(snap, local_files_only=True, trust_remote_code=False)<keep>    model = AutoModelForCausalLM.from_pretrained(<keep>        snap, local_files_only=True, trust_remote_code=False,",
+      "output": "<msg>This is not right. The model files are not uploaded as part of the model cache.",
+      "input_tokens": 313,
+      "output_tokens": 21,
+      "finish": "stop"
+    }
+  ]
+}

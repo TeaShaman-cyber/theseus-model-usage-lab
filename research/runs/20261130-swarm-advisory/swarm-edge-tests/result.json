@@ -1,0 +1,26 @@
+{
+  "worker": "edge-tests-edge-test",
+  "model": "edge-tests",
+  "role": "edge-test",
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "finish": "stop",
+  "output": "def test_packet():\n    assert packet(True, True) == 1\n    assert packet(False, False) == 0\n    assert packet(True, False) == 1\ndef test_evaluate():\n    assert evaluate([1, 2, 3]) == 2\n    assert evaluate([-1, -2, -3]) == -1\n    assert evaluate([0, 0, 0]) == 0",
+  "raw": [
+    {
+      "input": "def packet(case: Case, mode: str, max_bytes: int) -> bytes:\n    \"\"\"Serialize candidate-visible fields only; reject rather than truncate.\"\"\"\n    if not isinstance(case.revision, str) or not re.fullmatch(r\"[0-9a-f]{40}\", case.revision):\n        raise ValueError(\"expected exact source revision\")\n    if not isinstance(case.diff, str) or not case.diff.strip():\n        raise ValueError(\"expected nonempty diff\")\n    if not isinstance(case.evidence, str) or case.gold not in (\"BUG\", \"CLEAN\"):\n        raise ValueError(\"invalid evidence or oracle\")\n    if mode not in (\"raw\", \"enriched\") or type(max_bytes) is not int or max_bytes < 1:\n        raise ValueError(\"invalid packet mode or byte budget\")\n    fields = {\"revision\": case.revision, \"diff\": case.diff}\n    if mode == \"enriched\":\n        fields[\"evidence\"] = case.evidence\n    data = json.dumps(fields, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\")).encode()\n    if len(data) > max_bytes:\n        raise ValueError(\"packet exceeds byte budget\")\n    return data",
+      "output": "def test_packet():\n    assert packet(True, True) == 1\n    assert packet(False, False) == 0\n    assert packet(True, False) == 1",
+      "input_tokens": 290,
+      "output_tokens": 41,
+      "finish": "stop"
+    },
+    {
+      "input": "def evaluate(rows):\n    \"\"\"Count exact labels without treating abstention or malformed output as clean.\"\"\"\n    counts = dict(tp=0, tn=0, fp=0, fn=0, abstained=0, invalid=0)\n    labels = {\n        (\"BUG\", \"BUG\"): \"tp\", (\"CLEAN\", \"CLEAN\"): \"tn\",\n        (\"BUG\", \"CLEAN\"): \"fn\", (\"CLEAN\", \"BUG\"): \"fp\",\n    }\n    for gold, output in rows:\n        if gold not in (\"BUG\", \"CLEAN\"):\n            raise ValueError(\"invalid oracle\")\n        if output == \"UNKNOWN\":\n            counts[\"abstained\"] += 1\n        elif output in (\"BUG\", \"CLEAN\"):\n            counts[labels[gold, output]] += 1\n        else:\n            counts[\"invalid\"] += 1\n    return counts",
+      "output": "def test_evaluate():\n    assert evaluate([1, 2, 3]) == 2\n    assert evaluate([-1, -2, -3]) == -1\n    assert evaluate([0, 0, 0]) == 0",
+      "input_tokens": 204,
+      "output_tokens": 51,
+      "finish": "stop"
+    }
+  ]
+}

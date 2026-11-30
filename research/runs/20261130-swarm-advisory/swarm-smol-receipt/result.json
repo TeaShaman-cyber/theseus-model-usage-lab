@@ -1,0 +1,46 @@
+{
+  "worker": "smol-receipt",
+  "model": "smol",
+  "role": "receipt",
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "finish": "stop",
+  "output": "The code is designed to validate the input and output token receipts for a set of cases, with a maximum of 1000 cases. The code also checks for malformed rows, such as invalid token receipts or incomplete paired receipt. If any of these conditions are not met, the code raises a ValueError.",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The code is designed to validate the input and output token receipts for a set of cases, with a maximum of 1000 cases. The code also checks for malformed rows, such as invalid token receipts or incomplete paired receipt. If any of these conditions are not met, the code raises a ValueError."
+        }
+      }
+    ],
+    "created": 1796005449,
+    "model": "/home/runner/.cache/theseus-reviewer/decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 473,
+      "total_tokens": 537,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-BFLRyvBZ2Kpqk4UiMkz9UtHnL4Fkk1C1",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 473,
+      "prompt_ms": 4851.848,
+      "prompt_per_token_ms": 10.257606765327695,
+      "prompt_per_second": 97.48862701387183,
+      "predicted_n": 64,
+      "predicted_ms": 3433.119,
+      "predicted_per_token_ms": 54.493952380952386,
+      "predicted_per_second": 18.350660143152624
+    }
+  }
+}
