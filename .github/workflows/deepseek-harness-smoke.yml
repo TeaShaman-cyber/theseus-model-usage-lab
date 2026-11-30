@@ -78,8 +78,19 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.20.0'
-      - run: python -m pip install -r qa/crap/requirements.txt
-      - run: qa/crap/run.sh "$RUNNER_TEMP/reviewer-crap"
+      - run: python -m pip install --only-binary=:all: --require-hashes -r qa/crap/requirements.txt
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: unclebob/crapper
+          ref: fdd0c01387e4211c74b23c2cdd11c06d90883838
+          path: .qa-tools/crapper
+          persist-credentials: false
+      - name: Measure with exact Crapper source (no package build)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.qa-tools/crapper/src
+        run: |
+          test "$(git -C .qa-tools/crapper rev-parse HEAD)" = fdd0c01387e4211c74b23c2cdd11c06d90883838
+          qa/crap/run.sh "$RUNNER_TEMP/reviewer-crap"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

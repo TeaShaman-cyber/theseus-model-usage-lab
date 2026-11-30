@@ -22,4 +22,4 @@ export COVERAGE_FILE="$OUT/.coverage"
 "$PY" -B -m coverage run --rcfile="$OUT/coverage.ini" -m unittest discover -s research/deepseek-harness -p 'test_*.py'
 "$PY" -m coverage lcov --rcfile="$OUT/coverage.ini" -o "$OUT/python.lcov"
 "$PY" -m coverage xml --rcfile="$OUT/coverage.ini" -o "$OUT/python.xml"
-"$PY" -B qa/crap/report.py --lcov "$OUT/python.lcov" --out "$OUT/crap.json"
+"$PY" -B qa/crap/report.py < "$OUT/python.lcov" > "$OUT/crap.json"

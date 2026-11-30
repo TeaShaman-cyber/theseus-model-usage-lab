@@ -42,3 +42,30 @@ class HistoricalTests(unittest.TestCase):
                 parse_review(raw)
             self.assertEqual(caught.exception.code, reason)
             self.assertNotIn("private", str(caught.exception))
+
+    def test_terminal_requires_nonempty_session_identity(self):
+        import json
+        import subprocess
+        from historical import collect_agent_result
+
+        for first, last in (({}, {}), ({"sessionId": ""}, {"sessionId": ""}),
+                            ({"sessionId": "a"}, {"sessionId": "b"})):
+            with self.subTest(first=first, last=last):
+                events = [{"type": "session", **first},
+                          {"type": "final", "reason": {"kind": "completed"}, "text": "fixture", **last}]
+                proc = subprocess.CompletedProcess([], 0, "\n".join(map(json.dumps, events)), "")
+                with self.assertRaises(ValueError):
+                    collect_agent_result(proc, {})
+
+    def test_terminal_accepts_correlated_identity_only(self):
+        import json
+        import subprocess
+        from historical import collect_agent_result
+
+        events = [{"type": "session", "sessionId": "a"},
+                  {"type": "final", "sessionId": "a", "reason": {"kind": "completed"}, "text": "fixture"}]
+        proc = subprocess.CompletedProcess([], 0, "\n".join(map(json.dumps, events)), "")
+        self.assertEqual(collect_agent_result(proc, {}), ("fixture", []))
+        proc.returncode = 1
+        with self.assertRaises(ValueError):
+            collect_agent_result(proc, {})

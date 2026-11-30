@@ -3,10 +3,10 @@
 Methodology reference: theseus-session-search-lab qa/crap at 6e19f11.
 Only tracked reviewer Python modules are in scope; no JS or fixture scoring.
 """
-import argparse
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 from crapper.coverage import parse_lcov
 from crapper.crap import crap_score
@@ -74,13 +74,9 @@ def build_report(lcov):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lcov", required=True, type=Path)
-    parser.add_argument("--out", required=True, type=Path)
-    args = parser.parse_args()
-    report = build_report(args.lcov.read_text())
-    args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    print(json.dumps(report["summary"], sort_keys=True))
+    report = build_report(sys.stdin.read())
+    print(json.dumps(report, indent=2, allow_nan=False))
+    print(json.dumps(report["summary"], sort_keys=True), file=sys.stderr)
 
 
 if __name__ == "__main__":

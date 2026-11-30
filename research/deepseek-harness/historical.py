@@ -192,6 +192,7 @@ def collect_agent_result(proc, trace):
         raise ValueError("agent exit not zero")
     if (not events or events[0].get("type") != "session"
             or events[-1].get("type") != "final"
+            or not events[0].get("sessionId")
             or events[0].get("sessionId") != events[-1].get("sessionId")
             or (events[-1].get("reason") or {}).get("kind") != "completed"):
         raise ValueError("incomplete agent")
