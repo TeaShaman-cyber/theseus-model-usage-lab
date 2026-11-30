@@ -11,7 +11,10 @@ ROOT = Path(__file__).resolve().parent / "fixtures" / "graph_case"
 MODULES = ("entry", "checks", "witness")
 SEED = "entry.accept"
 COUNTER = "qa.boolean"
-REQUIRED = {SEED, "checks.check", "checks.numeric", "qa.ordinary", COUNTER}
+CHECK = "checks.check"
+ORDINARY = "qa.ordinary"
+NOISE = "qa.noise"
+REQUIRED = {SEED, CHECK, "checks.numeric", ORDINARY, COUNTER}
 RELATIONS = {"calls", "supports", "contradicts", "checks", "unresolved"}
 
 
@@ -56,22 +59,25 @@ def call_edges(graph, trees):
                 continue
             origin = module+"."+fn.name
             for call in (n for n in ast.walk(fn) if isinstance(n, ast.Call)):
-                name = call.func.id if isinstance(call.func, ast.Name) else "<dynamic>"
-                target = imports.get(name, module+"."+name)
-                relation = "calls"
-                if target not in graph.nodes:
-                    target = "external:"+name
-                    graph.nodes.setdefault(target, dict(id=target, revision=graph.revision,
-                        kind="unresolved", status="UNKNOWN", source_sha256="", file="", line=0, end=0, text=name))
-                    relation = "unresolved"
-                graph.edges.append((origin, target, relation))
+                graph.edges.append(resolve_call(graph, module, imports, origin, call))
+
+
+def resolve_call(graph, module, imports, origin, call):
+    name = call.func.id if isinstance(call.func, ast.Name) else "<dynamic>"
+    target = imports.get(name, module+"."+name)
+    if target in graph.nodes:
+        return origin, target, "calls"
+    target = "external:"+name
+    graph.nodes.setdefault(target, dict(id=target, revision=graph.revision,
+        kind="unresolved", status="UNKNOWN", source_sha256="", file="", line=0, end=0, text=name))
+    return origin, target, "unresolved"
 
 
 def observation(graph, key, source, status, revision):
     node = graph.nodes[source]
     graph.nodes[key] = dict(node, id=key, kind="qa", status=status, revision=revision)
-    graph.edges.extend([("checks.check", key, "supports" if status=="PASS" else "contradicts"),
-                        (key, "checks.check", "checks")])
+    graph.edges.extend([(CHECK, key, "supports" if status=="PASS" else "contradicts"),
+                        (key, CHECK, "checks")])
 
 
 def fixture_graph():
@@ -82,13 +88,13 @@ def fixture_graph():
     nodes, trees = function_nodes(sources, revision)
     graph = Graph(revision, nodes, [])
     call_edges(graph, trees)
-    observation(graph, "qa.ordinary", "witness.ordinary_input",
+    observation(graph, ORDINARY, "witness.ordinary_input",
                 "PASS" if witness.ordinary_input() else "FAIL", revision)
     observation(graph, COUNTER, "witness.rejects_boolean",
                 "PASS" if witness.rejects_boolean() else "FAIL", revision)
     observation(graph, "qa.stale", "witness.rejects_boolean", "PASS", "synthetic-old")
-    graph.nodes["qa.noise"] = dict(graph.nodes["qa.ordinary"], id="qa.noise")
-    graph.edges.extend([(SEED,"qa.noise","unrelated"), (SEED,"checks.check","calls")])
+    graph.nodes[NOISE] = dict(graph.nodes[ORDINARY], id=NOISE)
+    graph.edges.extend([(SEED,NOISE,"unrelated"), (SEED,CHECK,"calls")])
     return graph
 
 
@@ -136,6 +142,7 @@ def oracle(graph, seed):
 
 
 def assess(rows,total):
+    """Completeness relative to authored fixture obligations, not semantic proof."""
     ids = {r["id"] for r in rows}
     missing = sorted(REQUIRED-ids)
     return dict(coverage_complete=not missing and len(rows)==total,
