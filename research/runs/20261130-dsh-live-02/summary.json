@@ -1,0 +1,77 @@
+{
+  "status": "VERIFIED",
+  "requests": [
+    {
+      "max_tokens": 2048,
+      "tools": [
+        "glob",
+        "grep",
+        "read"
+      ],
+      "thinking": {
+        "type": "disabled"
+      },
+      "reasoning_effort": null,
+      "request_bytes": 3830,
+      "http": 200,
+      "finish": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1014,
+        "completion_tokens": 55,
+        "total_tokens": 1069
+      }
+    },
+    {
+      "max_tokens": 2048,
+      "tools": [
+        "glob",
+        "grep",
+        "read"
+      ],
+      "thinking": {
+        "type": "disabled"
+      },
+      "reasoning_effort": null,
+      "request_bytes": 4316,
+      "http": 200,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1146,
+        "completion_tokens": 41,
+        "total_tokens": 1187
+      }
+    }
+  ],
+  "model": "deepseek-v4.1-flash-1017",
+  "credential_separated": true,
+  "exit": 0,
+  "diagnostics": [],
+  "unchanged": true,
+  "event_types": [
+    "session",
+    "status",
+    "status",
+    "tool_call",
+    "tool_result",
+    "status",
+    "status",
+    "text",
+    "status",
+    "status",
+    "final"
+  ],
+  "tool_names": [
+    "read"
+  ],
+  "finding": {
+    "verdict": "BUG",
+    "path": "calc.py",
+    "line": 2,
+    "trigger": [
+      3,
+      2
+    ],
+    "expected": 5,
+    "observed": 1
+  }
+}
