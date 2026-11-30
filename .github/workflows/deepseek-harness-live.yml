@@ -1,0 +1,63 @@
+name: DeepSeek Harness BotHub live pilot
+on:
+  push:
+    branches: [research/30-native-deepseek-harness]
+    paths: ['research/deepseek-harness/live-request.json']
+permissions:
+  contents: read
+jobs:
+  live:
+    if: github.run_attempt == 1 && github.repository == 'TeaShaman-cyber/theseus-model-usage-lab' && github.ref == 'refs/heads/research/30-native-deepseek-harness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.20.0'
+      - name: Verify contracts without secrets
+        run: python3 -B -m unittest discover -s research/deepseek-harness -p 'test_*.py'
+      - name: Install pinned runtime without secrets
+        working-directory: research/deepseek-harness
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify public catalog and perform one bounded synthetic review
+        env:
+          BOTHUB_API_KEY: ${{ secrets.BOTHUB_API_KEY }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/dsh-live-receipt"
+          python3 -B - <<'PY'
+          import http.client, json, os
+          from contextlib import closing
+          from pathlib import Path
+          key = os.environ.get("BOTHUB_API_KEY")
+          if not key:
+              raise SystemExit("BOTHUB_API_KEY unavailable")
+          result = {"http": None, "model_present": False}
+          try:
+              with closing(http.client.HTTPSConnection("openai.bothub.chat", timeout=15)) as conn:
+                  conn.request("GET", "/v1/models", headers={"Authorization": "Bearer " + key})
+                  reply = conn.getresponse()
+                  result["http"] = reply.status
+                  if reply.status == 200:
+                      body = reply.read(4 * 1024 * 1024)
+                      data = json.loads(body)
+                      result["model_present"] = any(x.get("id") == "deepseek-v4.1-flash-1017" for x in data.get("data", []))
+          except (OSError, ValueError, http.client.HTTPException, TypeError):
+              result["transport_or_parse_error"] = True
+          path = Path(os.environ["RUNNER_TEMP"]) / "dsh-live-receipt/catalog.json"
+          path.write_text(json.dumps(result) + "\n")
+          print("catalog HTTP", result["http"], "model present", result["model_present"])
+          if result["http"] != 200 or not result["model_present"]:
+              raise SystemExit(1)
+          PY
+          python3 -B research/deepseek-harness/live.py research/deepseek-harness/node_modules/.bin/dsh "$RUNNER_TEMP/dsh-live-receipt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dsh-live-receipt
+          path: ${{ runner.temp }}/dsh-live-receipt
+          retention-days: 7
+          if-no-files-found: warn
