@@ -1,7 +1,16 @@
 """Fixture-only impact tool on the trusted read-only evidence database."""
 from evidence_workspace import literal, run_sql
 from graph_evidence import SEED, assess, retrieve
-from workspace_stdio import dispatch, main, tool
+from workspace_stdio import COMMON_GUIDANCE, dispatch, main, tool
+
+GRAPH_GUIDANCE = (
+    "Use impact for the changed symbol to retrieve candidate dependencies and QA evidence. "
+    "Request symbol=entry.accept,limit=32 for the full bounded fixture closure. "
+    "Inspect coverage.missing, coverage.omitted and coverage.unresolved. "
+    "coverage_complete refers only to the fixture obligations, not semantic proof. "
+    "A failed QA observation is evidence to inspect, not an automatic verdict. "
+    + COMMON_GUIDANCE
+)
 
 TOOLS = [tool('impact', 'Return scoped dependencies, tests, missing evidence and unresolved calls for the changed symbol.',
               {'symbol': {'type': 'string', 'enum': [SEED]},
@@ -21,7 +30,7 @@ def graph_query(database, name, args):
 
 
 def dispatch_graph(request, database):
-    return dispatch(request, database, tools=TOOLS, query_fn=graph_query)
+    return dispatch(request, database, tools=TOOLS, query_fn=graph_query, instructions=GRAPH_GUIDANCE)
 
 
 if __name__ == '__main__':

@@ -8,7 +8,8 @@ import time
 from graph_evidence import SEED, COUNTER, fixture_graph, materialize, oracle
 from reviewer_telemetry import project
 from smoke import MODEL
-from workspace_keyless import native_workspace, result_rows
+from workspace_keyless import check_instructions, native_workspace, result_rows
+from graph_stdio import GRAPH_GUIDANCE
 
 ROOT = Path(__file__).resolve().parent
 NAME = "mcp__evidence__impact"
@@ -25,6 +26,7 @@ class GraphMock:
         self.receipt = None
 
     def next(self, body):
+        check_instructions(body["messages"], GRAPH_GUIDANCE)
         if body.get("model") != MODEL or {t["function"]["name"] for t in body.get("tools", [])} != {NAME}:
             raise ValueError("unexpected graph tool surface")
         self.count += 1

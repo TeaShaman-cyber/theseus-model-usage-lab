@@ -23,6 +23,13 @@ TASK = ("Inspect the pinned source for Boolean acceptance in seconds measurement
         "Return the synthetic workspace test marker after inspecting evidence.")
 
 
+def check_instructions(messages, instructions):
+    section = "### MCP server: evidence\n\n" + instructions
+    text = "\n".join(m["content"] for m in messages if m.get("role")=="system" and isinstance(m.get("content"),str))
+    if text.count(section)!=1:
+        raise ValueError("missing or duplicated attributed system instructions")
+
+
 def result_rows(messages, cid):
     content=check_result(messages,cid,None)
     if isinstance(content,list):
@@ -51,6 +58,8 @@ class Scripted:
                 "function":{"name":PREFIX+name,"arguments":json.dumps(args)}}]},"tool_calls"
 
     def next(self,body):
+        from workspace_stdio import LINE_GUIDANCE
+        check_instructions(body["messages"], LINE_GUIDANCE)
         if body.get("model")!=MODEL or {t["function"]["name"] for t in body.get("tools",[])}!=NAMES:
             raise ValueError("unexpected tool surface")
         i=self.count
@@ -88,7 +97,7 @@ def profile_text(port,script,db,cwd):
     config={"transport":"stdio","serverName":"evidence","command":"/usr/bin/python3",
             "args":["-B",str(script),str(db)],"cwd":str(cwd),"env":{},
             "toolCallTimeoutMs":10000,"startupTimeoutMs":10000,"closeTimeoutMs":3000,
-            "expandTemplates":False,"failOnStartupError":True,"reconnect":{"enabled":False}}
+            "expandTemplates":False,"maxInstructionBytes":2000,"failOnStartupError":True,"reconnect":{"enabled":False}}
     return base+"\n- id: mcp-resources\n  disabled: true\n- insert:\n    - id: reviewer-evidence-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: "+json.dumps(config)+"\n"
 
 
