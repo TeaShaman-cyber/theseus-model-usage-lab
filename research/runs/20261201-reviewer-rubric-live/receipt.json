@@ -1,0 +1,102 @@
+{
+  "mock": false,
+  "mode": "default",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "prompt_sha256": "f6cea5c662fad21b24b698b78c2f6b10711a619ebc3c98e5830ce628546e6684",
+  "raw_review": "{\"verdict\":\"BUG\",\"findings\":[{\"line\":33,\"quote\":\"                        assert max(2,last_bytes)<=v['bytes']<=budget\",\"trigger\":\"For a valid day receipt where the 2048-byte prefix contains more cards than the 1024-byte prefix, change the 2048 entry's budget_curve bytes to equal the 1024 entry's bytes while leaving cards and hit unchanged. The non-strict lower bound still passes, and line 38 is skipped because the card count changed.\",\"expected\":\"AssertionError: a prefix containing at least one additional JSON card must be strictly larger than the previous prefix, so bytes must increase when cards increase.\",\"observed\":\"verify returns normally and accepts the forged 2048-byte result with the same byte size but more cards.\"},{\"line\":38,\"quote\":\"                        if last_bytes and v['cards']==last_cards:\",\"trigger\":\"Take an arm whose card count is unchanged across all BUDGETS because all eligible cards fit at the first budget, then set every budget_curve entry's bytes to 2 while leaving cards and hit unchanged. The first entry skips this check because last_bytes is 0; later entries have identical cards and bytes=2, so the equality check passes and line 33 also accepts bytes=2.\",\"expected\":\"AssertionError: a nonempty JSON-array prefix cannot have 2 bytes, and an empty prefix must be exactly 2 bytes; the verifier must reject bytes=2 for cards>0.\",\"observed\":\"verify returns normally and accepts the forged byte sizes.\"},{\"line\":30,\"quote\":\"                        assert v['all']==(v['hit']==v['total'])\",\"trigger\":\"Replace a budget_curve point's JSON boolean \\\"all\\\" with integer 0 or 1 such that the equality with (hit==total) still holds in Python (e.g. \\\"all\\\":1 when hit==total).\",\"expected\":\"AssertionError requiring the budget_curve \\\"all\\\" field to be a bool, consistent with validate_curve's type check for coarse curve points.\",\"observed\":\"verify accepts the integer because 1 == True and 0 == False in Python.\"}]}",
+  "requests": [
+    {
+      "cached_tokens": 0,
+      "estimated_cost": 0.007795409999999999,
+      "finish": "stop",
+      "http": 200,
+      "max_tokens": 65536,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 2515,
+      "outcome": "stop",
+      "output_chars": 1948,
+      "provider": "deepinfra",
+      "provider_controls": {
+        "max_tokens": null,
+        "max_tokens_present": false,
+        "reasoning_effort": "low"
+      },
+      "reasoning_chars": 96540,
+      "reasoning_effort": "low",
+      "reasoning_present": true,
+      "reasoning_tokens": 23535,
+      "request_bytes": 26614,
+      "stream_done": true,
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [],
+      "usage": {
+        "completion_tokens": 23995,
+        "prompt_tokens": 7560,
+        "total_tokens": 31555
+      }
+    }
+  ],
+  "required_context_admitted": true,
+  "review": {
+    "findings": [
+      {
+        "expected": "AssertionError: a prefix containing at least one additional JSON card must be strictly larger than the previous prefix, so bytes must increase when cards increase.",
+        "line": 33,
+        "observed": "verify returns normally and accepts the forged 2048-byte result with the same byte size but more cards.",
+        "quote": "                        assert max(2,last_bytes)<=v['bytes']<=budget",
+        "trigger": "For a valid day receipt where the 2048-byte prefix contains more cards than the 1024-byte prefix, change the 2048 entry's budget_curve bytes to equal the 1024 entry's bytes while leaving cards and hit unchanged. The non-strict lower bound still passes, and line 38 is skipped because the card count changed."
+      },
+      {
+        "expected": "AssertionError: a nonempty JSON-array prefix cannot have 2 bytes, and an empty prefix must be exactly 2 bytes; the verifier must reject bytes=2 for cards>0.",
+        "line": 38,
+        "observed": "verify returns normally and accepts the forged byte sizes.",
+        "quote": "                        if last_bytes and v['cards']==last_cards:",
+        "trigger": "Take an arm whose card count is unchanged across all BUDGETS because all eligible cards fit at the first budget, then set every budget_curve entry's bytes to 2 while leaving cards and hit unchanged. The first entry skips this check because last_bytes is 0; later entries have identical cards and bytes=2, so the equality check passes and line 33 also accepts bytes=2."
+      },
+      {
+        "expected": "AssertionError requiring the budget_curve \"all\" field to be a bool, consistent with validate_curve's type check for coarse curve points.",
+        "line": 30,
+        "observed": "verify accepts the integer because 1 == True and 0 == False in Python.",
+        "quote": "                        assert v['all']==(v['hit']==v['total'])",
+        "trigger": "Replace a budget_curve point's JSON boolean \"all\" with integer 0 or 1 such that the equality with (hit==total) still holds in Python (e.g. \"all\":1 when hit==total)."
+      }
+    ],
+    "verdict": "BUG"
+  },
+  "seconds": 173.117,
+  "source_sha256": "e068b26da46b9b806958b5b4a24a4c5e8f0655f410c2d7c5d168958c6f163e80",
+  "status": "COMPLETED",
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": true,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 0,
+      "tool_results": 0,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 1,
+      "tool_call_integrity": 1
+    },
+    "trace_id": "63e4c1b6cd1c152341b187b6a90836a9"
+  },
+  "trace": {
+    "events": [],
+    "exit": 0,
+    "terminal_kind": "completed"
+  }
+}
