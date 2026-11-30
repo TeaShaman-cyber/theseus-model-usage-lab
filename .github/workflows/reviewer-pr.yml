@@ -5,6 +5,8 @@ on:
     paths:
       - 'research/reviewer-cpu/review_pr.py'
       - 'research/reviewer-cpu/pr144/**'
+      - 'research/reviewer-cpu/witness.mts'
+      - 'research/reviewer-cpu/test_witness.mjs'
       - '.github/workflows/reviewer-pr.yml'
   workflow_dispatch:
 permissions:
@@ -49,11 +51,17 @@ jobs:
             https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
           printf '%s  %s\n' be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 "$root/llama.tar.gz" | sha256sum -c -
           tar -xzf "$root/llama.tar.gz" -C "$root/runtime" --no-same-owner --no-same-permissions
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: matrix.model == 'qwen'
+        with:
+          node-version: '24'
       - name: Review real PR
         run: |
           root="$RUNNER_TEMP/reviewer-matrix"
           if [ "$MODEL_KEY" = qwen ]; then
             /usr/bin/time -v -o "$root/receipt/time.txt" python research/reviewer-cpu/review_pr.py "$MODEL_KEY" witness
+            node --test research/reviewer-cpu/test_witness.mjs
+            node research/reviewer-cpu/witness.mts "$root/receipt/review.json" > "$root/receipt/executed.json"
           else
             /usr/bin/time -v -o "$root/receipt/time.txt" python research/reviewer-cpu/review_pr.py "$MODEL_KEY"
           fi

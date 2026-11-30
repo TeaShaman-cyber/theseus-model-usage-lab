@@ -1,0 +1,43 @@
+{
+  "model": "smol",
+  "weight_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+  "source_sha": "75a5852e13bdb2d933ab49bf65592dc7d7bbff92",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The real TypeScript PR introduced a new function `validPooledSummary` to check if a `PooledOutcome` object is valid for a given `PooledPolicy` object. This function checks if the `nextRotation` property of the `PooledOutcome` object is within the bounds of the `PooledPolicy` object.\n\nThe `validPooledSummary` function is used to check if a `PooledOutcome` object is valid before calling the `runPooledSourceBatch` function. If the `nextRotation` property is not within the bounds, the `runPooledSourceBatch` function will return a `result` object with a `status` property of `STORAGE_UNKNOWN` and a `nextRotation` property of `null`.\n\nThe `validPooledSummary` function is used to check if a `PooledOutcome` object is valid before calling the `runPooledSourceBatch` function. If the `nextRotation` property is not within the bounds, the `runPooledSourceBatch` function will return a `result` object with a `status` property of `STORAGE_UNKNOWN` and a `nextRotation` property of"
+        }
+      }
+    ],
+    "created": 1795996356,
+    "model": "/home/runner/work/_temp/reviewer-matrix/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 2061,
+      "total_tokens": 2317,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-z07hS2R0GzmLoYyyh4GOtk9Nr3MpN3Ym",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 2061,
+      "prompt_ms": 13571.254,
+      "prompt_per_token_ms": 6.584790878214459,
+      "prompt_per_second": 151.86511135964295,
+      "predicted_n": 256,
+      "predicted_ms": 28149.562,
+      "predicted_per_token_ms": 110.39043921568629,
+      "predicted_per_second": 9.058755514561824
+    }
+  }
+}

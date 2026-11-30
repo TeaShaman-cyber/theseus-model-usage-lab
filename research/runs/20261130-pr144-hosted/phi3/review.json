@@ -1,0 +1,43 @@
+{
+  "model": "phi3",
+  "weight_sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef",
+  "source_sha": "75a5852e13bdb2d933ab49bf65592dc7d7bbff92",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " No concrete finding."
+        }
+      }
+    ],
+    "created": 1795996366,
+    "model": "/home/runner/work/_temp/reviewer-matrix/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 5,
+      "prompt_tokens": 2204,
+      "total_tokens": 2209,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-j6WcLtaN1IlVLbrmcOHMt1FChuut39DP",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 2204,
+      "prompt_ms": 31074.124,
+      "prompt_per_token_ms": 14.098967332123411,
+      "prompt_per_second": 70.92718044119282,
+      "predicted_n": 5,
+      "predicted_ms": 902.53,
+      "predicted_per_token_ms": 225.6325,
+      "predicted_per_second": 4.431985640366525
+    }
+  }
+}
