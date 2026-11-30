@@ -98,7 +98,25 @@ def plain(port, source, checker):
         conn.close()
 
 
-def agent(binary, port, source, checker):
+def project_events(events):
+    calls = {e.get("callId"): e for e in events if e.get("type") == "tool_call"}
+    rows = []
+    markers = {"reviewer-qa.yml": "workflow_dispatch", "specd-check": "check-diff.py"}
+    for e in events:
+        if e.get("type") != "tool_result":
+            continue
+        call = calls.get(e.get("callId"), {})
+        tool = call.get("tool")
+        name = Path(call.get("input", {}).get("file_path", "")).name
+        marker = markers.get(name)
+        rows.append({"tool": tool if tool in {"read", "grep", "glob"} else "OTHER",
+                     "file": name if marker else "OTHER",
+                     "status": e.get("status") if e.get("status") in {"completed", "error"} else "OTHER",
+                     "matched": bool(tool == "read" and marker and marker in str(e.get("result")))})
+    return rows
+
+
+def agent(binary, port, source, checker, trace):
     with tempfile.TemporaryDirectory(prefix="dsh-historical-", ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         root.chmod(0o755)
@@ -117,16 +135,24 @@ def agent(binary, port, source, checker):
                "DSH_HOME": str(home / ".dsh"), "DSH_MOCK_KEY": "loopback-only",
                "LANG": "C.UTF-8", "DSH_PERMISSION_MODE": "read-only",
                "DSH_TELEMETRY_MODE": "DISABLED", "CI": "true"}
-        proc = subprocess.run(["sudo", "-n", "-u", "nobody", "--", "env", "-i",
-                               *[f"{k}={v}" for k, v in env.items()], binary, "headless",
-                               "--patch", str(patch), "--json", "--permission-mode",
-                               "read-only", "--approval-policy", "never",
-                               PROMPT + " Read the two files before answering."],
-                              cwd=repo, env={"PATH": os.environ["PATH"]},
-                              capture_output=True, text=True, timeout=190)
+        try:
+            proc = subprocess.run(["sudo", "-n", "-u", "nobody", "--", "env", "-i",
+                                   *[f"{k}={v}" for k, v in env.items()], binary, "headless",
+                                   "--patch", str(patch), "--json", "--permission-mode",
+                                   "read-only", "--approval-policy", "never",
+                                   PROMPT + " Read the two files before answering."],
+                                  cwd=repo, env={"PATH": os.environ["PATH"]},
+                                  capture_output=True, text=True, timeout=190)
+        finally:
+            # Remove only the task-created home owned by the child UID.
+            subprocess.run(["sudo", "-n", "rm", "-rf", "--", str(home)], check=True)
+        trace["exit"] = proc.returncode
+        events = [json.loads(line) for line in proc.stdout.splitlines()]
+        trace["events"] = project_events(events)
+        trace["terminal_kind"] = ((events[-1].get("reason") or {}).get("kind")
+                                  if events and events[-1].get("type") == "final" else None)
         if proc.returncode:
             raise ValueError("agent exit not zero")
-        events = [json.loads(line) for line in proc.stdout.splitlines()]
         if (not events or events[0].get("type") != "session"
                 or events[-1].get("type") != "final"
                 or events[0].get("sessionId") != events[-1].get("sessionId")
@@ -135,16 +161,7 @@ def agent(binary, port, source, checker):
         if ((repo / "reviewer-qa.yml").read_text() != source
                 or (repo / "tools/dev/specd-check").read_text() != checker):
             raise ValueError("fixture changed")
-        calls = {e.get("callId"):e for e in events if e.get("type") == "tool_call"}
-        reads = []
-        for e in events:
-            if e.get("type") == "tool_result" and e.get("status") == "completed":
-                call = calls.get(e.get("callId"), {})
-                if call.get("tool") == "read":
-                    name = Path(call.get("input", {}).get("file_path", "")).name
-                    marker = {"reviewer-qa.yml": "workflow_dispatch", "specd-check": "check-diff.py"}.get(name)
-                    if marker and marker in str(e.get("result")):
-                        reads.append(name)
+        reads = [r["file"] for r in trace["events"] if r["matched"] and r["status"] == "completed"]
         return events[-1].get("text") or "", sorted(set(reads))
 
 
@@ -164,11 +181,11 @@ def run(binary):
         source = source_case(case)
         budget = Budget(plain=arm == "plain")
         row = {"case": case, "arm": arm, "source_sha256": HASHES[case],
-               "status": "INCOMPLETE", "requests": budget.requests}
+               "status": "INCOMPLETE", "requests": budget.requests, "trace": {}}
         start = time.monotonic()
         try:
             with relay(key, budget) as port:
-                raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker)
+                raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker, row["trace"])
             if key in raw or not budget.requests or budget.requests[-1]["finish"] != "stop":
                 raise ValueError("unsafe or incomplete response")
             result = parse_review(raw)

@@ -34,6 +34,16 @@ jobs:
         run: |
           set -eu
           python3 -B research/deepseek-harness/smoke.py research/deepseek-harness/node_modules/.bin/dsh
+      - name: Historical read-only tool loop, no paid requests
+        run: |
+          set -eu
+          runtime=$(mktemp -d /tmp/theseus-dsh-keyless.XXXXXX)
+          chmod 755 "$runtime"
+          cp -a research/deepseek-harness/node_modules "$runtime/"
+          chmod -R a+rX "$runtime"
+          binary=$(readlink -f "$runtime/node_modules/.bin/dsh")
+          sudo -n -u nobody -- test -x "$binary"
+          python3 -B research/deepseek-harness/historical_keyless.py "$binary"
       - name: Probe existing private provider route without a key
         if: always()
         run: |
