@@ -2,7 +2,7 @@ name: DeepSeek Harness keyless smoke
 on:
   push:
     branches: [research/30-native-deepseek-harness]
-    paths: ['research/deepseek-harness/**', 'qa/crap/**', '.github/workflows/deepseek-harness-smoke.yml']
+    paths: ['research/deepseek-harness/**', 'qa/crap/**', 'qa/install-duckdb.sh', '.github/workflows/deepseek-harness-smoke.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.20.0'
+      - name: Install pinned DuckDB CLI
+        run: sh qa/install-duckdb.sh
       - name: Validate fixture contracts
         run: python3 -B -m unittest discover -s research/deepseek-harness -p 'test_*.py'
       - name: Install exact published harness
@@ -86,6 +88,8 @@ jobs:
           ref: fdd0c01387e4211c74b23c2cdd11c06d90883838
           path: .qa-tools/crapper
           persist-credentials: false
+      - name: Install pinned DuckDB CLI
+        run: sh qa/install-duckdb.sh
       - name: Measure with exact Crapper source (no package build)
         env:
           PYTHONPATH: ${{ github.workspace }}/.qa-tools/crapper/src
