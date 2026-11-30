@@ -20,9 +20,36 @@ MAX_BODY = 65536
 MAX_STREAM = 2 * 1024 * 1024
 
 
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate tool argument")
+        result[key] = value
+    return result
+
+
+def check_tool_calls(events, allowed_paths):
+    calls = {}
+    for event in events:
+        for choice in event.get("choices", []):
+            for call in choice.get("delta", {}).get("tool_calls", []):
+                index = (choice.get("index", 0), call["index"])
+                item = calls.setdefault(index, {"name": "", "arguments": ""})
+                function = call.get("function", {})
+                item["name"] += function.get("name", "")
+                item["arguments"] += function.get("arguments", "")
+    for call in calls.values():
+        args = json.loads(call["arguments"], object_pairs_hook=unique_fields)
+        if (call["name"] != "read" or not isinstance(args, dict)
+                or set(args) != {"file_path"} or args["file_path"] not in allowed_paths):
+            raise ValueError("tool outside fixture allowlist")
+
+
 class Budget:
-    def __init__(self, *, plain=False):
+    def __init__(self, *, plain=False, allowed_paths=None):
         self.plain = plain
+        self.allowed_paths = allowed_paths
         self.requests = []
         self.lock = threading.Lock()
 
@@ -119,10 +146,13 @@ def make_server(key, budget):
                 if response.status != 200 or "text/event-stream" not in response.getheader("Content-Type", ""):
                     self.send_error(502, "provider response rejected")
                     return
-                self.send_response(200)
-                self.send_header("Content-Type", "text/event-stream")
-                self.end_headers()
-                sent = True
+                buffered = []
+                events = []
+                if budget.allowed_paths is None:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.end_headers()
+                    sent = True
                 total = 0
                 while line := response.readline(MAX_BODY+1):
                     total += len(line)
@@ -130,6 +160,7 @@ def make_server(key, budget):
                         raise ValueError("unsafe or excessive provider response")
                     if line.startswith(b"data: ") and line.strip() != b"data: [DONE]":
                         event = json.loads(line[6:])
+                        events.append(event)
                         for c in event.get("choices", []):
                             if c.get("finish_reason"):
                                 row["finish"] = c["finish_reason"]
@@ -137,7 +168,19 @@ def make_server(key, budget):
                             row["usage"] = {k: v for k, v in event["usage"].items()
                                             if k in {"prompt_tokens", "completion_tokens", "total_tokens"}
                                             and type(v) is int}
-                    self.wfile.write(line)
+                    if budget.allowed_paths is None:
+                        self.wfile.write(line)
+                        self.wfile.flush()
+                    else:
+                        buffered.append(line)
+                if budget.allowed_paths is not None:
+                    check_tool_calls(events, budget.allowed_paths)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.end_headers()
+                    sent = True
+                    for line in buffered:
+                        self.wfile.write(line)
                     self.wfile.flush()
             except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
                 if row is not None:

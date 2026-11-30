@@ -42,3 +42,24 @@ class LiveContractTests(unittest.TestCase):
         events[-1]["text"] = events[-1]["text"].replace("-1", "5")
         with self.assertRaises(ValueError):
             validate_review(events, 0)
+
+    def test_fragmented_tool_arguments_are_checked_before_forwarding(self):
+        from live import check_tool_calls
+        import json
+        def chunk(name=None, args="", ident=None):
+            f = {"arguments": args}
+            if name:
+                f["name"] = name
+            t = {"index": 0, "function": f}
+            if ident:
+                t["id"] = ident
+            return {"choices": [{"index": 0, "delta": {"tool_calls": [t]}}]}
+        allowed = {"reviewer-qa.yml", "tools/dev/specd-check"}
+        valid = [chunk("read", '{"file_', "c"), chunk(args='path":"reviewer-qa.yml"}')]
+        check_tool_calls(valid, allowed)
+        for tool, path in (("read", "/etc/passwd"), ("read", "../reviewer-qa.yml"),
+                           ("grep", "reviewer-qa.yml")):
+            with self.assertRaises(ValueError):
+                check_tool_calls([chunk(tool, json.dumps({"file_path": path}), "c")], allowed)
+        with self.assertRaises(ValueError):
+            check_tool_calls([chunk("read", '{"file_path":"reviewer-qa.yml","file_path":"/etc/passwd"}', "c")], allowed)

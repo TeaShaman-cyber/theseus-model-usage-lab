@@ -140,7 +140,7 @@ def agent(binary, port, source, checker, trace):
                                    *[f"{k}={v}" for k, v in env.items()], binary, "headless",
                                    "--patch", str(patch), "--json", "--permission-mode",
                                    "read-only", "--approval-policy", "never",
-                                   PROMPT + " Read the two files before answering."],
+                                   PROMPT + " Read reviewer-qa.yml and tools/dev/specd-check once each, using their exact relative paths with read. Then immediately return the final JSON; do not search or reread."],
                                   cwd=repo, env={"PATH": os.environ["PATH"]},
                                   capture_output=True, text=True, timeout=190)
         finally:
@@ -179,7 +179,7 @@ def run(binary):
     # Fixed interleaving; not enough cases to estimate variance.
     for case, arm in (("a", "plain"), ("b", "harness"), ("b", "plain"), ("a", "harness")):
         source = source_case(case)
-        budget = Budget(plain=arm == "plain")
+        budget = Budget(plain=arm == "plain", allowed_paths={"reviewer-qa.yml", "tools/dev/specd-check"} if arm == "harness" else set())
         row = {"case": case, "arm": arm, "source_sha256": HASHES[case],
                "status": "INCOMPLETE", "requests": budget.requests, "trace": {}}
         start = time.monotonic()
