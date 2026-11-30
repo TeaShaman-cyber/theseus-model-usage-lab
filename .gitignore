@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.coverage*
+tools/specd/node_modules
+.specd/config/log/

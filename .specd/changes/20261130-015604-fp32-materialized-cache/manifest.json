@@ -1,0 +1,179 @@
+{
+  "name": "fp32-materialized-cache",
+  "createdAt": "2026-11-30T01:56:04.362Z",
+  "description": "Fix #28: persist actual verified snapshot bytes, not Xet cache pointers",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:reviewer/cpu-pilot"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:660fa8a1b8aac44b500aa75f5d3e9f9a8f4da842be697171863155aabd525f80"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/cpu-pilot",
+          "filename": "deltas/default/reviewer/cpu-pilot/spec.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:57d824feaef9b7dfaae15b9431e14c6d031fd658706ab75b519bca3ed61a5ac1"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/cpu-pilot",
+          "filename": "deltas/default/reviewer/cpu-pilot/verify.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:c6b18a348c42ee5b11f9bb239e12fc94e63a3f053da452f7f4c4b0f213e6a489"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:1a6c81efb93ac9aaa28665f10ad4c75b7f3a96fa81c79c579582fa7be391e5b0"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:01700bdb4d62ac3984077e66b38bb5a43d4b485b6fef2d9681a03d327cfd3904"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-11-30T01:56:04.362Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:reviewer/cpu-pilot"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-11-30T01:56:04.387Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:reviewer/cpu-pilot"
+        },
+        {
+          "type": "verify",
+          "key": "default:reviewer/cpu-pilot"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:56:33.115Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:57:06.322Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:57:06.812Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    }
+  ]
+}

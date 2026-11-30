@@ -1,0 +1,46 @@
+{
+  "worker": "phi4-wake",
+  "model": "phi4",
+  "role": "wake",
+  "target": "Theseus real change witness pilot",
+  "target_head": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "source_sha": "ca02dab162c63f8ec63cd601b0595308cf57a2cd",
+  "finish": "stop",
+  "output": "```json\n[\n  null,\n  0,\n  500000,\n  1000000,\n  1500000,\n  2000000\n]\n```",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n[\n  null,\n  0,\n  500000,\n  1000000,\n  1500000,\n  2000000\n]\n```"
+        }
+      }
+    ],
+    "created": 1796029771,
+    "model": "/home/runner/.cache/theseus-reviewer/01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 358,
+      "total_tokens": 395,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-HJly8mPII3fpOyK1wHGQcZSpZ1x9BGuj",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 358,
+      "prompt_ms": 12019.832,
+      "prompt_per_token_ms": 33.57494972067039,
+      "prompt_per_second": 29.784110127329566,
+      "predicted_n": 37,
+      "predicted_ms": 3494.158,
+      "predicted_per_token_ms": 97.05994444444444,
+      "predicted_per_second": 10.302911316546075
+    }
+  }
+}

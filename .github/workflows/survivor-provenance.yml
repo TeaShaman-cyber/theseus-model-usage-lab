@@ -1,0 +1,46 @@
+name: Historical mutation provenance
+on:
+  push:
+    branches: [research/28-reviewer-foundation]
+    paths: ['.github/workflows/survivor-provenance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-survivors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: TeaShaman-cyber/theseus-1f916-client
+          ref: 2a8cd41a194c00841e367919ce8449f9e0814119
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Verify exact source and install historical locked tools
+        run: |
+          test "$(git rev-parse HEAD)" = 2a8cd41a194c00841e367919ce8449f9e0814119
+          test "$(git hash-object forum_state.py)" = eed04f7c5a82ea9e074069519eaa9c0eeb41ebd5
+          python -m pip install --require-hashes -r requirements/ci-mutation.txt
+      - name: Run native mutmut with original tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/survivors"
+          git rev-parse HEAD > "$RUNNER_TEMP/survivors/source.txt"
+          python -m pip show mutmut > "$RUNNER_TEMP/survivors/engine.txt"
+          mutmut run --max-children 2 > "$RUNNER_TEMP/survivors/run.log" 2>&1
+          mutmut export-cicd-stats
+          cp mutants/mutmut-cicd-stats.json "$RUNNER_TEMP/survivors/stats.json"
+          mutmut results > "$RUNNER_TEMP/survivors/results.txt"
+      - name: Extract exact known selector diffs
+        run: |
+          for selector in x__validate_state__mutmut_56 x__validate_state__mutmut_61 x__validate_state__mutmut_95 x_ackable_cursor__mutmut_14 x_commit_verified_ack__mutmut_9 x_commit_verified_ack__mutmut_10 x_commit_verified_ack__mutmut_11 x_commit_verified_ack__mutmut_44 x_commit_verified_ack__mutmut_57 x_commit_verified_ack__mutmut_58 x_bank_inbox_page__mutmut_24 x_bank_inbox_page__mutmut_30 x_bank_inbox_page__mutmut_31 x_bank_inbox_page__mutmut_32 x_bank_inbox_page__mutmut_63 x_bank_inbox_page__mutmut_64; do
+            mutmut show "forum_state.$selector" > "$RUNNER_TEMP/survivors/$selector.diff"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: historical-native-survivors
+          path: ${{ runner.temp }}/survivors
+          retention-days: 14

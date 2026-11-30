@@ -1,0 +1,46 @@
+{
+  "worker": "phi3-packet",
+  "model": "phi3",
+  "role": "packet",
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "finish": "length",
+  "output": " Finding:\n\nTriggering Condition: When the `max_bytes` parameter is set to a value less than the length of the JSON string produced by `json.dumps(fields, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\"))`.\n\nImpact: The `packet` function will raise a `ValueError` with the message \"packet exceeds byte budget\". This error occurs because the serialized data exceeds the specified `max_bytes` limit, which can lead to a failure in the system that expects the packet to be within the byte budget.\n\nReproducible Input:\n\n```python\ncase = Case(\n    revision=\"0000000000000000000000000000000000000000000000000000000000000000\",\n    diff=\"\",\n    evidence=\"BUG\",\n    gold=\"BUG\"\n)\npacket(case, \"enriched\", 10)\n```\n\nThis input will",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " Finding:\n\nTriggering Condition: When the `max_bytes` parameter is set to a value less than the length of the JSON string produced by `json.dumps(fields, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\"))`.\n\nImpact: The `packet` function will raise a `ValueError` with the message \"packet exceeds byte budget\". This error occurs because the serialized data exceeds the specified `max_bytes` limit, which can lead to a failure in the system that expects the packet to be within the byte budget.\n\nReproducible Input:\n\n```python\ncase = Case(\n    revision=\"0000000000000000000000000000000000000000000000000000000000000000\",\n    diff=\"\",\n    evidence=\"BUG\",\n    gold=\"BUG\"\n)\npacket(case, \"enriched\", 10)\n```\n\nThis input will"
+        }
+      }
+    ],
+    "created": 1796004985,
+    "model": "/home/runner/.cache/theseus-reviewer/8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 687,
+      "total_tokens": 943,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-TaAXFwo7Imt7RQxyXTdZzcKz0Lyn8S7P",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 687,
+      "prompt_ms": 25290.686,
+      "prompt_per_token_ms": 36.81322561863173,
+      "prompt_per_second": 27.164150470256125,
+      "predicted_n": 256,
+      "predicted_ms": 28516.557,
+      "predicted_per_token_ms": 111.82963529411765,
+      "predicted_per_second": 8.942173488896293
+    }
+  }
+}

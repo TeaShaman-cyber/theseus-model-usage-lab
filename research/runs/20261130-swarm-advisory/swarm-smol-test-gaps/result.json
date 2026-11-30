@@ -1,0 +1,46 @@
+{
+  "worker": "smol-test-gaps",
+  "model": "smol",
+  "role": "test-gaps",
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "finish": "length",
+  "output": "Propose one missing edge-case unit test with input and expected outcome:\n\n```python\ndef verify_file(path, model):\n    if path.stat().st_size != model.size:\n        raise ValueError(\"model size mismatch\")\n    with path.open(\"rb\") as stream:\n        observed = hashlib.file_digest(stream, \"sha256\").hexdigest()\n    if observed != model.sha256:\n        raise ValueError(\"model hash mismatch\")\n\ndef cached_weights(model, cache=None):\n    root = Path(cache) if cache is not None else Path(os.environ.get(\n        \"REVIEWER_CACHE_DIR\", Path.home() / \".cache/theseus-reviewer\"))\n    directory = root / model.sha256\n    directory.mkdir(parents=True, exist_ok=True)\n    path = directory / \"weights.gguf\"\n    if path.is_file():\n        verify_file(path, model)\n        print(\"weights_cache=hit\", file=sys.stderr)\n        return path\n    if shutil.disk_usage(directory).free < model.size + 512 * 10",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Propose one missing edge-case unit test with input and expected outcome:\n\n```python\ndef verify_file(path, model):\n    if path.stat().st_size != model.size:\n        raise ValueError(\"model size mismatch\")\n    with path.open(\"rb\") as stream:\n        observed = hashlib.file_digest(stream, \"sha256\").hexdigest()\n    if observed != model.sha256:\n        raise ValueError(\"model hash mismatch\")\n\ndef cached_weights(model, cache=None):\n    root = Path(cache) if cache is not None else Path(os.environ.get(\n        \"REVIEWER_CACHE_DIR\", Path.home() / \".cache/theseus-reviewer\"))\n    directory = root / model.sha256\n    directory.mkdir(parents=True, exist_ok=True)\n    path = directory / \"weights.gguf\"\n    if path.is_file():\n        verify_file(path, model)\n        print(\"weights_cache=hit\", file=sys.stderr)\n        return path\n    if shutil.disk_usage(directory).free < model.size + 512 * 10"
+        }
+      }
+    ],
+    "created": 1796006149,
+    "model": "/home/runner/.cache/theseus-reviewer/decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 420,
+      "total_tokens": 676,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-OhEaY9TIf0equWWKXMSvngZBKI3iVktb",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 420,
+      "prompt_ms": 2594.652,
+      "prompt_per_token_ms": 6.177742857142857,
+      "prompt_per_second": 161.8714185948636,
+      "predicted_n": 256,
+      "predicted_ms": 16961.101,
+      "predicted_per_token_ms": 66.51412156862744,
+      "predicted_per_second": 15.034401363449225
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "title": "CPU reviewer pilot",
+  "description": "Run a bounded matched synthetic experiment on an open-weight model.",
+  "context": [
+    "Run a bounded matched synthetic experiment on an open-weight model."
+  ],
+  "rules": [
+    {
+      "requirement": "CP-01 Matched evidence generation",
+      "rules": [
+        "A synthetic pair MUST contain an identical raw diff with different direct caller context and opposite independently specified oracle labels. Enrichment MUST use static AST direct calls and MUST NOT read the oracle. Missing or ambiguous target/caller MUST fail closed. Every case MUST be identified uniquely."
+      ]
+    },
+    {
+      "requirement": "CP-02 Bounded local inference",
+      "rules": [
+        "The pilot MUST use a pinned model revision and expected weight SHA-256, CPU-only inference, greedy decoding, a fixed input-token and output-token budget and alternating raw/enriched order. It MUST NOT send evidence to an external inference API or use repository credentials. Resource and runtime facts MUST be measured."
+      ]
+    },
+    {
+      "requirement": "CP-03 Reproducible paired receipts",
+      "rules": [
+        "Each completed case MUST record input and output tokens, exact raw output, mode, case identity and wall time. Offline evaluation MUST reject missing or duplicate pairs and inconsistent case identity, and MUST distinguish invalid and abstained outputs from correct labels. A completed run MUST preserve model identity, source revision, fixture identity and outcome counts. No result MUST authorize a merge."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "requirement": "CP-01 Matched evidence generation",
+      "name": "Matched case",
+      "given": [
+        "a synthetic pair with equal change and opposite caller intent"
+      ],
+      "when": [
+        "packets are constructed"
+      ],
+      "then": [
+        "raw diff matches exactly and enriched context differs without an oracle field"
+      ]
+    },
+    {
+      "requirement": "CP-01 Matched evidence generation",
+      "name": "Invalid caller",
+      "given": [
+        "missing or ambiguous target or no direct caller"
+      ],
+      "when": [
+        "static extraction runs"
+      ],
+      "then": [
+        "it fails explicitly"
+      ]
+    },
+    {
+      "requirement": "CP-02 Bounded local inference",
+      "name": "Real CPU generation",
+      "given": [
+        "the pinned Qwen weight snapshot and measured runner resources"
+      ],
+      "when": [
+        "the workflow executes"
+      ],
+      "then": [
+        "greedy CPU generation records bounded actual tokens and timing for all pairs",
+        "AND the receipt records source and model identity"
+      ]
+    },
+    {
+      "requirement": "CP-03 Reproducible paired receipts",
+      "name": "Exact paired evaluation",
+      "given": [
+        "the complete set of case/mode outputs"
+      ],
+      "when": [
+        "offline evaluation runs"
+      ],
+      "then": [
+        "counts separate correct, incorrect, abstained and invalid outcomes"
+      ]
+    },
+    {
+      "requirement": "CP-03 Reproducible paired receipts",
+      "name": "Broken receipts",
+      "given": [
+        "a missing, duplicate or unknown case/mode"
+      ],
+      "when": [
+        "offline evaluation runs"
+      ],
+      "then": [
+        "it rejects the receipt"
+      ]
+    }
+  ],
+  "contentHashes": {
+    "spec.md": "sha256:ff5fdb0f1ecf93af85c65bd71d2dadb19c3912c5184074768d7940384a66c4bf",
+    "verify.md": "sha256:f69f399383016018ee328e243fa997e16a1099d65eb9612c62ff7bd37118a20a"
+  },
+  "generatedBy": "core"
+}

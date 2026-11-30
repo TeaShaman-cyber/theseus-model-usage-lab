@@ -1,0 +1,92 @@
+{
+  "source": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "scenarios": [
+    "default-clock",
+    "legacy-bank",
+    "legacy-ack",
+    "partial-ack",
+    "empty-ackable"
+  ],
+  "rows": [
+    {
+      "selector": "x_ackable_cursor__mutmut_14",
+      "witnesses": []
+    },
+    {
+      "selector": "x_bank_inbox_page__mutmut_24",
+      "witnesses": [
+        "default-clock"
+      ]
+    },
+    {
+      "selector": "x_bank_inbox_page__mutmut_30",
+      "witnesses": [
+        "legacy-bank"
+      ]
+    },
+    {
+      "selector": "x_bank_inbox_page__mutmut_31",
+      "witnesses": [
+        "legacy-bank"
+      ]
+    },
+    {
+      "selector": "x_bank_inbox_page__mutmut_32",
+      "witnesses": [
+        "legacy-bank"
+      ]
+    },
+    {
+      "selector": "x_bank_inbox_page__mutmut_63",
+      "witnesses": [
+        "default-clock",
+        "legacy-bank",
+        "partial-ack"
+      ]
+    },
+    {
+      "selector": "x_bank_inbox_page__mutmut_64",
+      "witnesses": [
+        "default-clock",
+        "legacy-bank",
+        "partial-ack"
+      ]
+    },
+    {
+      "selector": "x_commit_verified_ack__mutmut_10",
+      "witnesses": [
+        "legacy-ack"
+      ]
+    },
+    {
+      "selector": "x_commit_verified_ack__mutmut_11",
+      "witnesses": [
+        "legacy-ack"
+      ]
+    },
+    {
+      "selector": "x_commit_verified_ack__mutmut_44",
+      "witnesses": [
+        "partial-ack"
+      ]
+    },
+    {
+      "selector": "x_commit_verified_ack__mutmut_57",
+      "witnesses": [
+        "partial-ack"
+      ]
+    },
+    {
+      "selector": "x_commit_verified_ack__mutmut_58",
+      "witnesses": [
+        "partial-ack"
+      ]
+    },
+    {
+      "selector": "x_commit_verified_ack__mutmut_9",
+      "witnesses": [
+        "legacy-ack"
+      ]
+    }
+  ]
+}

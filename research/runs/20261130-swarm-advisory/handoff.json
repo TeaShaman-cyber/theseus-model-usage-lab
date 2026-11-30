@@ -1,0 +1,108 @@
+{
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "missing": [],
+  "candidates": [
+    {
+      "worker": "codereviewer-review-diff",
+      "status": "UNVERIFIED",
+      "output": "<msg>You can use `path` instead of `shutil` here.\n<msg>This file is missing the model files, and it also shouldn't be in the `MODEL_FILES` list.\n<msg>can we add a check to ensure that the file is present and has the correct attributes?\n<msg>This is not right. The model files are not uploaded as part of the model cache."
+    },
+    {
+      "worker": "edge-tests-edge-test",
+      "status": "UNVERIFIED",
+      "output": "def test_packet():\n    assert packet(True, True) == 1\n    assert packet(False, False) == 0\n    assert packet(True, False) == 1\ndef test_evaluate():\n    assert evaluate([1, 2, 3]) == 2\n    assert evaluate([-1, -2, -3]) == -1\n    assert evaluate([0, 0, 0]) == 0"
+    },
+    {
+      "worker": "granite-cache",
+      "status": "UNVERIFIED",
+      "output": "Finding: Cache Incomplete-Download\n\nTriggering Condition: The function `cached_weights(model, cache)` checks if the model weights are available in the cache. If the model size is less than 512 MB, it raises a `ValueError` indicating insufficient cache disk space. However, the code does not explicitly handle cases where the download from the URL fails, leading to an incomplete download.\n\nImpact: If the download from the URL fails (e.g., network issues, server errors), the function will not raise an error, and the incomplete download will go unnoticed. This could lead to using outdated or corrupted model weights, potentially affecting the integrity and accuracy of the review process. The impact is significant as it compromises the reliability and trustworthiness of the system."
+    },
+    {
+      "worker": "granite-packet",
+      "status": "UNVERIFIED",
+      "output": "Finding: Malformed-Input Problem\n\nTriggering Condition: The function `packet(case: Case, mode: str, max_bytes: int) -> bytes` does not handle the case where `mode` is neither \"raw\" nor \"enriched\".\n\nImpact: If an invalid mode is provided, the function will raise a `ValueError`, but it does not ensure that the input data is properly sanitized or validated before processing. This could potentially lead to unexpected behavior, data corruption, or even security vulnerabilities if the input data is not trusted.\n\nReproducible Input:\n```python\npacket(Case(\"invalid_revision\", \"diff\", \"evidence\", \"invalid_gold\"), \"invalid_mode\", 10)\n```\nReplace \"invalid_revision\", \"diff\", \"evidence\", and \"invalid_gold\" with any valid string values, and \"invalid_mode\" with any value other than \"raw\" or \"enriched\". This will trigger the malformed-input issue."
+    },
+    {
+      "worker": "granite-receipt",
+      "status": "UNVERIFIED",
+      "output": "Finding: False acceptance case due to malformed row\n\nTriggering Condition: A row with an invalid \"finish\" value other than \"EOS\", \"LIMIT\", or \"UNKNOWN\", or a non-string \"raw\" value.\n\nImpact: This malformed row would cause the function to raise a ValueError, preventing the data from being processed. However, if such a row were to slip through unnoticed, it could lead to incorrect evaluation of the model's performance, as the function would not consider this data point in the outcomes dictionary. This could result in an incomplete or inaccurate summary of the model's performance.\n\nExample:\n\nInvalid row:\n{\n    \"id\": \"case123\",\n    \"input_ids\": [1, 2, 3],\n    \"output_ids\": [4, 5, 6],\n    \"seconds\": \"invalid_time\",\n    \"finish\": \"invalid_mode\",\n    \"raw\": \"invalid_data\"\n}\n\nThis row fails the condition where \"finish\" must be one of \"EOS\", \"LIMIT\", or \"UNKNOWN\", and \"raw\" must be a string."
+    },
+    {
+      "worker": "granite-test-gaps",
+      "status": "UNVERIFIED",
+      "output": "Finding: Missing edge case unit test for handling non-existent model sha264 hash.\n\nTriggering Condition: When the function `cached_weights(model, cache)` is called with a model that does not have a sha264 hash (i.e., `model.sha256` is None or an empty string).\n\nImpact: This edge case could lead to unexpected behavior, such as attempting to create a directory with a non-existent sha264 hash, or failing to verify the file when it should be cached. This could result in incorrect caching behavior or errors during the file verification process.\n\nProposed Unit Test:\n\n```python\ndef test_cached_weights_missing_sha254(self):\n    model = Mock()\n    model.sha254 = None  # or an empty string\n    with self.assertRaises(ValueError):\n        cached_weights(model)\n```"
+    },
+    {
+      "worker": "phi3-packet",
+      "status": "INCOMPLETE",
+      "output": " Finding:\n\nTriggering Condition: When the `max_bytes` parameter is set to a value less than the length of the JSON string produced by `json.dumps(fields, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\"))`.\n\nImpact: The `packet` function will raise a `ValueError` with the message \"packet exceeds byte budget\". This error occurs because the serialized data exceeds the specified `max_bytes` limit, which can lead to a failure in the system that expects the packet to be within the byte budget.\n\nReproducible Input:\n\n```python\ncase = Case(\n    revision=\"0000000000000000000000000000000000000000000000000000000000000000\",\n    diff=\"\",\n    evidence=\"BUG\",\n    gold=\"BUG\"\n)\npacket(case, \"enriched\", 10)\n```\n\nThis input will"
+    },
+    {
+      "worker": "phi3-snapshot",
+      "status": "UNVERIFIED",
+      "output": " Finding:\n\nTriggering State: When `materialized_snapshot` is called with a non-existent or non-symlink `path` that does not already exist, and `fetch` returns a valid source path.\n\nImpact: The function attempts to create a new snapshot in the specified `path`. If the `path` does not exist or is a symlink, it first verifies the existing snapshot using `verify_snapshot`. However, if the `path` is non-existent and `fetch` successfully provides a source path, the function proceeds to create a temporary staging directory, copy the files from the source to the staging directory, verify the snapshot in the staging directory, and then rename the staging directory to the `path`. This could lead to a scenario where the `verify_snapshot` function is called with an incorrect `path` (i.e., the staging directory instead of the intended `path`), potentially causing a mismatch in the snapshot verification process and leading to an incorrect or incomplete snapshot being used."
+    },
+    {
+      "worker": "phi3-witness",
+      "status": "UNVERIFIED",
+      "output": " Find a concrete validation defect in the `compareDispatch` function:\n\nTriggering condition: The `values.dispatch` array contains values that are not strings or null.\n\nImpact: This will cause the `run` function to throw an error when attempting to execute the shell script with non-string or null values, leading to a failed comparison and potential incorrect output in the console log.\n\n\nFind a concrete validation defect in the `compare` function:\n\nTriggering condition: The `rows` array is populated with objects that have a `field` property not matching either 'rotation' or 'wake'.\n\nImpact: This will result in an incomplete inventory error when the `allowed` array does not include the `field` property, as the function checks for the presence of keys in the `result` object that match the `allowed` array. This could lead to a runtime error and incorrect behavior in the code."
+    },
+    {
+      "worker": "phi4-cache",
+      "status": "UNVERIFIED",
+      "output": "FINDING: Incomplete download bug\n\nTriggering Condition: The `download_weights` function is called with a URL that does not return a successful response (e.g., due to network issues, incorrect URL, or server-side errors).\n\nImpact: The downloaded file may not be complete or corrupted, leading to a `ValueError` being raised when `verify_file` checks the file size and hash against the expected values. This results in the function failing to return a valid path to the downloaded weights, potentially causing the rest of the code to fail or behave unexpectedly.\n\nConcrete Example:\n- Triggering Input: A network outage occurs while trying to download the weights from the URL constructed in the `download_weights` function.\n- Impact: The `download_weights` function may fail to download the complete file, and the `verify_file` function will raise a `ValueError` due to the size mismatch or hash mismatch. The `cached_weights` function will not return a valid path, and the caller will not receive the expected weights file."
+    },
+    {
+      "worker": "phi4-receipt",
+      "status": "UNVERIFIED",
+      "output": "FINDING: Malformed row with invalid timing receipt\n\nTriggering Condition: A row with a non-finite or negative value for the \"seconds\" field.\n\nMalformed Row Example:\n```json\n{\n  \"id\": 123,\n  \"mode\": \"test_mode\",\n  \"input_ids\": [1, 2, 3],\n  \"output_ids\": [4, 5, 6],\n  \"seconds\": -5,  # Invalid negative value\n  \"finish\": \"EOS\",\n  \"raw\": \"EOS received\"\n}\n```\n\nImpact: The function `summarize` will raise a `ValueError` due to the invalid timing receipt, which could lead to incorrect processing of the case data or a failure in the summarization process. This could result in incomplete or inaccurate summaries being returned, potentially affecting downstream applications or analyses that rely on this data."
+    },
+    {
+      "worker": "phi4-snapshot",
+      "status": "UNVERIFIED",
+      "output": "FINDING: Missing file in the snapshot verification process.\n\nTriggering State: When the `pins` dictionary passed to the `verify_snapshot` function contains a file name that does not exist in the source directory being copied to the staging directory.\n\nImpact: The `verify_snapshot` function will raise a `ValueError` with the message \"model snapshot hash mismatch: \" followed by the name of the missing file. This will cause the snapshot verification process to fail, and the materialized snapshot will not be created or copied to the final destination path. As a result, the expected model snapshot will not be available for use, potentially leading to errors or inconsistencies in subsequent operations that rely on the snapshot."
+    },
+    {
+      "worker": "phi4-witness",
+      "status": "UNVERIFIED",
+      "output": "FINDING: The `candidates` function throws an error if the `choices` array in the `receipt.response` object is empty. This could lead to a situation where the function fails to process a valid receipt if the last attempt's choices array is empty. The triggering condition is when the last attempt's choices array is empty, and the impact is that the function will throw an error instead of returning a valid result.\n\nTriggering Condition: Last attempt's choices array is empty (`row.attempts.at(-1).choices.length === 0`).\n\nImpact: The function will throw an error instead of returning a valid result, which could lead to incorrect handling of the receipt data."
+    },
+    {
+      "worker": "qwen-cache",
+      "status": "UNVERIFIED",
+      "output": "Triggering condition: `model.size != model.size`\nImpact: `model size mismatch`\n\nTriggering condition: `model.sha256 != model.sha256`\nImpact: `model hash mismatch`"
+    },
+    {
+      "worker": "qwen-packet",
+      "status": "INCOMPLETE",
+      "output": "**Reproducible Input:**\n\n```python\ncase = Case(\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "worker": "qwen-test-gaps",
+      "status": "UNVERIFIED",
+      "output": "```python\ndef verify_file(path, model):\n    if path.stat().st_size != model.size:\n        raise ValueError(\"model size mismatch\")\n    with path.open(\"rb\") as stream:\n        observed = hashlib.file_digest(stream, \"sha256\").hexdigest()\n    if observed != model.sha256:\n        raise ValueError(\"model hash mismatch\")\n```"
+    },
+    {
+      "worker": "qwen-witness",
+      "status": "UNVERIFIED",
+      "output": "**Triggering Condition:** `process.argv[1]` and `import.meta.url` are equal.\n\n**Impact:** The code checks if the `process.argv[1]` and `import.meta.url` are equal before running the `compareDispatch` function. If they are not equal, the code throws an error.\n\n**Concrete Finding:** The code throws an error if the `process.argv[1]` and `import.meta.url` are not equal."
+    },
+    {
+      "worker": "smol-receipt",
+      "status": "UNVERIFIED",
+      "output": "The code is designed to validate the input and output token receipts for a set of cases, with a maximum of 1000 cases. The code also checks for malformed rows, such as invalid token receipts or incomplete paired receipt. If any of these conditions are not met, the code raises a ValueError."
+    },
+    {
+      "worker": "smol-snapshot",
+      "status": "UNVERIFIED",
+      "output": "Finding:\n\nIn the `verify_snapshot` function, the `verify_snapshot` function checks if the path is a directory or a symbolic link. If it is not, it raises a `ValueError` with the message \"incomplete model snapshot\".\n\nTriggering condition:\n- The path is not a directory or a symbolic link.\n\nImpact:\n- The function raises an error if the path is not a directory or a symbolic link.\n\nExample:\n- If the path is a directory or a symbolic link, the function will not raise an error and will continue to the next part of the code.\n- If the path is not a directory or a symbolic link, the function will raise an error with the message \"incomplete model snapshot\"."
+    },
+    {
+      "worker": "smol-test-gaps",
+      "status": "INCOMPLETE",
+      "output": "Propose one missing edge-case unit test with input and expected outcome:\n\n```python\ndef verify_file(path, model):\n    if path.stat().st_size != model.size:\n        raise ValueError(\"model size mismatch\")\n    with path.open(\"rb\") as stream:\n        observed = hashlib.file_digest(stream, \"sha256\").hexdigest()\n    if observed != model.sha256:\n        raise ValueError(\"model hash mismatch\")\n\ndef cached_weights(model, cache=None):\n    root = Path(cache) if cache is not None else Path(os.environ.get(\n        \"REVIEWER_CACHE_DIR\", Path.home() / \".cache/theseus-reviewer\"))\n    directory = root / model.sha256\n    directory.mkdir(parents=True, exist_ok=True)\n    path = directory / \"weights.gguf\"\n    if path.is_file():\n        verify_file(path, model)\n        print(\"weights_cache=hit\", file=sys.stderr)\n        return path\n    if shutil.disk_usage(directory).free < model.size + 512 * 10"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "worker": "phi4-guard-kind",
+  "model": "phi4",
+  "role": "guard-kind",
+  "target": "TeaShaman-cyber/theseus-1f916-client",
+  "target_head": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "source_sha": "8f7b4d1a783c0ce99aa19b497436ac9ada0d99e7",
+  "finish": "stop",
+  "output": "```json\n[\n    {\"recovery\": \"wrong_kind\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"none\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": true, \"banked\": false}\n]\n```",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n[\n    {\"recovery\": \"wrong_kind\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"none\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": true, \"banked\": false}\n]\n```"
+        }
+      }
+    ],
+    "created": 1796034543,
+    "model": "/home/runner/.cache/theseus-reviewer/01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 84,
+      "prompt_tokens": 839,
+      "total_tokens": 923,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-X24dt7Ykbtg3u0BQ4V5cNj5IJclCQrEY",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 839,
+      "prompt_ms": 19878.805,
+      "prompt_per_token_ms": 23.693450536352803,
+      "prompt_per_second": 42.20575633193243,
+      "predicted_n": 84,
+      "predicted_ms": 8862.206,
+      "predicted_per_token_ms": 106.77356626506024,
+      "predicted_per_second": 9.365613934047573
+    }
+  },
+  "weight_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+}

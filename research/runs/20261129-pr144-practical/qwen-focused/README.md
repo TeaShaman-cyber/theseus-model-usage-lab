@@ -1,0 +1,2 @@
+# Focused review attempt 2
+Source ed3928805eadc9dd165ea0c0dd0a01676aa4628f, exe.dev, Qwen 0.5B Q4, llama.cpp b12849. Four targeted prompts; all eventually stopped normally after one length-triggered retry. Output quality remains insufficient: summary answer contradictory, completion-stop invents a regression, historical dispatch defect correctly identifies skipped check but incorrectly claims wrapper is skipped; repaired dispatch is not correctly traced. A longer budget alone is not enough. Next use exact initial state and smaller branch questions. Raw responses retained.

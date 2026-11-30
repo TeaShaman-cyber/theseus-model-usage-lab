@@ -1,0 +1,32 @@
+[
+  {
+    "id": "A",
+    "label": "clock",
+    "gold": "CLEAN"
+  },
+  {
+    "id": "B",
+    "label": "recovery",
+    "gold": "CLEAN"
+  },
+  {
+    "id": "C",
+    "label": "dispatch",
+    "gold": "CLEAN"
+  },
+  {
+    "id": "D",
+    "label": "dispatch",
+    "gold": "BUG"
+  },
+  {
+    "id": "E",
+    "label": "clock",
+    "gold": "BUG"
+  },
+  {
+    "id": "F",
+    "label": "recovery",
+    "gold": "BUG"
+  }
+]

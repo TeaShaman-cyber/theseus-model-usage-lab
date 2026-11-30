@@ -1,0 +1,39 @@
+{
+  "prompt": "Review this code change. Return a JSON code review with concrete issues introduced by the change.\nOLD:\nif(next.workFingerprint!==entry.workFingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>budget-before)return result('STORAGE_UNKNOWN');\nNEW:\nfunction validPooledSummary(next: PooledOutcome, fingerprint: string, used: number, remaining: number) {\n  return !(next.workFingerprint!==fingerprint||next.attemptedPasses!==used\n        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0\n        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)\n          :next.wakeAtMs!==null)||\n        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).\n        used>remaining);\n}\nCall: if(!validPooledSummary(next,entry.workFingerprint,used,budget-before))return result('STORAGE_UNKNOWN');",
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"issues\": [{\"category\": \"code_change\", \"severity\": \"normal\", \"title\": \"Missing return value in validPooledSummary function\", \"description\": \"The function validPooledSummary is called with the same set of parameters as the old code but returns nothing. This means that if the function returns false, it will never execute the code inside the if statement. To fix this, add a return value to the function.\"}]}"
+        }
+      }
+    ],
+    "created": 1796002871,
+    "model": "/tmp/mul-js-review.EIxUGI/reviewer-matrix/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 362,
+      "total_tokens": 453,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-NqKZVvwLEZaI7XdWZhgINhsxK32JaYKF",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 362,
+      "prompt_ms": 6358.846,
+      "prompt_per_token_ms": 17.565872928176795,
+      "prompt_per_second": 56.92856848553967,
+      "predicted_n": 91,
+      "predicted_ms": 11728.203,
+      "predicted_per_token_ms": 130.31336666666667,
+      "predicted_per_second": 7.673809875221293
+    }
+  }
+}

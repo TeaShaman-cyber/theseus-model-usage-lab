@@ -1,0 +1,47 @@
+{
+  "worker": "phi4-ackable",
+  "model": "phi4",
+  "role": "ackable",
+  "target": "TeaShaman-cyber/theseus-1f916-client",
+  "target_head": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "source_sha": "8f7b4d1a783c0ce99aa19b497436ac9ada0d99e7",
+  "finish": "stop",
+  "output": "```json\n[\n    {\"recovery\": \"valid\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": false, \"banked\": true},\n    {\"recovery\": \"valid\", \"pending\": true, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": true, \"banked\": true}\n]\n```",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n[\n    {\"recovery\": \"valid\", \"pending\": false, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": false, \"banked\": true},\n    {\"recovery\": \"valid\", \"pending\": true, \"banked\": false},\n    {\"recovery\": \"valid\", \"pending\": true, \"banked\": true}\n]\n```"
+        }
+      }
+    ],
+    "created": 1796034561,
+    "model": "/home/runner/.cache/theseus-reviewer/01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 926,
+      "total_tokens": 1009,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-9bjLa8qTSiJK91RKrjynrveyjA4sAp3N",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 926,
+      "prompt_ms": 31605.862,
+      "prompt_per_token_ms": 34.131600431965445,
+      "prompt_per_second": 29.29836243668975,
+      "predicted_n": 83,
+      "predicted_ms": 8793.35,
+      "predicted_per_token_ms": 107.2359756097561,
+      "predicted_per_second": 9.325228723978915
+    }
+  },
+  "weight_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+}

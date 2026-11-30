@@ -1,0 +1,43 @@
+{
+  "model": "granite",
+  "weight_sha256": "ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852",
+  "source_sha": "75a5852e13bdb2d933ab49bf65592dc7d7bbff92",
+  "target": "TeaShaman-cyber/theseus-dreaming-worker#144",
+  "target_head": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Concrete regressions introduced by the change:\n\n1. `validPooledSummary` function has been introduced, which replaces the synchronous validation logic. This change might introduce a regression if the synchronous validation logic had specific edge cases or behaviors that were not properly translated into the new asynchronous function. The relevant changed lines are:\n   - `type PooledOutcome = Awaited<ReturnType<PooledStore['runSelectedPooled']>>;`\n   - `function validPooledSummary(next: PooledOutcome, fingerprint: string, used: number, remaining: number) { ... }`\n   - Impact: Any behavior or edge case handled by the synchronous validation function is now potentially affected.\n\n2. `pooledWorkStop` function has been introduced, which replaces the synchronous decision-making logic. This change might introduce a regression if the synchronous logic had specific edge cases or behaviors that were not properly translated into the new asynchronous function. The relevant changed lines are:\n   - `function pooledWorkStop(next: PooledOutcome, fingerprint: string, used: number): RunStatus|null { ... }`\n   - Impact: Any behavior or edge case handled by the synchronous decision-making logic is now potentially affected.\n\n3. The test"
+        }
+      }
+    ],
+    "created": 1795995912,
+    "model": "/home/runner/work/_temp/reviewer-matrix/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 1898,
+      "total_tokens": 2154,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-jCL2QENRFzRLL5jb9uJUUP4N5hj6DcAl",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1898,
+      "prompt_ms": 34066.555,
+      "prompt_per_token_ms": 17.948659114857744,
+      "prompt_per_second": 55.714468339989175,
+      "predicted_n": 256,
+      "predicted_ms": 27160.111,
+      "predicted_per_token_ms": 106.51023921568628,
+      "predicted_per_second": 9.388768698331168
+    }
+  }
+}

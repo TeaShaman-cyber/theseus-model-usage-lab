@@ -1,0 +1,46 @@
+{
+  "worker": "phi3-budget",
+  "model": "phi3",
+  "role": "budget",
+  "target": "Theseus real change witness pilot",
+  "target_head": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "source_sha": "ca02dab162c63f8ec63cd601b0595308cf57a2cd",
+  "finish": "stop",
+  "output": " ```json\n[6, 6]\n```\n\nThis set of numbers suggests a scenario where `used` and `attemptedPasses` are both set to 6, `remaining` is set to 2, and other fields are valid. This input can be used to test the validation behavior of the `validPooledSummary` function, particularly focusing on the changes introduced in the new version of the code.",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " ```json\n[6, 6]\n```\n\nThis set of numbers suggests a scenario where `used` and `attemptedPasses` are both set to 6, `remaining` is set to 2, and other fields are valid. This input can be used to test the validation behavior of the `validPooledSummary` function, particularly focusing on the changes introduced in the new version of the code."
+        }
+      }
+    ],
+    "created": 1796029814,
+    "model": "/home/runner/.cache/theseus-reviewer/8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 491,
+      "total_tokens": 583,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-TTZUHkyobq003u6UlFzx29YgQKrFA1Y1",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 491,
+      "prompt_ms": 5474.932,
+      "prompt_per_token_ms": 11.150574338085539,
+      "prompt_per_second": 89.68147914896477,
+      "predicted_n": 92,
+      "predicted_ms": 12954.232,
+      "predicted_per_token_ms": 142.3541978021978,
+      "predicted_per_second": 7.024731377359924
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "source_head": "6bcb84975506945c5b4e01b5880d54b954f24deb",
+  "codex_finding": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/pull/29#discussion_r4733640602",
+  "original_source": "64bf6e069465c847750424bbfb0d4bb6f159e97b",
+  "fixed_source": "cec639cecd15e6149837695ddda5436ec73facc2",
+  "witness": {
+    "input": "",
+    "old": "",
+    "fixed": "RUN"
+  },
+  "calls": [
+    {
+      "arm": "six-case",
+      "model": "deepseek-v4.1-flash-1017",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 3502,
+        "completion_tokens": 3072,
+        "total_tokens": 6574
+      },
+      "elapsed_ms": 17034,
+      "estimated_rub": "0.1980066",
+      "status": "INCOMPLETE"
+    },
+    {
+      "arm": "six-case",
+      "model": "deepseek-v4-pro-0813",
+      "finish": null,
+      "usage": null,
+      "elapsed_ms": 59999,
+      "estimated_rub": null,
+      "status": "INCOMPLETE"
+    },
+    {
+      "arm": "six-case",
+      "model": "glm-5.3-flashx",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 3167,
+        "completion_tokens": 3072,
+        "total_tokens": 6239
+      },
+      "elapsed_ms": 21447,
+      "estimated_rub": "0.40242821",
+      "status": "INCOMPLETE"
+    },
+    {
+      "arm": "dispatch-pair",
+      "model": "deepseek-v4.1-flash-1017",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 552,
+        "completion_tokens": 2055,
+        "total_tokens": 2607
+      },
+      "elapsed_ms": 13447,
+      "estimated_rub": "0.11000088",
+      "status": "COMPLETED",
+      "verdicts": {
+        "C": "CLEAN",
+        "D": "BUG"
+      },
+      "correct_labels": 2,
+      "witness_verified": true
+    },
+    {
+      "arm": "dispatch-pair",
+      "model": "glm-5.3-flashx",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 487,
+        "completion_tokens": 1384,
+        "total_tokens": 1871
+      },
+      "elapsed_ms": 9738,
+      "estimated_rub": "0.15338085",
+      "status": "COMPLETED",
+      "verdicts": {
+        "C": "CLEAN",
+        "D": "BUG"
+      },
+      "correct_labels": 2,
+      "witness_verified": true
+    }
+  ],
+  "estimated_rub_known_usage": "0.86381654",
+  "billing": "UNKNOWN; BotHub account and usage report endpoints 404 via inference proxy; timed-out request usage unknown",
+  "limits": {
+    "first": 3072,
+    "second": 6144,
+    "timeout_seconds": 60,
+    "retry_max": 0
+  },
+  "prompt_sha256": {
+    "prompt.txt": "c4e78a473f5ee91d74a2c895c0e106c02fe326b363c6cd2a98ea5836a0a17bff",
+    "short-prompt.txt": "b995d5bc1c5542f5b4c86dd19fae2dd30c93502a7b300bc58d826dc2d405d8f1"
+  },
+  "scope": "Retrospective known bug + corrected counterpart; not blind PR-level generalization. Witness manually adjudicated against fixed shell replay. Raw responses private."
+}

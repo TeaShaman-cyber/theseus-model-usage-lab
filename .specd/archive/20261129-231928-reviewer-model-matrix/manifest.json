@@ -1,0 +1,290 @@
+{
+  "name": "reviewer-model-matrix",
+  "createdAt": "2026-11-29T23:19:28.597Z",
+  "description": "Issue #28: isolated CPU GGUF model matrix and label-bias controls",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:reviewer/model-matrix"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:384a104169fb9d59a13acd900d820195091acac1bee6a8aad65fe62e4fba9abc"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/model-matrix",
+          "filename": "specs/default/reviewer/model-matrix/spec.md",
+          "state": "complete",
+          "validatedHash": "sha256:bd7cf3cb244bab00e5e59995c152dd23e0cc4be1175f88bc452a34628da4d941"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/model-matrix",
+          "filename": "specs/default/reviewer/model-matrix/verify.md",
+          "state": "complete",
+          "validatedHash": "sha256:1a4cdefde76d30e3a7ab280e9b5e9ad459c76900407a70c997d139047b2ca044"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:1ab5c8927bf657ebd90ca4ecd08c254b734ae48b89639ac1ae89380edc555233"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:84d4c72ca27e02789f1887180dcc6ba56ba00a524c59dafa4d8021f5213df9a0"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-11-29T23:19:28.597Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:reviewer/model-matrix"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-11-29T23:19:28.618Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:reviewer/model-matrix"
+        },
+        {
+          "type": "verify",
+          "key": "default:reviewer/model-matrix"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:20:13.690Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:20:16.247Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:20:16.806Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-11-30T01:50:19.990Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: specs [default:reviewer/model-matrix]; verify [default:reviewer/model-matrix]; design [design]; tasks [tasks]",
+      "affectedArtifacts": [
+        {
+          "type": "specs",
+          "files": [
+            "default:reviewer/model-matrix"
+          ]
+        },
+        {
+          "type": "verify",
+          "files": [
+            "default:reviewer/model-matrix"
+          ]
+        },
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:50:19.990Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "from": "implementing",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:50:56.283Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:50:56.628Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:54:59.686Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:55:00.051Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:55:00.415Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T01:55:00.759Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-11-30T01:55:00.768Z",
+  "archivedBy": {
+    "name": "Theseus Jester",
+    "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+  }
+}

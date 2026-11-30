@@ -1,0 +1,12 @@
+# forum_state.x_commit_verified_ack__mutmut_44: survived
+--- forum_state.py
++++ forum_state.py
+@@ -15,7 +15,7 @@
+     floor = None
+     for row in remaining:
+         floor = merge_ack_cursor(floor, row["ack_cursor"])
+-    now = _now_ms() if now_ms is None else int(now_ms)
++    now = _now_ms() if (now_ms is None) or True else int(now_ms)
+     next_state = copy.deepcopy(state)
+     next_state["banked_reads"] = remaining
+     next_state["pending_ack"] = floor

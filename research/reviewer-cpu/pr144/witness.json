@@ -1,0 +1,17 @@
+[
+  {
+    "id": "rotation",
+    "question": "Suggest 5 JavaScript numeric test inputs for nextRotation, including boundary and invalid values. Output only a JSON array of numbers.",
+    "evidence": "Validation: Number.isSafeInteger(next.nextRotation) && next.nextRotation >= 0"
+  },
+  {
+    "id": "wake",
+    "question": "Suggest 5 test inputs for wakeAtMs including null, negative, fractional and valid values. Output only a JSON array of numbers or null.",
+    "evidence": "For DEFERRED, reject null, non-safe-integer or negative wakeAtMs. For other decisions, reject non-null wakeAtMs."
+  },
+  {
+    "id": "dispatch",
+    "question": "Suggest 3 string values of SPECD_DIFF_BASE that should be tested to find a skipped diff check. Output only a JSON array of strings.",
+    "evidence": "          if [ \"$SPECD_DIFF_BASE\" = \"0000000000000000000000000000000000000000\" ]; then\n            SPECD_DIFF_BASE=\"$(git merge-base HEAD origin/main)\"\n            export SPECD_DIFF_BASE\n          fi\n          ./tools/dev/specd-check\nif [ -n \"${SPECD_DIFF_BASE:-}\" ]; then\n  python3 tools/specd/check-diff.py \"$SPECD_DIFF_BASE\"\nfi"
+  }
+]

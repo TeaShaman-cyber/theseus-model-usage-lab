@@ -1,0 +1,224 @@
+{
+  "name": "cpu-review-execution",
+  "createdAt": "2026-11-29T23:00:16.141Z",
+  "description": "Issue #28: matched synthetic review inference on free CPU runners",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:reviewer/cpu-pilot"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:c96bfc2784b8a1ef1ab2c34f24fcb476a7112520648a2e35bdbba30a0374e1bd"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/cpu-pilot",
+          "filename": "specs/default/reviewer/cpu-pilot/spec.md",
+          "state": "complete",
+          "validatedHash": "sha256:ff5fdb0f1ecf93af85c65bd71d2dadb19c3912c5184074768d7940384a66c4bf"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:reviewer/cpu-pilot",
+          "filename": "specs/default/reviewer/cpu-pilot/verify.md",
+          "state": "complete",
+          "validatedHash": "sha256:f69f399383016018ee328e243fa997e16a1099d65eb9612c62ff7bd37118a20a"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:e0337580163378abe815da49f5966fdc482620c704c13724dd059786dd1aa47d"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:9aec93ecd81dcad6898dd7ac66c5a0b19187046ba08c4af3f49a50f4fc7647c2"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-11-29T23:00:16.141Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:reviewer/cpu-pilot"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-11-29T23:00:16.161Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:reviewer/cpu-pilot"
+        },
+        {
+          "type": "verify",
+          "key": "default:reviewer/cpu-pilot"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:00:16.523Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:00:19.514Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:00:19.856Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:07:28.191Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:07:28.572Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:07:28.981Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T23:07:29.384Z",
+      "by": {
+        "name": "Theseus Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-11-29T23:07:29.391Z",
+  "archivedBy": {
+    "name": "Theseus Jester",
+    "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+  }
+}

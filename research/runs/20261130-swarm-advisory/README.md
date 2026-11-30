@@ -1,0 +1,1 @@
+Run 46338977603, source 7311b2069f317ad6f9ad10ab651a41d928430c2a. All 20 model receipts and byte-identical handoff replay preserved. 17 complete, 3 length-limited; no confirmed new defect. Timing from GitHub job metadata. Raw model text is untrusted evidence only.

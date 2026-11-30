@@ -1,0 +1,1 @@
+Hosted run 46335772407: Qwen job SUCCESS, all eight hashes verified. 15 matching predicate comparisons, three model shell candidates miss known defect, manual empty input reproduces it. Whole matrix failed only SmolLM download timeout (813663912/1055609536 bytes in 300s). This is not a model-quality failure.

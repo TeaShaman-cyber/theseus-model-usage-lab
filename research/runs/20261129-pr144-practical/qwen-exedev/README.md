@@ -1,0 +1,1 @@
+Practical advisory review on exe.dev (fallback while GitHub runners queued). Qwen 0.5B, llama.cpp b12849, target Dreaming Worker #144 head 91dbca837db6a10612ec484e3a3a50897f281053. Output truncated at 256 tokens; no concrete triggering input or introduced regression substantiated. Do not treat as approval. Weights and runtime deleted after run.

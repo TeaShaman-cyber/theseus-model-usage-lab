@@ -1,0 +1,87 @@
+{
+  "title": "Reviewer packet",
+  "description": "Compare local model decisions using reproducible, bounded, public evidence without granting merge authority.",
+  "context": [
+    "Compare local model decisions using reproducible, bounded, public evidence without granting merge authority."
+  ],
+  "rules": [
+    {
+      "requirement": "RP-01 Exact evidence and no answer leakage",
+      "rules": [
+        "A case MUST identify an exact source revision, nonempty diff, candidate-visible evidence and separate oracle. A raw input MUST exclude enrichment and oracle; enriched input MUST contain the same diff plus deterministic evidence. Neither input MUST include the expected verdict. Missing or malformed fields MUST fail explicitly."
+      ]
+    },
+    {
+      "requirement": "RP-02 Bounded deterministic input",
+      "rules": [
+        "Packet construction MUST produce identical bytes for identical input and mode, and MUST reject input exceeding the caller's UTF-8 byte budget rather than silently truncate. Byte limits MUST NOT be reported as token counts."
+      ]
+    },
+    {
+      "requirement": "RP-03 Explicit evaluation",
+      "rules": [
+        "Only exact BUG, CLEAN, or UNKNOWN labels MUST be accepted; other output MUST remain INVALID. UNKNOWN and INVALID MUST NOT count as a correct negative. Evaluation MUST expose separate outcome counts and MUST NOT imply merge approval."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "requirement": "RP-01 Exact evidence and no answer leakage",
+      "name": "Paired evidence",
+      "given": [
+        "a valid case with diff, extra context and separate gold label"
+      ],
+      "when": [
+        "raw and enriched inputs are built"
+      ],
+      "then": [
+        "only enriched contains the extra context and neither contains the gold field"
+      ]
+    },
+    {
+      "requirement": "RP-01 Exact evidence and no answer leakage",
+      "name": "Invalid case",
+      "given": [
+        "an empty diff or invalid revision or unexpected oracle"
+      ],
+      "when": [
+        "packet construction runs"
+      ],
+      "then": [
+        "it rejects the case"
+      ]
+    },
+    {
+      "requirement": "RP-02 Bounded deterministic input",
+      "name": "Byte boundaries",
+      "given": [
+        "repeat calls with identical non-ASCII evidence and a finite byte limit"
+      ],
+      "when": [
+        "construction runs"
+      ],
+      "then": [
+        "output is identical, exact-limit succeeds and one-byte-short fails"
+      ]
+    },
+    {
+      "requirement": "RP-03 Explicit evaluation",
+      "name": "Classification",
+      "given": [
+        "positive and negative cases with exact, abstained and malformed outputs"
+      ],
+      "when": [
+        "evaluation runs"
+      ],
+      "then": [
+        "outcome counts distinguish true/false positives/negatives, abstention and invalid output",
+        "AND no result grants review authority"
+      ]
+    }
+  ],
+  "contentHashes": {
+    "spec.md": "sha256:e596ebcdbf879ca51841013ad1d11d0a3fea89af5cb684a1f66884d57213a9c2",
+    "verify.md": "sha256:61cc073cf7f0b628df7b56387a95bd906695765800defa08df4cedb38d149a9d"
+  },
+  "generatedBy": "core"
+}

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "repository": "TeaShaman-cyber/theseus-dreaming-worker",
+  "provider": "BotHub via existing Brain CLI",
+  "attempts": [
+    {
+      "case": "140-raw",
+      "head": "b1c4f75c8d70e46f4df16d6a09dd4b7547d55e14",
+      "prompt_sha256": "6992a91d8c834a46db7e678575387dae09b92bcb12052d607acb8b582bc7154a",
+      "response_sha256": "e55cd181bdf09f8cbc15cd817cca5c6bbcc161466a9f68539d2d92853c82f3be",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "model": "deepseek-v4.1-flash-1017",
+      "requested_reasoning_effort": null,
+      "max_output_tokens": 8192,
+      "usage": {
+        "prompt_tokens": 5255,
+        "completion_tokens": 8192,
+        "total_tokens": 13447
+      },
+      "latency_ms": 53791,
+      "finish_reason": "length",
+      "final_content_present": false,
+      "review_status": "INCOMPLETE_NOT_CLEAN"
+    },
+    {
+      "case": "140-context",
+      "head": "b1c4f75c8d70e46f4df16d6a09dd4b7547d55e14",
+      "prompt_sha256": "29218492cec07e94efb99d0b234bcd672b6ea4ccf8d3e44fe894e428da10fcc6",
+      "response_sha256": "fd0969aaf5fe2832bf9a1412a78091dd1fd635d1a83e5b13ded273a6326836a1",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "model": "deepseek-v4.1-flash-1017",
+      "requested_reasoning_effort": null,
+      "max_output_tokens": 8192,
+      "usage": {
+        "prompt_tokens": 12078,
+        "completion_tokens": 8192,
+        "total_tokens": 20270
+      },
+      "latency_ms": 59475,
+      "finish_reason": "length",
+      "final_content_present": false,
+      "review_status": "INCOMPLETE_NOT_CLEAN"
+    },
+    {
+      "case": "140-shard",
+      "head": "b1c4f75c8d70e46f4df16d6a09dd4b7547d55e14",
+      "prompt_sha256": "86cf831c703419fc46f507e2ac9ddd4b187b169bad399fff6b8f79421093faa9",
+      "response_sha256": "a12493af60990b5a87dc0c531b9d515621ce9c63d89734720d7c48de402bf28a",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "model": "deepseek-v4.1-flash-1017",
+      "requested_reasoning_effort": "low",
+      "max_output_tokens": 6144,
+      "usage": {
+        "prompt_tokens": 3801,
+        "completion_tokens": 6144,
+        "total_tokens": 9945
+      },
+      "latency_ms": 37817,
+      "finish_reason": "length",
+      "final_content_present": false,
+      "review_status": "INCOMPLETE_NOT_CLEAN"
+    },
+    {
+      "case": "136-shard",
+      "head": "fd307237cac1edf296107a1674d6903c9c514a64",
+      "prompt_sha256": "c58ba144d1b0561e48ff192e50c9c0f3679e34efa9aa2d18ae2afc7ca45d535b",
+      "response_sha256": "7e1e4297dd1be89490e668f253064187e928201e92073b506a42cc1b62d72ee2",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "model": "deepseek-v4.1-flash-1017",
+      "requested_reasoning_effort": "low",
+      "max_output_tokens": 6144,
+      "usage": {
+        "prompt_tokens": 10832,
+        "completion_tokens": 6144,
+        "total_tokens": 16976
+      },
+      "latency_ms": 49582,
+      "finish_reason": "length",
+      "final_content_present": false,
+      "review_status": "INCOMPLETE_NOT_CLEAN"
+    }
+  ],
+  "unexecuted_dry_runs": [
+    "136-raw",
+    "136-context"
+  ],
+  "totals": {
+    "prompt_tokens": 31966,
+    "completion_tokens": 28672,
+    "total_tokens": 60638
+  },
+  "baseline_findings": [
+    {
+      "pr": 140,
+      "head": "b1c4f75c8d70e46f4df16d6a09dd4b7547d55e14",
+      "comments": [
+        4733488071,
+        4733488074
+      ],
+      "verification": "exact workflow and fixed diff inspected; no fresh Sonar run"
+    },
+    {
+      "pr": 136,
+      "head": "fd307237cac1edf296107a1674d6903c9c514a64",
+      "comments": [
+        4732287488
+      ],
+      "verification": "executable original/fixed paired witness"
+    }
+  ],
+  "witness": {
+    "pr": 136,
+    "codex_comment_id": 4732287488,
+    "old_head": "fd307237cac1edf296107a1674d6903c9c514a64",
+    "fixed_head": "a09d2399c79ab532cb3089c20bbda333187b1450",
+    "receipt": "ash-original.jsonl",
+    "mutation": {
+      "batch_call_totalTokens_delta": 1000,
+      "batch_call_latencyMs_delta": 1000,
+      "end_batch_usage_delta": 1000,
+      "end_batch_latencyMs_delta": 1000
+    },
+    "results": {
+      "old_original": {
+        "exit": 0,
+        "usage": 330,
+        "latencyMs": 2105
+      },
+      "old_tampered": {
+        "exit": 0,
+        "usage": 1330,
+        "latencyMs": 3105
+      },
+      "fixed_original": {
+        "exit": 0,
+        "usage": 330,
+        "latencyMs": 2105
+      },
+      "fixed_tampered": {
+        "exit": 1,
+        "error": "receipt digest mismatch"
+      }
+    },
+    "runtime": {
+      "node": "24.20.0",
+      "zod": "4.6.7",
+      "jsonlint": "17.0.1",
+      "scope": "exact archived source; existing shared dependencies; no provider calls"
+    }
+  },
+  "limitations": [
+    "Four attempts only; no completed review, no precision or recall estimate.",
+    "Narrow shards selected retrospectively from known findings; scope and requested effort changed together.",
+    "No matched full-PR performance claim; two 136 dry-runs were not sent.",
+    "No actual BotHub billing readback; DeepInfra billing observation is separate, private and not evidence of BotHub pricing.",
+    "No confirmed provider-side reasoning-effort application."
+  ],
+  "private_artifacts": "Exact prompts, replies and billing snapshot retained in owner-only local archive; not committed."
+}

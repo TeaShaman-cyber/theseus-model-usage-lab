@@ -1,0 +1,1 @@
+Qwen2.5-Coder-1.5B Q4 on identical concrete-state prompts. Exact source 4c71f3aa18a58bc14f53b428b199fd6668790d37. All four answers complete, but both TS comparisons and both shell verdicts wrong. Not promoted as independent reviewer. Runtime and weights removed after execution.

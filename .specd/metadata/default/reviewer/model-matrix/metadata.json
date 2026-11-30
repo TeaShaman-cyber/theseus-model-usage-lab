@@ -1,0 +1,118 @@
+{
+  "title": "Reviewer model matrix",
+  "description": "Compare different local model families under a common CPU runtime.",
+  "context": [
+    "Compare different local model families under a common CPU runtime."
+  ],
+  "rules": [
+    {
+      "requirement": "RM-01 Pinned roster",
+      "rules": [
+        "Only explicit roster entries MUST run. Each model MUST have immutable repository revision, exact GGUF filename, byte count and SHA-256. Runtime binary archive MUST be hash-pinned. A missing or mismatched artifact MUST fail before inference. Each hosted job MUST use one model with CPU-only execution, no inference API or model credentials."
+      ]
+    },
+    {
+      "requirement": "RM-02 Label-bias control",
+      "rules": [
+        "Each case MUST run raw and enriched evidence in three formulations: original labels and both opposite neutral-label mappings. Neutral labels MUST map back to the same semantic verdict; the prompt MUST NOT include oracle or case ID. All arms MUST use the same decoding limits. Unexpected or incomplete output MUST remain invalid, not a correct negative."
+      ]
+    },
+    {
+      "requirement": "RM-03 Comparable receipts",
+      "rules": [
+        "Each row MUST preserve case, arm, raw response, finish reason, measured tokens and wall time. Offline evaluation MUST reject missing, duplicate, unknown or invalid-budget rows. It MUST report each arm separately with no review authority. Model/runtime/source identity and measured resource facts MUST be retained. Failed jobs MUST NOT be counted as clean."
+      ]
+    },
+    {
+      "requirement": "RM-04 Verified reusable artifacts",
+      "rules": [
+        "Model weights MUST be reused from a SHA-256-addressed cache when present, with size and digest verification before inference. A corrupt entry MUST fail closed. A failed or incomplete download MUST NOT be published into the cache. Hosted jobs MUST restore exact keys and save only verified weights and runtime archives before inference. Cache misses MUST use the pinned upstream source."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "requirement": "RM-01 Pinned roster",
+      "name": "Immutable model identity",
+      "given": [
+        "a roster key and a file"
+      ],
+      "when": [
+        "size and SHA-256 validation runs"
+      ],
+      "then": [
+        "only exact bytes are admitted and unknown keys fail"
+      ]
+    },
+    {
+      "requirement": "RM-02 Label-bias control",
+      "name": "Opposite mappings",
+      "given": [
+        "the same diff and evidence"
+      ],
+      "when": [
+        "neutral prompts and decoders are built"
+      ],
+      "then": [
+        "the mappings swap BUG and CLEAN, preserve UNKNOWN and do not expose oracle or case ID"
+      ]
+    },
+    {
+      "requirement": "RM-03 Comparable receipts",
+      "name": "Complete arms",
+      "given": [
+        "every case and arm with bounded token counts"
+      ],
+      "when": [
+        "replay runs"
+      ],
+      "then": [
+        "semantic outcome counts are separate by mode and formulation"
+      ]
+    },
+    {
+      "requirement": "RM-03 Comparable receipts",
+      "name": "Invalid evidence",
+      "given": [
+        "missing or duplicate rows or excessive tokens"
+      ],
+      "when": [
+        "replay runs"
+      ],
+      "then": [
+        "it fails explicitly"
+      ]
+    },
+    {
+      "requirement": "RM-04 Verified reusable artifacts",
+      "name": "Warm and corrupt weights",
+      "given": [
+        "a cached artifact at the exact model digest"
+      ],
+      "when": [
+        "weights are requested again"
+      ],
+      "then": [
+        "verified bytes are returned without a download and corrupt bytes are rejected"
+      ]
+    },
+    {
+      "requirement": "RM-04 Verified reusable artifacts",
+      "name": "Cold invalid download",
+      "given": [
+        "a cache miss and an incomplete or wrong download"
+      ],
+      "when": [
+        "acquisition runs"
+      ],
+      "then": [
+        "no final cache file is published"
+      ]
+    }
+  ],
+  "contentHashes": {
+    "spec.md": "sha256:bd7cf3cb244bab00e5e59995c152dd23e0cc4be1175f88bc452a34628da4d941",
+    "verify.md": "sha256:1a4cdefde76d30e3a7ab280e9b5e9ad459c76900407a70c997d139047b2ca044"
+  },
+  "generatedBy": "core"
+}

@@ -1,0 +1,46 @@
+{
+  "worker": "qwen-test-gaps",
+  "model": "qwen",
+  "role": "test-gaps",
+  "target": "TeaShaman-cyber/theseus-model-usage-lab#29",
+  "target_head": "46e414ffd1d07bc038e7e888200e00e811c92f0a",
+  "source_sha": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "finish": "stop",
+  "output": "```python\ndef verify_file(path, model):\n    if path.stat().st_size != model.size:\n        raise ValueError(\"model size mismatch\")\n    with path.open(\"rb\") as stream:\n        observed = hashlib.file_digest(stream, \"sha256\").hexdigest()\n    if observed != model.sha256:\n        raise ValueError(\"model hash mismatch\")\n```",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef verify_file(path, model):\n    if path.stat().st_size != model.size:\n        raise ValueError(\"model size mismatch\")\n    with path.open(\"rb\") as stream:\n        observed = hashlib.file_digest(stream, \"sha256\").hexdigest()\n    if observed != model.sha256:\n        raise ValueError(\"model hash mismatch\")\n```"
+        }
+      }
+    ],
+    "created": 1796005395,
+    "model": "/home/runner/.cache/theseus-reviewer/74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 357,
+      "total_tokens": 432,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-NAotlb67am6AKRZ0Mi5jTT7coJhjtSiB",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 357,
+      "prompt_ms": 1404.885,
+      "prompt_per_token_ms": 3.9352521008403363,
+      "prompt_per_second": 254.1133260017724,
+      "predicted_n": 75,
+      "predicted_ms": 1521.071,
+      "predicted_per_token_ms": 20.55501351351351,
+      "predicted_per_second": 48.64993152850854
+    }
+  }
+}

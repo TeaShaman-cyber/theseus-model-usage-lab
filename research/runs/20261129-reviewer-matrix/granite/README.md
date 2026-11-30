@@ -1,0 +1,3 @@
+# Granite 3.3 2B — partial matrix receipt
+
+Issue #28, exact source ab3959abc0ef48ba534e9ae275203deedb88b1f1, hosted run 46322968985, artifact 15334622252, archive digest sha256:28cdde484b22ce0facb6a2f6833deaefd43cb2ee8cfccdc0d91d72e14edc93ac. Job SUCCESS; downloaded and all eight file hashes verified. Local exact-source offline outcome replay matched hosted summary. All 36 generations completed. Enriched original TP=3 TN=1 FP=2 FN=0; forward TP=1 TN=3 FP=0 FN=2; reverse TP=0 TN=3 FP=0 FN=3. Raw UNKNOWN 0/18: insufficient evidence was not acknowledged. Peak child RSS 3279848 KiB; elapsed 63.71 s including download. Negative result for label robustness; not historical PR quality, not approval authority. Other models pending as of this receipt.

@@ -1,0 +1,127 @@
+name: Practical QA swarm
+on:
+  push:
+    branches: [research/28-reviewer-foundation]
+    paths:
+      - research/reviewer-swarm/**
+      - .github/workflows/reviewer-swarm.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gguf:
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        model: [qwen, smol, granite, phi3, phi4]
+        role: [guard-type, guard-kind, conflict, ackable]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODEL_KEY: ${{ matrix.model }}
+      REVIEW_ROLE: ${{ matrix.role }}
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Test offline contract
+        run: python -m unittest discover -s tests
+      - name: Resolve exact cache keys
+        id: pins
+        run: |
+          python - <<'PYKEY'
+          import os
+          from reviewer.matrix import ROSTER, RUNTIME_SHA
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("weights=" + ROSTER[os.environ["MODEL_KEY"]].sha256, file=f)
+              print("runtime=" + RUNTIME_SHA, file=f)
+          PYKEY
+      - name: Restore verified-weight cache
+        id: weights-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/${{ steps.pins.outputs.weights }}/weights.gguf
+          key: reviewer-gguf-v1-${{ steps.pins.outputs.weights }}
+      - name: Restore runtime archive cache
+        id: runtime-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
+          key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
+      - name: Resource inventory and verified CPU runtime
+        run: |
+          root="$RUNNER_TEMP/reviewer-matrix"
+          mkdir -p "$root/runtime" "$root/receipt"
+          lscpu > "$root/receipt/cpu.txt"
+          free -b > "$root/receipt/memory.txt"
+          df -B1 "$root" > "$root/receipt/disk.txt"
+          python - <<'PY'
+          with open("/proc/meminfo") as stream:
+              available = next(int(line.split()[1]) for line in stream if line.startswith("MemAvailable:"))
+          if available < 8 * 1024**2:
+              raise SystemExit("insufficient available RAM")
+          PY
+          archive="$HOME/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz"
+          mkdir -p "$(dirname "$archive")"
+          if [ ! -f "$archive" ]; then
+            curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 180 \
+              -o "$archive.part" \
+              https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+            printf '%s  %s\n' '${{ steps.pins.outputs.runtime }}' "$archive.part" | sha256sum -c -
+            mv "$archive.part" "$archive"
+          fi
+          printf '%s  %s\n' '${{ steps.pins.outputs.runtime }}' "$archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$root/runtime" --no-same-owner --no-same-permissions
+      - name: Prepare verified weights
+        run: python -c 'import os; from reviewer.matrix import ROSTER,cached_weights; cached_weights(ROSTER[os.environ["MODEL_KEY"]])'
+      - name: Save verified weights
+        if: steps.weights-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/${{ steps.pins.outputs.weights }}/weights.gguf
+          key: reviewer-gguf-v1-${{ steps.pins.outputs.weights }}
+      - name: Save verified runtime archive
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
+          key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
+      - name: Scoped advisory review
+        run: python research/reviewer-swarm/swarm.py "$MODEL_KEY" "$REVIEW_ROLE" mutation-constrained
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mutant-${{ matrix.model }}-${{ matrix.role }}
+          path: ${{ runner.temp }}/reviewer-matrix/receipt
+          retention-days: 7
+  handoff:
+    if: always()
+    needs: [gguf]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: mutant-*
+          path: receipts
+      - name: Verify fixed witness executor
+        run: PYTHONPATH=src python -m unittest discover -s research/reviewer-swarm -p test_mutants.py
+      - name: Compare proposals with deterministic baseline
+        run: PYTHONPATH=src python research/reviewer-swarm/mutants.py receipts "$GITHUB_SHA" > handoff.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: swarm-handoff
+          path: handoff.json
+          retention-days: 7
