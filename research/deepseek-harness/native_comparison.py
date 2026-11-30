@@ -48,6 +48,7 @@ TASK = ("Review receipt.py for exactly this invariant: Boolean values must not b
         "line without indentation), trigger (JSON Boolean). Do not report other defects.")
 CAP = 2048
 LIMIT = 4
+MAX_TOOLS_PER_TURN = 2
 
 
 def expected_line():
@@ -120,31 +121,39 @@ def collect_proposals(events):
                 raise ToolPolicyError("legacy_function")
             for call in delta.get("tool_calls") or []:
                 key=(choice.get("index",0),call["index"])
-                item=calls.setdefault(key,["",""])
+                item=calls.setdefault(key,["","",""])
                 fn=call.get("function") or {}
                 item[0]+=fn.get("name") or ""
                 item[1]+=fn.get("arguments") or ""
+                item[2]+=call.get("id") or ""
     return calls.values()
 
 
-def validate_proposals(events,arm):
+def validate_proposals(events,arm,repo=None):
     calls=list(collect_proposals(events))
-    if len(calls)>1:
-        raise ToolPolicyError("one_tool_per_turn")
-    for name,raw in calls:
+    if len(calls)>MAX_TOOLS_PER_TURN:
+        raise ToolPolicyError("tool_count")
+    ids=[cid for _,_,cid in calls]
+    if any(not cid for cid in ids) or len(ids)!=len(set(ids)):
+        raise ToolPolicyError("tool_identity")
+    for name,raw,_ in calls:
         if name not in tools_for(arm):
             raise ToolPolicyError("tool_name")
         args=json.loads(raw,object_pairs_hook=unique_fields)
         if arm=="sql":
             query_sql(name.removeprefix(PREFIX),args)
         else:
-            validate_file(args)
+            validate_file(args,repo)
 
 
-def validate_file(args):
+def validate_file(args,repo=None):
     if not isinstance(args,dict) or not set(args)<={"file_path","offset","limit"}:
         raise ToolPolicyError("argument_shape")
-    if args.get("file_path")!=FILE:
+    allowed={FILE,"./"+FILE}
+    if repo is not None:
+        allowed.add(str(repo/FILE))
+    path=args.get("file_path")
+    if not isinstance(path,str) or path not in allowed:
         raise ToolPolicyError("path")
     offset,limit=args.get("offset",1),args.get("limit",2000)
     if (type(offset) is not int or not 1<=offset<=len(FIXTURE.splitlines())
@@ -172,7 +181,7 @@ class ComparisonHandler(RelayHandler):
             buffered,events=self.deliver_stream(response,stream)
             if not stream.done:
                 raise ValueError("incomplete stream")
-            validate_proposals(events,self.server.budget.arm)
+            validate_proposals(events,self.server.budget.arm,self.server.fixture_repo)
             self.begin_stream()
             for line in buffered:
                 self.wfile.write(line)

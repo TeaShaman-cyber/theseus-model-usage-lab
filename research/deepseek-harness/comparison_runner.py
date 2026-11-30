@@ -76,6 +76,7 @@ def native(binary,arm,budget,recorder):
         subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
         server=http.server.HTTPServer(("127.0.0.1",0),ComparisonHandler)
         server.budget=budget
+        server.fixture_repo=repo
         server.provider_key="loopback-only"
         thread=threading.Thread(target=server.serve_forever,daemon=True)
         thread.start()
@@ -129,14 +130,18 @@ def scripted(arm):
         if body["model"]!="deepseek-ai/DeepSeek-V4.1-Flash-1017":
             raise ValueError("incorrect provider model")
         if step==1:
-            name,args=("read",{"file_path":FILE}) if arm=="file" else ("mcp__evidence__search",{"term":"seconds"})
+            name,args=("read",{"file_path":"./"+FILE}) if arm=="file" else ("mcp__evidence__search",{"term":"seconds"})
         elif arm=="sql" and step==2:
             name,args="mcp__evidence__read",{"start":expected_line()-2,"end":expected_line()+1}
         else:
             return {"content":json.dumps({"verdict":"BUG","line":expected_line(),
                      "quote":FIXTURE.splitlines()[expected_line()-1].strip(),"trigger":True})},"stop"
-        return {"tool_calls":[{"index":0,"id":f"probe_{step}","type":"function",
-                 "function":{"name":name,"arguments":json.dumps(args)}}]},"tool_calls"
+        calls=[{"index":0,"id":f"probe_{step}","type":"function",
+                "function":{"name":name,"arguments":json.dumps(args)}}]
+        if arm=="sql" and step==1:
+            calls.append({"index":1,"id":"probe_catalog","type":"function",
+                          "function":{"name":"mcp__evidence__catalog","arguments":"{}"}})
+        return {"tool_calls":calls},"tool_calls"
     return answer
 
 

@@ -48,3 +48,25 @@ class ComparisonTests(unittest.TestCase):
             with self.assertRaises(ToolPolicyError) as caught:
                 validate_file(args)
             self.assertEqual(caught.exception.code,code)
+
+    def test_exact_fixture_aliases_only(self):
+        from native_comparison import validate_file
+        from pathlib import Path
+        root=Path("/tmp/fixture/repo")
+        for path in ("receipt.py","./receipt.py",str(root/"receipt.py")):
+            validate_file({"file_path":path},root)
+        for path in ("../receipt.py","/tmp/other/receipt.py","receipt.py/../receipt.py"):
+            with self.assertRaises(ValueError):
+                validate_file({"file_path":path},root)
+
+    def test_parallel_readonly_calls_bounded_and_distinct(self):
+        calls=[event("mcp__evidence__catalog",{})["choices"][0]["delta"]["tool_calls"][0],
+               event("mcp__evidence__search",{"term":"seconds"})["choices"][0]["delta"]["tool_calls"][0]]
+        calls[1].update(index=1,id="d")
+        def batch(rows):
+            return [{"choices":[{"index":0,"delta":{"tool_calls":rows}}]}]
+        validate_proposals(batch(calls),"sql")
+        with self.assertRaises(ValueError):
+            validate_proposals(batch(calls+[dict(calls[0],index=2,id="e")]),"sql")
+        with self.assertRaises(ValueError):
+            validate_proposals(batch([calls[0],dict(calls[1],id="c")]),"sql")
