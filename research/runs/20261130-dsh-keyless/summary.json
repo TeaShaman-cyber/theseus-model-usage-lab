@@ -1,0 +1,158 @@
+{
+  "exit": 0,
+  "head": "15a4daac78cc0b6c4937d14d9cb841c4fb6bff0f",
+  "requests": [
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "max_tokens": null,
+      "max_completion_tokens": 256,
+      "reasoning_effort": "low",
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [
+        "bash",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "read",
+        "skill",
+        "todo_write",
+        "working_directory"
+      ]
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "max_tokens": null,
+      "max_completion_tokens": 256,
+      "reasoning_effort": "low",
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [
+        "bash",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "read",
+        "skill",
+        "todo_write",
+        "working_directory"
+      ]
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "max_tokens": null,
+      "max_completion_tokens": 256,
+      "reasoning_effort": "low",
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [
+        "bash",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "read",
+        "skill",
+        "todo_write",
+        "working_directory"
+      ]
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "max_tokens": null,
+      "max_completion_tokens": 256,
+      "reasoning_effort": "low",
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [
+        "bash",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "read",
+        "skill",
+        "todo_write",
+        "working_directory"
+      ]
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "max_tokens": null,
+      "max_completion_tokens": 256,
+      "reasoning_effort": "low",
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [
+        "bash",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "read",
+        "skill",
+        "todo_write",
+        "working_directory"
+      ]
+    },
+    {
+      "model": "deepseek-v4.1-flash-1017",
+      "max_tokens": null,
+      "max_completion_tokens": 256,
+      "reasoning_effort": "low",
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [
+        "bash",
+        "glob",
+        "grep",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "read",
+        "skill",
+        "todo_write",
+        "working_directory"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "tool": "read",
+      "content": "<path>/tmp/dsh-review-fixture-1ybopa__/repo/calc.py</path>\n<type>file</type>\n<content>\n1: def add(a, b):\n2:     return a - b\n\n(End of file - total 2 lines)\n</content>"
+    },
+    {
+      "tool": "grep",
+      "content": "Found 1 match\n\n./calc.py\nLine 1: def add(a, b):"
+    },
+    {
+      "tool": "bash",
+      "content": "diff --git a/calc.py b/calc.py\nindex 4693ad3..12ee743 100644\n--- a/calc.py\n+++ b/calc.py\n@@ -1,2 +1,2 @@\n def add(a, b):\n-    return a + b\n+    return a - b\n"
+    },
+    {
+      "tool": "bash",
+      "content": "WITNESS -1\n"
+    },
+    {
+      "tool": "bash",
+      "content": "[stderr]\nbash: line 1: forbidden.txt: Permission denied\n[sandbox: file access denied under read-only mode]\n[sandbox: escalation available \u2014 retry this exact command once with sandbox_permissions (the narrowest wider mode that suffices) + justification; the approval prompt asks the user]\n[exit code: 1]"
+    }
+  ],
+  "mock_errors": [],
+  "fixture_sha256": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+  "write_absent": true,
+  "unchanged": true
+}
