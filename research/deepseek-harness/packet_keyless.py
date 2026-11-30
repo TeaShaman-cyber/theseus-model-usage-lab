@@ -11,8 +11,8 @@ from smoke import serve
 
 
 class Scripted:
-    def __init__(self):
-        self.budget = Budget(plain=True, allowed_paths={})
+    def __init__(self, reasoning):
+        self.budget = Budget(plain=True, allowed_paths={}, reasoning=reasoning)
         self.errors = []
 
     def next(self, body):
@@ -20,19 +20,17 @@ class Scripted:
         prompt = packet(source("a"))
         if not any(m.get("role") == "user" and prompt in str(m.get("content")) for m in body["messages"]):
             raise ValueError("missing exact evidence packet")
-        if body.get("thinking") != {"type": "disabled"}:
-            raise ValueError("unexpected thinking mode")
         return {"content": json.dumps({"verdict": "CLEAN", "findings": []})}, "stop"
 
 
-def run(binary):
-    mock = Scripted()
+def run(binary, reasoning):
+    mock = Scripted(reasoning)
     server = serve(mock)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     trace = {}
     try:
-        raw, reads = agent(binary, server.server_port, "", "", trace, packet=packet(source("a")))
+        raw, reads = agent(binary, server.server_port, "", "", trace, packet=packet(source("a")), reasoning=reasoning)
         assert validate(raw, source("a"))["verdict"] == "CLEAN"
         assert not reads and not trace["events"]
         assert len(mock.budget.requests) == 1 and not mock.errors
@@ -41,10 +39,11 @@ def run(binary):
         server.shutdown()
         server.server_close()
         thread.join(timeout=3)
-    (ROOT / "ci-smoke-receipt/packet-keyless.json").write_text(
+    (ROOT / ("ci-smoke-receipt/packet-keyless" + ("" if reasoning == "off" else "-low") + ".json")).write_text(
         json.dumps({"trace": trace, "requests": mock.budget.requests}, indent=2)+"\n")
     print("PACKET_NATIVE_KEYLESS_PASS")
 
 
 if __name__ == "__main__":
-    run(str(Path(sys.argv[1]).resolve()))
+    for mode in ("off", "low"):
+        run(str(Path(sys.argv[1]).resolve()), mode)

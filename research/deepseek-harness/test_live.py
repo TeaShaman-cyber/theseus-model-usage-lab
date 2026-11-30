@@ -96,3 +96,15 @@ class LiveContractTests(unittest.TestCase):
         body["tools"].append({"function": {"name": "grep"}})
         with self.assertRaises(ValueError):
             Budget(allowed_paths=paths).admit(body)
+
+    def test_explicit_thinking_budget(self):
+        for mode in ("off", "low"):
+            body = dict(self.body(), tools=[], thinking={"type": "disabled" if mode == "off" else "enabled"})
+            if mode == "low":
+                body["reasoning_effort"] = "low"
+            Budget(plain=True, allowed_paths={}, reasoning=mode).admit(body)
+            for change in ({"thinking": None}, {"reasoning_effort": "max"}, {"max_tokens": 2049}):
+                budget = Budget(plain=True, allowed_paths={}, reasoning=mode)
+                with self.assertRaises(ValueError):
+                    budget.admit(dict(body, **change))
+                self.assertFalse(budget.requests)

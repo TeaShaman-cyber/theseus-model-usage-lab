@@ -84,12 +84,14 @@ def relay(key, budget):
         thread.join(timeout=3)
 
 
-def plain(port, source, checker, *, prompt=None):
+def plain(port, source, checker, *, prompt=None, reasoning="off"):
     payload = {"model": MODEL, "stream": True, "max_tokens": 2048,
                "thinking": {"type": "disabled"}, "stream_options": {"include_usage": True},
                "messages": [{"role": "user", "content": prompt if prompt is not None else
                              PROMPT + "\nreviewer-qa.yml:\n" + source + "\ntools/dev/specd-check:\n" + checker}]}
-    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=60)
+    if reasoning != "off":
+        payload.update(thinking={"type": "enabled"}, reasoning_effort=reasoning)
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=120)
     try:
         conn.request("POST", "/v1/chat/completions", json.dumps(payload),
                      {"Content-Type": "application/json"})
@@ -125,7 +127,7 @@ def project_events(events):
     return rows
 
 
-def agent(binary, port, source, checker, trace, *, packet=None):
+def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off"):
     with tempfile.TemporaryDirectory(prefix="dsh-historical-", ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         root.chmod(0o755)
@@ -141,6 +143,9 @@ def agent(binary, port, source, checker, trace, *, packet=None):
         profile = (ROOT / "live.patch.yml").read_text().replace("MOCK_PORT", str(port))
         if packet is not None:
             profile = profile.replace("    read: true", "    read: false")
+        if reasoning != "off":
+            profile = profile.replace('reasoning: "off"', "reasoning: " + reasoning)
+            profile = profile.replace("thinkingFormat: deepseek", "thinkingFormat: deepseek\n          supportsReasoningEffort: true")
         patch.write_text(profile)
         node = shutil.which("node")
         env = {"PATH": str(Path(node).parent) + ":/usr/bin:/bin", "HOME": str(home),

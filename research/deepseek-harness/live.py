@@ -69,8 +69,9 @@ def check_tool_calls(events, allowed_paths):
 
 
 class Budget:
-    def __init__(self, *, plain=False, allowed_paths=None):
+    def __init__(self, *, plain=False, allowed_paths=None, reasoning=None):
         self.plain = plain
+        self.reasoning = reasoning
         self.allowed_paths = allowed_paths
         self.requests = []
         self.lock = threading.Lock()
@@ -86,6 +87,11 @@ class Budget:
                     or not isinstance(body.get("messages"), list)
                     or len(json.dumps(body).encode()) > MAX_BODY):
                 raise ValueError("request outside live experiment budget")
+            if self.reasoning is not None:
+                expected = {"type": "disabled" if self.reasoning == "off" else "enabled"}
+                effort = None if self.reasoning == "off" else self.reasoning
+                if body.get("thinking") != expected or body.get("reasoning_effort") != effort or cap != MAX_OUTPUT:
+                    raise ValueError("unexpected thinking controls")
             row = {"max_tokens": cap, "tools": sorted(tools),
                    "thinking": body.get("thinking"),
                    "reasoning_effort": body.get("reasoning_effort"),
@@ -184,12 +190,20 @@ def make_server(key, budget):
                         event = json.loads(line[6:])
                         events.append(event)
                         for c in event.get("choices", []):
+                            delta = c.get("delta") or {}
+                            reasoning = delta.get("reasoning_content") or delta.get("reasoning")
+                            if isinstance(reasoning, str) and reasoning:
+                                row["reasoning_present"] = True
+                                row["reasoning_chars"] = row.get("reasoning_chars", 0) + len(reasoning)
                             if c.get("finish_reason"):
                                 row["finish"] = c["finish_reason"]
                         if isinstance(event.get("usage"), dict):
                             row["usage"] = {k: v for k, v in event["usage"].items()
                                             if k in {"prompt_tokens", "completion_tokens", "total_tokens"}
                                             and type(v) is int}
+                            details = event["usage"].get("completion_tokens_details") or {}
+                            if isinstance(details, dict) and type(details.get("reasoning_tokens")) is int:
+                                row["reasoning_tokens"] = details["reasoning_tokens"]
                     if budget.allowed_paths is None:
                         self.wfile.write(line)
                         self.wfile.flush()
