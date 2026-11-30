@@ -44,14 +44,17 @@ individual effects remain unknown. No causal claim from one sample.
 cost/estimated_cost retained per row; not reconciled against account
 billing. Do not equate reported estimates with actual debits.
 
-Artifacts and three exact diagnostic scripts transferred as JSON text
-via authorized VM tools, SHA-256 verified on both ends. To reproduce
-manually on the reviewer VM, copy the three scripts into the ignored
-research/deepseek-harness/ci-smoke-receipt directory at the exact
-checkout. Scripts issue paid requests when executed; no CI trigger.
-Run provider_compare.py tiny deepinfra openrouter bothub, then
-provider_compare.py a deepinfra openrouter bothub, then
-provider_followup.py, then provider_targeted.py.
+Artifacts and exact diagnostic scripts were SHA-256 verified on both ends.
+The three historical executable copies and their original full SHA256SUMS
+are preserved byte-for-byte at Git commit
+[7b589bbbb88da3f00c47e37a91a12c18629dbaf4](https://github.com/TeaShaman-cyber/theseus-model-usage-lab/tree/7b589bbbb88da3f00c47e37a91a12c18629dbaf4/research/runs/20261130-reviewer-vm-providers).
+Use that revision for exact provenance; recover with `git show <pin>:<path>`
+or a detached worktree at the pin, then verify its original SHA256SUMS.
+The current manifest covers the retained JSON evidence only. No JSON
+receipt has been changed. Historical scripts issue paid requests if run;
+do not execute them without an explicit budget. New experiments use
+`research/deepseek-harness/provider_experiment.py` and the shared bounded
+SSE decoder. This is a new protocol, not a byte-identical historical replay.
 No automated review authority. 18 existing offline tests passed.
 Next: separate prompt-scope from schema ablation, then test multiple
 invariants on independent held-out historical pairs, with evidence

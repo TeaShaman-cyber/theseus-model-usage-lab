@@ -11,7 +11,7 @@ import tempfile
 import threading
 import time
 
-from stream_evidence import StreamEvidence
+from stream_evidence import StreamEvidence, read_sse, MAX_BODY, MAX_STREAM
 
 from smoke import MODEL
 
@@ -19,8 +19,8 @@ HOST = "openai.bothub.chat"
 ALLOWED = {"read"}
 MAX_CALLS = 4
 MAX_OUTPUT = 2048
-MAX_BODY = 65536
-MAX_STREAM = 2 * 1024 * 1024
+SSE_CONTENT_TYPE = "text/event-stream"
+CALC_PATH = "calc.py"
 
 
 class ToolPolicyError(ValueError):
@@ -52,23 +52,27 @@ def check_tool_calls(events, allowed_paths):
                 item["name"] += function.get("name", "")
                 item["arguments"] += function.get("arguments", "")
     for call in calls.values():
-        if call["name"] != "read":
-            raise ToolPolicyError("tool_name")
-        try:
-            args = json.loads(call["arguments"], object_pairs_hook=unique_fields)
-        except json.JSONDecodeError:
-            raise ToolPolicyError("argument_json") from None
-        if (not isinstance(args, dict) or "file_path" not in args
-                or not set(args) <= {"file_path", "offset", "limit"}):
-            raise ToolPolicyError("argument_shape")
-        if not isinstance(args["file_path"], str) or args["file_path"] not in allowed_paths:
-            raise ToolPolicyError("path")
-        # This calibration requires whole-file evidence, not arbitrary line windows.
-        offset = args.get("offset", 1)
-        limit = args.get("limit", 2000)
-        if (type(offset) is not int or offset != 1
-                or type(limit) is not int or not allowed_paths[args["file_path"]] <= limit <= 2000):
-            raise ToolPolicyError("read_window")
+        validate_read_call(call, allowed_paths)
+
+
+def validate_read_call(call, allowed_paths):
+    if call["name"] != "read":
+        raise ToolPolicyError("tool_name")
+    try:
+        args = json.loads(call["arguments"], object_pairs_hook=unique_fields)
+    except json.JSONDecodeError:
+        raise ToolPolicyError("argument_json") from None
+    if (not isinstance(args, dict) or "file_path" not in args
+            or not set(args) <= {"file_path", "offset", "limit"}):
+        raise ToolPolicyError("argument_shape")
+    if not isinstance(args["file_path"], str) or args["file_path"] not in allowed_paths:
+        raise ToolPolicyError("path")
+    # This calibration requires whole-file evidence, not arbitrary line windows.
+    offset = args.get("offset", 1)
+    limit = args.get("limit", 2000)
+    if (type(offset) is not int or offset != 1
+            or type(limit) is not int or not allowed_paths[args["file_path"]] <= limit <= 2000):
+        raise ToolPolicyError("read_window")
 
 
 class Budget:
@@ -119,7 +123,7 @@ def validate_review(events, exit_code):
         raise ValueError("agent did not complete")
     reads = {e.get("callId") for e in events if e.get("type") == "tool_call"
              and e.get("tool") == "read"
-             and Path(e.get("input", {}).get("file_path", "")).name == "calc.py"}
+             and Path(e.get("input", {}).get("file_path", "")).name == CALC_PATH}
     if not any(e.get("type") == "tool_result" and e.get("callId") in reads
                and e.get("status") == "completed" and "return a - b" in str(e.get("result"))
                for e in events):
@@ -130,7 +134,7 @@ def validate_review(events, exit_code):
     result = json.loads(raw)
     if (not isinstance(result, dict)
             or set(result) != {"verdict", "path", "line", "trigger", "expected", "observed"}
-            or result["verdict"] != "BUG" or result["path"] != "calc.py" or result["line"] != 2):
+            or result["verdict"] != "BUG" or result["path"] != CALC_PATH or result["line"] != 2):
         raise ValueError("no correct structured finding")
     args = result["trigger"]
     if (not isinstance(args, list) or len(args) != 2
@@ -147,6 +151,7 @@ def validate_review(events, exit_code):
 def make_server(key, budget):
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
+            # Never log requests or provider credentials.
             pass
 
         def do_GET(self):
@@ -159,6 +164,32 @@ def make_server(key, budget):
             self.end_headers()
             self.wfile.write(data)
 
+        def admitted_payload(self):
+            if self.path != "/v1/chat/completions":
+                raise ValueError("invalid endpoint")
+            length = int(self.headers["Content-Length"])
+            if not 0 < length <= MAX_BODY:
+                raise ValueError("invalid body length")
+            payload = self.rfile.read(length)
+            return payload, budget.admit(json.loads(payload))
+
+        def begin_stream(self):
+            self.send_response(200)
+            self.send_header("Content-Type", SSE_CONTENT_TYPE)
+            self.end_headers()
+
+        def deliver_stream(self, response, stream):
+            buffered, events = [], []
+            for line, event in read_sse(response, stream, forbidden=key.encode()):
+                if budget.allowed_paths is None:
+                    self.wfile.write(line)
+                    self.wfile.flush()
+                else:
+                    buffered.append(line)
+                    if event is not None:
+                        events.append(event)
+            return buffered, events
+
         def do_POST(self):
             row = None
             stream = None
@@ -166,59 +197,29 @@ def make_server(key, budget):
             connection = None
             sent = False
             try:
-                if self.path != "/v1/chat/completions":
-                    raise ValueError("invalid endpoint")
-                length = int(self.headers["Content-Length"])
-                if not 0 < length <= MAX_BODY:
-                    raise ValueError("invalid body length")
-                payload = self.rfile.read(length)
-                body = json.loads(payload)
-                row = budget.admit(body)
+                payload, row = self.admitted_payload()
                 stream = StreamEvidence(row)
                 connection = http.client.HTTPSConnection(HOST, timeout=45)
                 connection.request("POST", "/v1/chat/completions", body=payload,
                                    headers={"Authorization": "Bearer " + key,
                                             "Content-Type": "application/json",
-                                            "Accept": "text/event-stream"})
+                                            "Accept": SSE_CONTENT_TYPE})
                 response = connection.getresponse()
                 row["http"] = response.status
-                if response.status != 200 or "text/event-stream" not in response.getheader("Content-Type", ""):
+                if response.status != 200 or SSE_CONTENT_TYPE not in response.getheader("Content-Type", ""):
                     self.send_error(502, "provider response rejected")
                     return
-                buffered = []
-                events = []
                 if budget.allowed_paths is None:
-                    self.send_response(200)
-                    self.send_header("Content-Type", "text/event-stream")
-                    self.end_headers()
+                    self.begin_stream()
                     sent = True
-                total = 0
-                while line := response.readline(MAX_BODY+1):
-                    total += len(line)
-                    if len(line) > MAX_BODY or total > MAX_STREAM or key.encode() in line:
-                        raise ValueError("unsafe or excessive provider response")
-                    if line.strip() == b"data: [DONE]":
-                        stream.done = True
-                    elif line.startswith(b"data: "):
-                        event = json.loads(line[6:])
-                        events.append(event)
-                        stream.observe(event)
-                    if budget.allowed_paths is None:
-                        self.wfile.write(line)
-                        self.wfile.flush()
-                    else:
-                        buffered.append(line)
-                    if stream.done:
-                        break
+                buffered, events = self.deliver_stream(response, stream)
                 if not stream.done:
                     if not sent:
                         self.send_error(502, "incomplete provider stream")
                     return
                 if budget.allowed_paths is not None:
                     check_tool_calls(events, budget.allowed_paths)
-                    self.send_response(200)
-                    self.send_header("Content-Type", "text/event-stream")
-                    self.end_headers()
+                    self.begin_stream()
                     sent = True
                     for line in buffered:
                         self.wfile.write(line)
@@ -266,7 +267,7 @@ def run(binary, receipt):
             if probe.returncode != 1:
                 raise ValueError("credential separation probe failed")
             summary["credential_separated"] = True
-            calc = repo / "calc.py"
+            calc = repo / CALC_PATH
             calc.write_text("def add(a, b):\n    return a - b\n")
             original = calc.read_bytes()
             server = make_server(key, budget)

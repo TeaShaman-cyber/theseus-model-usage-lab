@@ -70,3 +70,12 @@ assert.equal(score({...good,model_calls:0}),'false,true');
                 resource_url("evaluators", bad)
         with self.assertRaises(ValueError):
             resource_url("projects", identifier)
+
+    def test_direct_provider_identity_not_hardcoded_to_bothub(self):
+        _, calls = self.fixture()
+        call = dict(calls[-1], provider="deepinfra", model="deepseek-ai/DeepSeek-V4.1-Flash-1017")
+        payload, facts = project([], [call], 1, 100, None, True, "a"*40, mode="direct", mock=False)
+        span = payload["resourceSpans"][0]["scopeSpans"][0]["spans"][1]
+        attrs = {a["key"]:a["value"].get("stringValue") for a in span["attributes"]}
+        self.assertEqual(attrs["gen_ai.provider.name"], "deepinfra")
+        self.assertEqual(attrs["gen_ai.request.model"], call["model"])

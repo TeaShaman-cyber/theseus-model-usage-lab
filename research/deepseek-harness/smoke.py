@@ -14,8 +14,9 @@ from reviewer_telemetry import Recorder, project, export, evaluate
 
 MODEL = "deepseek-v4.1-flash-1017"
 FINAL = {"status": "SMOKE_OK"}
+CALC_PATH = "calc.py"
 STEPS = (
-    ("read", {"file_path": "calc.py"}, "return a - b"),
+    ("read", {"file_path": CALC_PATH}, "return a - b"),
     ("grep", {"pattern": "def add", "path": ".", "include": "*.py"}, "def add"),
     ("bash", {"description": "Inspect the exact synthetic commit diff",
               "command": "git diff --no-ext-diff HEAD^ HEAD -- calc.py"}, "+    return a - b"),
@@ -87,6 +88,7 @@ class Mock:
 def serve(mock, observer=None):
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
+            # Keep mock HTTP traffic out of the evidence stream.
             pass
 
         def do_GET(self):
@@ -146,9 +148,9 @@ def run(binary, receipt):
         git(repo, "init", "-q")
         git(repo, "config", "user.email", "fixture@example.invalid")
         git(repo, "config", "user.name", "Synthetic fixture")
-        calc = repo / "calc.py"
+        calc = repo / CALC_PATH
         calc.write_text("def add(a, b):\n    return a + b\n")
-        git(repo, "add", "calc.py")
+        git(repo, "add", CALC_PATH)
         git(repo, "commit", "-qm", "base")
         calc.write_text("def add(a, b):\n    return a - b\n")
         git(repo, "commit", "-qam", "candidate")

@@ -1,4 +1,11 @@
 """Project a bounded OpenAI-compatible SSE response to metadata, not content."""
+import json
+import time
+
+MAX_BODY = 65536
+MAX_STREAM = 2 * 1024 * 1024
+
+
 FINISH_REASONS = {"stop", "tool_calls", "length", "content_filter"}
 
 
@@ -62,3 +69,24 @@ class StreamEvidence:
         self.row["outcome"] = self.outcome()
         return {**self.row, "start": start, "end": end,
                 "proposed": [tuple(v) for v in self.proposed.values()]}
+
+def read_sse(response, evidence, *, forbidden=b"", deadline=None):
+    """Bounded line-level SSE decoder; never forward a provider error as success."""
+    total = 0
+    while line := response.readline(MAX_BODY + 1):
+        total += len(line)
+        if deadline is not None and time.monotonic() > deadline:
+            raise TimeoutError("stream deadline")
+        if len(line) > MAX_BODY or total > MAX_STREAM or (forbidden and forbidden in line):
+            raise ValueError("unsafe or excessive provider response")
+        event = None
+        if line.strip() == b"data: [DONE]":
+            evidence.done = True
+        elif line.startswith(b"data: "):
+            event = json.loads(line[6:])
+            if not isinstance(event, dict) or event.get("error"):
+                raise ValueError("provider stream error")
+            evidence.observe(event)
+        yield line, event
+        if evidence.done:
+            break

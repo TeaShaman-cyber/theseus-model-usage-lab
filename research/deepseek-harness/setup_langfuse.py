@@ -12,8 +12,9 @@ BASE = "https://reviewer-langfuse.int.exe.xyz/api/public/v2/"
 NAME = "theseus-reviewer-keyless-integrity-v1"
 RULE = NAME + "-rule"
 SOURCE = Path(__file__).with_name("langfuse-reviewer-evaluator.js")
+MATCH_ANY = "any of"
 FILTER = [
-    {"type": "stringOptions", "column": column, "operator": "any of", "value": [value]}
+    {"type": "stringOptions", "column": column, "operator": MATCH_ANY, "value": [value]}
     for column, value in (("name", "reviewer.keyless"), ("type", "AGENT"),
                           ("environment", "reviewer-lab"))
 ]
@@ -54,9 +55,9 @@ def rule_config(mode):
     if mode != "bounded":
         raise ValueError("unsupported evaluator scope")
     return "theseus-reviewer-bounded-integrity-v1-rule", [
-        {"type": "stringOptions", "column": "name", "operator": "any of",
+        {"type": "stringOptions", "column": "name", "operator": MATCH_ANY,
          "value": ["reviewer.bounded", "reviewer.direct"]},
-        {"type": "stringOptions", "column": "type", "operator": "any of",
+        {"type": "stringOptions", "column": "type", "operator": MATCH_ANY,
          "value": ["AGENT", "CHAIN"]},
         FILTER[-1],
     ]

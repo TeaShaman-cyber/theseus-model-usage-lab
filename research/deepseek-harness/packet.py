@@ -61,18 +61,22 @@ def validate(raw, code):
     lines = code.splitlines()
     seen = set()
     for f in fs:
-        if (not isinstance(f, dict) or set(f) != {"line", "quote", "trigger", "expected", "observed"}
-                or type(f["line"]) is not int or not 1 <= f["line"] <= len(lines)
-                or any(not isinstance(f[k], str) or not 0 < len(f[k].strip()) <= 1500
-                       for k in ("quote", "trigger", "expected", "observed"))):
-            raise ReviewValidationError("finding")
-        if f["quote"].strip() != lines[f["line"]-1].strip():
-            raise ReviewValidationError("anchor")
+        validate_finding(f, lines)
         ident = (f["line"], f["trigger"].strip())
         if ident in seen:
             raise ReviewValidationError("duplicate")
         seen.add(ident)
     return result
+
+
+def validate_finding(f, lines):
+    if (not isinstance(f, dict) or set(f) != {"line", "quote", "trigger", "expected", "observed"}
+            or type(f["line"]) is not int or not 1 <= f["line"] <= len(lines)
+            or any(not isinstance(f[k], str) or not 0 < len(f[k].strip()) <= 1500
+                   for k in ("quote", "trigger", "expected", "observed"))):
+        raise ReviewValidationError("finding")
+    if f["quote"].strip() != lines[f["line"]-1].strip():
+        raise ReviewValidationError("anchor")
 
 
 def run(binary, reasoning="off", output_cap=2048):

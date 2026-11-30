@@ -21,6 +21,9 @@ OUTCOMES = FINISH | {"budget_exhausted", "timeout", "transport_error", "http_err
                      "incomplete_stream", "unknown"}
 OPERATION = "gen_ai.operation.name"
 TOOL_PREFIX = "tool."
+REVIEWER_PREFIX = "reviewer."
+KNOWN_PROVIDERS = {"bothub", "deepinfra"}
+KNOWN_MODELS = {"deepseek-v4.1-flash-1017", "deepseek-ai/DeepSeek-V4.1-Flash-1017"}
 
 
 def evaluate(facts):
@@ -111,8 +114,10 @@ def generation(tree, call, mock):
     finish = call.get("finish")
     outcome = call_outcome(call)
     usage = call.get("usage")
-    attrs = {OPERATION: "chat", "gen_ai.provider.name": "mock" if mock else "bothub",
-             "gen_ai.request.model": "deepseek-v4.1-flash-1017",
+    provider = call.get("provider", "bothub")
+    model = call.get("model", "deepseek-v4.1-flash-1017")
+    attrs = {OPERATION: "chat", "gen_ai.provider.name": "mock" if mock else (provider if provider in KNOWN_PROVIDERS else "unknown"),
+             "gen_ai.request.model": model if model in KNOWN_MODELS else "unknown",
              "reviewer.finish": finish if finish in FINISH else "unknown",
              "reviewer.outcome": outcome, "reviewer.mock": mock,
              "reviewer.usage_known": isinstance(usage, dict) and bool(usage),
@@ -123,7 +128,7 @@ def generation(tree, call, mock):
             attrs["gen_ai.usage." + dst + "_tokens"] = usage[src]
     for key in ("reasoning_tokens", "reasoning_chars", "output_chars", "max_tokens", "http"):
         if type(call.get(key)) is int:
-            attrs["reviewer." + key] = call[key]
+            attrs[REVIEWER_PREFIX + key] = call[key]
     if type(call.get("stream_done")) is bool:
         attrs["reviewer.stream_done"] = call["stream_done"]
     tree.add("reviewer.model", "generation", call["start"], call["end"], attrs,
@@ -185,12 +190,12 @@ def project(events, calls, start, end, exit_code, validated, release, *,
     for call in calls:
         generation(tree, call, mock)
     facts["tool_errors"] = project_tools(tree, events, end)
-    tree.add("reviewer." + mode, "chain" if mode == "direct" else "agent",
+    tree.add(REVIEWER_PREFIX + mode, "chain" if mode == "direct" else "agent",
              start, end, {OPERATION: "chat" if mode == "direct" else "invoke_agent",
                           "reviewer.mock": mock,
                           **({"reviewer.source_sha256": source_sha} if source_sha else {}),
                           "langfuse.observation.output": json.dumps(facts, sort_keys=True),
-                          **{"reviewer." + k: v for k, v in facts.items()}},
+                          **{REVIEWER_PREFIX + k: v for k, v in facts.items()}},
              completed and facts["correlated"], root=True)
     return tree.payload(release), facts
 
