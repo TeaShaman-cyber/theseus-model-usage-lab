@@ -27,7 +27,7 @@ class ComparisonTests(unittest.TestCase):
         validate_proposals([event("mcp__evidence__search",{"term":"seconds"})],"sql")
         for arm,name,args in (("file","read",{"file_path":"/etc/passwd"}),
                               ("sql","mcp__evidence__read",{"start":1,"end":99}),
-                              ("sql","bash",{}),("file","read",{"file_path":"receipt.py","offset":2})):
+                              ("sql","bash",{}),("file","read",{"file_path":"receipt.py","offset":0})):
             with self.assertRaises(ValueError):validate_proposals([event(name,args)],arm)
 
     def test_witness_and_evidence(self):
@@ -35,3 +35,16 @@ class ComparisonTests(unittest.TestCase):
         self.assertTrue(adjudicate({"verdict":"BUG","line":line,"quote":FIXTURE.splitlines()[line-1].strip(),"trigger":True}, {line}))
         self.assertFalse(adjudicate({"verdict":"BUG","line":line,"quote":FIXTURE.splitlines()[line-1].strip(),"trigger":True}, set()))
         self.assertFalse(adjudicate({"verdict":"BUG","line":line,"quote":FIXTURE.splitlines()[line-1].strip(),"trigger":1}, {line}))
+
+    def test_native_read_can_select_window_inside_same_fixture(self):
+        from native_comparison import validate_file
+        from live import ToolPolicyError
+        validate_file({"file_path":"receipt.py","offset":13,"limit":2})
+        for args,code in (({"file_path":"../receipt.py"},"path"),
+                          ({"file_path":"receipt.py","offset":True},"read_window"),
+                          ({"file_path":"receipt.py","limit":2001},"read_window"),
+                          ({"file_path":"receipt.py","offset":999},"read_window"),
+                          ({"file_path":"receipt.py","extra":1},"argument_shape")):
+            with self.assertRaises(ToolPolicyError) as caught:
+                validate_file(args)
+            self.assertEqual(caught.exception.code,code)

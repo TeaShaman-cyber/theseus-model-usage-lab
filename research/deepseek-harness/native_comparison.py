@@ -142,10 +142,13 @@ def validate_proposals(events,arm):
 
 
 def validate_file(args):
-    if (not isinstance(args,dict) or not set(args)<={"file_path","offset","limit"}
-            or args.get("file_path")!=FILE or type(args.get("offset",1)) is not int
-            or args.get("offset",1)!=1 or type(args.get("limit",2000)) is not int
-            or not len(FIXTURE.splitlines())<=args.get("limit",2000)<=2000):
+    if not isinstance(args,dict) or not set(args)<={"file_path","offset","limit"}:
+        raise ToolPolicyError("argument_shape")
+    if args.get("file_path")!=FILE:
+        raise ToolPolicyError("path")
+    offset,limit=args.get("offset",1),args.get("limit",2000)
+    if (type(offset) is not int or not 1<=offset<=len(FIXTURE.splitlines())
+            or type(limit) is not int or not 1<=limit<=2000):
         raise ToolPolicyError("read_window")
 
 
