@@ -1,0 +1,12 @@
+{
+  "added_source_bytes": 2137,
+  "base_packet_sha256": "2d320e1e68142371f82e33d434672a1f054633808dbab800c3d6097527c5a541",
+  "candidate_sha256": "e068b26da46b9b806958b5b4a24a4c5e8f0655f410c2d7c5d168958c6f163e80",
+  "new_packet_bytes": 23083,
+  "new_segments": 14,
+  "old_packet_bytes": 19950,
+  "old_segments": 11,
+  "paid_calls": 0,
+  "selection": "manual calibration, semantic coverage UNKNOWN",
+  "source_revision": "0958a0429c54415173c59344ba7c8eb26d0eff52"
+}
