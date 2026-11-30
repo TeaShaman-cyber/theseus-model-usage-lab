@@ -79,14 +79,20 @@ def read_sse(response, evidence, *, forbidden=b"", deadline=None):
             raise TimeoutError("stream deadline")
         if len(line) > MAX_BODY or total > MAX_STREAM or (forbidden and forbidden in line):
             raise ValueError("unsafe or excessive provider response")
-        event = None
-        if line.strip() == b"data: [DONE]":
-            evidence.done = True
-        elif line.startswith(b"data: "):
-            event = json.loads(line[6:])
-            if not isinstance(event, dict) or event.get("error"):
-                raise ValueError("provider stream error")
-            evidence.observe(event)
+        event = decode_sse_line(line, evidence)
         yield line, event
         if evidence.done:
             break
+
+
+def decode_sse_line(line, evidence):
+    if line.strip() == b"data: [DONE]":
+        evidence.done = True
+        return None
+    if not line.startswith(b"data: "):
+        return None
+    event = json.loads(line[6:])
+    if not isinstance(event, dict) or event.get("error"):
+        raise ValueError("provider stream error")
+    evidence.observe(event)
+    return event

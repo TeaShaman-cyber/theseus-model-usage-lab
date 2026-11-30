@@ -11,7 +11,7 @@ import tempfile
 import threading
 import time
 
-from stream_evidence import StreamEvidence, read_sse, MAX_BODY, MAX_STREAM
+from stream_evidence import StreamEvidence, read_sse, MAX_BODY
 
 from smoke import MODEL
 
@@ -136,6 +136,11 @@ def validate_review(events, exit_code):
             or set(result) != {"verdict", "path", "line", "trigger", "expected", "observed"}
             or result["verdict"] != "BUG" or result["path"] != CALC_PATH or result["line"] != 2):
         raise ValueError("no correct structured finding")
+    validate_witness(result)
+    return result
+
+
+def validate_witness(result):
     args = result["trigger"]
     if (not isinstance(args, list) or len(args) != 2
             or any(type(x) is not int or abs(x) > 1000 for x in args)):
@@ -145,102 +150,108 @@ def validate_review(events, exit_code):
             or result["expected"] != a+b or result["observed"] != a-b
             or a+b == a-b):
         raise ValueError("incorrect witness")
-    return result
+
+
+class RelayHandler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *_):
+        # Never log requests or provider credentials.
+        pass
+
+    def do_GET(self):
+        if self.path != "/v1/models":
+            self.send_error(404)
+            return
+        data = json.dumps({"object": "list", "data": [{"id": MODEL, "object": "model"}]}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def admitted_payload(self):
+        if self.path != "/v1/chat/completions":
+            raise ValueError("invalid endpoint")
+        length = int(self.headers["Content-Length"])
+        if not 0 < length <= MAX_BODY:
+            raise ValueError("invalid body length")
+        payload = self.rfile.read(length)
+        return payload, self.server.budget.admit(json.loads(payload))
+
+    def begin_stream(self):
+        self.send_response(200)
+        self.send_header("Content-Type", SSE_CONTENT_TYPE)
+        self.end_headers()
+
+    def deliver_stream(self, response, stream):
+        buffered, events = [], []
+        for line, event in read_sse(response, stream, forbidden=self.server.provider_key.encode()):
+            if self.server.budget.allowed_paths is None:
+                self.wfile.write(line)
+                self.wfile.flush()
+            else:
+                buffered.append(line)
+                if event is not None:
+                    events.append(event)
+        return buffered, events
+
+    def do_POST(self):
+        row = None
+        stream = None
+        started = time.time_ns()
+        connection = None
+        sent = False
+        try:
+            payload, row = self.admitted_payload()
+            stream = StreamEvidence(row)
+            connection = http.client.HTTPSConnection(HOST, timeout=45)
+            connection.request("POST", "/v1/chat/completions", body=payload,
+                               headers={"Authorization": "Bearer " + self.server.provider_key,
+                                        "Content-Type": "application/json",
+                                        "Accept": SSE_CONTENT_TYPE})
+            response = connection.getresponse()
+            row["http"] = response.status
+            if response.status != 200 or SSE_CONTENT_TYPE not in response.getheader("Content-Type", ""):
+                self.send_error(502, "provider response rejected")
+                return
+            if self.server.budget.allowed_paths is None:
+                self.begin_stream()
+                sent = True
+            buffered, events = self.deliver_stream(response, stream)
+            if not stream.done:
+                if not sent:
+                    self.send_error(502, "incomplete provider stream")
+                return
+            if self.server.budget.allowed_paths is not None:
+                check_tool_calls(events, self.server.budget.allowed_paths)
+                self.begin_stream()
+                sent = True
+                for line in buffered:
+                    self.wfile.write(line)
+                self.wfile.flush()
+        except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
+            self.reject_request(row, sent, exc)
+        finally:
+            if stream is not None:
+                observed = stream.finish(started, time.time_ns())
+                if self.server.budget.observer is not None:
+                    self.server.budget.observer.calls.append(observed)
+            if connection is not None:
+                connection.close()
+
+    def reject_request(self, row, sent, exc):
+        if row is not None:
+            row["transport_error"] = True
+            row["transport_error_class"] = type(exc).__name__
+            if isinstance(exc, ToolPolicyError):
+                row["tool_policy_rejection"] = exc.code
+        if not sent:
+            self.send_error(400 if row is None else 502, "bounded relay rejected request")
 
 
 def make_server(key, budget):
-    class Handler(http.server.BaseHTTPRequestHandler):
-        def log_message(self, *_):
-            # Never log requests or provider credentials.
-            pass
-
-        def do_GET(self):
-            if self.path != "/v1/models":
-                self.send_error(404)
-                return
-            data = json.dumps({"object": "list", "data": [{"id": MODEL, "object": "model"}]}).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.end_headers()
-            self.wfile.write(data)
-
-        def admitted_payload(self):
-            if self.path != "/v1/chat/completions":
-                raise ValueError("invalid endpoint")
-            length = int(self.headers["Content-Length"])
-            if not 0 < length <= MAX_BODY:
-                raise ValueError("invalid body length")
-            payload = self.rfile.read(length)
-            return payload, budget.admit(json.loads(payload))
-
-        def begin_stream(self):
-            self.send_response(200)
-            self.send_header("Content-Type", SSE_CONTENT_TYPE)
-            self.end_headers()
-
-        def deliver_stream(self, response, stream):
-            buffered, events = [], []
-            for line, event in read_sse(response, stream, forbidden=key.encode()):
-                if budget.allowed_paths is None:
-                    self.wfile.write(line)
-                    self.wfile.flush()
-                else:
-                    buffered.append(line)
-                    if event is not None:
-                        events.append(event)
-            return buffered, events
-
-        def do_POST(self):
-            row = None
-            stream = None
-            started = time.time_ns()
-            connection = None
-            sent = False
-            try:
-                payload, row = self.admitted_payload()
-                stream = StreamEvidence(row)
-                connection = http.client.HTTPSConnection(HOST, timeout=45)
-                connection.request("POST", "/v1/chat/completions", body=payload,
-                                   headers={"Authorization": "Bearer " + key,
-                                            "Content-Type": "application/json",
-                                            "Accept": SSE_CONTENT_TYPE})
-                response = connection.getresponse()
-                row["http"] = response.status
-                if response.status != 200 or SSE_CONTENT_TYPE not in response.getheader("Content-Type", ""):
-                    self.send_error(502, "provider response rejected")
-                    return
-                if budget.allowed_paths is None:
-                    self.begin_stream()
-                    sent = True
-                buffered, events = self.deliver_stream(response, stream)
-                if not stream.done:
-                    if not sent:
-                        self.send_error(502, "incomplete provider stream")
-                    return
-                if budget.allowed_paths is not None:
-                    check_tool_calls(events, budget.allowed_paths)
-                    self.begin_stream()
-                    sent = True
-                    for line in buffered:
-                        self.wfile.write(line)
-                    self.wfile.flush()
-            except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
-                if row is not None:
-                    row["transport_error"] = True
-                    row["transport_error_class"] = type(exc).__name__
-                    if isinstance(exc, ToolPolicyError):
-                        row["tool_policy_rejection"] = exc.code
-                if not sent:
-                    self.send_error(400 if row is None else 502, "bounded relay rejected request")
-            finally:
-                if stream is not None:
-                    observed = stream.finish(started, time.time_ns())
-                    if budget.observer is not None:
-                        budget.observer.calls.append(observed)
-                if connection is not None:
-                    connection.close()
-
-    return http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    server = http.server.HTTPServer(("127.0.0.1", 0), RelayHandler)
+    server.budget = budget
+    server.provider_key = key
+    return server
 
 
 def run(binary, receipt):

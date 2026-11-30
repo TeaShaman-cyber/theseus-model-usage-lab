@@ -17,6 +17,8 @@ from reviewer_telemetry import optional_recorder, finish_attempt
 
 ROOT = Path(__file__).resolve().parent
 RECEIPT = Path(__file__).resolve().parent / "ci-live-receipt"
+WORKFLOW_PATH = "reviewer-qa.yml"
+CHECKER_PATH = "tools/dev/specd-check"
 HASHES = {
     "a": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
     "b": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
@@ -119,7 +121,7 @@ def plain(port, source, checker, *, prompt=None, reasoning="off", output_cap=204
 def project_events(events):
     calls = {e.get("callId"): e for e in events if e.get("type") == "tool_call"}
     rows = []
-    markers = {"reviewer-qa.yml": "workflow_dispatch", "specd-check": "check-diff.py"}
+    markers = {WORKFLOW_PATH: "workflow_dispatch", "specd-check": "check-diff.py"}
     for e in events:
         if e.get("type") != "tool_result":
             continue
@@ -140,9 +142,9 @@ def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off",
         root.chmod(0o755)
         repo = root / "repo"
         repo.mkdir()
-        (repo / "reviewer-qa.yml").write_text(source)
+        (repo / WORKFLOW_PATH).write_text(source)
         (repo / "tools/dev").mkdir(parents=True)
-        (repo / "tools/dev/specd-check").write_text(checker)
+        (repo / CHECKER_PATH).write_text(checker)
         home = root / "home"
         home.mkdir(mode=0o700)
         subprocess.run(["sudo", "-n", "chown", "nobody", str(home)], check=True)
@@ -173,23 +175,28 @@ def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off",
         finally:
             # Remove only the task-created home owned by the child UID.
             subprocess.run(["sudo", "-n", "rm", "-rf", "--", str(home)], check=True)
-        trace["exit"] = proc.returncode
-        events = [json.loads(line) for line in proc.stdout.splitlines()]
-        trace["events"] = project_events(events)
-        trace["terminal_kind"] = ((events[-1].get("reason") or {}).get("kind")
-                                  if events and events[-1].get("type") == "final" else None)
-        if proc.returncode:
-            raise ValueError("agent exit not zero")
-        if (not events or events[0].get("type") != "session"
-                or events[-1].get("type") != "final"
-                or events[0].get("sessionId") != events[-1].get("sessionId")
-                or (events[-1].get("reason") or {}).get("kind") != "completed"):
-            raise ValueError("incomplete agent")
-        if ((repo / "reviewer-qa.yml").read_text() != source
-                or (repo / "tools/dev/specd-check").read_text() != checker):
+        result = collect_agent_result(proc, trace)
+        if ((repo / WORKFLOW_PATH).read_text() != source
+                or (repo / CHECKER_PATH).read_text() != checker):
             raise ValueError("fixture changed")
-        reads = [r["file"] for r in trace["events"] if r["matched"] and r["status"] == "completed"]
-        return events[-1].get("text") or "", sorted(set(reads))
+        return result
+
+
+def collect_agent_result(proc, trace):
+    trace["exit"] = proc.returncode
+    events = [json.loads(line) for line in proc.stdout.splitlines()]
+    trace["events"] = project_events(events)
+    trace["terminal_kind"] = ((events[-1].get("reason") or {}).get("kind")
+                              if events and events[-1].get("type") == "final" else None)
+    if proc.returncode:
+        raise ValueError("agent exit not zero")
+    if (not events or events[0].get("type") != "session"
+            or events[-1].get("type") != "final"
+            or events[0].get("sessionId") != events[-1].get("sessionId")
+            or (events[-1].get("reason") or {}).get("kind") != "completed"):
+        raise ValueError("incomplete agent")
+    reads = [r["file"] for r in trace["events"] if r["matched"] and r["status"] == "completed"]
+    return events[-1].get("text") or "", sorted(set(reads))
 
 
 def run(binary):
@@ -205,37 +212,47 @@ def run(binary):
     rows = []
     # Fixed interleaving; not enough cases to estimate variance.
     for case, arm in (("a", "plain"), ("b", "harness"), ("b", "plain"), ("a", "harness")):
-        source = source_case(case)
-        observer = optional_recorder()
-        budget = Budget(observer=observer, plain=arm == "plain", allowed_paths={"reviewer-qa.yml": len(source.splitlines()),
-                                      "tools/dev/specd-check": len(checker.splitlines())} if arm == "harness" else {})
-        row = {"case": case, "arm": arm, "source_sha256": HASHES[case],
-               "status": "INCOMPLETE", "requests": budget.requests, "trace": {}}
-        start = time.monotonic()
-        try:
-            with relay(key, budget) as port:
-                raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker, row["trace"], observer=observer)
-            if key in raw or not budget.requests or budget.requests[-1].get("outcome") != "stop":
-                raise ValueError("unsafe or incomplete response")
-            if arm == "harness" and set(reads) != {"reviewer-qa.yml", "specd-check"}:
-                raise ReviewValidationError("missing_source_read")
-            result = parse_review(raw)
-            if any(f["line"] > len(source.splitlines()) for f in result["findings"]):
-                raise ReviewValidationError("line_range")
-            row.update(status="COMPLETED", review=result, reads=reads)
-        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, http.client.HTTPException) as exc:
-            row["failure_class"] = type(exc).__name__
-            if isinstance(exc, ReviewValidationError):
-                row["review_rejection"] = exc.code
-        row["seconds"] = round(time.monotonic()-start, 3)
+        row, observer = run_case(binary, key, checker, case, arm)
         rows.append(row)
-        (RECEIPT / "historical.json").write_text(json.dumps(rows, indent=2)+"\n")
-        if observer:
-            row["telemetry"] = finish_attempt(observer, row, mode="direct" if arm == "plain" else "bounded")
-            (RECEIPT / "historical.json").write_text(json.dumps(rows, indent=2)+"\n")
-        print(case, arm, row["status"], len(budget.requests))
+        save_attempt(rows, observer, RECEIPT / "historical.json")
+        print(case, arm, row["status"], len(row["requests"]))
     if any(r["status"] != "COMPLETED" for r in rows):
         raise SystemExit(1)
+
+
+def run_case(binary, key, checker, case, arm):
+    source = source_case(case)
+    observer = optional_recorder()
+    budget = Budget(observer=observer, plain=arm == "plain", allowed_paths={WORKFLOW_PATH: len(source.splitlines()),
+                                  CHECKER_PATH: len(checker.splitlines())} if arm == "harness" else {})
+    row = {"case": case, "arm": arm, "source_sha256": HASHES[case],
+           "status": "INCOMPLETE", "requests": budget.requests, "trace": {}}
+    start = time.monotonic()
+    try:
+        with relay(key, budget) as port:
+            raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker, row["trace"], observer=observer)
+        if key in raw or not budget.requests or budget.requests[-1].get("outcome") != "stop":
+            raise ValueError("unsafe or incomplete response")
+        if arm == "harness" and set(reads) != {WORKFLOW_PATH, "specd-check"}:
+            raise ReviewValidationError("missing_source_read")
+        result = parse_review(raw)
+        if any(f["line"] > len(source.splitlines()) for f in result["findings"]):
+            raise ReviewValidationError("line_range")
+        row.update(status="COMPLETED", review=result, reads=reads)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, http.client.HTTPException) as exc:
+        row["failure_class"] = type(exc).__name__
+        if isinstance(exc, ReviewValidationError):
+            row["review_rejection"] = exc.code
+    row["seconds"] = round(time.monotonic()-start, 3)
+    return row, observer
+
+
+def save_attempt(rows, observer, path):
+    path.write_text(json.dumps(rows, indent=2)+"\n")
+    if observer:
+        row = rows[-1]
+        row["telemetry"] = finish_attempt(observer, row, mode="direct" if row["arm"] == "plain" else "bounded")
+        path.write_text(json.dumps(rows, indent=2)+"\n")
 
 
 if __name__ == "__main__":
