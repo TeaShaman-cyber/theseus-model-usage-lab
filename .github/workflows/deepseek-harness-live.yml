@@ -20,8 +20,17 @@ jobs:
       - name: Verify contracts without secrets
         run: python3 -B -m unittest discover -s research/deepseek-harness -p 'test_*.py'
       - name: Install pinned runtime without secrets
-        working-directory: research/deepseek-harness
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: |
+          set -eu
+          runtime=$(mktemp -d /tmp/theseus-dsh-runtime.XXXXXX)
+          chmod 755 "$runtime"
+          cp research/deepseek-harness/package.json research/deepseek-harness/package-lock.json "$runtime/"
+          npm ci --prefix "$runtime" --ignore-scripts --no-audit --no-fund
+          chmod -R a+rX "$runtime"
+          binary=$(readlink -f "$runtime/node_modules/.bin/dsh")
+          sudo -n -u nobody -- test -x "$binary"
+          sudo -n -u nobody -- env -i PATH="$(dirname "$(command -v node)"):/usr/bin:/bin" node --version
+          echo "DSH_BINARY=$binary" >> "$GITHUB_ENV"
       - name: Verify public catalog and perform one bounded synthetic review
         env:
           BOTHUB_API_KEY: ${{ secrets.BOTHUB_API_KEY }}
@@ -53,7 +62,7 @@ jobs:
           if result["http"] != 200 or not result["model_present"]:
               raise SystemExit(1)
           PY
-          python3 -B research/deepseek-harness/live.py research/deepseek-harness/node_modules/.bin/dsh "$RUNNER_TEMP/dsh-live-receipt"
+          python3 -B research/deepseek-harness/live.py "$DSH_BINARY" "$RUNNER_TEMP/dsh-live-receipt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -3,6 +3,7 @@ import http.client
 import http.server
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -186,7 +187,10 @@ def run(binary, receipt):
                       'Use read to inspect calc.py before answering. Return only JSON with keys '
                       'verdict (BUG or CLEAN), path, line, trigger (two small integers), expected, observed. '
                       'A BUG needs a concrete differing result. Do not execute shell commands.')
-            env = {"PATH": os.environ["PATH"], "HOME": str(home), "DSH_HOME": str(home / ".dsh"),
+            node = shutil.which("node")
+            if not node:
+                raise ValueError("node unavailable")
+            env = {"PATH": str(Path(node).parent) + ":/usr/bin:/bin", "HOME": str(home), "DSH_HOME": str(home / ".dsh"),
                    "DSH_MOCK_KEY": "loopback-only", "LANG": "C.UTF-8",
                    "DSH_PERMISSION_MODE": "read-only", "DSH_TELEMETRY_MODE": "DISABLED", "CI": "true"}
             try:
@@ -201,7 +205,13 @@ def run(binary, receipt):
                 server.server_close()
                 thread.join(timeout=3)
             summary["exit"] = proc.returncode
+            summary["diagnostics"] = [marker for marker in
+                                      ("Permission denied", "not found", "UNKNOWN_MODEL",
+                                       "MISSING_CREDENTIAL", "INVALID_CREDENTIAL", "SANDBOX_UNAVAILABLE",
+                                       "CONFIG", "Error", "failed", "error", "length")
+                                      if marker in proc.stderr]
             summary["unchanged"] = calc.read_bytes() == original and list(repo.iterdir()) == [calc]
+            subprocess.run(["sudo", "-n", "rm", "-rf", "--", str(home)], check=True)
             if key in proc.stdout or key in proc.stderr:
                 raise ValueError("credential appeared in agent output")
             events = [json.loads(line) for line in proc.stdout.splitlines()]
