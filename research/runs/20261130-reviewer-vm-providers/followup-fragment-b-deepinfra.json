@@ -1,0 +1,25 @@
+{
+  "route": "deepinfra",
+  "case": "fragment-b",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "requested": {
+    "reasoning_effort": "low"
+  },
+  "cap": 2048,
+  "prompt_sha256": "03f0c3feb72a6f780bf183aa40356f650347845614a39cdd90d8fe435ca9c08f",
+  "started_utc": "2026-11-30T17:35:34.381890+00:00",
+  "status": "INCOMPLETE",
+  "http": 200,
+  "response_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "reasoning_chars": 8296,
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 343,
+    "completion_tokens": 2048,
+    "total_tokens": 2391,
+    "estimated_cost": 0.000635726
+  },
+  "reasoning_tokens": 2048,
+  "final_chars": 0,
+  "seconds": 18.488
+}

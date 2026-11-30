@@ -1,0 +1,58 @@
+[
+  {
+    "case": "a",
+    "input": "true",
+    "outcome": "accepted",
+    "result": 1
+  },
+  {
+    "case": "a",
+    "input": "false",
+    "outcome": "accepted",
+    "result": 0
+  },
+  {
+    "case": "a",
+    "input": "zero",
+    "outcome": "accepted",
+    "result": 0
+  },
+  {
+    "case": "a",
+    "input": "fraction",
+    "outcome": "accepted",
+    "result": 1.25
+  },
+  {
+    "case": "a",
+    "input": "large_finite_integer",
+    "outcome": "OverflowError"
+  },
+  {
+    "case": "b",
+    "input": "true",
+    "outcome": "AssertionError"
+  },
+  {
+    "case": "b",
+    "input": "false",
+    "outcome": "AssertionError"
+  },
+  {
+    "case": "b",
+    "input": "zero",
+    "outcome": "accepted",
+    "result": 0
+  },
+  {
+    "case": "b",
+    "input": "fraction",
+    "outcome": "accepted",
+    "result": 1.25
+  },
+  {
+    "case": "b",
+    "input": "large_finite_integer",
+    "outcome": "OverflowError"
+  }
+]
