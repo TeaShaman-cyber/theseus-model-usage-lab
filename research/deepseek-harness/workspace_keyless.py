@@ -89,7 +89,7 @@ def profile_text(port,script,db,cwd):
             "args":["-B",str(script),str(db)],"cwd":str(cwd),"env":{},
             "toolCallTimeoutMs":10000,"startupTimeoutMs":10000,"closeTimeoutMs":3000,
             "expandTemplates":False,"failOnStartupError":True,"reconnect":{"enabled":False}}
-    return base+"\n- insert:\n    - id: reviewer-evidence-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: "+json.dumps(config)+"\n"
+    return base+"\n- id: mcp-resources\n  disabled: true\n- insert:\n    - id: reviewer-evidence-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config: "+json.dumps(config)+"\n"
 
 
 def file_sha(path):
