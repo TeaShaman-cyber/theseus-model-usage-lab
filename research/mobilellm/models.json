@@ -1,0 +1,32 @@
+{
+  "mobile-140m": {
+    "repo": "sasa2000/MobileLLM-R1.5-140M-Q8_0-GGUF",
+    "revision": "775060d1879d6959d2694fedc768efb9af3bef72",
+    "filename": "mobilellm-r1.5-140m-q8_0.gguf",
+    "size": 156893856,
+    "sha256": "f680f0533368cc6bf8a314300f1f56f8a29c27651b45110e6e0b042b7fb9d623",
+    "base": "facebook/MobileLLM-R1.5-140M",
+    "license": "FAIR Noncommercial Research License v1",
+    "quantization": "Q8_0"
+  },
+  "mobile-360m": {
+    "repo": "sasa2000/MobileLLM-R1.5-360M-Q8_0-GGUF",
+    "revision": "76775bb2d57202700670b082dfc0bf69b454fda3",
+    "filename": "mobilellm-r1.5-360m-q8_0.gguf",
+    "size": 389816224,
+    "sha256": "22c2141529564733d668d0810b745cc1013851e9f579798724ed70ec8cfeb5f9",
+    "base": "facebook/MobileLLM-R1.5-360M",
+    "license": "FAIR Noncommercial Research License v1",
+    "quantization": "Q8_0"
+  },
+  "mobile-950m": {
+    "repo": "sasa2000/MobileLLM-R1.5-950M-Q8_0-GGUF",
+    "revision": "d9d976eaf77b132851d653b6350433d3e4597b38",
+    "filename": "mobilellm-r1.5-950m-q8_0.gguf",
+    "size": 1017075264,
+    "sha256": "9f8e4aae6f94c27e4ebb7f2386f73be94063d1e4df3b128182bdad2366139fb8",
+    "base": "facebook/MobileLLM-R1.5-950M",
+    "license": "FAIR Noncommercial Research License v1",
+    "quantization": "Q8_0"
+  }
+}
