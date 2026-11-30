@@ -1,0 +1,71 @@
+{
+  "failure_class": "ValueError",
+  "mock": false,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "prompt_sha256": "5a2ef09732d99400a9ba23cb687bd4a1bc1bd94f8c198c955597830cb9587579",
+  "rejection": null,
+  "requests": [
+    {
+      "cached_tokens": 6272,
+      "estimated_cost": 0.00244276368,
+      "finish": "length",
+      "http": 200,
+      "max_tokens": 8192,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 843,
+      "outcome": "budget_exhausted",
+      "output_chars": 0,
+      "provider": "deepinfra",
+      "reasoning_chars": 32405,
+      "reasoning_effort": "low",
+      "reasoning_present": true,
+      "reasoning_tokens": 8192,
+      "request_bytes": 22412,
+      "stream_done": true,
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [],
+      "usage": {
+        "completion_tokens": 8192,
+        "prompt_tokens": 6434,
+        "total_tokens": 14626
+      }
+    }
+  ],
+  "required_context_admitted": true,
+  "seconds": 59.618,
+  "source_sha256": "2d320e1e68142371f82e33d434672a1f054633808dbab800c3d6097527c5a541",
+  "status": "INCOMPLETE",
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 1,
+      "completed": false,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 0,
+      "tool_results": 0,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 0,
+      "tool_call_integrity": 1
+    },
+    "trace_id": "6191b21f18abf1364be022bf1f0b4de7"
+  },
+  "trace": {
+    "events": [],
+    "exit": 1,
+    "terminal_kind": "max-tokens"
+  }
+}
