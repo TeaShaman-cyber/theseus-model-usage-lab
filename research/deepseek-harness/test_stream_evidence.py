@@ -114,3 +114,22 @@ class StreamTests(unittest.TestCase):
         with patch("reviewer_telemetry.export", side_effect=OSError("sensitive")):
             result = finish_attempt(Recorder(), {"status": "INCOMPLETE"}, mode="bounded")
         self.assertEqual(result, {"export_error": "OSError"})
+
+    def test_nullable_tool_calls_are_not_proposals(self):
+        s=StreamEvidence({"finish":None})
+        s.observe(event({"role":"assistant","content":None,"tool_calls":None}))
+        s.observe(event({"content":"answer","tool_calls":None},finish="stop",usage={
+            "prompt_tokens":12,"completion_tokens":3,"estimated_cost":0.000002,
+            "prompt_tokens_details":{"cached_tokens":2}}))
+        s.done=True
+        result=s.finish(1,2)
+        self.assertEqual(result["proposed"],[])
+        self.assertEqual(result["outcome"],"stop")
+        self.assertEqual(result["cached_tokens"],2)
+        self.assertEqual(result["estimated_cost"],0.000002)
+        self.assertEqual(result["nullable_tool_calls"],2)
+
+    def test_non_array_tool_calls_are_invalid(self):
+        s=StreamEvidence({})
+        with self.assertRaises(ValueError):
+            s.observe(event({"tool_calls":{"index":0}}))

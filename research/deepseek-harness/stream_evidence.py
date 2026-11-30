@@ -57,7 +57,13 @@ class StreamEvidence:
         finish = choice.get("finish_reason")
         if finish:
             self.row["finish"] = finish if finish in FINISH_REASONS else "unknown"
-        for call in delta.get("tool_calls", []):
+        calls = delta.get("tool_calls", [])
+        if calls is None:
+            self.row["nullable_tool_calls"] = self.row.get("nullable_tool_calls", 0) + 1
+            return
+        if not isinstance(calls, list):
+            raise ValueError("tool_calls must be an array or null")
+        for call in calls:
             key = (choice.get("index", 0), call["index"])
             item = self.proposed.setdefault(key, ["", ""])
             item[0] += call.get("id") or ""
