@@ -93,7 +93,7 @@ jobs:
           path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
           key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
       - name: Scoped advisory review
-        run: python research/reviewer-swarm/swarm.py "$MODEL_KEY" "$REVIEW_ROLE" mutation
+        run: python research/reviewer-swarm/swarm.py "$MODEL_KEY" "$REVIEW_ROLE" mutation-constrained
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

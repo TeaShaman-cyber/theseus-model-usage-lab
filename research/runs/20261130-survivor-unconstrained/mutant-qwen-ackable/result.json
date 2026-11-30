@@ -1,0 +1,47 @@
+{
+  "worker": "qwen-ackable",
+  "model": "qwen",
+  "role": "ackable",
+  "target": "TeaShaman-cyber/theseus-1f916-client",
+  "target_head": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "source_sha": "8f7b4d1a783c0ce99aa19b497436ac9ada0d99e7",
+  "finish": "length",
+  "output": "```json\n[\n    {\n        \"recovery\": \"none\",\n        \"pending\": \"true\",\n        \"banked\": \"false\",\n        \"recovery\": \"none\",\n        \"banked\": \"false\",\n        \"recovery\": \"none\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"bank",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n[\n    {\n        \"recovery\": \"none\",\n        \"pending\": \"true\",\n        \"banked\": \"false\",\n        \"recovery\": \"none\",\n        \"banked\": \"false\",\n        \"recovery\": \"none\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"banked\": \"false\",\n        \"bank"
+        }
+      }
+    ],
+    "created": 1796034537,
+    "model": "/home/runner/.cache/theseus-reviewer/74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 945,
+      "total_tokens": 1073,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-3X8ZeoD3VwXeLsnR72c9coqaZQKfv3xE",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 945,
+      "prompt_ms": 3702.985,
+      "prompt_per_token_ms": 3.9185026455026457,
+      "prompt_per_second": 255.1995214671407,
+      "predicted_n": 128,
+      "predicted_ms": 3569.237,
+      "predicted_per_token_ms": 28.104228346456694,
+      "predicted_per_second": 35.58183443688385
+    }
+  },
+  "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+}

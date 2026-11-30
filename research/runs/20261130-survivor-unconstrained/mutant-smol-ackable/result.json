@@ -1,0 +1,47 @@
+{
+  "worker": "smol-ackable",
+  "model": "smol",
+  "role": "ackable",
+  "target": "TeaShaman-cyber/theseus-1f916-client",
+  "target_head": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "source_sha": "8f7b4d1a783c0ce99aa19b497436ac9ada0d99e7",
+  "finish": "length",
+  "output": "[{\"recovery\": \"none\"}, {\"recovery\": \"valid\"}, {\"recovery\": \"wrong_kind\"}, {\"recovery\": \"scalar\"}, {\"pending\": \"pending\"}, {\"pending\": \"valid\"}, {\"pending\": \"wrong_kind\"}, {\"pending\": \"scalar\"}, {\"banked_reads\": []}, {\"banked_reads\": [{\"banked_at_ms\": 1643723400000, \"since_last_visit\": {\"banked_at_ms\": 1643723400000}}]}, {\"",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "[{\"recovery\": \"none\"}, {\"recovery\": \"valid\"}, {\"recovery\": \"wrong_kind\"}, {\"recovery\": \"scalar\"}, {\"pending\": \"pending\"}, {\"pending\": \"valid\"}, {\"pending\": \"wrong_kind\"}, {\"pending\": \"scalar\"}, {\"banked_reads\": []}, {\"banked_reads\": [{\"banked_at_ms\": 1643723400000, \"since_last_visit\": {\"banked_at_ms\": 1643723400000}}]}, {\""
+        }
+      }
+    ],
+    "created": 1796034529,
+    "model": "/home/runner/.cache/theseus-reviewer/decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 1085,
+      "total_tokens": 1213,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-I5XU56jVf1r47Q9IYZjcs6p1nohuqpyW",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1085,
+      "prompt_ms": 19402.565,
+      "prompt_per_token_ms": 17.882548387096772,
+      "prompt_per_second": 55.9204414467881,
+      "predicted_n": 128,
+      "predicted_ms": 10151.803,
+      "predicted_per_token_ms": 79.93545669291339,
+      "predicted_per_second": 12.510093034705264
+    }
+  },
+  "weight_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33"
+}

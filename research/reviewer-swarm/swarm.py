@@ -31,8 +31,19 @@ def compact(expected, rows):
     return {'missing': sorted(set(expected)-seen), 'candidates':candidates}
 
 
+def generation_options(suite):
+    options = {'temperature': 0, 'seed': 7, 'max_tokens': 128 if suite in ('jit', 'mutation', 'mutation-constrained') else 256, 'stream': False}
+    if suite == 'mutation-constrained':
+        options['grammar'] = r'''root ::= "[" ws (triple (ws "," ws triple){0,3})? ws "]" ws
+triple ::= "[" ws recovery ws "," ws boolean ws "," ws boolean ws "]"
+recovery ::= "\"none\"" | "\"valid\"" | "\"wrong_kind\"" | "\"scalar\""
+boolean ::= "true" | "false"
+ws ::= [ \t\n\r]*'''
+    return options
+
+
 def run(model_key, role, suite="review"):
-    if suite == 'mutation':
+    if suite in ('mutation', 'mutation-constrained'):
         from mutants import SOURCE, REPO, fetch_source, prompt
         taskset = {'target': REPO, 'head': SOURCE}
         text = prompt(role, fetch_source())
@@ -49,7 +60,7 @@ def run(model_key, role, suite="review"):
         try:
             wait_ready(proc)
             result = request('/v1/chat/completions',{'messages':[{'role':'user','content':text}],
-                             'temperature':0,'seed':7,'max_tokens':128 if suite in ('jit', 'mutation') else 256,'stream':False},timeout=180)
+                             **generation_options(suite)},timeout=180)
         finally:
             proc.terminate()
             try:

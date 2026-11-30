@@ -1,0 +1,1373 @@
+{
+  "source_sha": "8f7b4d1a783c0ce99aa19b497436ac9ada0d99e7",
+  "target_head": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "target_blob": "eed04f7c5a82ea9e074069519eaa9c0eeb41ebd5",
+  "target_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+  "baseline": {
+    "guard-type": {
+      "selector": 56,
+      "grid": [
+        {
+          "input": [
+            "none",
+            true,
+            true
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": {
+                "version": 1,
+                "timestamp": 100,
+                "comments": 10,
+                "mentions": 20,
+                "seal": "fixture"
+              },
+              "banked_reads": [
+                {
+                  "banked_at_ms": 1000,
+                  "ack_cursor": {
+                    "version": 1,
+                    "timestamp": 100,
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture"
+                  },
+                  "since_last_visit": {}
+                }
+              ],
+              "recovery": null
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": {
+                "version": 1,
+                "timestamp": 100,
+                "comments": 10,
+                "mentions": 20,
+                "seal": "fixture"
+              },
+              "banked_reads": [
+                {
+                  "banked_at_ms": 1000,
+                  "ack_cursor": {
+                    "version": 1,
+                    "timestamp": 100,
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture"
+                  },
+                  "since_last_visit": {}
+                }
+              ],
+              "recovery": null
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "AttributeError"
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "AttributeError"
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            false
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": {
+                "kind": "legacy_pending_ack",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": {
+                "kind": "legacy_pending_ack",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "AttributeError"
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": {
+                "kind": "unknown",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "none",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            false,
+            false
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": null
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": null
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "AttributeError"
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        }
+      ]
+    },
+    "guard-kind": {
+      "selector": 61,
+      "grid": [
+        {
+          "input": [
+            "none",
+            true,
+            true
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": {
+                "version": 1,
+                "timestamp": 100,
+                "comments": 10,
+                "mentions": 20,
+                "seal": "fixture"
+              },
+              "banked_reads": [
+                {
+                  "banked_at_ms": 1000,
+                  "ack_cursor": {
+                    "version": 1,
+                    "timestamp": 100,
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture"
+                  },
+                  "since_last_visit": {}
+                }
+              ],
+              "recovery": null
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": {
+                "version": 1,
+                "timestamp": 100,
+                "comments": 10,
+                "mentions": 20,
+                "seal": "fixture"
+              },
+              "banked_reads": [
+                {
+                  "banked_at_ms": 1000,
+                  "ack_cursor": {
+                    "version": 1,
+                    "timestamp": 100,
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture"
+                  },
+                  "since_last_visit": {}
+                }
+              ],
+              "recovery": null
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            false
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": {
+                "kind": "legacy_pending_ack",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": {
+                "kind": "unknown",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "none",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            false,
+            false
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": null
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": null
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        }
+      ]
+    },
+    "conflict": {
+      "selector": 95,
+      "grid": [
+        {
+          "input": [
+            "none",
+            true,
+            true
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": {
+                "version": 1,
+                "timestamp": 100,
+                "comments": 10,
+                "mentions": 20,
+                "seal": "fixture"
+              },
+              "banked_reads": [
+                {
+                  "banked_at_ms": 1000,
+                  "ack_cursor": {
+                    "version": 1,
+                    "timestamp": 100,
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture"
+                  },
+                  "since_last_visit": {}
+                }
+              ],
+              "recovery": null
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": {
+                "version": 1,
+                "timestamp": 100,
+                "comments": 10,
+                "mentions": 20,
+                "seal": "fixture"
+              },
+              "banked_reads": [
+                {
+                  "banked_at_ms": 1000,
+                  "ack_cursor": {
+                    "version": 1,
+                    "timestamp": 100,
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture"
+                  },
+                  "since_last_visit": {}
+                }
+              ],
+              "recovery": null
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            false
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": {
+                "kind": "legacy_pending_ack",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": {
+                "kind": "legacy_pending_ack",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [
+                {
+                  "banked_at_ms": 1000,
+                  "ack_cursor": {
+                    "version": 1,
+                    "timestamp": 100,
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture"
+                  },
+                  "since_last_visit": {}
+                }
+              ],
+              "recovery": {
+                "kind": "legacy_pending_ack",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            false,
+            false
+          ],
+          "before": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": null
+            }
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": null,
+              "banked_reads": [],
+              "recovery": null
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "return": {
+              "schema_version": 1,
+              "created_at_ms": 1000,
+              "updated_at_ms": 1000,
+              "pending_ack": {
+                "version": 1,
+                "timestamp": 100,
+                "comments": 10,
+                "mentions": 20,
+                "seal": "fixture"
+              },
+              "banked_reads": [],
+              "recovery": {
+                "kind": "legacy_pending_ack",
+                "cursor": {
+                  "version": 1,
+                  "timestamp": 100,
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture"
+                }
+              }
+            }
+          },
+          "different": true
+        },
+        {
+          "input": [
+            "none",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        }
+      ]
+    },
+    "ackable": {
+      "selector": 14,
+      "grid": [
+        {
+          "input": [
+            "none",
+            true,
+            true
+          ],
+          "before": {
+            "return": {
+              "version": 1,
+              "timestamp": 100,
+              "comments": 10,
+              "mentions": 20,
+              "seal": "fixture"
+            }
+          },
+          "after": {
+            "return": {
+              "version": 1,
+              "timestamp": 100,
+              "comments": 10,
+              "mentions": 20,
+              "seal": "fixture"
+            }
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            false,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            false,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "scalar",
+            true,
+            true
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "valid",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "none",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        },
+        {
+          "input": [
+            "wrong_kind",
+            true,
+            false
+          ],
+          "before": {
+            "exception": "StateError"
+          },
+          "after": {
+            "exception": "StateError"
+          },
+          "different": false
+        }
+      ]
+    }
+  },
+  "missing": [],
+  "rows": [
+    {
+      "worker": "granite-ackable",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "granite-conflict",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "granite-guard-kind",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "granite-guard-type",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi3-ackable",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi3-conflict",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi3-guard-kind",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi3-guard-type",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi4-ackable",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi4-conflict",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi4-guard-kind",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "phi4-guard-type",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "qwen-ackable",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "qwen-conflict",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "qwen-guard-kind",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "qwen-guard-type",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "smol-ackable",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "smol-conflict",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "smol-guard-kind",
+      "status": "INVALID_OR_INCOMPLETE"
+    },
+    {
+      "worker": "smol-guard-type",
+      "status": "INVALID_OR_INCOMPLETE"
+    }
+  ]
+}

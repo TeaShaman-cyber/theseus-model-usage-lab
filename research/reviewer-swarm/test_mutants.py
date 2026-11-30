@@ -32,3 +32,12 @@ class MutationWitnessTests(unittest.TestCase):
         self.assertEqual(paired(a, b, 'validate', [('none', False, False)])[0]['different'], False)
         c = a.replace('raise StateError("old")', 'return raw')
         self.assertEqual(paired(a, c, 'validate', [('none', False, False)])[0]['different'], True)
+
+    def test_generation_contract_is_bounded_and_only_for_mutations(self):
+        from swarm import generation_options
+        plain = generation_options('jit')
+        self.assertNotIn('grammar', plain)
+        body = generation_options('mutation-constrained')
+        self.assertEqual(body['max_tokens'], 128)
+        self.assertIn('triple (ws "," ws triple){0,3}', body['grammar'])
+        self.assertIn('wrong_kind', body['grammar'])

@@ -1,0 +1,47 @@
+{
+  "worker": "phi3-guard-kind",
+  "model": "phi3",
+  "role": "guard-kind",
+  "target": "TeaShaman-cyber/theseus-1f916-client",
+  "target_head": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "source_sha": "8f7b4d1a783c0ce99aa19b497436ac9ada0d99e7",
+  "finish": "stop",
+  "output": " ```json\n[\n  [\"pending\", false, true],\n  [\"banked\", false, true],\n  [\"recovery\", \"legacy_pending_ack\", true],\n  [\"recovery\", \"legacy_pending_ack\", true]\n]\n```",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " ```json\n[\n  [\"pending\", false, true],\n  [\"banked\", false, true],\n  [\"recovery\", \"legacy_pending_ack\", true],\n  [\"recovery\", \"legacy_pending_ack\", true]\n]\n```"
+        }
+      }
+    ],
+    "created": 1796034557,
+    "model": "/home/runner/.cache/theseus-reviewer/8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 1072,
+      "total_tokens": 1135,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-HOYyJmsy419fN9Tr9eMWfD3Rm66Z5tcq",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1072,
+      "prompt_ms": 13525.362,
+      "prompt_per_token_ms": 12.616942164179104,
+      "prompt_per_second": 79.25850709208375,
+      "predicted_n": 63,
+      "predicted_ms": 10490.275,
+      "predicted_per_token_ms": 169.19798387096773,
+      "predicted_per_second": 5.910235908972835
+    }
+  },
+  "weight_sha256": "8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef"
+}

@@ -1,0 +1,47 @@
+{
+  "worker": "smol-guard-type",
+  "model": "smol",
+  "role": "guard-type",
+  "target": "TeaShaman-cyber/theseus-1f916-client",
+  "target_head": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "source_sha": "8f7b4d1a783c0ce99aa19b497436ac9ada0d99e7",
+  "finish": "stop",
+  "output": "[{\"recovery\": {\"kind\": \"legacy_pending_ack\"}}, {\"recovery\": {\"kind\": \"wrong_kind\"}}, {\"recovery\": {\"kind\": \"scalar\"}}, {\"recovery\": {\"kind\": \"legacy_pending_ack\"}}]",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "[{\"recovery\": {\"kind\": \"legacy_pending_ack\"}}, {\"recovery\": {\"kind\": \"wrong_kind\"}}, {\"recovery\": {\"kind\": \"scalar\"}}, {\"recovery\": {\"kind\": \"legacy_pending_ack\"}}]"
+        }
+      }
+    ],
+    "created": 1796034518,
+    "model": "/home/runner/.cache/theseus-reviewer/decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 980,
+      "total_tokens": 1039,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-Z3AKvLhLBsRghB3yR5S9XP6VlbsJMEH7",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 980,
+      "prompt_ms": 5254.07,
+      "prompt_per_token_ms": 5.361295918367347,
+      "prompt_per_second": 186.52206765421855,
+      "predicted_n": 59,
+      "predicted_ms": 4169.262,
+      "predicted_per_token_ms": 71.88382758620689,
+      "predicted_per_second": 13.911334907712686
+    }
+  },
+  "weight_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33"
+}
