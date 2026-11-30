@@ -1,0 +1,39 @@
+{
+  "candidate_lock_sha256": "8102a58bd98b3e89b95ecc9269c4829061883752a9f116dc0f46dc55a8c297f3",
+  "duckdb": "1.5.5",
+  "encoder_files": {
+    "README.md": "a34a5ca98c65e5b5b2bedd693cc2e18e732fe50192723fb6937ae07219c23739",
+    "encoding.py": "13231c592e958fb39e2af6001dae69d90e7a36b265702b9b390236fb387599e2",
+    "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+  },
+  "encoder_revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "harness_source_revisions": {
+    "0.2.2-rc.5": "9bf478edde5b14e6a15d3802a8834bdca83f2d97",
+    "0.2.3-alpha.3": "841f76d3c51966375ebed9b25512ebce4ac02079"
+  },
+  "limits": [
+    "reference encoder chat mode; not hosted token billing",
+    "canonical JSON sizes, not raw HTTP byte lengths",
+    "dynamic temp paths may alter tokens across runs",
+    "replay chars are not removable token counts or cache hits",
+    "line range preselected, not blind evidence retrieval",
+    "candidate lock retained on VM; exact package graph verified by hash, not archived in Git"
+  ],
+  "node": "24.20.0",
+  "npm": "11.19.0",
+  "python": "3.12.3",
+  "recipe_revision": "935817c66f5d6e64838f419692545f06787e485f",
+  "schema": "reviewer-context-wire-v1",
+  "scope": "PUBLIC_FIXTURE_LOOPBACK_ONLY; no inference; hosted provider rendering UNKNOWN",
+  "selected": {
+    "exact_provider_experiment_excerpt": true,
+    "excerpt_reference_tokens": 119,
+    "excerpt_sha256": "07dadac475f08e2940dcf7052e0532ec71d69317641e7f77eeef1ab5c2964eeb",
+    "full_code_reference_tokens": 1283,
+    "full_lines": 79,
+    "selected_lines": 7,
+    "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26"
+  },
+  "source_revision": "d30972fdf60e7d72ba78373159d7ac644812d9b2",
+  "tokenizers": "0.22.1"
+}
