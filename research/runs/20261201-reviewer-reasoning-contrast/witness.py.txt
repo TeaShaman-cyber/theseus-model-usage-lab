@@ -1,0 +1,15 @@
+# Run from research/openrca of a trusted disposable historical checkout.
+# Requires corresponding original public research/runs artifacts.
+import json,pathlib,tempfile,shutil
+from verify_budget import verify
+r=pathlib.Path('../runs').resolve();src=r/'20261129-openrca-budget';trace=r/'20261129-openrca-trace';metric=r/'20261129-openrca-telecom'
+with tempfile.TemporaryDirectory() as t:
+ dst=pathlib.Path(t)/'budget';shutil.copytree(src,dst)
+ print('BASELINE_PASS',verify(dst,trace,metric)['queries']);p=dst/'2020_04_11.json';raw=p.read_bytes()
+ for field,after in [('all',0),('bytes',442)]:
+  data=json.loads(raw);v=next(x for x in data['rows'] if x['row_id']==0)['arms']['retrospective']['M']['budget_curve']['1024'];before=v[field];v[field]=after;p.write_text(json.dumps(data))
+  try:
+   verify(dst,trace,metric);status='ACCEPTED'
+  except (AssertionError,ValueError):status='REJECTED'
+  finally:p.write_bytes(raw)
+  print(json.dumps(dict(field=field,before=before,after=after,status=status)))

@@ -1,0 +1,95 @@
+{
+  "mock": false,
+  "mode": "default",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "prompt_sha256": "5a2ef09732d99400a9ba23cb687bd4a1bc1bd94f8c198c955597830cb9587579",
+  "raw_review": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 36,\n      \"quote\": \"if point['bytes']<=budget:assert v['cards']>=min(k,arm['eligible'])\",\n      \"trigger\": \"At a budget where the checked receipt's k-th curve point bytes <= budget, the current point reports v['cards'] >= min(k, eligible) but fewer bytes than that k-th curve point requires, e.g. previous budget bytes=8000, k=6 point bytes=9000, and the new point has cards=6, bytes=8000.\",\n      \"expected\": \"Reject the point: when the reported card count has reached the checked k-th card threshold, v['bytes'] must be at least point['bytes']; otherwise the byte count is inconsistent with the cards claimed.\",\n      \"observed\": \"Only v['cards'] is checked in this branch. v['bytes'] is constrained only by monotonicity and the budget ceiling, and line 38 is skipped because cards changed, so the understated byte count is accepted.\"\n    },\n    {\n      \"line\": 30,\n      \"quote\": \"assert v['all']==(v['hit']==v['total'])\",\n      \"trigger\": \"A budget_curve point encodes `all` as integer 1 while hit==total, or as 0 while hit!=total.\",\n      \"expected\": \"Reject non-boolean `all` values, consistent with validate_curve's `type(p['all']) is bool` check.\",\n      \"observed\": \"Python equality treats 1 == True and 0 == False as true, so a malformed non-boolean `all` field passes.\"\n    }\n  ]\n}",
+  "requests": [
+    {
+      "cached_tokens": 6272,
+      "estimated_cost": 0.010587935679999999,
+      "finish": "stop",
+      "http": 200,
+      "max_tokens": 65536,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 3708,
+      "outcome": "stop",
+      "output_chars": 1350,
+      "provider": "deepinfra",
+      "provider_controls": {
+        "max_tokens": null,
+        "max_tokens_present": false,
+        "reasoning_effort": "low"
+      },
+      "reasoning_chars": 138563,
+      "reasoning_effort": "low",
+      "reasoning_present": true,
+      "reasoning_tokens": 35531,
+      "request_bytes": 22413,
+      "stream_done": true,
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [],
+      "usage": {
+        "completion_tokens": 35897,
+        "prompt_tokens": 6433,
+        "total_tokens": 42330
+      }
+    }
+  ],
+  "required_context_admitted": true,
+  "review": {
+    "findings": [
+      {
+        "expected": "Reject the point: when the reported card count has reached the checked k-th card threshold, v['bytes'] must be at least point['bytes']; otherwise the byte count is inconsistent with the cards claimed.",
+        "line": 36,
+        "observed": "Only v['cards'] is checked in this branch. v['bytes'] is constrained only by monotonicity and the budget ceiling, and line 38 is skipped because cards changed, so the understated byte count is accepted.",
+        "quote": "if point['bytes']<=budget:assert v['cards']>=min(k,arm['eligible'])",
+        "trigger": "At a budget where the checked receipt's k-th curve point bytes <= budget, the current point reports v['cards'] >= min(k, eligible) but fewer bytes than that k-th curve point requires, e.g. previous budget bytes=8000, k=6 point bytes=9000, and the new point has cards=6, bytes=8000."
+      },
+      {
+        "expected": "Reject non-boolean `all` values, consistent with validate_curve's `type(p['all']) is bool` check.",
+        "line": 30,
+        "observed": "Python equality treats 1 == True and 0 == False as true, so a malformed non-boolean `all` field passes.",
+        "quote": "assert v['all']==(v['hit']==v['total'])",
+        "trigger": "A budget_curve point encodes `all` as integer 1 while hit==total, or as 0 while hit!=total."
+      }
+    ],
+    "verdict": "BUG"
+  },
+  "seconds": 255.507,
+  "source_sha256": "2d320e1e68142371f82e33d434672a1f054633808dbab800c3d6097527c5a541",
+  "status": "COMPLETED",
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": true,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 0,
+      "tool_results": 0,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 1,
+      "tool_call_integrity": 1
+    },
+    "trace_id": "64003ce233f9b32c0b0d843e42ffae39"
+  },
+  "trace": {
+    "events": [],
+    "exit": 0,
+    "terminal_kind": "completed"
+  }
+}
