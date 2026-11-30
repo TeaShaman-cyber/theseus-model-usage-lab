@@ -1,0 +1,24 @@
+{
+  "from": 1796080389,
+  "months": [
+    {
+      "items": [
+        {
+          "cost": 0,
+          "rate": 9.800000000000001e-06,
+          "type": "input_tokens",
+          "units": 7383
+        },
+        {
+          "cost": 1,
+          "rate": 2.94e-05,
+          "type": "output_tokens",
+          "units": 18074
+        }
+      ],
+      "period": "2026.11",
+      "total_cost": 1
+    }
+  ],
+  "to": 1796080517
+}

@@ -1,0 +1,118 @@
+"""Two explicitly authorized, one-shot historical reasoning contrasts."""
+import hashlib
+import http.server
+import json
+from pathlib import Path
+import sys
+import threading
+import time
+from unittest.mock import patch
+
+from historical import agent
+from live import Budget
+from mandatory_context import request_prompt, require_context, accept_review
+
+PIN = 'e068b26da46b9b806958b5b4a24a4c5e8f0655f410c2d7c5d168958c6f163e80'
+def load_context():
+    raw=Path(__file__).with_name("input.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=PIN: raise ValueError("packet pin mismatch")
+    return json.loads(raw)
+import native_comparison as nc
+from reviewer_telemetry import Recorder, finish_attempt
+import stream_evidence as se
+
+class RequiredBudget(Budget):
+    arm = "packet"
+    failed = False
+    def __init__(self, prompt, recorder, mode):
+        super().__init__(plain=True, allowed_paths={}, reasoning="off" if mode=="off" else "low",
+                         output_cap=2048 if mode=="off" else 8192, observer=recorder)
+        if mode=="default":
+            self.output_cap=65536
+        self.prompt=prompt
+        self.mode=mode
+        self.delivered=False
+    def admit(self,body):
+        require_context(body["messages"],self.prompt)
+        row=super().admit(body)
+        row.update(provider="deepinfra",model=nc.PROVIDER_MODEL)
+        self.delivered=True
+        return row
+
+def transform(payload,mode,budget):
+    body=json.loads(payload)
+    body["model"]=nc.PROVIDER_MODEL
+    body.pop("thinking",None)
+    body["stream_options"]={"include_usage":True}
+    if mode=="off":
+        body["reasoning_effort"]="none"
+    else:
+        body.pop("max_tokens")
+    budget.requests[-1]["provider_controls"]={"reasoning_effort":body.get("reasoning_effort"),
+        "max_tokens":body.get("max_tokens"),"max_tokens_present":"max_tokens" in body}
+    return json.dumps(body).encode()
+
+class LongRecorder(Recorder):
+    def run(self,args,*,cwd,env,timeout):
+        return super().run(args,cwd=cwd,env=env,timeout=650)
+
+class Handler(nc.ComparisonHandler):
+    def deliver_stream(self,response,stream):
+        buffered,events=[],[]
+        for line,event in se.read_sse(response,stream,forbidden=self.server.provider_key.encode(),
+                                      deadline=time.monotonic()+600):
+            buffered.append(line)
+            if event is not None:
+                events.append(event)
+        return buffered,events
+
+def run(mode):
+    context=load_context()
+    prompt=request_prompt(context)
+    assert hashlib.sha256(prompt.encode()).hexdigest()=="096546fe803df2c68a8c4905ddd9927cb7a7f5b5c0ec721f4ccda2b558c496f6"
+    recorder=LongRecorder()
+    budget=RequiredBudget(prompt,recorder,mode)
+    trace={}
+    row=dict(status="INCOMPLETE",mock=False,mode=mode,source_sha256=PIN,
+             prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+             requests=budget.requests,trace=trace,model=nc.PROVIDER_MODEL)
+    server=http.server.HTTPServer(("127.0.0.1",0),Handler)
+    server.budget=budget
+    server.fixture_repo=None
+    server.provider_key="loopback-only"
+    thread=threading.Thread(target=server.serve_forever,daemon=True)
+    thread.start()
+    try:
+        with patch.object(nc,"provider_body",lambda payload:transform(payload,mode,budget)), patch.object(se,"MAX_STREAM",32*1024*1024):
+            raw,reads=agent("/opt/theseus-reviewer-dsh-0.2.2-rc.5/node_modules/.bin/dsh",
+                           server.server_port,"","",trace,packet=prompt,
+                           reasoning="off" if mode=="off" else "low",output_cap=budget.output_cap,observer=recorder)
+        row["raw_review"]=raw
+        if (budget.failed or len(budget.requests)!=1 or reads or trace["events"]
+                or len(recorder.calls)!=1 or recorder.calls[0]["outcome"]!="stop"
+                or recorder.calls[0]["proposed"]):
+            raise ValueError("incomplete provider or unexpected tools")
+        row["review"]=accept_review(raw,context,delivered=budget.delivered)
+        row["status"]="COMPLETED"
+    except Exception as exc:
+        row["failure_class"]=type(exc).__name__
+        row["rejection"]=getattr(exc,"code",None)
+    finally:
+        server.shutdown();server.server_close();thread.join(3)
+    row["required_context_admitted"]=budget.delivered
+    row["seconds"]=round((time.time_ns()-recorder.start)/1e9,3)
+    row["telemetry"]=finish_attempt(recorder,row,mode="bounded",scope="PUBLICATION_SAFE")
+    return row
+
+if __name__=="__main__":
+    mode=sys.argv[1]
+    if mode != "default":
+        raise ValueError("invalid mode")
+    path=Path(sys.argv[2])
+    with path.open("x") as f:
+        f.write('{"status":"STARTED"}\n')
+    row=run(mode)
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(row,indent=2,sort_keys=True)+"\n")
+    tmp.replace(path)
+    print(json.dumps(row,ensure_ascii=False))
