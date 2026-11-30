@@ -1,0 +1,12 @@
+# forum_state.x_bank_inbox_page__mutmut_64: survived
+--- forum_state.py
++++ forum_state.py
+@@ -22,7 +22,7 @@
+             "since_last_visit": copy.deepcopy(work),
+         }
+     )
+-    next_state["updated_at_ms"] = now
++    next_state["UPDATED_AT_MS"] = now
+     next_state["recovery"] = None
+     _validate_state(next_state)
+     _atomic_write(state_path, next_state)

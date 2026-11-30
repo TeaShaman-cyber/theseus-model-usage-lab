@@ -1,0 +1,12 @@
+# forum_state.x_commit_verified_ack__mutmut_58: survived
+--- forum_state.py
++++ forum_state.py
+@@ -19,7 +19,7 @@
+     next_state = copy.deepcopy(state)
+     next_state["banked_reads"] = remaining
+     next_state["pending_ack"] = floor
+-    next_state["updated_at_ms"] = now
++    next_state["UPDATED_AT_MS"] = now
+     _validate_state(next_state)
+     _atomic_write(state_path, next_state)
+     return next_state

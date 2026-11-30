@@ -1,0 +1,12 @@
+# forum_state.x_commit_verified_ack__mutmut_9: survived
+--- forum_state.py
++++ forum_state.py
+@@ -1,7 +1,7 @@
+ def commit_verified_ack(state_path, acknowledged_cursor, now_ms=None):
+     _validate_cursor(acknowledged_cursor, "acknowledged cursor")
+     state = load_state(state_path)
+-    if state.get("recovery") is not None:
++    if state.get(None) is not None:
+         raise StateError("cannot commit acknowledgement while recovery is required")
+     remaining = [
+         copy.deepcopy(row)

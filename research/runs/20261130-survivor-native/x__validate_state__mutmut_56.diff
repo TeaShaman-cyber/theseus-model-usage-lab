@@ -1,0 +1,12 @@
+# forum_state.x__validate_state__mutmut_56: survived
+--- forum_state.py
++++ forum_state.py
+@@ -25,7 +25,7 @@
+         _validate_cursor(raw["pending_ack"], "pending_ack")
+     recovery = raw["recovery"]
+     if recovery is not None:
+-        if not isinstance(recovery, dict) or recovery.get("kind") != "legacy_pending_ack":
++        if not isinstance(recovery, dict) and recovery.get("kind") != "legacy_pending_ack":
+             raise StateError("unsupported recovery state")
+         _validate_cursor(recovery.get("cursor"), "recovery cursor")
+     for index, banked in enumerate(raw["banked_reads"]):

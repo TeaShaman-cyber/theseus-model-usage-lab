@@ -1,0 +1,12 @@
+# forum_state.x__validate_state__mutmut_95: survived
+--- forum_state.py
++++ forum_state.py
+@@ -40,7 +40,7 @@
+             raise StateError(f"banked_reads[{index}].since_last_visit must be an object")
+ 
+     if recovery is not None:
+-        if raw["pending_ack"] is not None or raw["banked_reads"]:
++        if raw["pending_ack"] is not None and raw["banked_reads"]:
+             raise StateError("recovery state cannot also contain ackable banked work")
+     elif raw["banked_reads"]:
+         if raw["pending_ack"] is None:

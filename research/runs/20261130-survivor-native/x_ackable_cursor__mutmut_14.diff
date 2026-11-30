@@ -1,0 +1,11 @@
+# forum_state.x_ackable_cursor__mutmut_14: survived
+--- forum_state.py
++++ forum_state.py
+@@ -3,6 +3,6 @@
+     if state.get("recovery") is not None:
+         raise StateError("durable state recovery is required before acknowledgement")
+     cursor = state.get("pending_ack")
+-    if cursor is None or not state.get("banked_reads"):
++    if cursor is None and not state.get("banked_reads"):
+         raise StateError("no durably banked inbox cursor is pending")
+     return copy.deepcopy(cursor)

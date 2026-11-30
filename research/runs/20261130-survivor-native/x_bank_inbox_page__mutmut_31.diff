@@ -1,0 +1,12 @@
+# forum_state.x_bank_inbox_page__mutmut_31: survived
+--- forum_state.py
++++ forum_state.py
+@@ -8,7 +8,7 @@
+         raise StateError("inbox since_last_visit must be an object before ack can be banked")
+     now = _now_ms() if now_ms is None else int(now_ms)
+     current = load_state(state_path)
+-    if current.get("recovery") is not None:
++    if current.get("XXrecoveryXX") is not None:
+         current = _empty_state(now)
+     next_state = copy.deepcopy(current)
+     try:

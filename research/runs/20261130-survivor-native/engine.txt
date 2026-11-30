@@ -1,0 +1,10 @@
+Name: mutmut
+Version: 3.8.0
+Summary: mutation testing for Python 3
+Home-page: https://github.com/boxed/mutmut
+Author: Anders Hovmöller
+Author-email: Anders Hovmöller <boxed@killingar.net>
+License-Expression: BSD-3-Clause
+Location: /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages
+Requires: click, coverage, libcst, pytest, setproctitle, textual
+Required-by: 
