@@ -19,3 +19,35 @@ Separate research-branch push marker triggers a single live job (no PR events, n
 Exact historical reviewer-qa.yml snapshots (a: 64bf6e069465c847750424bbfb0d4bb6f159e97b, b: cec639cecd15e6149837695ddda5436ec73facc2) and byte-identical specd-check from both commits. Compare identical task contract and source files in plain API vs native DSH; plain receives both files, agent retrieves them with read-only tools. Neither prompt includes Codex comments or gold. Each arm uses thinking disabled and max_tokens=2048 per request; plain one request, DSH up to four, so aggregate budget differs. Maximum ten admitted calls overall. Score the specific historical missed diff-validation defect separately; additional findings require independent adjudication. This deliberately narrow calibration does not establish whole-PR parity. No arbitrary historical code is executed by the model. Fixed runner-local receipt paths replace caller-selected report directories in response to Sonar path-traversal findings.
 
 Architecture sources, reviewed pins and the controlled extension plan: [HARNESS-STUDY.md](HARNESS-STUDY.md).
+
+## Reviewer telemetry (interactive keyless pilot)
+
+The pinned DSH session telemetry OTLP package exports feedback-authorized
+session logs, not the per-turn trace tree required here. Keep
+`DSH_TELEMETRY_MODE=DISABLED`. Reference: Hermes OTel fork
+TeaShaman-cyber/hermes-otel at e23f1d21d8c4d6898ec2bc295fd4fc63d02378f8,
+especially lifecycle and GenAI attributes; no Hermes hook code copied.
+
+On the authorized reviewer VM only:
+
+```sh
+python3 -B setup_langfuse.py
+THESEUS_REVIEWER_TRACE=1 python3 -B smoke.py /path/to/pinned/dsh
+```
+
+By default smoke and CI export nothing. The opt-in bridge uses actual
+loopback SSE response observations and DSH headless NDJSON arrival times
+(tool duration is an arrival-time estimate, not internal execution time).
+The root AGENT, GENERATION and TOOL spans share one trace ID; per-trace
+hashed call IDs link proposed and executed calls. Export only fixed
+synthetic-fixture metadata, not source, prompt, raw reasoning, arguments,
+tool results, credentials or arbitrary IDs. Mock token usage is scripted,
+not billable. A sandbox denial is distinct from a successful command.
+Export failures do not replace the deterministic smoke verdict.
+The native code evaluator rule is scoped to reviewer.keyless AGENT in
+reviewer-lab and has no model connection. Its scores check the local
+receipt, not the correctness of a review or the full runtime in isolation.
+The production/historical paid loop, timeout capture, real provider
+usage and generalized tool arguments are not instrumented by this pilot.
+The existing Grafana credential is trace-only; no metrics write route
+has been added.

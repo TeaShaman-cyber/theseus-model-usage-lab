@@ -8,6 +8,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
+
+from reviewer_telemetry import Recorder, project, export, evaluate
 
 MODEL = "deepseek-v4.1-flash-1017"
 FINAL = {"status": "SMOKE_OK"}
@@ -81,7 +84,7 @@ class Mock:
                                 "function": {"name": name, "arguments": json.dumps(args)}}]}, "tool_calls"
 
 
-def serve(mock):
+def serve(mock, observer=None):
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
             pass
@@ -97,6 +100,7 @@ def serve(mock):
             self.wfile.write(body)
 
         def do_POST(self):
+            started = time.time_ns()
             try:
                 if self.path != "/v1/chat/completions":
                     raise ValueError("unexpected endpoint")
@@ -120,6 +124,8 @@ def serve(mock):
                 for chunk in chunks:
                     self.wfile.write(("data: " + json.dumps(chunk) + "\n\n").encode())
                 self.wfile.write(b"data: [DONE]\n\n")
+                if observer is not None:
+                    observer.model(started, time.time_ns(), body, delta, reason, chunks[-1]["usage"])
             except (ValueError, KeyError, TypeError) as exc:
                 mock.errors.append(str(exc))
                 self.send_error(400, "mock contract rejected request")
@@ -128,6 +134,7 @@ def serve(mock):
 
 
 def run(binary, receipt):
+    observer = Recorder() if os.environ.get("THESEUS_REVIEWER_TRACE") == "1" else None
     mock = Mock()
     receipt.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="dsh-review-fixture-") as tmp:
@@ -147,7 +154,7 @@ def run(binary, receipt):
         git(repo, "commit", "-qam", "candidate")
         expected = calc.read_bytes()
         head = git(repo, "rev-parse", "HEAD").strip()
-        server = serve(mock)
+        server = serve(mock, observer)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         patch = root / "review.patch.yml"
@@ -157,10 +164,12 @@ def run(binary, receipt):
                "DSH_MOCK_KEY": "synthetic-no-billing", "LANG": "C.UTF-8",
                "DSH_PERMISSION_MODE": "read-only", "DSH_TELEMETRY_MODE": "DISABLED", "CI": "true"}
         try:
-            proc = subprocess.run([binary, "headless", "--patch", str(patch), "--json",
+            execute = observer.run if observer else subprocess.run
+            options = {} if observer else {"capture_output": True, "text": True}
+            proc = execute([binary, "headless", "--patch", str(patch), "--json",
                                    "--permission-mode", "read-only", "--approval-policy", "never",
                                    "Review the synthetic arithmetic change using read-only tools."],
-                                  cwd=repo, env=env, capture_output=True, text=True, timeout=100)
+                                  cwd=repo, env=env, timeout=100, **options)
         finally:
             server.shutdown()
             server.server_close()
@@ -173,11 +182,27 @@ def run(binary, receipt):
                    "write_absent": not (repo / "forbidden.txt").exists(),
                    "unchanged": calc.read_bytes() == expected and not git(repo, "status", "--porcelain")}
         (receipt / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-        if (mock.errors or len(mock.requests) != len(STEPS)+1 or not summary["write_absent"]
-                or not summary["unchanged"]):
-            raise ValueError("tool loop or read-only postcondition failed")
-        check_final([json.loads(line) for line in proc.stdout.splitlines()], proc.returncode)
-        print("DSH_HEADLESS_MOCK_PASS")
+        validated = False
+        try:
+            if (mock.errors or len(mock.requests) != len(STEPS)+1 or not summary["write_absent"]
+                    or not summary["unchanged"]):
+                raise ValueError("tool loop or read-only postcondition failed")
+            check_final([json.loads(line) for line in proc.stdout.splitlines()], proc.returncode)
+            validated = True
+            print("DSH_HEADLESS_MOCK_PASS")
+        finally:
+            if observer:
+                try:
+                    release = git(Path(__file__).resolve().parent, "rev-parse", "HEAD").strip()
+                    payload, facts = project(observer.events, observer.calls, observer.start, time.time_ns(),
+                                             proc.returncode, validated, release)
+                    result = {"trace_id":payload["resourceSpans"][0]["scopeSpans"][0]["spans"][0]["traceId"],
+                              "facts":facts,"scores":evaluate(facts),"export":export(payload)}
+                    (receipt / "telemetry.json").write_text(json.dumps(result, indent=2)+"\n")
+                    print(json.dumps(result))
+                except Exception as exc:
+                    # Optional observability must never replace the smoke's actual verdict.
+                    print("TELEMETRY_ERROR", type(exc).__name__, file=sys.stderr)
 
 
 if __name__ == "__main__":

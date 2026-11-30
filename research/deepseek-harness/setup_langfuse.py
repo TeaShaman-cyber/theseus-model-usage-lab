@@ -1,0 +1,69 @@
+"""Idempotently provision the reviewer project's deterministic keyless evaluator.
+Run only from the isolated exe.dev reviewer VM; no keys or model connections.
+"""
+import json
+from pathlib import Path
+import urllib.request
+import urllib.error
+
+BASE = "https://reviewer-langfuse.int.exe.xyz/api/public/v2/"
+NAME = "theseus-reviewer-keyless-integrity-v1"
+RULE = NAME + "-rule"
+SOURCE = Path(__file__).with_name("langfuse-reviewer-evaluator.js")
+FILTER = [
+    {"type": "stringOptions", "column": "name", "operator": "any of", "value": ["reviewer.keyless"]},
+    {"type": "stringOptions", "column": "type", "operator": "any of", "value": ["AGENT"]},
+    {"type": "stringOptions", "column": "environment", "operator": "any of", "value": ["reviewer-lab"]},
+]
+
+
+def api(path, body=None):
+    req = urllib.request.Request(BASE + path, data=None if body is None else json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"},
+                                 method="GET" if body is None else "POST")
+    with urllib.request.urlopen(req, timeout=15) as response:
+        return json.load(response)
+
+
+def named(path, name):
+    page = api(path)
+    if page.get("meta", {}).get("cursor"):
+        raise ValueError("pagination requires explicit reconciliation")
+    matches = [item for item in page["data"] if item.get("name") == name]
+    if len(matches) > 1:
+        raise ValueError("ambiguous existing definition")
+    return matches[0] if matches else None
+
+
+def provision():
+    wanted = {"name": NAME, "type": "code", "sourceCodeLanguage": "TYPESCRIPT",
+              "sourceCode": SOURCE.read_text(),
+              "description": "Metadata-only completion and tool lifecycle integrity; not review correctness."}
+    current = named("evaluators", NAME)
+    if current is None:
+        current = api("evaluators", wanted)
+    actual = api("evaluators/" + current["id"])
+    if any(actual.get(k) != wanted[k] for k in ("name", "type", "sourceCodeLanguage", "sourceCode")):
+        raise ValueError("evaluator drift; no automatic overwrite")
+    rule = {"name": RULE, "enabled": True, "sampling": 1, "filter": FILTER,
+            "evaluatorAssignments": [{"evaluatorId": actual["id"]}]}
+    current_rule = named("evaluation-rules", RULE)
+    if current_rule is None:
+        current_rule = api("evaluation-rules", rule)
+    verified = api("evaluation-rules/" + current_rule["id"])
+    if not verified.get("enabled") or verified.get("filter") != FILTER or verified.get("sampling") != 1:
+        raise ValueError("rule configuration drift")
+    assignments = verified.get("evaluatorAssignments", [])
+    if [a.get("evaluatorId") for a in assignments] != [actual["id"]]:
+        raise ValueError("rule assignment drift")
+    return {"evaluator_id": actual["id"], "rule_id": verified["id"], "type": actual["type"],
+            "enabled": verified["enabled"]}
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(provision()))
+    except urllib.error.HTTPError as exc:
+        # Remote validation messages are bounded; do not dump credentials or response body.
+        print("HTTP", exc.code)
+        raise SystemExit(1) from None
