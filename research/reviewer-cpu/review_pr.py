@@ -34,7 +34,7 @@ with (root / "receipt" / "server.log").open("w") as log:
                 "temperature": 0, "seed": 7, "max_tokens": limit, "stream": False,
             }, timeout=180)
 
-        if key in ("qwen", "qwen-coder"):
+        if key in ("qwen", "qwen-coder", "js-review"):
             mode = sys.argv[2] if len(sys.argv) == 3 else "focused"
             if mode not in ("focused", "witness"):
                 raise ValueError("unknown mode")

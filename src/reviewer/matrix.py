@@ -37,6 +37,10 @@ class Model:
 
 
 ROSTER = {
+    "js-review": Model("loicsapone/ai-code-review-javascript",
+                       "6a0e993f851bec0fbb7a474a31375247835a4367",
+                       "model-Q4_K_M.gguf", 986048608,
+                       "afd35d7251153d531cb144a69f4ec3127110d65e6d83a5c7f02d052410a762bd"),
     "qwen-coder": Model("Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
                         "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
                         "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf", 1117320768,
