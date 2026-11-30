@@ -3,6 +3,7 @@ Run only from the isolated exe.dev reviewer VM; no keys or model connections.
 """
 import json
 import re
+import sys
 from pathlib import Path
 import urllib.request
 import urllib.error
@@ -47,7 +48,22 @@ def named(path, name):
     return matches[0] if matches else None
 
 
-def provision():
+def rule_config(mode):
+    if mode == "keyless":
+        return RULE, FILTER
+    if mode != "bounded":
+        raise ValueError("unsupported evaluator scope")
+    return "theseus-reviewer-bounded-integrity-v1-rule", [
+        {"type": "stringOptions", "column": "name", "operator": "any of",
+         "value": ["reviewer.bounded", "reviewer.direct"]},
+        {"type": "stringOptions", "column": "type", "operator": "any of",
+         "value": ["AGENT", "CHAIN"]},
+        FILTER[-1],
+    ]
+
+
+def provision(mode="keyless"):
+    rule_name, filters = rule_config(mode)
     wanted = {"name": NAME, "type": "code", "sourceCodeLanguage": "TYPESCRIPT",
               "sourceCode": SOURCE.read_text(),
               "description": "Metadata-only completion and tool lifecycle integrity; not review correctness."}
@@ -57,13 +73,13 @@ def provision():
     actual = api("evaluators", identifier=current["id"])
     if any(actual.get(k) != wanted[k] for k in ("name", "type", "sourceCodeLanguage", "sourceCode")):
         raise ValueError("evaluator drift; no automatic overwrite")
-    rule = {"name": RULE, "enabled": True, "sampling": 1, "filter": FILTER,
+    rule = {"name": rule_name, "enabled": True, "sampling": 1, "filter": filters,
             "evaluatorAssignments": [{"evaluatorId": actual["id"]}]}
-    current_rule = named("evaluation-rules", RULE)
+    current_rule = named("evaluation-rules", rule_name)
     if current_rule is None:
         current_rule = api("evaluation-rules", rule)
     verified = api("evaluation-rules", identifier=current_rule["id"])
-    if not verified.get("enabled") or verified.get("filter") != FILTER or verified.get("sampling") != 1:
+    if not verified.get("enabled") or verified.get("filter") != filters or verified.get("sampling") != 1:
         raise ValueError("rule configuration drift")
     assignments = verified.get("evaluatorAssignments", [])
     if [a.get("evaluatorId") for a in assignments] != [actual["id"]]:
@@ -74,7 +90,7 @@ def provision():
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(provision()))
+        print(json.dumps(provision(sys.argv[1] if len(sys.argv) > 1 else "keyless")))
     except urllib.error.HTTPError as exc:
         # Remote validation messages are bounded; do not dump credentials or response body.
         print("HTTP", exc.code)

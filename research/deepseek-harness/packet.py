@@ -10,6 +10,7 @@ import time
 
 from historical import ROOT, RECEIPT, agent, plain, relay, ReviewValidationError
 from live import Budget, unique_fields
+from reviewer_telemetry import optional_recorder, finish_attempt
 
 PINS = {
     "a": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
@@ -88,15 +89,16 @@ def run(binary, reasoning="off", output_cap=2048):
     for case, arm in (("a", "plain"), ("b", "packet"), ("b", "plain"), ("a", "packet")):
         code = source(case)
         prompt = packet(code)
-        budget = Budget(plain=True, allowed_paths={}, reasoning=reasoning, output_cap=output_cap)
+        observer = optional_recorder()
+        budget = Budget(plain=True, allowed_paths={}, reasoning=reasoning, output_cap=output_cap, observer=observer)
         row = {"case": case, "arm": arm, "source_sha256": PINS[case], "status": "INCOMPLETE",
                "requests": budget.requests, "trace": {}, "requested_reasoning": reasoning, "requested_output_cap": output_cap}
         start = time.monotonic()
         try:
             with relay(key, budget) as port:
                 raw, _ = (plain(port, "", "", prompt=prompt, reasoning=reasoning, output_cap=output_cap) if arm == "plain" else
-                          agent(binary, port, "", "", row["trace"], packet=prompt, reasoning=reasoning, output_cap=output_cap))
-            if key in raw or len(budget.requests) != 1 or budget.requests[-1]["finish"] != "stop":
+                          agent(binary, port, "", "", row["trace"], packet=prompt, reasoning=reasoning, output_cap=output_cap, observer=observer))
+            if key in raw or len(budget.requests) != 1 or budget.requests[-1].get("outcome") != "stop":
                 raise ReviewValidationError("incomplete")
             row.update(status="COMPLETED", review=validate(raw, code))
         except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError,
@@ -107,6 +109,9 @@ def run(binary, reasoning="off", output_cap=2048):
         row["seconds"] = round(time.monotonic() - start, 3)
         rows.append(row)
         (RECEIPT / "packet.json").write_text(json.dumps(rows, indent=2) + "\n")
+        if observer:
+            row["telemetry"] = finish_attempt(observer, row, mode="direct" if arm == "plain" else "bounded")
+            (RECEIPT / "packet.json").write_text(json.dumps(rows, indent=2)+"\n")
         print(case, arm, row["status"], len(budget.requests))
     if any(r["status"] != "COMPLETED" for r in rows):
         raise SystemExit(1)

@@ -13,6 +13,7 @@ import time
 from contextlib import contextmanager
 
 from live import Budget, MODEL, make_server
+from reviewer_telemetry import optional_recorder, finish_attempt
 
 ROOT = Path(__file__).resolve().parent
 RECEIPT = Path(__file__).resolve().parent / "ci-live-receipt"
@@ -99,11 +100,17 @@ def plain(port, source, checker, *, prompt=None, reasoning="off", output_cap=204
         if res.status != 200:
             raise ValueError("plain transport failed")
         parts = []
+        done = False
         for line in res:
-            if line.startswith(b"data: ") and line.strip() != b"data: [DONE]":
+            if line.strip() == b"data: [DONE]":
+                done = True
+                break
+            if line.startswith(b"data: "):
                 event = json.loads(line[6:])
                 for c in event.get("choices", []):
                     parts.append(c.get("delta", {}).get("content") or "")
+        if not done:
+            raise ValueError("incomplete provider stream")
         return "".join(parts), []
     finally:
         conn.close()
@@ -127,7 +134,7 @@ def project_events(events):
     return rows
 
 
-def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off", output_cap=2048):
+def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off", output_cap=2048, observer=None):
     with tempfile.TemporaryDirectory(prefix="dsh-historical-", ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         root.chmod(0o755)
@@ -154,13 +161,15 @@ def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off",
                "LANG": "C.UTF-8", "DSH_PERMISSION_MODE": "read-only",
                "DSH_TELEMETRY_MODE": "DISABLED", "CI": "true"}
         try:
-            proc = subprocess.run(["sudo", "-n", "-u", "nobody", "--", "env", "-i",
+            execute = observer.run if observer else subprocess.run
+            options = {} if observer else {"capture_output": True, "text": True}
+            proc = execute(["sudo", "-n", "-u", "nobody", "--", "env", "-i",
                                    *[f"{k}={v}" for k, v in env.items()], binary, "headless",
                                    "--patch", str(patch), "--json", "--permission-mode",
                                    "read-only", "--approval-policy", "never",
                                    packet if packet is not None else PROMPT + " Read reviewer-qa.yml and tools/dev/specd-check once each, using their exact relative paths with read. Then immediately return the final JSON; do not search or reread."],
                                   cwd=repo, env={"PATH": os.environ["PATH"]},
-                                  capture_output=True, text=True, timeout=190)
+                                  timeout=190, **options)
         finally:
             # Remove only the task-created home owned by the child UID.
             subprocess.run(["sudo", "-n", "rm", "-rf", "--", str(home)], check=True)
@@ -197,15 +206,16 @@ def run(binary):
     # Fixed interleaving; not enough cases to estimate variance.
     for case, arm in (("a", "plain"), ("b", "harness"), ("b", "plain"), ("a", "harness")):
         source = source_case(case)
-        budget = Budget(plain=arm == "plain", allowed_paths={"reviewer-qa.yml": len(source.splitlines()),
+        observer = optional_recorder()
+        budget = Budget(observer=observer, plain=arm == "plain", allowed_paths={"reviewer-qa.yml": len(source.splitlines()),
                                       "tools/dev/specd-check": len(checker.splitlines())} if arm == "harness" else {})
         row = {"case": case, "arm": arm, "source_sha256": HASHES[case],
                "status": "INCOMPLETE", "requests": budget.requests, "trace": {}}
         start = time.monotonic()
         try:
             with relay(key, budget) as port:
-                raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker, row["trace"])
-            if key in raw or not budget.requests or budget.requests[-1]["finish"] != "stop":
+                raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker, row["trace"], observer=observer)
+            if key in raw or not budget.requests or budget.requests[-1].get("outcome") != "stop":
                 raise ValueError("unsafe or incomplete response")
             if arm == "harness" and set(reads) != {"reviewer-qa.yml", "specd-check"}:
                 raise ReviewValidationError("missing_source_read")
@@ -220,6 +230,9 @@ def run(binary):
         row["seconds"] = round(time.monotonic()-start, 3)
         rows.append(row)
         (RECEIPT / "historical.json").write_text(json.dumps(rows, indent=2)+"\n")
+        if observer:
+            row["telemetry"] = finish_attempt(observer, row, mode="direct" if arm == "plain" else "bounded")
+            (RECEIPT / "historical.json").write_text(json.dumps(rows, indent=2)+"\n")
         print(case, arm, row["status"], len(budget.requests))
     if any(r["status"] != "COMPLETED" for r in rows):
         raise SystemExit(1)

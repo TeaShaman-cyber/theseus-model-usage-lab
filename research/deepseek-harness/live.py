@@ -9,6 +9,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
+
+from stream_evidence import StreamEvidence
 
 from smoke import MODEL
 
@@ -69,7 +72,7 @@ def check_tool_calls(events, allowed_paths):
 
 
 class Budget:
-    def __init__(self, *, plain=False, allowed_paths=None, reasoning=None, output_cap=MAX_OUTPUT):
+    def __init__(self, *, plain=False, allowed_paths=None, reasoning=None, output_cap=MAX_OUTPUT, observer=None):
         if type(output_cap) is not int or (output_cap != MAX_OUTPUT and
                 (output_cap != 8192 or not plain or reasoning != "low")):
             raise ValueError("unsupported experiment output cap")
@@ -78,6 +81,7 @@ class Budget:
         self.reasoning = reasoning
         self.allowed_paths = allowed_paths
         self.requests = []
+        self.observer = observer
         self.lock = threading.Lock()
 
     def admit(self, body):
@@ -157,6 +161,8 @@ def make_server(key, budget):
 
         def do_POST(self):
             row = None
+            stream = None
+            started = time.time_ns()
             connection = None
             sent = False
             try:
@@ -168,6 +174,7 @@ def make_server(key, budget):
                 payload = self.rfile.read(length)
                 body = json.loads(payload)
                 row = budget.admit(body)
+                stream = StreamEvidence(row)
                 connection = http.client.HTTPSConnection(HOST, timeout=45)
                 connection.request("POST", "/v1/chat/completions", body=payload,
                                    headers={"Authorization": "Bearer " + key,
@@ -190,29 +197,23 @@ def make_server(key, budget):
                     total += len(line)
                     if len(line) > MAX_BODY or total > MAX_STREAM or key.encode() in line:
                         raise ValueError("unsafe or excessive provider response")
-                    if line.startswith(b"data: ") and line.strip() != b"data: [DONE]":
+                    if line.strip() == b"data: [DONE]":
+                        stream.done = True
+                    elif line.startswith(b"data: "):
                         event = json.loads(line[6:])
                         events.append(event)
-                        for c in event.get("choices", []):
-                            delta = c.get("delta") or {}
-                            reasoning = delta.get("reasoning_content") or delta.get("reasoning")
-                            if isinstance(reasoning, str) and reasoning:
-                                row["reasoning_present"] = True
-                                row["reasoning_chars"] = row.get("reasoning_chars", 0) + len(reasoning)
-                            if c.get("finish_reason"):
-                                row["finish"] = c["finish_reason"]
-                        if isinstance(event.get("usage"), dict):
-                            row["usage"] = {k: v for k, v in event["usage"].items()
-                                            if k in {"prompt_tokens", "completion_tokens", "total_tokens"}
-                                            and type(v) is int}
-                            details = event["usage"].get("completion_tokens_details") or {}
-                            if isinstance(details, dict) and type(details.get("reasoning_tokens")) is int:
-                                row["reasoning_tokens"] = details["reasoning_tokens"]
+                        stream.observe(event)
                     if budget.allowed_paths is None:
                         self.wfile.write(line)
                         self.wfile.flush()
                     else:
                         buffered.append(line)
+                    if stream.done:
+                        break
+                if not stream.done:
+                    if not sent:
+                        self.send_error(502, "incomplete provider stream")
+                    return
                 if budget.allowed_paths is not None:
                     check_tool_calls(events, budget.allowed_paths)
                     self.send_response(200)
@@ -231,6 +232,10 @@ def make_server(key, budget):
                 if not sent:
                     self.send_error(400 if row is None else 502, "bounded relay rejected request")
             finally:
+                if stream is not None:
+                    observed = stream.finish(started, time.time_ns())
+                    if budget.observer is not None:
+                        budget.observer.calls.append(observed)
                 if connection is not None:
                     connection.close()
 
@@ -305,7 +310,7 @@ def run(binary, receipt):
             # Persist only selected evidence; never retain raw reasoning or provider bodies.
             summary["event_types"] = [e.get("type") for e in events]
             summary["tool_names"] = [e.get("tool") for e in events if e.get("type") == "tool_call"]
-            if not summary["unchanged"] or not budget.requests or budget.requests[-1]["finish"] != "stop":
+            if not summary["unchanged"] or not budget.requests or budget.requests[-1].get("outcome") != "stop":
                 raise ValueError("incomplete provider outcome or modified fixture")
             result = validate_review(events, proc.returncode)
             summary["finding"] = result

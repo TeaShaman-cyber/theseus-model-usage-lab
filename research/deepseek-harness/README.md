@@ -47,7 +47,31 @@ Export failures do not replace the deterministic smoke verdict.
 The native code evaluator rule is scoped to reviewer.keyless AGENT in
 reviewer-lab and has no model connection. Its scores check the local
 receipt, not the correctness of a review or the full runtime in isolation.
-The production/historical paid loop, timeout capture, real provider
-usage and generalized tool arguments are not instrumented by this pilot.
+The bounded historical and packet arms now reuse the bridge. The
+existing direct API arm is a CHAIN, not an AGENT. Enable the separate
+deterministic rule and test the actual bounded relay using scripted
+upstream replies (no inference):
+
+```sh
+python3 -B setup_langfuse.py bounded
+THESEUS_REVIEWER_TRACE=1 python3 -B bounded_keyless.py /path/to/pinned/dsh
+```
+
+The relay requires a terminal SSE [DONE] marker. A stop reason alone
+does not certify delivery. It records output/reasoning character counts,
+provider-reported token usage when available, finish reason, stream
+completion, transport errors and timeouts. Absent usage is unknown,
+not zero. A length finish is output-budget exhaustion, not a completed
+review; the semantic cause is not inferred. Tool call IDs are joined
+across streamed fragments in memory and hashed only in exported spans.
+Process timeout and provider timeout are separate. No content export.
+The bounded rule evaluates receipt integrity, including incomplete
+attempts; a tool integrity pass with zero calls is vacuous.
+Live provider telemetry and provider pricing are not yet validated,
+nor is cancellation of all subprocess descendants or generalized
+untrusted PR execution. The original standalone live.py pilot is not
+instrumented. The current historical and packet entry points opt in
+via THESEUS_REVIEWER_TRACE=1 only on the authorized VM; CI remains
+keyless and exports nothing by default.
 The existing Grafana credential is trace-only; no metrics write route
 has been added.
