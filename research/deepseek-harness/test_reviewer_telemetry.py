@@ -60,3 +60,13 @@ assert.equal(score('invalid'),'false,false');
 assert.equal(score({...good,model_calls:0}),'false,true');
 """
         subprocess.run(["node","-e",script,str(source)],check=True)
+
+    def test_langfuse_resource_url_rejects_traversal(self):
+        from setup_langfuse import resource_url
+        identifier="cmx3lapoj008rad0eevrlqw7r"
+        self.assertTrue(resource_url("evaluators", identifier).endswith("/evaluators/"+identifier))
+        for bad in ("../projects", "a/b", "https://other.invalid", "%2e%2e", "", None):
+            with self.assertRaises(ValueError):
+                resource_url("evaluators", bad)
+        with self.assertRaises(ValueError):
+            resource_url("projects", identifier)

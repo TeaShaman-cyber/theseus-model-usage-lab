@@ -2,6 +2,7 @@
 Run only from the isolated exe.dev reviewer VM; no keys or model connections.
 """
 import json
+import re
 from pathlib import Path
 import urllib.request
 import urllib.error
@@ -11,14 +12,25 @@ NAME = "theseus-reviewer-keyless-integrity-v1"
 RULE = NAME + "-rule"
 SOURCE = Path(__file__).with_name("langfuse-reviewer-evaluator.js")
 FILTER = [
-    {"type": "stringOptions", "column": "name", "operator": "any of", "value": ["reviewer.keyless"]},
-    {"type": "stringOptions", "column": "type", "operator": "any of", "value": ["AGENT"]},
-    {"type": "stringOptions", "column": "environment", "operator": "any of", "value": ["reviewer-lab"]},
+    {"type": "stringOptions", "column": column, "operator": "any of", "value": [value]}
+    for column, value in (("name", "reviewer.keyless"), ("type", "AGENT"),
+                          ("environment", "reviewer-lab"))
 ]
 
 
-def api(path, body=None):
-    req = urllib.request.Request(BASE + path, data=None if body is None else json.dumps(body).encode(),
+def resource_url(resource, identifier):
+    if resource not in ("evaluators", "evaluation-rules"):
+        raise ValueError("unsupported resource")
+    if not isinstance(identifier, str) or re.fullmatch(r"[a-z0-9]{20,40}", identifier) is None:
+        raise ValueError("invalid resource identifier")
+    return BASE + resource + "/" + identifier
+
+
+def api(resource, body=None, *, identifier=None):
+    if resource not in ("evaluators", "evaluation-rules"):
+        raise ValueError("unsupported resource")
+    url = BASE + resource if identifier is None else resource_url(resource, identifier)
+    req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"},
                                  method="GET" if body is None else "POST")
     with urllib.request.urlopen(req, timeout=15) as response:
@@ -42,7 +54,7 @@ def provision():
     current = named("evaluators", NAME)
     if current is None:
         current = api("evaluators", wanted)
-    actual = api("evaluators/" + current["id"])
+    actual = api("evaluators", identifier=current["id"])
     if any(actual.get(k) != wanted[k] for k in ("name", "type", "sourceCodeLanguage", "sourceCode")):
         raise ValueError("evaluator drift; no automatic overwrite")
     rule = {"name": RULE, "enabled": True, "sampling": 1, "filter": FILTER,
@@ -50,7 +62,7 @@ def provision():
     current_rule = named("evaluation-rules", RULE)
     if current_rule is None:
         current_rule = api("evaluation-rules", rule)
-    verified = api("evaluation-rules/" + current_rule["id"])
+    verified = api("evaluation-rules", identifier=current_rule["id"])
     if not verified.get("enabled") or verified.get("filter") != FILTER or verified.get("sampling") != 1:
         raise ValueError("rule configuration drift")
     assignments = verified.get("evaluatorAssignments", [])
