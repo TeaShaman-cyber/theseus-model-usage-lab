@@ -1,1 +1,1 @@
-{"experiment":"20261130-bothub-live-01","model":"deepseek-v4.1-flash-1017","max_requests":4,"max_output_tokens_per_request":2048,"scope":"synthetic arithmetic fixture only","automatic_retry":false}
+{"experiment":"20261130-bothub-live-02","model":"deepseek-v4.1-flash-1017","max_requests":4,"max_output_tokens_per_request":2048,"scope":"synthetic arithmetic fixture only","automatic_retry":false,"reason":"first run zero admitted inference requests; executable access repair"}
