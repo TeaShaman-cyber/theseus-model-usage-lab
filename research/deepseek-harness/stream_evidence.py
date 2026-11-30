@@ -1,5 +1,6 @@
 """Project a bounded OpenAI-compatible SSE response to metadata, not content."""
 import json
+import math
 import time
 
 MAX_BODY = 65536
@@ -28,10 +29,21 @@ class StreamEvidence:
         usage = event.get("usage")
         if isinstance(usage, dict):
             self.row["usage"] = count_usage(usage)
+            self.record_extra_usage(usage)
             details = usage.get("completion_tokens_details") or {}
             reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
             if type(reasoning) is int and reasoning >= 0:
                 self.row["reasoning_tokens"] = reasoning
+
+    def record_extra_usage(self, usage):
+        for key in ("estimated_cost", "cost"):
+            value = usage.get(key)
+            if type(value) in (float, int) and 0 <= value < 1e6 and math.isfinite(value):
+                self.row[key] = value
+        details = usage.get("prompt_tokens_details")
+        cached = details.get("cached_tokens") if isinstance(details, dict) else None
+        if type(cached) is int and cached >= 0:
+            self.row["cached_tokens"] = cached
 
     def observe_choice(self, choice):
         delta = choice.get("delta") or {}

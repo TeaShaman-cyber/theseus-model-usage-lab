@@ -71,3 +71,29 @@ class ProviderExperimentTests(unittest.TestCase):
             read_response(Reply(payload), stream)
         self.assertNotIn("SECRET", str(caught.exception))
         self.assertFalse(stream.done)
+
+    def test_context_ab_preserves_task_and_original_line_coordinates(self):
+        from provider_experiment import prepare_context, source
+        for case in ("a", "b"):
+            full = prepare_context(case, "full")
+            selected = prepare_context(case, "selected")
+            self.assertEqual(full.prompt.split("\n0001 |",1)[0],
+                             selected.prompt.split("\n0054 |",1)[0])
+            self.assertEqual(full.code, "\n".join(source(case).splitlines()))
+            self.assertEqual(selected.code, "\n".join(source(case).splitlines()[53:60]))
+            self.assertEqual(full.cap, selected.cap)
+            self.assertEqual(full.source_sha, selected.source_sha)
+            self.assertNotEqual(full.evidence_sha, selected.evidence_sha)
+            self.assertIn("0059 |", full.prompt)
+            self.assertIn("0059 |", selected.prompt)
+
+    def test_context_ab_rejects_unexpected_evidence(self):
+        from provider_experiment import prepare_context
+        with self.assertRaises(ValueError):
+            prepare_context("a", "other")
+        v = prepare_context("a", "selected")
+        from dataclasses import replace
+        with patch("provider_experiment.http.client.HTTPSConnection") as connect:
+            with self.assertRaises(ValueError):
+                run(replace(v, prompt="different"), authorized=True)
+            connect.assert_not_called()
