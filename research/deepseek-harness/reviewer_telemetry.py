@@ -15,7 +15,8 @@ ENDPOINTS = {
     "langfuse": ("https://reviewer-langfuse.int.exe.xyz/api/public/otel/v1/traces",
                  {"x-langfuse-ingestion-version": "4"}),
 }
-TOOLS = {"read", "grep", "bash", "glob"}
+TOOLS = {"read", "grep", "bash", "glob", "mcp__evidence__catalog",
+         "mcp__evidence__search", "mcp__evidence__read", "mcp__evidence__impact"}
 FINISH = {"stop", "tool_calls", "length", "content_filter"}
 OUTCOMES = FINISH | {"budget_exhausted", "timeout", "transport_error", "http_error",
                      "incomplete_stream", "unknown"}

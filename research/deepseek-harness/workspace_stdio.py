@@ -24,7 +24,7 @@ TOOLS = [
 ]
 
 
-def dispatch(request, database):
+def dispatch(request, database, *, tools=TOOLS, query_fn=query):
     method=request.get("method")
     params=request.get("params",{})
     if method=="initialize":
@@ -34,17 +34,17 @@ def dispatch(request, database):
     if method=="ping":
         return {}
     if method=="tools/list":
-        return {"tools":TOOLS}
+        return {"tools":tools}
     if method=="tools/call":
         try:
-            rows=query(database,params.get("name"),params.get("arguments",{}))
+            rows=query_fn(database,params.get("name"),params.get("arguments",{}))
             return {"content":[{"type":"text","text":json.dumps(rows,ensure_ascii=False)}]}
         except (ValueError,OSError,subprocess.SubprocessError):
             return {"content":[{"type":"text","text":"Evidence query rejected"}],"isError":True}
     raise ValueError("unsupported method")
 
 
-def main():
+def main(dispatcher=dispatch):
     if len(sys.argv)!=2:
         raise SystemExit(2)
     database=Path(sys.argv[1]).resolve(strict=True)
@@ -56,7 +56,7 @@ def main():
             continue
         response={"jsonrpc":"2.0","id":request["id"]}
         try:
-            response["result"]=dispatch(request,database)
+            response["result"]=dispatcher(request,database)
         except (ValueError,TypeError):
             response["error"]={"code":-32602,"message":"Unsupported request"}
         print(json.dumps(response,ensure_ascii=False),flush=True)

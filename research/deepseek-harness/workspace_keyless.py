@@ -96,23 +96,19 @@ def file_sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run_case(binary,case):
-    mock=Scripted(case)
+def native_workspace(binary,mock,prepare,task):
     recorder=Recorder()
     with tempfile.TemporaryDirectory(prefix="dsh-evidence-",ignore_cleanup_errors=True) as tmp:
         root=Path(tmp);root.chmod(0o755)
         repo=root/"repo";repo.mkdir()
         home=root/"home";home.mkdir(mode=0o700)
+        db,script=prepare(root)
         subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
-        for name in ("evidence_workspace.py","workspace_stdio.py"):
-            shutil.copyfile(ROOT/name,root/name)
-        db=root/"evidence.db"
-        create(db,mock.code,mock.sha);db.chmod(0o444)
         before=file_sha(db)
         server=serve(mock,recorder)
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         patch=root/"review.patch.yml"
-        patch.write_text(profile_text(server.server_port,root/"workspace_stdio.py",db,repo))
+        patch.write_text(profile_text(server.server_port,script,db,repo))
         node=shutil.which("node")
         env={"PATH":str(Path(node).parent)+":/usr/bin:/bin","HOME":str(home),
              "DSH_HOME":str(home/".dsh"),"DSH_MOCK_KEY":"loopback-only","LANG":"C.UTF-8",
@@ -120,24 +116,37 @@ def run_case(binary,case):
         try:
             proc=recorder.run(["sudo","-n","-u","nobody","--","env","-i",
                 *[f"{k}={v}" for k,v in env.items()],binary,"headless","--patch",str(patch),
-                "--json","--permission-mode","read-only","--approval-policy","never",TASK],
+                "--json","--permission-mode","read-only","--approval-policy","never",task],
                 cwd=repo,env={"PATH":os.environ["PATH"]},timeout=100)
         finally:
             server.shutdown();server.server_close();thread.join(3)
             subprocess.run(["sudo","-n","rm","-rf","--",str(home)],check=True)
-        events=recorder.events
-        final=events[-1][1] if events else {}
-        validated=(not proc.returncode and not mock.errors and mock.count==4
-                   and final.get("type")=="final" and json.loads(final.get("text") or "null")=={"status":"WORKSPACE_OK"}
-                   and file_sha(db)==before)
-        _,facts=project(events,recorder.calls,recorder.start,time.time_ns(),proc.returncode,
-                        validated,"a"*40,mode="bounded",mock=True)
-        if not (validated and facts["completed"] and facts["correlated"] and facts["tool_results"]==3):
-            print("diagnostic",proc.returncode,mock.count,mock.errors,proc.stderr[-1800:],file=sys.stderr)
-            raise ValueError("native workspace contract failed")
-        return {"case":case,"source_sha256":mock.sha,"range":mock.range,"requests":mock.count,
-                "tool_names":sorted(NAMES),"facts":facts,"evidence":mock.receipt,"db_unchanged":True}
+        return proc,recorder,file_sha(db)==before
 
+
+def run_case(binary,case):
+    mock=Scripted(case)
+
+    def prepare(root):
+        for name in ("evidence_workspace.py","workspace_stdio.py"):
+            shutil.copyfile(ROOT/name,root/name)
+        db=root/"evidence.db"
+        create(db,mock.code,mock.sha);db.chmod(0o444)
+        return db,root/"workspace_stdio.py"
+
+    proc,recorder,unchanged=native_workspace(binary,mock,prepare,TASK)
+    events=recorder.events
+    final=events[-1][1] if events else {}
+    validated=(not proc.returncode and not mock.errors and mock.count==4
+               and final.get("type")=="final" and json.loads(final.get("text") or "null")=={"status":"WORKSPACE_OK"}
+               and unchanged)
+    _,facts=project(events,recorder.calls,recorder.start,time.time_ns(),proc.returncode,
+                    validated,"a"*40,mode="bounded",mock=True)
+    if not (validated and facts["completed"] and facts["correlated"] and facts["tool_results"]==3):
+        print("diagnostic",proc.returncode,mock.count,mock.errors,proc.stderr[-1800:],file=sys.stderr)
+        raise ValueError("native workspace contract failed")
+    return {"case":case,"source_sha256":mock.sha,"range":mock.range,"requests":mock.count,
+            "tool_names":sorted(NAMES),"facts":facts,"evidence":mock.receipt,"db_unchanged":True}
 
 def main():
     binary=str(Path(sys.argv[1]).resolve())

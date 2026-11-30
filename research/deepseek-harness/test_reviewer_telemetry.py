@@ -79,3 +79,14 @@ assert.equal(score({...good,model_calls:0}),'false,true');
         attrs = {a["key"]:a["value"].get("stringValue") for a in span["attributes"]}
         self.assertEqual(attrs["gen_ai.provider.name"], "deepinfra")
         self.assertEqual(attrs["gen_ai.request.model"], call["model"])
+
+    def test_workspace_tool_attribution_preserves_only_known_names(self):
+        events,calls=self.fixture()
+        for name,expected in (("mcp__evidence__impact","mcp__evidence__impact"),
+                              ("mcp__evidence__search","mcp__evidence__search"),
+                              ("mcp__untrusted__private","unknown")):
+            events[1]=(30,dict(events[1][1],tool=name))
+            calls[0]=dict(calls[0],proposed=[("c1",name)])
+            payload,_=project(events,calls,10,100,0,True,"a"*40)
+            spans=payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
+            self.assertIn("tool."+expected,{s["name"] for s in spans})
