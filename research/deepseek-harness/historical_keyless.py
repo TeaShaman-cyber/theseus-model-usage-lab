@@ -47,7 +47,7 @@ def run(binary):
         server.shutdown()
         server.server_close()
         thread.join(timeout=3)
-        (ROOT / ".smoke-receipt/historical-keyless.json").write_text(json.dumps(trace, indent=2)+"\n")
+        (ROOT / "ci-smoke-receipt/historical-keyless.json").write_text(json.dumps(trace, indent=2)+"\n")
     print("HISTORICAL_NATIVE_KEYLESS_PASS")
 
 

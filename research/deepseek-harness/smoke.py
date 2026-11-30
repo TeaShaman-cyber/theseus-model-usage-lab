@@ -181,4 +181,4 @@ def run(binary, receipt):
 
 
 if __name__ == "__main__":
-    run(str(Path(sys.argv[1]).resolve()), Path(__file__).resolve().parent / ".smoke-receipt")
+    run(str(Path(sys.argv[1]).resolve()), Path(__file__).resolve().parent / "ci-smoke-receipt")

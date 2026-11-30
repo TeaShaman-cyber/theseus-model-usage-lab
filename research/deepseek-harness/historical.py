@@ -15,7 +15,7 @@ from contextlib import contextmanager
 from live import Budget, MODEL, make_server
 
 ROOT = Path(__file__).resolve().parent
-RECEIPT = Path(__file__).resolve().parent / ".live-receipt"
+RECEIPT = Path(__file__).resolve().parent / "ci-live-receipt"
 HASHES = {
     "a": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
     "b": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",

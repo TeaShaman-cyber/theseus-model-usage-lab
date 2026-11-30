@@ -235,4 +235,4 @@ def run(binary, receipt):
 
 
 if __name__ == "__main__":
-    run(str(Path(sys.argv[1]).resolve()), Path(__file__).resolve().parent / ".live-receipt")
+    run(str(Path(sys.argv[1]).resolve()), Path(__file__).resolve().parent / "ci-live-receipt")
