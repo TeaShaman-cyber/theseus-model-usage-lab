@@ -1,0 +1,158 @@
+{
+  "source": "4ae568602259cb7fd030981173bbbd3ba512059a",
+  "target": "91dbca837db6a10612ec484e3a3a50897f281053",
+  "model_inputs": {
+    "rotation": [
+      0,
+      -1,
+      1,
+      -2,
+      2
+    ],
+    "wake": [
+      null,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "dispatch": [
+      "0000000000000000000000000000000000000000",
+      "0000000000000000000000000000000000000001",
+      "0000000000000000000000000000000000000002"
+    ]
+  },
+  "typescript": [
+    {
+      "field": "rotation",
+      "value": 0,
+      "decision": "COMMITTED",
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "rotation",
+      "value": -1,
+      "decision": "COMMITTED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    },
+    {
+      "field": "rotation",
+      "value": 1,
+      "decision": "COMMITTED",
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "rotation",
+      "value": -2,
+      "decision": "COMMITTED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    },
+    {
+      "field": "rotation",
+      "value": 2,
+      "decision": "COMMITTED",
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "wake",
+      "value": null,
+      "decision": "DEFERRED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    },
+    {
+      "field": "wake",
+      "value": null,
+      "decision": "COMMITTED",
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "wake",
+      "value": -1,
+      "decision": "DEFERRED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    },
+    {
+      "field": "wake",
+      "value": -1,
+      "decision": "COMMITTED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    },
+    {
+      "field": "wake",
+      "value": 0,
+      "decision": "DEFERRED",
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "wake",
+      "value": 0,
+      "decision": "COMMITTED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    },
+    {
+      "field": "wake",
+      "value": 1,
+      "decision": "DEFERRED",
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "wake",
+      "value": 1,
+      "decision": "COMMITTED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    },
+    {
+      "field": "wake",
+      "value": 2,
+      "decision": "DEFERRED",
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "wake",
+      "value": 2,
+      "decision": "COMMITTED",
+      "old": "STORAGE_UNKNOWN",
+      "new": "STORAGE_UNKNOWN"
+    }
+  ],
+  "shell": [
+    {
+      "value": "0000000000000000000000000000000000000000",
+      "origin": "model",
+      "old": true,
+      "new": true
+    },
+    {
+      "value": "0000000000000000000000000000000000000001",
+      "origin": "model",
+      "old": true,
+      "new": true
+    },
+    {
+      "value": "0000000000000000000000000000000000000002",
+      "origin": "model",
+      "old": true,
+      "new": true
+    },
+    {
+      "value": "",
+      "origin": "manual-control",
+      "old": false,
+      "new": true
+    }
+  ]
+}
