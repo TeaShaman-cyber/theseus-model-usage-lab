@@ -1,0 +1,6 @@
+{
+  "base": "c717ef65ad06c63a7ce6ae372b4bfb4ffa28a73d",
+  "cost": "no new inference or judge connection",
+  "grafana": "saved and read back; six queries executed independently; four return mock data; two live selectors have no matching spans",
+  "langfuse": "two source-pinned calibration items independently read back; witness re-run"
+}
