@@ -50,17 +50,21 @@ def index(sources):
     edges, unknown = set(), set()
     for key,fn in funcs.items():
         path = nodes[key]["path"]
-        shadow = local_bindings(fn)
-        for call in (n for n in ast.walk(fn) if isinstance(n,ast.Call)):
-            name = ast.unparse(call.func)
-            target = maps[path].get(name) if isinstance(call.func,ast.Name) and name not in shadow else None
-            if target:
-                edges.add((key,target,"calls"))
-                if Path(path).name.startswith("test_") and not Path(nodes[target]["path"]).name.startswith("test_"):
-                    edges.add((target,key,"tested_by_candidate"))
-            else:
-                unknown.add((key,call.lineno,name))
+        add_relations(key,fn,path,maps[path],nodes,edges,unknown)
     return nodes, sorted(edges), sorted(unknown)
+
+
+def add_relations(key,fn,path,mapping,nodes,edges,unknown):
+    shadow = local_bindings(fn)
+    for call in (n for n in ast.walk(fn) if isinstance(n,ast.Call)):
+        name = ast.unparse(call.func)
+        target = mapping.get(name) if isinstance(call.func,ast.Name) and name not in shadow else None
+        if not target:
+            unknown.add((key,call.lineno,name))
+            continue
+        edges.add((key,target,"calls"))
+        if Path(path).name.startswith("test_") and not Path(nodes[target]["path"]).name.startswith("test_"):
+            edges.add((target,key,"tested_by_candidate"))
 
 
 def select(edges, seeds):

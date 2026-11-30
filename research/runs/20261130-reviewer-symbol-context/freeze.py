@@ -4,12 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import re
 
 from symbol_evidence import index, packet
 
 ROOT = 'research/openrca/'
 BASE = 'e41b562a59bf7a38954a896315760a9f66bfb473'
 TARGET = 'verify_budget.py'
+HEAD = '0958a0429c54415173c59344ba7c8eb26d0eff52'
 HERE = Path(__file__).resolve().parent
 
 
@@ -17,20 +19,20 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def git(repo, *args):
-    return subprocess.check_output(['git', '-C', str(repo), *args])
-
-
-def freeze(repo, output):
+def freeze():
     prior = json.loads((HERE.parent/'20261130-reviewer-historical-warehouse'/'receipt.json').read_text())
-    head = prior['head']
+    if prior['head'] != HEAD:
+        raise ValueError('unexpected historical revision')
+    head = HEAD
     sources = {}
     for name, expected in prior['source_files'].items():
-        raw = git(repo, 'show', head+':'+ROOT+name)
+        if not re.fullmatch(r'[a-z0-9_]+\.py', name):
+            raise ValueError('unexpected module name')
+        raw = subprocess.check_output(['git','show',HEAD+':'+ROOT+name])
         if digest(raw) != expected:
             raise ValueError('source pin mismatch')
         sources[name] = raw.decode()
-    diff = git(repo, 'diff', '--unified=0', BASE, head, '--', ROOT+TARGET)
+    diff = subprocess.check_output(['git','diff','--unified=0',BASE,HEAD,'--',ROOT+TARGET])
     if b'new file mode' not in diff:
         raise ValueError('unexpected diff scope')
     nodes, edges, unknown = index(sources)
@@ -54,14 +56,12 @@ def freeze(repo, output):
         selected_source_bytes=sum(len(s['text'].encode()) for s in result['segments']),
         packet_bytes=len(raw.encode()),packet_sha256=digest(raw.encode()),
         semantic_completeness='UNKNOWN',paid_calls=0)
-    output.mkdir(parents=True,exist_ok=True)
-    (output/'input.json').write_text(raw)
-    (output/'metrics.json').write_text(json.dumps(metrics,indent=2,sort_keys=True)+'\n')
+    return raw, json.dumps(metrics,indent=2,sort_keys=True)+'\n'
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('repository',type=Path)
-    parser.add_argument('output',type=Path)
+    parser.add_argument('--metrics',action='store_true')
     args=parser.parse_args()
-    freeze(args.repository,args.output)
+    raw, metrics=freeze()
+    print(metrics if args.metrics else raw,end='')

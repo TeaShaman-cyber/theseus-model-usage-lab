@@ -25,9 +25,11 @@ QA coverage for target UNKNOWN. No missing-evidence CLEAN conclusion.
 Reproduce from this directory using trusted Dreaming Worker Git checkout:
 
 ```sh
-export PYTHONPATH=../../deepseek-harness
+export PYTHONPATH=$(realpath ../../deepseek-harness)
+freeze=$(realpath freeze.py)
 out=$(mktemp -d)
-python3 -B freeze.py /path/to/theseus-dreaming-worker "$out"
+(cd /path/to/theseus-dreaming-worker && python3 -B "$freeze") > "$out/input.json"
+(cd /path/to/theseus-dreaming-worker && python3 -B "$freeze" --metrics) > "$out/metrics.json"
 cmp input.json "$out/input.json"
 cmp metrics.json "$out/metrics.json"
 sha256sum -c SHA256SUMS
