@@ -1,0 +1,67 @@
+# Review policy: observed calibration and proposed controls (#30)
+
+2026-12-01. This note does not change the live protocol or promote the
+reviewer. Source inspection at exact revisions; no third-party code copied.
+
+## Observed current profile
+
+At df5e44870914d4187aaf258c114f1f9dfadefa7d, mandatory_context.py asks for
+concrete correctness findings in the target file, examination of supplied
+related excerpts and counterevidence, original line and exact quotation.
+JSON BUG or UNKNOWN, maximum three findings, each line/quote/trigger/
+expected/observed. UNKNOWN has no findings. The anchor gate checks exact
+source coordinates and nonempty fields, not semantic validity; independent
+witness replay adjudicates findings. Missing coverage cannot justify CLEAN.
+No explicit severity, confidence, domain lens, priority floor, exhaustive
+search instruction or independent publication threshold. No tools in the
+current mandatory packet arm. The broader PR diff review and earlier
+single-invariant calibration are distinct task contracts.
+
+Latest live reasoning setting: low, provider max_tokens omitted, native
+cap 65536, finite stream/process bounds, one request, zero retries.
+These are execution controls, not review scope or severity.
+
+## Previously studied implementations
+
+- Mira at 3070ce1809af1038aaa85e4d6dbdb79e4c543758:
+  src/mira/config.py FilterConfig defaults confidence_threshold 0.7,
+  category_confidence_thresholds {}, max_comments 5, min_severity nitpick.
+  ReviewConfig agentic_max_hops 10, focus_only_on_problems false,
+  second_look false. The review.jinja2 template directs concrete actionable
+  findings on changed lines, avoids trivial style, distinguishes certainty
+  from impact and has no prompt-level comment quota. The separate comment
+  cap is a configuration/output control. Source comments describe the
+  optional second look improving recall at a precision/time cost in their
+  small sample; not an independently replicated result.
+- dsh-review-kit at d65779b2f07e81787229f18749e6340abc15e011:
+  lib/config.js and lib/lenses.js define correctness, lifecycle, contract,
+  security; critical/major/minor; depth full/quick, maxFindings 8,
+  maxCandidatesPerLens 6, finderEffort high, verifierEffort max,
+  verifiersPerFinding 1. Distinct scopes are not personality prompts.
+  lib/prompt.js scales expected tool calls by scope. License unresolved;
+  use concepts only, not implementation.
+- MichengAI/dsh-code-review at f3c5235903e2c2ac622b006ab2ddd46b03b4ce8f:
+  src/prompt.ts loads assets/codex/review/rubric.md. The bundled rubric
+  distinguishes P0 urgent universal blocker, P1 urgent next cycle,
+  P2 normal eventual fix, P3 low; prioritizes discrete actionable newly
+  introduced defects, changed-line anchors, confidence, and all qualifying
+  findings rather than stopping at the first. This is that project's
+  bundled rubric, not proof of the current hosted Codex bot internals.
+
+## Proposed next comparison (not installed)
+
+Keep the original calibration unchanged as control. Separate discovery
+scope (concrete defects, no style trivia), reporting floor (candidate
+P0–P2), blocking gate (existing project-specific P0/P1/blocker rule),
+confidence/evidence status, and resource limits. Do not equate P2 with
+low confidence, or a confident claim with independent proof. Preserve
+verified P3 candidates in research receipts without making them blockers.
+Search the assigned scope for every qualifying finding; if a finite
+output or coverage bound is reached, declare partial rather than imply
+exhaustiveness. Include origin introduced/preexisting/unknown for diff
+review only after base/head evidence is available. Preserve UNKNOWN.
+
+First test a single explicit review rubric on the same packet and provider
+settings, not simultaneous new subagents, scoring models, or graph changes.
+Evaluate independently confirmed findings, missed targets, false positives,
+coverage and cost. No paid call or policy authority change in this note.
