@@ -1,10 +1,11 @@
 import hashlib
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from reviewer.matrix import (
-    ARMS, ROSTER, Model, decode, matrix_prompt, replay, verify_file,
+    ARMS, ROSTER, Model, decode, matrix_prompt, replay, verify_file, cached_weights,
 )
 from reviewer.pilot import fixtures, MAX_INPUT
 
@@ -56,3 +57,26 @@ class MatrixTests(unittest.TestCase):
                      [{**good[0], "id": "wrong"}, *good[1:]]):
             with self.assertRaises(ValueError):
                 replay(fixtures(), rows)
+
+    def test_cached_weights_reuses_verified_bytes(self):
+        model = Model("org/repo", "a" * 40, "test.gguf", 3, hashlib.sha256(b"abc").hexdigest())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch("reviewer.matrix.download_weights", side_effect=lambda m, p: p.write_bytes(b"abc")) as fetch:
+                first = cached_weights(model, root)
+                self.assertEqual(first.read_bytes(), b"abc")
+                self.assertEqual(cached_weights(model, root), first)
+                fetch.assert_called_once()
+                first.write_bytes(b"bad")
+                with self.assertRaises(ValueError):
+                    cached_weights(model, root)
+                fetch.assert_called_once()
+
+    def test_failed_download_is_not_cached(self):
+        model = Model("org/repo", "a" * 40, "test.gguf", 3, hashlib.sha256(b"abc").hexdigest())
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch("reviewer.matrix.download_weights", side_effect=lambda m, p: p.write_bytes(b"bad")):
+                with self.assertRaises(ValueError):
+                    cached_weights(model, root)
+                self.assertFalse((root / model.sha256 / "weights.gguf").exists())

@@ -5,18 +5,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-from reviewer.matrix import ROSTER, request, verify_file, wait_ready
+from reviewer.matrix import ROSTER, request, cached_weights, wait_ready
 from reviewer.pilot import source_sha
 from review_response import complete_review, focused_prompt
 
 key = sys.argv[1]
 model = ROSTER[key]
 root = Path(os.environ["RUNNER_TEMP"]) / "reviewer-matrix"
-weights = root / "weights.gguf"
-url = f"https://huggingface.co/{model.repo}/resolve/{model.revision}/{model.filename}"
-subprocess.run(["curl", "--fail", "--location", "--proto", "=https", "--proto-redir", "=https",
-                "--max-time", "300", "--output", str(weights), url], check=True)
-verify_file(weights, model)
+weights = cached_weights(model)
 server, = (root / "runtime").rglob("llama-server")
 scope = Path(__file__).parent / "pr144"
 text = (scope / "prompt.txt").read_text() + "\n" + (scope / "change.diff").read_text()

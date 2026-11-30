@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/28-reviewer-foundation]
     paths:
+      - 'src/reviewer/matrix.py'
       - 'research/reviewer-cpu/review_pr.py'
       - 'research/reviewer-cpu/pr144/**'
       - 'research/reviewer-cpu/witness.mts'
@@ -33,6 +34,28 @@ jobs:
           python-version: '3.11'
       - name: Test offline contract
         run: python -m unittest discover -s tests
+      - name: Resolve exact cache keys
+        id: pins
+        run: |
+          python - <<'PYKEY'
+          import os
+          from reviewer.matrix import ROSTER, RUNTIME_SHA
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("weights=" + ROSTER[os.environ["MODEL_KEY"]].sha256, file=f)
+              print("runtime=" + RUNTIME_SHA, file=f)
+          PYKEY
+      - name: Restore verified-weight cache
+        id: weights-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/${{ steps.pins.outputs.weights }}/weights.gguf
+          key: reviewer-gguf-v1-${{ steps.pins.outputs.weights }}
+      - name: Restore runtime archive cache
+        id: runtime-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
+          key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
       - name: Resource inventory and verified CPU runtime
         run: |
           root="$RUNNER_TEMP/reviewer-matrix"
@@ -46,11 +69,31 @@ jobs:
           if available < 8 * 1024**2:
               raise SystemExit("insufficient available RAM")
           PY
-          curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 120 \
-            -o "$root/llama.tar.gz" \
-            https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
-          printf '%s  %s\n' be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 "$root/llama.tar.gz" | sha256sum -c -
-          tar -xzf "$root/llama.tar.gz" -C "$root/runtime" --no-same-owner --no-same-permissions
+          archive="$HOME/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz"
+          mkdir -p "$(dirname "$archive")"
+          if [ ! -f "$archive" ]; then
+            curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 180 \
+              -o "$archive.part" \
+              https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+            printf '%s  %s\n' '${{ steps.pins.outputs.runtime }}' "$archive.part" | sha256sum -c -
+            mv "$archive.part" "$archive"
+          fi
+          printf '%s  %s\n' '${{ steps.pins.outputs.runtime }}' "$archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$root/runtime" --no-same-owner --no-same-permissions
+      - name: Prepare verified weights
+        run: python -c 'import os; from reviewer.matrix import ROSTER,cached_weights; cached_weights(ROSTER[os.environ["MODEL_KEY"]])'
+      - name: Save verified weights
+        if: steps.weights-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/${{ steps.pins.outputs.weights }}/weights.gguf
+          key: reviewer-gguf-v1-${{ steps.pins.outputs.weights }}
+      - name: Save verified runtime archive
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
+          key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         if: matrix.model == 'qwen'
         with:

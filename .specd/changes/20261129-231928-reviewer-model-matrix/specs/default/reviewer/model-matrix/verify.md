@@ -23,3 +23,13 @@
 - **GIVEN** missing or duplicate rows or excessive tokens
 - **WHEN** replay runs
 - **THEN** it fails explicitly
+
+### Requirement: RM-04 Verified reusable artifacts
+#### Scenario: Warm and corrupt weights
+- **GIVEN** a cached artifact at the exact model digest
+- **WHEN** weights are requested again
+- **THEN** verified bytes are returned without a download and corrupt bytes are rejected
+#### Scenario: Cold invalid download
+- **GIVEN** a cache miss and an incomplete or wrong download
+- **WHEN** acquisition runs
+- **THEN** no final cache file is published

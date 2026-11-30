@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tempfile
 import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass
@@ -75,6 +76,34 @@ def verify_file(path, model):
         observed = hashlib.file_digest(stream, "sha256").hexdigest()
     if observed != model.sha256:
         raise ValueError("model hash mismatch")
+
+
+def download_weights(model, path):
+    url = f"https://huggingface.co/{model.repo}/resolve/{model.revision}/{model.filename}"
+    subprocess.run(["curl", "--fail", "--location", "--proto", "=https",
+                    "--proto-redir", "=https", "--retry", "2", "--max-time", "600",
+                    "--output", str(path), url], check=True)
+
+
+def cached_weights(model, cache=None):
+    root = Path(cache) if cache is not None else Path(os.environ.get(
+        "REVIEWER_CACHE_DIR", Path.home() / ".cache/theseus-reviewer"))
+    directory = root / model.sha256
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / "weights.gguf"
+    if path.is_file():
+        verify_file(path, model)
+        print("weights_cache=hit", file=sys.stderr)
+        return path
+    if shutil.disk_usage(directory).free < model.size + 512 * 1024**2:
+        raise ValueError("insufficient cache disk")
+    with tempfile.TemporaryDirectory(dir=directory) as tmp:
+        staging = Path(tmp) / "weights.gguf"
+        download_weights(model, staging)
+        verify_file(staging, model)
+        staging.replace(path)
+    print("weights_cache=miss", file=sys.stderr)
+    return path
 
 
 def matrix_prompt(case, revision, mode, formulation):
@@ -174,14 +203,10 @@ def run(key):
     revision = source_sha()
     if revision != os.environ["GITHUB_SHA"]:
         raise ValueError("checkout mismatch")
-    if shutil.disk_usage(root).free < model.size + 2 * 1024**3:
+    if shutil.disk_usage(root).free < 512 * 1024**2:
         raise ValueError("insufficient disk")
     start = time.monotonic()
-    weights = root / "weights.gguf"
-    url = f"https://huggingface.co/{model.repo}/resolve/{model.revision}/{model.filename}"
-    subprocess.run(["curl", "--fail", "--location", "--retry", "2", "--max-time", "300",
-                    "--output", str(weights), url], check=True)
-    verify_file(weights, model)
+    weights = cached_weights(model)
     download_seconds = time.monotonic() - start
     servers = list((root / "runtime").rglob("llama-server"))
     if len(servers) != 1:
