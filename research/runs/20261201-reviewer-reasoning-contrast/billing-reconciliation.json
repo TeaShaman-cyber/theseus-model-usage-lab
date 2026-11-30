@@ -1,0 +1,20 @@
+{
+  "provider": "deepinfra",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "endpoint": "GET /payment/usage",
+  "http_status": 200,
+  "from_epoch_seconds": 1796077387,
+  "to_epoch_seconds": 1796079161,
+  "currency": "USD",
+  "billing_units": "integer cents, token rates in cents per token",
+  "billing_total_cents": 1,
+  "items": [
+    {"pricing_type":"input_tokens","units":13166,"rate_cents":0.0000098,"cost_cents":0},
+    {"pricing_type":"cached_tokens","units":12544,"rate_cents":0.000000294,"cost_cents":0},
+    {"pricing_type":"output_tokens","units":46376,"rate_cents":0.0000294,"cost_cents":1}
+  ],
+  "reconstructed_cost_usd": 0.01496169136,
+  "request_count": 4,
+  "reconciliation": "exact token equality across all three categories; request IDs not captured, no independent per-request ledger rows",
+  "account_monthly_totals_omitted": true
+}

@@ -20,4 +20,8 @@ readback confirms exact usage, completion integrity false, tool
 integrity true vacuously. This is a bounded contrast, not proof
 that all reasoning budgets fail. Next isolate reasoning off on
 unchanged packet, not further blind budget escalation. Archived
-run.py is paid experimental code, not an automatic runner.
+run.py.txt is paid experimental code, not an automatic runner.
+
+The archived source is preserved byte-for-byte as inert text; its
+original CLI accepted arbitrary receipt paths and is retired, not a
+production runner. Do not execute it automatically.

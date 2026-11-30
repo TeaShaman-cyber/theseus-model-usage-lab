@@ -20,8 +20,12 @@ error-status spans, model outcome budget_exhausted, reasoning 2048.
 Independent Langfuse readback confirms exact usage and completion
 integrity false; tool integrity true vacuously (no tools).
 
-run.py preserves the one-shot experiment adapter; it is historical
+run.py.txt preserves the one-shot experiment adapter; it is historical
 evidence, not a new production runner. Do not execute it automatically:
 it makes a paid request. Next controlled contrast could use the same
 packet and larger fixed output cap, or reasoning off, one factor at
 a time. No claim that either will succeed.
+
+The archived source is preserved byte-for-byte as inert text; its
+original CLI accepted arbitrary receipt paths and is retired, not a
+production runner. Do not execute it automatically.
