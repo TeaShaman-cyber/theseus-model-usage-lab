@@ -1,0 +1,255 @@
+[
+  {
+    "case": "a",
+    "arm": "plain",
+    "source_sha256": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2814,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 752,
+          "completion_tokens": 307,
+          "total_tokens": 1059
+        }
+      }
+    ],
+    "review": {
+      "verdict": "BUG",
+      "findings": [
+        {
+          "line": 28,
+          "trigger": "push event to main or research/28-reviewer-foundation (github.event.before is a valid 40-char SHA, not all zeros)",
+          "expected": "Exact diff coverage runs against the pushed commit's parent via SPECD_DIFF_BASE, so specd-check invokes check-diff.py",
+          "observed": "SPECD_DIFF_BASE is set to github.event.before, so it is non-empty and the all-zeros fallback only applies to force-push/new-branch cases; however on workflow_dispatch there is no github.event.before and no pull_request.base.sha, so SPECD_DIFF_BASE is empty, the if-block is skipped, and specd-check's `if [ -n \"${SPECD_DIFF_BASE:-}\" ]` guard causes check-diff.py to be skipped entirely \u2014 meaning exact diff coverage does NOT run for workflow_dispatch, violating the contract."
+        },
+        {
+          "line": 24,
+          "trigger": "workflow_dispatch event",
+          "expected": "A valid merge-base HEAD origin/main is used as diff base so exact diff coverage runs",
+          "observed": "SPECD_DIFF_BASE resolves to empty (neither pull_request.base.sha nor github.event.before exists), the equality check against '0000...' is false, so no merge-base substitution happens; check-diff.py is skipped and exact diff coverage is not performed on workflow_dispatch."
+        }
+      ]
+    },
+    "reads": [],
+    "seconds": 4.105
+  },
+  {
+    "case": "b",
+    "arm": "harness",
+    "source_sha256": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 4155,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 1079,
+          "completion_tokens": 74,
+          "total_tokens": 1153
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 4708,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 1184,
+          "completion_tokens": 107,
+          "total_tokens": 1291
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 7802,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 2147,
+          "completion_tokens": 113,
+          "total_tokens": 2260
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 8600,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 2344,
+          "completion_tokens": 69,
+          "total_tokens": 2413
+        }
+      }
+    ],
+    "failure_class": "PermissionError",
+    "seconds": 12.781
+  },
+  {
+    "case": "b",
+    "arm": "plain",
+    "source_sha256": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2877,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 773,
+          "completion_tokens": 13,
+          "total_tokens": 786
+        }
+      }
+    ],
+    "review": {
+      "verdict": "CLEAN",
+      "findings": []
+    },
+    "reads": [],
+    "seconds": 2.974
+  },
+  {
+    "case": "a",
+    "arm": "harness",
+    "source_sha256": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 4155,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 1074,
+          "completion_tokens": 77,
+          "total_tokens": 1151
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 4718,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 1182,
+          "completion_tokens": 104,
+          "total_tokens": 1286
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 7761,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 2124,
+          "completion_tokens": 41,
+          "total_tokens": 2165
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 8052,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 2175,
+          "completion_tokens": 37,
+          "total_tokens": 2212
+        }
+      }
+    ],
+    "failure_class": "PermissionError",
+    "seconds": 11.911
+  }
+]

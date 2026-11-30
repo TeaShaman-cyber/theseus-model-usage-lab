@@ -23,12 +23,12 @@ jobs:
         working-directory: research/deepseek-harness
         run: |
           set -eu
-          mkdir -p /tmp/theseus-dsh-smoke-receipt
-          node --version > "/tmp/theseus-dsh-smoke-receipt/node.txt"
-          npm --version > "/tmp/theseus-dsh-smoke-receipt/npm.txt"
+          mkdir -p research/deepseek-harness/.smoke-receipt
+          node --version > "research/deepseek-harness/.smoke-receipt/node.txt"
+          npm --version > "research/deepseek-harness/.smoke-receipt/npm.txt"
           test -f package-lock.json
           node -e 'const p=require("./package-lock.json").packages["node_modules/@deepseek-ai/dsh"];if(p.version!=="0.2.2-rc.5"||p.integrity!=="sha512-cNbp12tLYLUTXaVli7zwwMjzmmEVCD1PRldg4oKtXM4+lFYckcaliMS2PU/FoThB4iAN/fKOSID0nrtRZU4Gjw==")process.exit(1)'
-          cp package-lock.json "/tmp/theseus-dsh-smoke-receipt/package-lock.json"
+          cp package-lock.json "research/deepseek-harness/.smoke-receipt/package-lock.json"
           npm ci --ignore-scripts --no-audit --no-fund
       - name: Native headless tool-loop, no provider credentials
         run: |
@@ -37,17 +37,17 @@ jobs:
       - name: Probe existing private provider route without a key
         if: always()
         run: |
-          mkdir -p /tmp/theseus-dsh-smoke-receipt
+          mkdir -p research/deepseek-harness/.smoke-receipt
           # Only catalog GET, no inference, no credentials. No public tunnel.
-          if curl --silent --show-error --connect-timeout 5 --max-time 10 --output /dev/null --write-out '%{http_code}\n' https://bothub-api.int.exe.xyz/v1/models > "/tmp/theseus-dsh-smoke-receipt/provider-http.txt" 2> "/tmp/theseus-dsh-smoke-receipt/provider-error.txt"; then
-            printf '%s\n' REACHABLE_HTTP_STATUS_ONLY > "/tmp/theseus-dsh-smoke-receipt/provider-route.txt"
+          if curl --silent --show-error --connect-timeout 5 --max-time 10 --output /dev/null --write-out '%{http_code}\n' https://bothub-api.int.exe.xyz/v1/models > "research/deepseek-harness/.smoke-receipt/provider-http.txt" 2> "research/deepseek-harness/.smoke-receipt/provider-error.txt"; then
+            printf '%s\n' REACHABLE_HTTP_STATUS_ONLY > "research/deepseek-harness/.smoke-receipt/provider-route.txt"
           else
-            printf '%s\n' BLOCKED_ROUTE > "/tmp/theseus-dsh-smoke-receipt/provider-route.txt"
+            printf '%s\n' BLOCKED_ROUTE > "research/deepseek-harness/.smoke-receipt/provider-route.txt"
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: dsh-keyless-receipt
-          path: /tmp/theseus-dsh-smoke-receipt
+          path: research/deepseek-harness/.smoke-receipt
           retention-days: 7
           if-no-files-found: error

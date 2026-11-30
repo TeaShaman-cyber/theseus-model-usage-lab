@@ -36,7 +36,7 @@ jobs:
           BOTHUB_API_KEY: ${{ secrets.BOTHUB_API_KEY }}
         run: |
           set -eu
-          mkdir -p /tmp/theseus-dsh-live-receipt
+          mkdir -p research/deepseek-harness/.live-receipt
           python3 -B - <<'PY'
           import http.client, json, os
           from contextlib import closing
@@ -56,7 +56,7 @@ jobs:
                       result["model_present"] = any(x.get("id") == "deepseek-v4.1-flash-1017" for x in data.get("data", []))
           except (OSError, ValueError, http.client.HTTPException, TypeError):
               result["transport_or_parse_error"] = True
-          path = Path("/tmp/theseus-dsh-live-receipt/catalog.json")
+          path = Path("research/deepseek-harness/.live-receipt/catalog.json")
           path.write_text(json.dumps(result) + "\n")
           print("catalog HTTP", result["http"], "model present", result["model_present"])
           if result["http"] != 200 or not result["model_present"]:
@@ -67,6 +67,6 @@ jobs:
         if: always()
         with:
           name: dsh-live-receipt
-          path: /tmp/theseus-dsh-live-receipt
+          path: research/deepseek-harness/.live-receipt
           retention-days: 7
           if-no-files-found: warn
