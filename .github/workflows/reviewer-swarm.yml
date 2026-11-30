@@ -1,0 +1,214 @@
+name: Practical QA swarm
+on:
+  push:
+    branches: [research/28-reviewer-foundation]
+    paths:
+      - research/reviewer-swarm/**
+      - .github/workflows/reviewer-swarm.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gguf:
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include:
+          - model: qwen
+            role: cache
+          - model: granite
+            role: cache
+          - model: phi4
+            role: cache
+          - model: smol
+            role: snapshot
+          - model: phi3
+            role: snapshot
+          - model: phi4
+            role: snapshot
+          - model: qwen
+            role: packet
+          - model: granite
+            role: packet
+          - model: phi3
+            role: packet
+          - model: smol
+            role: receipt
+          - model: granite
+            role: receipt
+          - model: phi4
+            role: receipt
+          - model: qwen
+            role: witness
+          - model: phi3
+            role: witness
+          - model: phi4
+            role: witness
+          - model: qwen
+            role: test-gaps
+          - model: smol
+            role: test-gaps
+          - model: granite
+            role: test-gaps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODEL_KEY: ${{ matrix.model }}
+      REVIEW_ROLE: ${{ matrix.role }}
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Test offline contract
+        run: python -m unittest discover -s tests
+      - name: Resolve exact cache keys
+        id: pins
+        run: |
+          python - <<'PYKEY'
+          import os
+          from reviewer.matrix import ROSTER, RUNTIME_SHA
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("weights=" + ROSTER[os.environ["MODEL_KEY"]].sha256, file=f)
+              print("runtime=" + RUNTIME_SHA, file=f)
+          PYKEY
+      - name: Restore verified-weight cache
+        id: weights-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/${{ steps.pins.outputs.weights }}/weights.gguf
+          key: reviewer-gguf-v1-${{ steps.pins.outputs.weights }}
+      - name: Restore runtime archive cache
+        id: runtime-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
+          key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
+      - name: Resource inventory and verified CPU runtime
+        run: |
+          root="$RUNNER_TEMP/reviewer-matrix"
+          mkdir -p "$root/runtime" "$root/receipt"
+          lscpu > "$root/receipt/cpu.txt"
+          free -b > "$root/receipt/memory.txt"
+          df -B1 "$root" > "$root/receipt/disk.txt"
+          python - <<'PY'
+          with open("/proc/meminfo") as stream:
+              available = next(int(line.split()[1]) for line in stream if line.startswith("MemAvailable:"))
+          if available < 8 * 1024**2:
+              raise SystemExit("insufficient available RAM")
+          PY
+          archive="$HOME/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz"
+          mkdir -p "$(dirname "$archive")"
+          if [ ! -f "$archive" ]; then
+            curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 180 \
+              -o "$archive.part" \
+              https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+            printf '%s  %s\n' '${{ steps.pins.outputs.runtime }}' "$archive.part" | sha256sum -c -
+            mv "$archive.part" "$archive"
+          fi
+          printf '%s  %s\n' '${{ steps.pins.outputs.runtime }}' "$archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$root/runtime" --no-same-owner --no-same-permissions
+      - name: Prepare verified weights
+        run: python -c 'import os; from reviewer.matrix import ROSTER,cached_weights; cached_weights(ROSTER[os.environ["MODEL_KEY"]])'
+      - name: Save verified weights
+        if: steps.weights-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/${{ steps.pins.outputs.weights }}/weights.gguf
+          key: reviewer-gguf-v1-${{ steps.pins.outputs.weights }}
+      - name: Save verified runtime archive
+        if: steps.runtime-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
+          key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
+      - name: Scoped advisory review
+        run: python research/reviewer-swarm/swarm.py "$MODEL_KEY" "$REVIEW_ROLE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swarm-${{ matrix.model }}-${{ matrix.role }}
+          path: ${{ runner.temp }}/reviewer-matrix/receipt
+          retention-days: 7
+  specialist:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - model: codereviewer
+            revision: 3a2157b228000e3528b8c7275c45b503be9f1852
+          - model: edge-tests
+            revision: 3f368af537f43fbf489820671bfbd6689f0df9a0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODEL_KEY: ${{ matrix.model }}
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Restore materialized specialist
+        id: specialist-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/specialist/${{ matrix.revision }}
+          key: reviewer-specialist-v1-${{ matrix.revision }}
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install --no-cache-dir --only-binary :all: --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          python -m pip install --no-cache-dir --only-binary :all: 'transformers==5.9.0'
+          echo "HF_HOME=$RUNNER_TEMP/reviewer-specialist-hf" >> "$GITHUB_ENV"
+      - name: Verify or acquire exact snapshot
+        env:
+          HF_HUB_OFFLINE: ${{ steps.specialist-cache.outputs.cache-hit == 'true' && '1' || '0' }}
+        run: python research/reviewer-swarm/specialist.py prepare "$MODEL_KEY"
+      - name: Save verified snapshot
+        if: steps.specialist-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/theseus-reviewer/specialist/${{ matrix.revision }}
+          key: reviewer-specialist-v1-${{ matrix.revision }}
+      - name: Specialist inference offline
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: python research/reviewer-swarm/specialist.py run "$MODEL_KEY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swarm-${{ matrix.model }}
+          path: ${{ runner.temp }}/reviewer-matrix/receipt
+          retention-days: 7
+  handoff:
+    if: always()
+    needs: [gguf, specialist]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: swarm-*
+          path: receipts
+      - name: Compact advisory handoff
+        run: python3 research/reviewer-swarm/collect.py receipts "$GITHUB_SHA" > handoff.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: swarm-handoff
+          path: handoff.json
+          retention-days: 7

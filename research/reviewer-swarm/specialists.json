@@ -1,0 +1,32 @@
+{
+  "codereviewer": {
+    "repo": "waleko/codereviewer-finetuned-msg",
+    "revision": "3a2157b228000e3528b8c7275c45b503be9f1852",
+    "files": {
+      "added_tokens.json": "55933764276bc295c3159ca40799fe4cddded80a359d39416c521919cbf2ddd2",
+      "config.json": "1c27a022ca1a4efc90406a03f715c134f28a6a21574a5c60ad6ecfd5d2eeb71c",
+      "generation_config.json": "85fb53755e6d8b142bf2ded25c63f260174fcaf06a8f876139367444bf760eab",
+      "merges.txt": "5d346f84939a98df0cde902df7d60154b461cde1b90dc653ab9b81d74e752a4d",
+      "pytorch_model.bin": "edccaec26eb22f8e0c708d245f8ad528102aa17ca02b546a530a4775adf3fd74",
+      "special_tokens_map.json": "895d5afead09ee50ceea3295b2927cee1f94fe42ef4b288c46ad97885c9dca18",
+      "tokenizer_config.json": "e05042c425bd588e2b0b3bc8d3648c8f3c47da5aa40075e18c3e3f38bd1d13e4",
+      "vocab.json": "b7bb6ca7bd3730fda112208bac1a4e2f4cf456955a22fe8c3586486d68385ab8"
+    },
+    "license": "Apache-2.0"
+  },
+  "edge-tests": {
+    "repo": "Oluwaferanmiii/codet5p-220m-pytest-edge-generator",
+    "revision": "3f368af537f43fbf489820671bfbd6689f0df9a0",
+    "files": {
+      "config.json": "ecfc0f170183f020e30afee7607587c395ce17d8edf8ff67a09af0442a7d766c",
+      "generation_config.json": "7aa226e29cd9e788f7a5dfc688e29c444779ead7a464cc969d8a60ba3eb80c66",
+      "merges.txt": "5d346f84939a98df0cde902df7d60154b461cde1b90dc653ab9b81d74e752a4d",
+      "model.safetensors": "f9efbfa80d26f4aa0c8a91a69c97d39aeb8d55f6fbf9b800017ec1767a161c80",
+      "special_tokens_map.json": "6e3201c0254a3ac870461bbacf1c9c7580a60842547b54f0f4adf2904a0a5973",
+      "tokenizer.json": "f3d488f8d19838f858b62f1ea621209ef093a98199e04a64cc9352281628ca62",
+      "tokenizer_config.json": "ec523e2f0443f0fc440d70f037f986259aefc0469139f7661aedbd1a35f3a654",
+      "vocab.json": "8f1f0353a67cc54521111c8ca10f214ca4ccb8018b79126448e0ea95078c692e"
+    },
+    "license": "Apache-2.0"
+  }
+}
