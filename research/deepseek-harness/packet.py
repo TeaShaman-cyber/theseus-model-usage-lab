@@ -74,7 +74,7 @@ def validate(raw, code):
     return result
 
 
-def run(binary, reasoning="off"):
+def run(binary, reasoning="off", output_cap=2048):
     if reasoning not in ("off", "low"):
         raise ValueError("unsupported experiment mode")
     key = os.environ.pop("BOTHUB_API_KEY", "")
@@ -88,14 +88,14 @@ def run(binary, reasoning="off"):
     for case, arm in (("a", "plain"), ("b", "packet"), ("b", "plain"), ("a", "packet")):
         code = source(case)
         prompt = packet(code)
-        budget = Budget(plain=True, allowed_paths={}, reasoning=reasoning)
+        budget = Budget(plain=True, allowed_paths={}, reasoning=reasoning, output_cap=output_cap)
         row = {"case": case, "arm": arm, "source_sha256": PINS[case], "status": "INCOMPLETE",
-               "requests": budget.requests, "trace": {}, "requested_reasoning": reasoning}
+               "requests": budget.requests, "trace": {}, "requested_reasoning": reasoning, "requested_output_cap": output_cap}
         start = time.monotonic()
         try:
             with relay(key, budget) as port:
-                raw, _ = (plain(port, "", "", prompt=prompt, reasoning=reasoning) if arm == "plain" else
-                          agent(binary, port, "", "", row["trace"], packet=prompt, reasoning=reasoning))
+                raw, _ = (plain(port, "", "", prompt=prompt, reasoning=reasoning, output_cap=output_cap) if arm == "plain" else
+                          agent(binary, port, "", "", row["trace"], packet=prompt, reasoning=reasoning, output_cap=output_cap))
             if key in raw or len(budget.requests) != 1 or budget.requests[-1]["finish"] != "stop":
                 raise ReviewValidationError("incomplete")
             row.update(status="COMPLETED", review=validate(raw, code))
@@ -113,4 +113,5 @@ def run(binary, reasoning="off"):
 
 
 if __name__ == "__main__":
-    run(str(pathlib.Path(sys.argv[1]).resolve()), sys.argv[2] if len(sys.argv) > 2 else "off")
+    run(str(pathlib.Path(sys.argv[1]).resolve()), sys.argv[2] if len(sys.argv) > 2 else "off",
+        int(sys.argv[3]) if len(sys.argv) > 3 else 2048)

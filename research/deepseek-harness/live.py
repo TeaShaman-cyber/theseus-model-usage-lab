@@ -69,7 +69,11 @@ def check_tool_calls(events, allowed_paths):
 
 
 class Budget:
-    def __init__(self, *, plain=False, allowed_paths=None, reasoning=None):
+    def __init__(self, *, plain=False, allowed_paths=None, reasoning=None, output_cap=MAX_OUTPUT):
+        if type(output_cap) is not int or (output_cap != MAX_OUTPUT and
+                (output_cap != 8192 or not plain or reasoning != "low")):
+            raise ValueError("unsupported experiment output cap")
+        self.output_cap = output_cap
         self.plain = plain
         self.reasoning = reasoning
         self.allowed_paths = allowed_paths
@@ -82,7 +86,7 @@ class Budget:
             tools = {t["function"]["name"] for t in body.get("tools", [])}
             if (len(self.requests) >= (1 if self.plain else MAX_CALLS) or body.get("model") != MODEL
                     or body.get("stream") is not True or type(cap) is not int
-                    or not 1 <= cap <= MAX_OUTPUT or "max_completion_tokens" in body
+                    or not 1 <= cap <= self.output_cap or "max_completion_tokens" in body
                     or (bool(tools) if self.plain else (not tools <= ALLOWED or "read" not in tools))
                     or not isinstance(body.get("messages"), list)
                     or len(json.dumps(body).encode()) > MAX_BODY):
@@ -90,7 +94,7 @@ class Budget:
             if self.reasoning is not None:
                 expected = {"type": "disabled" if self.reasoning == "off" else "enabled"}
                 effort = None if self.reasoning == "off" else self.reasoning
-                if body.get("thinking") != expected or body.get("reasoning_effort") != effort or cap != MAX_OUTPUT:
+                if body.get("thinking") != expected or body.get("reasoning_effort") != effort or cap != self.output_cap:
                     raise ValueError("unexpected thinking controls")
             row = {"max_tokens": cap, "tools": sorted(tools),
                    "thinking": body.get("thinking"),
@@ -221,6 +225,7 @@ def make_server(key, budget):
             except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
                 if row is not None:
                     row["transport_error"] = True
+                    row["transport_error_class"] = type(exc).__name__
                     if isinstance(exc, ToolPolicyError):
                         row["tool_policy_rejection"] = exc.code
                 if not sent:

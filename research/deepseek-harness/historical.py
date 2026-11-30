@@ -84,8 +84,8 @@ def relay(key, budget):
         thread.join(timeout=3)
 
 
-def plain(port, source, checker, *, prompt=None, reasoning="off"):
-    payload = {"model": MODEL, "stream": True, "max_tokens": 2048,
+def plain(port, source, checker, *, prompt=None, reasoning="off", output_cap=2048):
+    payload = {"model": MODEL, "stream": True, "max_tokens": output_cap,
                "thinking": {"type": "disabled"}, "stream_options": {"include_usage": True},
                "messages": [{"role": "user", "content": prompt if prompt is not None else
                              PROMPT + "\nreviewer-qa.yml:\n" + source + "\ntools/dev/specd-check:\n" + checker}]}
@@ -127,7 +127,7 @@ def project_events(events):
     return rows
 
 
-def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off"):
+def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off", output_cap=2048):
     with tempfile.TemporaryDirectory(prefix="dsh-historical-", ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         root.chmod(0o755)
@@ -146,6 +146,7 @@ def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off")
         if reasoning != "off":
             profile = profile.replace('reasoning: "off"', "reasoning: " + reasoning)
             profile = profile.replace("thinkingFormat: deepseek", "thinkingFormat: deepseek\n          supportsReasoningEffort: true")
+        profile = profile.replace("maxTokens: 2048", f"maxTokens: {output_cap}")
         patch.write_text(profile)
         node = shutil.which("node")
         env = {"PATH": str(Path(node).parent) + ":/usr/bin:/bin", "HOME": str(home),

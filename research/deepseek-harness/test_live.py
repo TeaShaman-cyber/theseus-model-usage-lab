@@ -108,3 +108,18 @@ class LiveContractTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     budget.admit(dict(body, **change))
                 self.assertFalse(budget.requests)
+
+    def test_expanded_cap_is_explicit_and_bounded(self):
+        body = dict(self.body(), tools=[], thinking={"type": "enabled"},
+                    reasoning_effort="low", max_tokens=8192)
+        with self.assertRaises(ValueError):
+            Budget(plain=True, reasoning="low").admit(body)
+        budget = Budget(plain=True, reasoning="low", output_cap=8192)
+        self.assertEqual(budget.admit(body)["max_tokens"], 8192)
+        with self.assertRaises(ValueError):
+            budget.admit(body)
+        for cap in (8193, 2048, True):
+            with self.assertRaises(ValueError):
+                Budget(plain=True, reasoning="low", output_cap=8192).admit(dict(body, max_tokens=cap))
+        with self.assertRaises(ValueError):
+            Budget(plain=True, reasoning="off", output_cap=8192)
