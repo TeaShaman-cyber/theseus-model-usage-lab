@@ -70,3 +70,26 @@ class ComparisonTests(unittest.TestCase):
             validate_proposals(batch(calls+[dict(calls[0],index=2,id="e")]),"sql")
         with self.assertRaises(ValueError):
             validate_proposals(batch([calls[0],dict(calls[1],id="c")]),"sql")
+
+    def test_sql_rejection_has_specific_safe_code(self):
+        from live import ToolPolicyError
+        for name,args,code in (
+            ("read",{"start":1,"end":25},"sql_range_budget"),
+            ("read",{"start":5,"end":2},"sql_range"),
+            ("read",{"start":True,"end":2},"sql_range"),
+            ("read",{"start":1,"end":2,"path":"PRIVATE"},"sql_argument_shape"),
+            ("search",{"term":""},"sql_search_term"),
+            ("catalog",{"extra":"PRIVATE"},"sql_argument_shape"),
+        ):
+            with self.subTest(name=name,args=args), self.assertRaises(ToolPolicyError) as caught:
+                validate_proposals([event("mcp__evidence__"+name,args)],"sql")
+            self.assertEqual(caught.exception.code,code)
+            self.assertNotIn("PRIVATE",str(caught.exception))
+
+    def test_invalid_json_has_safe_code(self):
+        from live import ToolPolicyError
+        malformed=event("mcp__evidence__read",{})
+        malformed["choices"][0]["delta"]["tool_calls"][0]["function"]["arguments"]="{PRIVATE"
+        with self.assertRaises(ToolPolicyError) as caught:
+            validate_proposals([malformed],"sql")
+        self.assertEqual(caught.exception.code,"argument_json")

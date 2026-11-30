@@ -8,7 +8,7 @@ import subprocess
 import threading
 import time
 
-from evidence_workspace import query_sql
+from evidence_workspace import QueryArgumentError, query_sql
 from live import Budget, RelayHandler, ToolPolicyError, unique_fields, MAX_BODY
 from provider_experiment import HOST, PATH, MODEL as PROVIDER_MODEL
 from smoke import MODEL
@@ -139,9 +139,15 @@ def validate_proposals(events,arm,repo=None):
     for name,raw,_ in calls:
         if name not in tools_for(arm):
             raise ToolPolicyError("tool_name")
-        args=json.loads(raw,object_pairs_hook=unique_fields)
+        try:
+            args=json.loads(raw,object_pairs_hook=unique_fields)
+        except json.JSONDecodeError as exc:
+            raise ToolPolicyError("argument_json") from exc
         if arm=="sql":
-            query_sql(name.removeprefix(PREFIX),args)
+            try:
+                query_sql(name.removeprefix(PREFIX),args)
+            except QueryArgumentError as exc:
+                raise ToolPolicyError(exc.code) from exc
         else:
             validate_file(args,repo)
 

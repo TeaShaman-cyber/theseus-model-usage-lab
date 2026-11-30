@@ -18,9 +18,9 @@ TOOLS = [
     tool("catalog","List the pinned source identity and number of lines.",{}),
     tool("search","Find up to twelve lines containing a literal term (case-insensitive).",
          {"term":{"type":"string","minLength":1,"maxLength":128}}),
-    tool("read","Read at most twenty consecutive source lines with original coordinates.",
-         {"start":{"type":"integer","minimum":1,"maximum":10000},
-          "end":{"type":"integer","minimum":1,"maximum":10000}}),
+    tool("read","Read an inclusive 1-based line range. end must be >= start and end-start+1 <= 20. For larger ranges use separate calls.",
+         {"start":{"type":"integer","minimum":1,"maximum":10000,"description":"First line, inclusive (1-based)."},
+          "end":{"type":"integer","minimum":1,"maximum":10000,"description":"Last line, inclusive; at most start+19."}}),
 ]
 
 

@@ -16,29 +16,35 @@ MAX_SEARCH = 128
 MAX_OUTPUT = 20000
 
 
+class QueryArgumentError(ValueError):
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
 def literal(text):
     return "decode(unhex('" + text.encode("utf-8").hex() + "'))"
 
 
 def query_sql(name, args):
     if not isinstance(args, dict):
-        raise ValueError("object arguments required")
+        raise QueryArgumentError("sql_argument_shape")
     if name == "catalog" and not args:
         return "SELECT source_sha256, count(*) AS lines FROM evidence GROUP BY source_sha256"
     if name == "search" and set(args) == {"term"}:
         term = args["term"]
         if not isinstance(term, str) or not term.strip() or len(term.encode()) > MAX_SEARCH:
-            raise ValueError("invalid literal search")
+            raise QueryArgumentError("sql_search_term")
         return (f"SELECT {LINE_FIELDS} FROM evidence WHERE contains(lower(text), lower({literal(term)})) "
                 "ORDER BY line_no LIMIT 12")
     if name == "read" and set(args) == {"start", "end"}:
         start, end = args["start"], args["end"]
         if type(start) is not int or type(end) is not int or not 1 <= start <= end <= 10000:
-            raise ValueError("invalid line range")
+            raise QueryArgumentError("sql_range")
         if end - start + 1 > MAX_LINES:
-            raise ValueError("line range exceeds budget")
+            raise QueryArgumentError("sql_range_budget")
         return f"SELECT {LINE_FIELDS} FROM evidence WHERE line_no BETWEEN {start} AND {end} ORDER BY line_no"
-    raise ValueError("unknown query or arguments")
+    raise QueryArgumentError("sql_argument_shape")
 
 
 def run_sql(database, sql, *, readonly=True):
