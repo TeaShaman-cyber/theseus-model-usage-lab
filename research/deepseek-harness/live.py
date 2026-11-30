@@ -21,7 +21,8 @@ MAX_STREAM = 2 * 1024 * 1024
 
 
 class Budget:
-    def __init__(self):
+    def __init__(self, *, plain=False):
+        self.plain = plain
         self.requests = []
         self.lock = threading.Lock()
 
@@ -29,10 +30,10 @@ class Budget:
         with self.lock:
             cap = body.get("max_tokens")
             tools = {t["function"]["name"] for t in body.get("tools", [])}
-            if (len(self.requests) >= MAX_CALLS or body.get("model") != MODEL
+            if (len(self.requests) >= (1 if self.plain else MAX_CALLS) or body.get("model") != MODEL
                     or body.get("stream") is not True or type(cap) is not int
                     or not 1 <= cap <= MAX_OUTPUT or "max_completion_tokens" in body
-                    or not tools <= ALLOWED or "read" not in tools
+                    or (bool(tools) if self.plain else (not tools <= ALLOWED or "read" not in tools))
                     or not isinstance(body.get("messages"), list)
                     or len(json.dumps(body).encode()) > MAX_BODY):
                 raise ValueError("request outside live experiment budget")
@@ -234,4 +235,4 @@ def run(binary, receipt):
 
 
 if __name__ == "__main__":
-    run(str(Path(sys.argv[1]).resolve()), Path(sys.argv[2]))
+    run(str(Path(sys.argv[1]).resolve()), Path("/tmp/theseus-dsh-live-receipt"))

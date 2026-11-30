@@ -181,4 +181,4 @@ def run(binary, receipt):
 
 
 if __name__ == "__main__":
-    run(str(Path(sys.argv[1]).resolve()), Path(sys.argv[2]))
+    run(str(Path(sys.argv[1]).resolve()), Path("/tmp/theseus-dsh-smoke-receipt"))

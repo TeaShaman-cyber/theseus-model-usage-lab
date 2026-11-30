@@ -23,7 +23,7 @@ jobs:
         working-directory: research/deepseek-harness
         run: |
           set -eu
-          mkdir -p "$RUNNER_TEMP/dsh-receipt"
+          mkdir -p /tmp/theseus-dsh-smoke-receipt
           node --version > "$RUNNER_TEMP/dsh-receipt/node.txt"
           npm --version > "$RUNNER_TEMP/dsh-receipt/npm.txt"
           test -f package-lock.json
@@ -33,11 +33,11 @@ jobs:
       - name: Native headless tool-loop, no provider credentials
         run: |
           set -eu
-          python3 -B research/deepseek-harness/smoke.py research/deepseek-harness/node_modules/.bin/dsh "$RUNNER_TEMP/dsh-receipt"
+          python3 -B research/deepseek-harness/smoke.py research/deepseek-harness/node_modules/.bin/dsh
       - name: Probe existing private provider route without a key
         if: always()
         run: |
-          mkdir -p "$RUNNER_TEMP/dsh-receipt"
+          mkdir -p /tmp/theseus-dsh-smoke-receipt
           # Only catalog GET, no inference, no credentials. No public tunnel.
           if curl --silent --show-error --connect-timeout 5 --max-time 10 --output /dev/null --write-out '%{http_code}\n' https://bothub-api.int.exe.xyz/v1/models > "$RUNNER_TEMP/dsh-receipt/provider-http.txt" 2> "$RUNNER_TEMP/dsh-receipt/provider-error.txt"; then
             printf '%s\n' REACHABLE_HTTP_STATUS_ONLY > "$RUNNER_TEMP/dsh-receipt/provider-route.txt"
@@ -48,6 +48,6 @@ jobs:
         if: always()
         with:
           name: dsh-keyless-receipt
-          path: ${{ runner.temp }}/dsh-receipt
+          path: /tmp/theseus-dsh-smoke-receipt
           retention-days: 7
           if-no-files-found: error

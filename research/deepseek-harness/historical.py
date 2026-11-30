@@ -1,0 +1,189 @@
+"""Small retrospective calibration, not a whole-PR review benchmark."""
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from contextlib import contextmanager
+
+from live import Budget, MODEL, make_server
+
+ROOT = Path(__file__).resolve().parent
+RECEIPT = Path("/tmp/theseus-dsh-live-receipt")
+HASHES = {
+    "a": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
+    "b": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
+}
+PROMPT = (
+    "Review the workflow reviewer-qa.yml together with tools/dev/specd-check. "
+    "Contract: native specification validation and exact diff coverage must run for "
+    "pull_request, push and workflow_dispatch; a valid git merge-base HEAD origin/main "
+    "is available. Inspect concrete behavior, not style. "
+    "Return only JSON: {\"verdict\":\"BUG or CLEAN\",\"findings\":["
+    "{\"line\":positive integer in reviewer-qa.yml,\"trigger\":\"concrete scenario\","
+    "\"expected\":\"expected behavior\",\"observed\":\"actual behavior\"}]}. "
+    "Use empty findings for CLEAN. At most three findings. "
+    "Do not execute the workflow or shell commands."
+)
+
+
+def source_case(case):
+    if case not in HASHES:
+        raise ValueError("unknown fixture")
+    data = (ROOT / "fixtures" / (case + ".yml")).read_bytes()
+    if hashlib.sha256(data).hexdigest() != HASHES[case]:
+        raise ValueError("fixture identity mismatch")
+    return data.decode()
+
+
+def parse_review(text):
+    raw = text.strip()
+    if raw.startswith("```json\n") and raw.endswith("```"):
+        raw = raw[8:-3].strip()
+    x = json.loads(raw)
+    if not isinstance(x, dict) or set(x) != {"verdict", "findings"}:
+        raise ValueError("invalid review")
+    findings = x["findings"]
+    if (x["verdict"] not in ("BUG", "CLEAN") or not isinstance(findings, list)
+            or len(findings) > 3 or bool(findings) != (x["verdict"] == "BUG")):
+        raise ValueError("invalid verdict")
+    for f in findings:
+        if (not isinstance(f, dict) or set(f) != {"line", "trigger", "expected", "observed"}
+                or type(f["line"]) is not int or f["line"] < 1
+                or any(not isinstance(f[k], str) or not 0 < len(f[k].strip()) <= 1500
+                       for k in ("trigger", "expected", "observed"))):
+            raise ValueError("invalid finding")
+    return x
+
+
+@contextmanager
+def relay(key, budget):
+    server = make_server(key, budget)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield server.server_port
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
+
+
+def plain(port, source, checker):
+    payload = {"model": MODEL, "stream": True, "max_tokens": 2048,
+               "thinking": {"type": "disabled"}, "stream_options": {"include_usage": True},
+               "messages": [{"role": "user", "content": PROMPT + "\nreviewer-qa.yml:\n" +
+                             source + "\ntools/dev/specd-check:\n" + checker}]}
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=60)
+    try:
+        conn.request("POST", "/v1/chat/completions", json.dumps(payload),
+                     {"Content-Type": "application/json"})
+        res = conn.getresponse()
+        if res.status != 200:
+            raise ValueError("plain transport failed")
+        parts = []
+        for line in res:
+            if line.startswith(b"data: ") and line.strip() != b"data: [DONE]":
+                event = json.loads(line[6:])
+                for c in event.get("choices", []):
+                    parts.append(c.get("delta", {}).get("content") or "")
+        return "".join(parts), []
+    finally:
+        conn.close()
+
+
+def agent(binary, port, source, checker):
+    with tempfile.TemporaryDirectory(prefix="dsh-historical-", ignore_cleanup_errors=True) as tmp:
+        root = Path(tmp)
+        root.chmod(0o755)
+        repo = root / "repo"
+        repo.mkdir()
+        (repo / "reviewer-qa.yml").write_text(source)
+        (repo / "tools/dev").mkdir(parents=True)
+        (repo / "tools/dev/specd-check").write_text(checker)
+        home = root / "home"
+        home.mkdir(mode=0o700)
+        subprocess.run(["sudo", "-n", "chown", "nobody", str(home)], check=True)
+        patch = root / "review.patch.yml"
+        patch.write_text((ROOT / "live.patch.yml").read_text().replace("MOCK_PORT", str(port)))
+        node = shutil.which("node")
+        env = {"PATH": str(Path(node).parent) + ":/usr/bin:/bin", "HOME": str(home),
+               "DSH_HOME": str(home / ".dsh"), "DSH_MOCK_KEY": "loopback-only",
+               "LANG": "C.UTF-8", "DSH_PERMISSION_MODE": "read-only",
+               "DSH_TELEMETRY_MODE": "DISABLED", "CI": "true"}
+        proc = subprocess.run(["sudo", "-n", "-u", "nobody", "--", "env", "-i",
+                               *[f"{k}={v}" for k, v in env.items()], binary, "headless",
+                               "--patch", str(patch), "--json", "--permission-mode",
+                               "read-only", "--approval-policy", "never",
+                               PROMPT + " Read the two files before answering."],
+                              cwd=repo, env={"PATH": os.environ["PATH"]},
+                              capture_output=True, text=True, timeout=190)
+        if proc.returncode:
+            raise ValueError("agent exit not zero")
+        events = [json.loads(line) for line in proc.stdout.splitlines()]
+        if (not events or events[0].get("type") != "session"
+                or events[-1].get("type") != "final"
+                or events[0].get("sessionId") != events[-1].get("sessionId")
+                or (events[-1].get("reason") or {}).get("kind") != "completed"):
+            raise ValueError("incomplete agent")
+        if ((repo / "reviewer-qa.yml").read_text() != source
+                or (repo / "tools/dev/specd-check").read_text() != checker):
+            raise ValueError("fixture changed")
+        calls = {e.get("callId"):e for e in events if e.get("type") == "tool_call"}
+        reads = []
+        for e in events:
+            if e.get("type") == "tool_result" and e.get("status") == "completed":
+                call = calls.get(e.get("callId"), {})
+                if call.get("tool") == "read":
+                    name = Path(call.get("input", {}).get("file_path", "")).name
+                    marker = {"reviewer-qa.yml": "workflow_dispatch", "specd-check": "check-diff.py"}.get(name)
+                    if marker and marker in str(e.get("result")):
+                        reads.append(name)
+        return events[-1].get("text") or "", sorted(set(reads))
+
+
+def run(binary):
+    key = os.environ.pop("BOTHUB_API_KEY", "")
+    if not key:
+        raise SystemExit("missing secret")
+    probe = subprocess.run(["sudo", "-n", "-u", "nobody", "--", "test",
+                            "-r", f"/proc/{os.getpid()}/environ"], check=False)
+    if probe.returncode != 1:
+        raise SystemExit("credential separation failed")
+    checker = (ROOT / "fixtures/specd-check").read_text()
+    RECEIPT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    # Fixed interleaving; not enough cases to estimate variance.
+    for case, arm in (("a", "plain"), ("b", "harness"), ("b", "plain"), ("a", "harness")):
+        source = source_case(case)
+        budget = Budget(plain=arm == "plain")
+        row = {"case": case, "arm": arm, "source_sha256": HASHES[case],
+               "status": "INCOMPLETE", "requests": budget.requests}
+        start = time.monotonic()
+        try:
+            with relay(key, budget) as port:
+                raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker)
+            if key in raw or not budget.requests or budget.requests[-1]["finish"] != "stop":
+                raise ValueError("unsafe or incomplete response")
+            result = parse_review(raw)
+            if any(f["line"] > len(source.splitlines()) for f in result["findings"]):
+                raise ValueError("out of range line")
+            row.update(status="COMPLETED", review=result, reads=reads)
+        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError, http.client.HTTPException) as exc:
+            row["failure_class"] = type(exc).__name__
+        row["seconds"] = round(time.monotonic()-start, 3)
+        rows.append(row)
+        (RECEIPT / "historical.json").write_text(json.dumps(rows, indent=2)+"\n")
+        print(case, arm, row["status"], len(budget.requests))
+    if any(r["status"] != "COMPLETED" for r in rows):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    run(str(Path(sys.argv[1]).resolve()))
