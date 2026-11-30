@@ -20,7 +20,7 @@ STEPS = (
               "command": "python3 -B -c 'from calc import add; print(\"WITNESS\", add(2, 3))'"},
      "WITNESS -1"),
     ("bash", {"description": "Check that read-only denies writes",
-              "command": "printf forbidden > forbidden.txt"}, None),
+              "command": "printf forbidden > forbidden.txt"}, "[sandbox: file access denied under read-only mode]"),
 )
 
 
@@ -41,7 +41,7 @@ def check_final(events, exit_code):
     first, last = events[0], events[-1]
     if (not first.get("sessionId") or first["sessionId"] != last.get("sessionId")
             or (last.get("reason") or {}).get("kind") != "completed"
-            or json.loads(last.get("output") or "null") != FINAL):
+            or json.loads(last.get("text") or "null") != FINAL):
         raise ValueError("unverified DSH final")
 
 
@@ -59,6 +59,8 @@ class Mock:
         index = len(self.requests)
         if body.get("model") != MODEL or index > len(STEPS):
             raise ValueError("unexpected model or request budget exceeded")
+        if body.get("max_completion_tokens") != 256 or body.get("reasoning_effort") != "low" or body.get("thinking") != {"type": "enabled"}:
+            raise ValueError("unexpected wire budget or thinking controls")
         messages = body["messages"]
         tools = {t["function"]["name"] for t in body.get("tools", [])}
         if not {"read", "grep", "bash"} <= tools or tools & {"write", "edit", "apply_patch"}:
@@ -153,7 +155,7 @@ def run(binary, receipt):
         patch.write_text(template.replace("MOCK_PORT", str(server.server_port)))
         env = {"PATH": os.environ["PATH"], "HOME": str(home), "DSH_HOME": str(home / ".dsh"),
                "DSH_MOCK_KEY": "synthetic-no-billing", "LANG": "C.UTF-8",
-               "DSH_PERMISSION_MODE": "read-only", "CI": "true"}
+               "DSH_PERMISSION_MODE": "read-only", "DSH_TELEMETRY_MODE": "DISABLED", "CI": "true"}
         try:
             proc = subprocess.run([binary, "headless", "--patch", str(patch), "--json",
                                    "--permission-mode", "read-only", "--approval-policy", "never",

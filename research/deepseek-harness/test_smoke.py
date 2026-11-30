@@ -7,11 +7,12 @@ class SmokeContractTests(unittest.TestCase):
     def test_require_successful_terminal_event_and_structured_answer(self):
         session = {"type": "session", "sessionId": "s1"}
         final = {"type": "final", "sessionId": "s1", "reason": {"kind": "completed"},
-                 "output": '{"status":"SMOKE_OK"}'}
+                 "text": '{"status":"SMOKE_OK"}'}
         check_final([session, final], 0)
         for events, status in [([session], 0), ([session, final], 1),
                                ([session, dict(final, reason={"kind": "error"})], 0),
-                               ([session, dict(final, output="")], 0)]:
+                               ([session, dict(final, text="")], 0),
+                               ([session, dict(final, sessionId="another")], 0)]:
             with self.assertRaises(ValueError):
                 check_final(events, status)
 

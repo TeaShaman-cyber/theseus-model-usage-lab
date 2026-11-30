@@ -26,9 +26,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dsh-receipt"
           node --version > "$RUNNER_TEMP/dsh-receipt/node.txt"
           npm --version > "$RUNNER_TEMP/dsh-receipt/npm.txt"
-          if test ! -f package-lock.json; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          fi
+          test -f package-lock.json
           node -e 'const p=require("./package-lock.json").packages["node_modules/@deepseek-ai/dsh"];if(p.version!=="0.2.2-rc.5"||p.integrity!=="sha512-cNbp12tLYLUTXaVli7zwwMjzmmEVCD1PRldg4oKtXM4+lFYckcaliMS2PU/FoThB4iAN/fKOSID0nrtRZU4Gjw==")process.exit(1)'
           cp package-lock.json "$RUNNER_TEMP/dsh-receipt/package-lock.json"
           npm ci --ignore-scripts --no-audit --no-fund
