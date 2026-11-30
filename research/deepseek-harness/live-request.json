@@ -1,1 +1,1 @@
-{"experiment": "20261130-historical-ab-01", "model": "deepseek-v4.1-flash-1017", "cases": 2, "arms": ["plain", "harness"], "max_requests_total": 10, "max_output_per_request": 2048, "retry": false}
+{"experiment": "20261130-historical-ab-02", "model": "deepseek-v4.1-flash-1017", "cases": 2, "arms": ["plain", "harness"], "max_requests_total": 10, "max_output_per_request": 2048, "retry": false}
