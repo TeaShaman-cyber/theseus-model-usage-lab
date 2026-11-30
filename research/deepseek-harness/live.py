@@ -13,7 +13,7 @@ import threading
 from smoke import MODEL
 
 HOST = "openai.bothub.chat"
-ALLOWED = {"read", "grep", "glob"}
+ALLOWED = {"read"}
 MAX_CALLS = 4
 MAX_OUTPUT = 2048
 MAX_BODY = 65536
@@ -55,10 +55,17 @@ def check_tool_calls(events, allowed_paths):
             args = json.loads(call["arguments"], object_pairs_hook=unique_fields)
         except json.JSONDecodeError:
             raise ToolPolicyError("argument_json") from None
-        if not isinstance(args, dict) or set(args) != {"file_path"}:
+        if (not isinstance(args, dict) or "file_path" not in args
+                or not set(args) <= {"file_path", "offset", "limit"}):
             raise ToolPolicyError("argument_shape")
         if not isinstance(args["file_path"], str) or args["file_path"] not in allowed_paths:
             raise ToolPolicyError("path")
+        # This calibration requires whole-file evidence, not arbitrary line windows.
+        offset = args.get("offset", 1)
+        limit = args.get("limit", 2000)
+        if (type(offset) is not int or offset != 1
+                or type(limit) is not int or not allowed_paths[args["file_path"]] <= limit <= 2000):
+            raise ToolPolicyError("read_window")
 
 
 class Budget:

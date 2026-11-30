@@ -54,7 +54,7 @@ class LiveContractTests(unittest.TestCase):
             if ident:
                 t["id"] = ident
             return {"choices": [{"index": 0, "delta": {"tool_calls": [t]}}]}
-        allowed = {"reviewer-qa.yml", "tools/dev/specd-check"}
+        allowed = {"reviewer-qa.yml": 39, "tools/dev/specd-check": 14}
         valid = [chunk("read", '{"file_', "c"), chunk(args='path":"reviewer-qa.yml"}')]
         check_tool_calls(valid, allowed)
         for tool, path in (("read", "/etc/passwd"), ("read", "../reviewer-qa.yml"),
@@ -70,10 +70,29 @@ class LiveContractTests(unittest.TestCase):
         for name, args, expected in (
                 ("grep", {"file_path": "private-path"}, "tool_name"),
                 ("read", {"file_path": "private-path"}, "path"),
-                ("read", {"file_path": "reviewer-qa.yml", "offset": 1}, "argument_shape")):
+                ("read", {"file_path": "reviewer-qa.yml", "extra": 1}, "argument_shape")):
             event = {"choices": [{"index": 0, "delta": {"tool_calls": [
                 {"index": 0, "function": {"name": name, "arguments": json.dumps(args)}}]}}]}
             with self.assertRaises(ToolPolicyError) as caught:
-                check_tool_calls([event], {"reviewer-qa.yml"})
+                check_tool_calls([event], {"reviewer-qa.yml": 39})
             self.assertEqual(caught.exception.code, expected)
             self.assertNotIn("private-path", str(caught.exception))
+
+    def test_native_full_read_window_and_tool_catalog(self):
+        from live import check_tool_calls, ToolPolicyError
+        import json
+        paths = {"reviewer-qa.yml": 39}
+        def event(**kwargs):
+            return {"choices": [{"index": 0, "delta": {"tool_calls": [
+                {"index": 0, "function": {"name": "read", "arguments":
+                    json.dumps({"file_path": "reviewer-qa.yml", **kwargs})}}]}}]}
+        check_tool_calls([event(offset=1, limit=100)], paths)
+        check_tool_calls([event(limit=39)], paths)
+        for args in ({"offset": 2}, {"offset": True}, {"limit": 38},
+                     {"limit": 2001}, {"limit": 39.5}, {"limit": False}):
+            with self.assertRaises(ToolPolicyError):
+                check_tool_calls([event(**args)], paths)
+        body = self.body()
+        body["tools"].append({"function": {"name": "grep"}})
+        with self.assertRaises(ValueError):
+            Budget(allowed_paths=paths).admit(body)

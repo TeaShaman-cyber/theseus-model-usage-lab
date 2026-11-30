@@ -188,7 +188,8 @@ def run(binary):
     # Fixed interleaving; not enough cases to estimate variance.
     for case, arm in (("a", "plain"), ("b", "harness"), ("b", "plain"), ("a", "harness")):
         source = source_case(case)
-        budget = Budget(plain=arm == "plain", allowed_paths={"reviewer-qa.yml", "tools/dev/specd-check"} if arm == "harness" else set())
+        budget = Budget(plain=arm == "plain", allowed_paths={"reviewer-qa.yml": len(source.splitlines()),
+                                      "tools/dev/specd-check": len(checker.splitlines())} if arm == "harness" else {})
         row = {"case": case, "arm": arm, "source_sha256": HASHES[case],
                "status": "INCOMPLETE", "requests": budget.requests, "trace": {}}
         start = time.monotonic()
@@ -197,6 +198,8 @@ def run(binary):
                 raw, reads = plain(port, source, checker) if arm == "plain" else agent(binary, port, source, checker, row["trace"])
             if key in raw or not budget.requests or budget.requests[-1]["finish"] != "stop":
                 raise ValueError("unsafe or incomplete response")
+            if arm == "harness" and set(reads) != {"reviewer-qa.yml", "specd-check"}:
+                raise ReviewValidationError("missing_source_read")
             result = parse_review(raw)
             if any(f["line"] > len(source.splitlines()) for f in result["findings"]):
                 raise ReviewValidationError("line_range")

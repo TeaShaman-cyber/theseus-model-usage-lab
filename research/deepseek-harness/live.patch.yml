@@ -35,6 +35,8 @@
     write: false
     edit: false
     applyPatch: false
+- id: tool-fs-search
+  disabled: true
 - id: tool-bash
   disabled: true
 - id: tool-web

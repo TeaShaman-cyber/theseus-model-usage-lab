@@ -14,7 +14,8 @@ class Scripted:
         self.errors = []
 
     def next(self, body):
-        if body.get("model") != MODEL or self.count > 2:
+        if (body.get("model") != MODEL or self.count > 2
+                or {t["function"]["name"] for t in body.get("tools", [])} != {"read"}):
             raise ValueError("unexpected historical mock call")
         i = self.count
         self.count += 1
@@ -27,7 +28,7 @@ class Scripted:
                  "observed": "skipped"}]})}, "stop"
         return {"tool_calls": [{"index": 0, "id": f"fixture_{i+1}", "type": "function",
                                 "function": {"name": "read", "arguments": json.dumps(
-                                    {"file_path": ("reviewer-qa.yml", "tools/dev/specd-check")[i]})}}]}, "tool_calls"
+                                    {"file_path": ("reviewer-qa.yml", "tools/dev/specd-check")[i], "offset": 1, "limit": 100})}}]}, "tool_calls"
 
 
 def run(binary):
