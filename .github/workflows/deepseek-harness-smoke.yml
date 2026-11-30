@@ -48,6 +48,9 @@ jobs:
           python3 -B research/deepseek-harness/historical_keyless.py "$binary"
           python3 -B research/deepseek-harness/packet_keyless.py "$binary"
           python3 -B research/deepseek-harness/bounded_keyless.py "$binary"
+          python3 -B research/deepseek-harness/workspace_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/evidence-lines.txt
+          python3 -B research/deepseek-harness/graph_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/evidence-graph.json
+          python3 -B research/deepseek-harness/historical_impact_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/evidence-historical.json
       - name: Probe existing private provider route without a key
         if: always()
         run: |
