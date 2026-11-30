@@ -75,3 +75,13 @@ via THESEUS_REVIEWER_TRACE=1 only on the authorized VM; CI remains
 keyless and exports nothing by default.
 The existing Grafana credential is trace-only; no metrics write route
 has been added.
+
+## DuckDB evidence workspace (local keyless pilot)
+
+The native MCP client exposes only catalog, literal search and bounded read
+for one public pinned fixture database. No free-form SQL or production
+permission change. DuckDB v1.5.5 at /usr/local/bin/duckdb on reviewer VM.
+Run `python3 -B workspace_keyless.py /path/to/pinned/dsh` from this directory.
+The scripted model checks real native tool lifecycle and exact source rows;
+it does not measure autonomous model retrieval or review correctness.
+See `research/runs/20261130-reviewer-workspace` for calibration results.

@@ -1,0 +1,61 @@
+{
+  "cached_tokens": 0,
+  "case": "a",
+  "estimated_cost": 6.889400000000001e-05,
+  "evidence": "selected",
+  "evidence_sha256": "07dadac475f08e2940dcf7052e0532ec71d69317641e7f77eeef1ab5c2964eeb",
+  "execution_head": "1e58d1d4b81280df6aa718d63278acbef4a85228",
+  "finish": "stop",
+  "http": 200,
+  "max_tokens": 2048,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "nullable_tool_calls": 18,
+  "outcome": "stop",
+  "output_chars": 128,
+  "prompt_sha256": "d22677a5999f20e822e55b946a3434a9425dbe8164264f66086d89d23e61e032",
+  "provider": "deepinfra",
+  "reasoning_chars": 472,
+  "reasoning_present": true,
+  "reasoning_tokens": 114,
+  "review": {
+    "evidence": "Line 0059 only checks math.isfinite and >=0, so bool values such as True pass as numeric seconds.",
+    "verdict": "BUG"
+  },
+  "schema": "simple",
+  "scope": "boolean",
+  "seconds": 1.351,
+  "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+  "status": "COMPLETED",
+  "stream_done": true,
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": true,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 0,
+      "tool_results": 0,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 1,
+      "tool_call_integrity": 1
+    },
+    "trace_id": "8b772b6d2611dc52f0a3bdc7634a9b15"
+  },
+  "usage": {
+    "completion_tokens": 150,
+    "prompt_tokens": 253,
+    "total_tokens": 403
+  }
+}
