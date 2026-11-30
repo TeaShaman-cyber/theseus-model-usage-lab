@@ -10,6 +10,23 @@ from packet import packet, source, validate
 from smoke import serve
 
 
+def has_packet(messages, prompt):
+    """Match the intact packet in user text, including OpenAI text blocks."""
+    for message in messages:
+        if message.get("role") != "user":
+            continue
+        content = message.get("content")
+        if isinstance(content, str) and prompt in content:
+            return True
+        if isinstance(content, list) and any(
+            isinstance(block, dict) and block.get("type") == "text"
+            and isinstance(block.get("text"), str) and prompt in block["text"]
+            for block in content
+        ):
+            return True
+    return False
+
+
 class Scripted:
     def __init__(self, reasoning, output_cap):
         self.budget = Budget(plain=True, allowed_paths={}, reasoning=reasoning, output_cap=output_cap)
@@ -18,7 +35,7 @@ class Scripted:
     def next(self, body):
         self.budget.admit(body)
         prompt = packet(source("a"))
-        if not any(m.get("role") == "user" and prompt in str(m.get("content")) for m in body["messages"]):
+        if not has_packet(body["messages"], prompt):
             raise ValueError("missing exact evidence packet")
         return {"content": json.dumps({"verdict": "CLEAN", "findings": []})}, "stop"
 
