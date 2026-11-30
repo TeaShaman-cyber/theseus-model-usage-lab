@@ -1,0 +1,150 @@
+[
+  {
+    "case": "a",
+    "evidence": "full",
+    "trace_id": "71f77c58aed58ac27ca6b598db7ab28e",
+    "observations": [
+      {
+        "id": "3147d471d25374f7",
+        "type": "GENERATION",
+        "name": "reviewer.model",
+        "parentObservationId": "3b93c0ff3efab844",
+        "usageDetails": {}
+      },
+      {
+        "id": "3b93c0ff3efab844",
+        "type": "CHAIN",
+        "name": "reviewer.direct",
+        "parentObservationId": null,
+        "usageDetails": {}
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.completion_integrity",
+        "value": false,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      }
+    ]
+  },
+  {
+    "case": "a",
+    "evidence": "selected",
+    "trace_id": "f726b0b060c6999f188c3b3fc7c408f1",
+    "observations": [
+      {
+        "id": "46183a1f503eb854",
+        "type": "GENERATION",
+        "name": "reviewer.model",
+        "parentObservationId": "26d6a0dcfb5eaa99",
+        "usageDetails": {}
+      },
+      {
+        "id": "26d6a0dcfb5eaa99",
+        "type": "CHAIN",
+        "name": "reviewer.direct",
+        "parentObservationId": null,
+        "usageDetails": {}
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.completion_integrity",
+        "value": false,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      }
+    ]
+  },
+  {
+    "case": "b",
+    "evidence": "full",
+    "trace_id": "99eda720de90ba4e91eefabe12bd9beb",
+    "observations": [
+      {
+        "id": "fb839c1663a62a0b",
+        "type": "CHAIN",
+        "name": "reviewer.direct",
+        "parentObservationId": null,
+        "usageDetails": {}
+      },
+      {
+        "id": "5067c99bfac4cc60",
+        "type": "GENERATION",
+        "name": "reviewer.model",
+        "parentObservationId": "fb839c1663a62a0b",
+        "usageDetails": {
+          "input": 1647,
+          "output": 248,
+          "total": 1895
+        }
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.completion_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      }
+    ]
+  },
+  {
+    "case": "b",
+    "evidence": "selected",
+    "trace_id": "d6445938927131a85ece7985f0903f69",
+    "observations": [
+      {
+        "id": "8b1d3e906c01255d",
+        "type": "CHAIN",
+        "name": "reviewer.direct",
+        "parentObservationId": null,
+        "usageDetails": {}
+      },
+      {
+        "id": "88cb3338c804b526",
+        "type": "GENERATION",
+        "name": "reviewer.model",
+        "parentObservationId": "8b1d3e906c01255d",
+        "usageDetails": {
+          "input": 265,
+          "output": 125,
+          "total": 390
+        }
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.completion_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      }
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "cached_tokens": 0,
+  "case": "b",
+  "estimated_cost": 6.272e-05,
+  "evidence": "selected",
+  "evidence_sha256": "ef0637a97e74376bd708fcb19e63d138ac480c9f73c3794d634add3c9c2e3f24",
+  "execution_head": "2bd467e2f76a9440978df73e8a0cfc2ca3b44949",
+  "finish": "stop",
+  "http": 200,
+  "max_tokens": 2048,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "nullable_tool_calls": 16,
+  "outcome": "stop",
+  "output_chars": 132,
+  "prompt_sha256": "441cf98d845e19704f28db9ad9e2c7556c723ac69e8e2abccbf7c8c166f83061",
+  "provider": "deepinfra",
+  "reasoning_chars": 300,
+  "reasoning_present": true,
+  "reasoning_tokens": 81,
+  "review": {
+    "evidence": "Line 0059 uses type(d['seconds']) in (int,float), and type(True) is bool, so Booleans are rejected.",
+    "verdict": "CLEAN"
+  },
+  "schema": "simple",
+  "scope": "boolean",
+  "seconds": 1.206,
+  "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+  "status": "COMPLETED",
+  "stream_done": true,
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": true,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 0,
+      "tool_results": 0,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 1,
+      "tool_call_integrity": 1
+    },
+    "trace_id": "d6445938927131a85ece7985f0903f69"
+  },
+  "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 265,
+    "total_tokens": 390
+  }
+}
