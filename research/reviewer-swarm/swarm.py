@@ -32,8 +32,13 @@ def compact(expected, rows):
 
 
 def run(model_key, role, suite="review"):
-    taskset = json.loads((ROOT/{"review": "tasks.json", "jit": "jit-tasks.json"}[suite]).read_text())
-    task = taskset['tasks'][role]
+    if suite == 'mutation':
+        from mutants import SOURCE, REPO, fetch_source, prompt
+        taskset = {'target': REPO, 'head': SOURCE}
+        text = prompt(role, fetch_source())
+    else:
+        taskset = json.loads((ROOT/{"review": "tasks.json", "jit": "jit-tasks.json"}[suite]).read_text())
+        text = build_prompt(taskset['tasks'][role])
     root = Path(os.environ['RUNNER_TEMP'])/'reviewer-matrix'
     server, = (root/'runtime').rglob('llama-server')
     weights = cached_weights(ROSTER[model_key])
@@ -43,8 +48,8 @@ def run(model_key, role, suite="review"):
                                 stdout=log,stderr=subprocess.STDOUT,cwd=server.parent)
         try:
             wait_ready(proc)
-            result = request('/v1/chat/completions',{'messages':[{'role':'user','content':build_prompt(task)}],
-                             'temperature':0,'seed':7,'max_tokens':128 if suite == 'jit' else 256,'stream':False},timeout=180)
+            result = request('/v1/chat/completions',{'messages':[{'role':'user','content':text}],
+                             'temperature':0,'seed':7,'max_tokens':128 if suite in ('jit', 'mutation') else 256,'stream':False},timeout=180)
         finally:
             proc.terminate()
             try:
@@ -55,7 +60,8 @@ def run(model_key, role, suite="review"):
     choice = result['choices'][0]
     row = {'worker':model_key+'-'+role,'model':model_key,'role':role,'target':taskset['target'],
            'target_head':taskset['head'],'source_sha':source_sha(),'finish':choice['finish_reason'],
-           'output':choice['message'].get('content') or '', 'raw':result}
+           'output':choice['message'].get('content') or '', 'raw':result,
+           'weight_sha256':ROSTER[model_key].sha256}
     (root/'receipt/result.json').write_text(json.dumps(row,indent=2))
 
 

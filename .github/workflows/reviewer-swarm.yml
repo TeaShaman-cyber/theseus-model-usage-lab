@@ -15,7 +15,7 @@ jobs:
       max-parallel: 20
       matrix:
         model: [qwen, smol, granite, phi3, phi4]
-        role: [dispatch, rotation, wake, budget]
+        role: [guard-type, guard-kind, conflict, ackable]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -93,11 +93,11 @@ jobs:
           path: ~/.cache/theseus-reviewer/runtime/${{ steps.pins.outputs.runtime }}/llama.tar.gz
           key: reviewer-runtime-linux-x64-v1-${{ steps.pins.outputs.runtime }}
       - name: Scoped advisory review
-        run: python research/reviewer-swarm/swarm.py "$MODEL_KEY" "$REVIEW_ROLE" jit
+        run: python research/reviewer-swarm/swarm.py "$MODEL_KEY" "$REVIEW_ROLE" mutation
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: jit-${{ matrix.model }}-${{ matrix.role }}
+          name: mutant-${{ matrix.model }}-${{ matrix.role }}
           path: ${{ runner.temp }}/reviewer-matrix/receipt
           retention-days: 7
   handoff:
@@ -109,17 +109,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          node-version: '24'
+          python-version: '3.11'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: jit-*
+          pattern: mutant-*
           path: receipts
       - name: Verify fixed witness executor
-        run: node --test research/reviewer-swarm/test_jit.mjs research/reviewer-cpu/test_witness.mjs
+        run: PYTHONPATH=src python -m unittest discover -s research/reviewer-swarm -p test_mutants.py
       - name: Compare proposals with deterministic baseline
-        run: node research/reviewer-swarm/jit.mjs receipts "$GITHUB_SHA" > handoff.json
+        run: PYTHONPATH=src python research/reviewer-swarm/mutants.py receipts "$GITHUB_SHA" > handoff.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: swarm-handoff
