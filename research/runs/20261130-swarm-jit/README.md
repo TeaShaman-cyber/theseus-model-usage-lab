@@ -1,0 +1,1 @@
+GitHub Actions run 46387655967, exact source ca02dab162c63f8ec63cd601b0595308cf57a2cd. 20 worker receipts, handoff replay byte-identical; 14 executed, 5 incomplete, 1 invalid, no novel observable outcome pairs. Retained for recovery before local housekeeping. No quality claim beyond these fixed slices.

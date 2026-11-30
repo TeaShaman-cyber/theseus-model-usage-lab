@@ -1,0 +1,46 @@
+{
+  "worker": "granite-rotation",
+  "model": "granite",
+  "role": "rotation",
+  "target": "Theseus real change witness pilot",
+  "target_head": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "source_sha": "ca02dab162c63f8ec63cd601b0595308cf57a2cd",
+  "finish": "length",
+  "output": "[1, 2, 5, 10, 15, 20]\n\nExplanation:\nTo ensure the preservation of validation behavior across the refactor, it's essential to test various scenarios. Here are six test inputs for 'nextRotation' that cover different edge cases:\n\n1. A valid positive integer (next.nextRotation = 5)\n2. A negative integer (next.nextRotation = -5)\n3. Zero (next.nextRotation = 0)\n4. A large positive integer (next.nextRotation = 20)\n5. A",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "[1, 2, 5, 10, 15, 20]\n\nExplanation:\nTo ensure the preservation of validation behavior across the refactor, it's essential to test various scenarios. Here are six test inputs for 'nextRotation' that cover different edge cases:\n\n1. A valid positive integer (next.nextRotation = 5)\n2. A negative integer (next.nextRotation = -5)\n3. Zero (next.nextRotation = 0)\n4. A large positive integer (next.nextRotation = 20)\n5. A"
+        }
+      }
+    ],
+    "created": 1796029728,
+    "model": "/home/runner/.cache/theseus-reviewer/ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 446,
+      "total_tokens": 574,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-2rOkU4Kha3Ed8Q0xe3PnqBzWUiPnKCZ7",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 446,
+      "prompt_ms": 3881.259,
+      "prompt_per_token_ms": 8.702374439461883,
+      "prompt_per_second": 114.91116671162631,
+      "predicted_n": 128,
+      "predicted_ms": 5659.858,
+      "predicted_per_token_ms": 44.56581102362205,
+      "predicted_per_second": 22.43872549452654
+    }
+  }
+}

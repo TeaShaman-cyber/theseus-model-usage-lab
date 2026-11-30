@@ -1,0 +1,807 @@
+{
+  "source": "ca02dab162c63f8ec63cd601b0595308cf57a2cd",
+  "target": "Theseus real change witness pilot",
+  "fixtures": {
+    "dispatch": {
+      "repo": "TeaShaman-cyber/theseus-model-usage-lab",
+      "before": "64bf6e0",
+      "after": "cec639c",
+      "expected": "known repair; an observed difference is not a new bug"
+    },
+    "validators": {
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "base": "fee6934137e8cb67dbf148f4e57899b59bcd0590",
+      "head": "91dbca837db6a10612ec484e3a3a50897f281053",
+      "expected": "preserve behavior on tested inputs"
+    }
+  },
+  "baseline": {
+    "dispatch": [
+      {
+        "value": "",
+        "old": false,
+        "new": true
+      },
+      {
+        "value": "0000000000000000000000000000000000000000",
+        "old": true,
+        "new": true
+      },
+      {
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "old": true,
+        "new": true
+      }
+    ],
+    "rotation": [
+      {
+        "field": "rotation",
+        "value": -1,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "rotation",
+        "value": 0,
+        "decision": "COMMITTED",
+        "old": null,
+        "new": null
+      },
+      {
+        "field": "rotation",
+        "value": 1,
+        "decision": "COMMITTED",
+        "old": null,
+        "new": null
+      },
+      {
+        "field": "rotation",
+        "value": 0.5,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "rotation",
+        "value": 9007199254740991,
+        "decision": "COMMITTED",
+        "old": null,
+        "new": null
+      },
+      {
+        "field": "rotation",
+        "value": 9007199254740992,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      }
+    ],
+    "wake": [
+      {
+        "field": "wake",
+        "value": null,
+        "decision": "DEFERRED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": null,
+        "decision": "COMMITTED",
+        "old": null,
+        "new": null
+      },
+      {
+        "field": "wake",
+        "value": -1,
+        "decision": "DEFERRED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": -1,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": 0,
+        "decision": "DEFERRED",
+        "old": null,
+        "new": null
+      },
+      {
+        "field": "wake",
+        "value": 0,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": 1,
+        "decision": "DEFERRED",
+        "old": null,
+        "new": null
+      },
+      {
+        "field": "wake",
+        "value": 1,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": 0.5,
+        "decision": "DEFERRED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": 0.5,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": 9007199254740991,
+        "decision": "DEFERRED",
+        "old": null,
+        "new": null
+      },
+      {
+        "field": "wake",
+        "value": 9007199254740991,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": 9007199254740992,
+        "decision": "DEFERRED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      },
+      {
+        "field": "wake",
+        "value": 9007199254740992,
+        "decision": "COMMITTED",
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      }
+    ],
+    "budget": [
+      {
+        "value": 0,
+        "old": null,
+        "new": null
+      },
+      {
+        "value": 1,
+        "old": null,
+        "new": null
+      },
+      {
+        "value": 2,
+        "old": null,
+        "new": null
+      },
+      {
+        "value": 3,
+        "old": "STORAGE_UNKNOWN",
+        "new": "STORAGE_UNKNOWN"
+      }
+    ]
+  },
+  "missing": [],
+  "rows": [
+    {
+      "worker": "granite-budget",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": 10,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "granite-dispatch",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": "origin/1.0",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "origin/2.0",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "develop",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "main",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "release/1.0",
+          "old": true,
+          "new": true
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "granite-rotation",
+      "status": "INCOMPLETE"
+    },
+    {
+      "worker": "granite-wake",
+      "status": "INCOMPLETE"
+    },
+    {
+      "worker": "phi3-budget",
+      "status": "INVALID"
+    },
+    {
+      "worker": "phi3-dispatch",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": "HEAD",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "origin/main",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "origin/feature-x",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "feature-x-123",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "feature-x-abc123",
+          "old": true,
+          "new": true
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "phi3-rotation",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "field": "rotation",
+          "value": 0,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 1,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 2,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 3,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 4,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 5,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "phi3-wake",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "field": "wake",
+          "value": 0,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 0,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": 1000000,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 1000000,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": null,
+          "decision": "DEFERRED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": null,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 500000,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 500000,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": 1500000,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 1500000,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "phi4-budget",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": 1,
+          "old": null,
+          "new": null
+        },
+        {
+          "value": 2,
+          "old": null,
+          "new": null
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "phi4-dispatch",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": "abc123",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "def456",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "ghi789",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "jkl012",
+          "old": true,
+          "new": true
+        },
+        {
+          "value": "mno345",
+          "old": true,
+          "new": true
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "phi4-rotation",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "field": "rotation",
+          "value": 0,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 1,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 2,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 3,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 4,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 5,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "phi4-wake",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "field": "wake",
+          "value": null,
+          "decision": "DEFERRED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": null,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 0,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 0,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": 500000,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 500000,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": 1000000,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 1000000,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": 1500000,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 1500000,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "field": "wake",
+          "value": 2000000,
+          "decision": "DEFERRED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "wake",
+          "value": 2000000,
+          "decision": "COMMITTED",
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "qwen-budget",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": 1,
+          "old": null,
+          "new": null
+        },
+        {
+          "value": 2,
+          "old": null,
+          "new": null
+        },
+        {
+          "value": 3,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "value": 4,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "value": 5,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "qwen-dispatch",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": "0000000000000000000000000000000000000000",
+          "old": true,
+          "new": true
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "qwen-rotation",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "field": "rotation",
+          "value": 1,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 2,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 3,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 4,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 5,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "qwen-wake",
+      "status": "INCOMPLETE"
+    },
+    {
+      "worker": "smol-budget",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "value": 1,
+          "old": null,
+          "new": null
+        },
+        {
+          "value": 2,
+          "old": null,
+          "new": null
+        },
+        {
+          "value": 3,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "value": 4,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "value": 5,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        },
+        {
+          "value": 6,
+          "old": "STORAGE_UNKNOWN",
+          "new": "STORAGE_UNKNOWN"
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "smol-dispatch",
+      "status": "INCOMPLETE"
+    },
+    {
+      "worker": "smol-rotation",
+      "status": "EXECUTED",
+      "tested": [
+        {
+          "field": "rotation",
+          "value": 1,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 2,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 3,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 4,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 5,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        },
+        {
+          "field": "rotation",
+          "value": 6,
+          "decision": "COMMITTED",
+          "old": null,
+          "new": null
+        }
+      ],
+      "differences": [],
+      "newOutcomePairs": []
+    },
+    {
+      "worker": "smol-wake",
+      "status": "INCOMPLETE"
+    }
+  ]
+}

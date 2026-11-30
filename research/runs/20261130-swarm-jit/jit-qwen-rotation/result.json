@@ -1,0 +1,46 @@
+{
+  "worker": "qwen-rotation",
+  "model": "qwen",
+  "role": "rotation",
+  "target": "Theseus real change witness pilot",
+  "target_head": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "source_sha": "ca02dab162c63f8ec63cd601b0595308cf57a2cd",
+  "finish": "stop",
+  "output": "[1, 2, 3, 4, 5]",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "[1, 2, 3, 4, 5]"
+        }
+      }
+    ],
+    "created": 1796029742,
+    "model": "/home/runner/.cache/theseus-reviewer/74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 16,
+      "prompt_tokens": 397,
+      "total_tokens": 413,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-RrjuAFeIpTVkhrSOOYqY3DiJn5nSy8LA",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 397,
+      "prompt_ms": 1414.629,
+      "prompt_per_token_ms": 3.563297229219143,
+      "prompt_per_second": 280.6389519796357,
+      "predicted_n": 16,
+      "predicted_ms": 387.117,
+      "predicted_per_token_ms": 25.8078,
+      "predicted_per_second": 38.74797541828439
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "worker": "qwen-wake",
+  "model": "qwen",
+  "role": "wake",
+  "target": "Theseus real change witness pilot",
+  "target_head": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "source_sha": "ca02dab162c63f8ec63cd601b0595308cf57a2cd",
+  "finish": "length",
+  "output": "```json\n[\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n[\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n  \"null\",\n"
+        }
+      }
+    ],
+    "created": 1796029737,
+    "model": "/home/runner/.cache/theseus-reviewer/74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 393,
+      "total_tokens": 521,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-bUCyTnvZmbl7BUMDHUYvnFoYbcFwFq62",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 393,
+      "prompt_ms": 2474.869,
+      "prompt_per_token_ms": 6.2973765903307894,
+      "prompt_per_second": 158.79628376289816,
+      "predicted_n": 128,
+      "predicted_ms": 2450.737,
+      "predicted_per_token_ms": 19.297141732283464,
+      "predicted_per_second": 51.821146047087055
+    }
+  }
+}

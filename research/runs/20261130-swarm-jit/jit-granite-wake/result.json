@@ -1,0 +1,46 @@
+{
+  "worker": "granite-wake",
+  "model": "granite",
+  "role": "wake",
+  "target": "Theseus real change witness pilot",
+  "target_head": "7311b2069f317ad6f9ad10ab651a41d928430c2a",
+  "source_sha": "ca02dab162c63f8ec63cd601b0595308cf57a2cd",
+  "finish": "length",
+  "output": "1. Test Input:\n   - next: { workFingerprint: \"old_fingerprint\", attemptedPasses: 10, nextRotation: -1, decision: \"DEFERRED\", wakeAtMs: null }\n   - entry.workFingerprint: \"old_fingerprint\"\n   - used: 10\n   - budget-before: 10\n   - remaining: 10\n\n   Expected Output: 'STORAGE_UNKNOWN'\n\n2. Test Input:\n   - next: { workFingerprint: \"old_fingerprint\", attemptedPasses: 10, nextRotation: 10, decision: \"COMMIT",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "1. Test Input:\n   - next: { workFingerprint: \"old_fingerprint\", attemptedPasses: 10, nextRotation: -1, decision: \"DEFERRED\", wakeAtMs: null }\n   - entry.workFingerprint: \"old_fingerprint\"\n   - used: 10\n   - budget-before: 10\n   - remaining: 10\n\n   Expected Output: 'STORAGE_UNKNOWN'\n\n2. Test Input:\n   - next: { workFingerprint: \"old_fingerprint\", attemptedPasses: 10, nextRotation: 10, decision: \"COMMIT"
+        }
+      }
+    ],
+    "created": 1796029712,
+    "model": "/home/runner/.cache/theseus-reviewer/ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852/weights.gguf",
+    "system_fingerprint": "b12849-84250b88e",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 442,
+      "total_tokens": 570,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-O4FxCmbBf0sXLXnlWYl3emlvlwduPsnl",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 442,
+      "prompt_ms": 3290.826,
+      "prompt_per_token_ms": 7.445307692307693,
+      "prompt_per_second": 134.3127834774613,
+      "predicted_n": 128,
+      "predicted_ms": 10129.526,
+      "predicted_per_token_ms": 79.76004724409448,
+      "predicted_per_second": 12.537605412138733
+    }
+  }
+}
