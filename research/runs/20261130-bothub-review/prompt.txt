@@ -1,0 +1,319 @@
+Review each independent code fragment against its stated contract. Look only for concrete violations, not style or hypothetical missing context. Some fragments may be correct. For each give verdict BUG, CLEAN, or UNKNOWN; for BUG provide a concrete triggering input/state, observed incorrect outcome and expected outcome. Return a JSON array of exactly six objects with keys id, verdict, witness, expected, observed. For CLEAN/UNKNOWN use short explanation in witness. No prose outside JSON. Assume omitted helper implementations obey their documented purpose; report UNKNOWN if needed.
+
+CASE A
+CONTRACT: For a partial acknowledgement, the remaining banked work and minimum cursor floor are persisted; caller-provided now_ms must set updated_at_ms, not the wall clock.
+CODE:
+def ack_cursor_leq(left, right):
+    _validate_cursor(left, "left ack cursor")
+    _validate_cursor(right, "right ack cursor")
+    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)
+
+
+def merge_ack_cursor(current, offered):
+    _validate_cursor(offered, "offered ack cursor")
+    if current is None:
+        return copy.deepcopy(offered)
+    _validate_cursor(current, "current ack cursor")
+    if current.get("version") != offered.get("version"):
+        raise StateError("ack cursor version changed")
+    if ack_cursor_leq(current, offered):
+        return copy.deepcopy(current)
+    if ack_cursor_leq(offered, current):
+        return copy.deepcopy(offered)
+    raise StateError("ack cursors are not safely ordered; refusing to synthesize cursor")
+
+
+def commit_verified_ack(state_path, acknowledged_cursor, now_ms=None):
+    _validate_cursor(acknowledged_cursor, "acknowledged cursor")
+    state = load_state(state_path)
+    if state.get("recovery") is not None:
+        raise StateError("cannot commit acknowledgement while recovery is required")
+    remaining = [
+        copy.deepcopy(row)
+        for row in state.get("banked_reads", [])
+        if not ack_cursor_leq(row["ack_cursor"], acknowledged_cursor)
+    ]
+    if not remaining:
+        clear_state(state_path)
+        return None
+
+    floor = None
+    for row in remaining:
+        floor = merge_ack_cursor(floor, row["ack_cursor"])
+    now = _now_ms() if now_ms is None else int(now_ms)
+    next_state = copy.deepcopy(state)
+    next_state["banked_reads"] = remaining
+    next_state["pending_ack"] = floor
+    next_state["updated_at_ms"] = now
+    _validate_state(next_state)
+    _atomic_write(state_path, next_state)
+    return next_state
+
+
+
+
+CASE B
+CONTRACT: Malformed recovery data must be rejected with StateError; valid recovery and ordinary states must be accepted when the other invariants hold.
+CODE:
+def _validate_cursor(cursor, label="ack cursor"):
+    if not isinstance(cursor, dict):
+        raise StateError(f"{label} must be an object")
+    if cursor.get("version") is None:
+        raise StateError(f"{label} has no version")
+    for field in CURSOR_ORDER_FIELDS:
+        try:
+            int(cursor[field])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise StateError(f"{label}.{field} must be an integer") from exc
+    return cursor
+
+
+def ack_cursor_leq(left, right):
+    _validate_cursor(left, "left ack cursor")
+    _validate_cursor(right, "right ack cursor")
+    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)
+
+
+def merge_ack_cursor(current, offered):
+    _validate_cursor(offered, "offered ack cursor")
+    if current is None:
+        return copy.deepcopy(offered)
+    _validate_cursor(current, "current ack cursor")
+    if current.get("version") != offered.get("version"):
+        raise StateError("ack cursor version changed")
+    if ack_cursor_leq(current, offered):
+        return copy.deepcopy(current)
+    if ack_cursor_leq(offered, current):
+        return copy.deepcopy(offered)
+    raise StateError("ack cursors are not safely ordered; refusing to synthesize cursor")
+
+
+def _validate_state(raw):
+    if not isinstance(raw, dict):
+        raise StateError("state must be a JSON object")
+    version = raw.get("schema_version")
+    if version != STATE_SCHEMA_VERSION:
+        raise StateError(f"unsupported state schema: {version!r}")
+    required = (
+        "created_at_ms",
+        "updated_at_ms",
+        "pending_ack",
+        "banked_reads",
+        "recovery",
+    )
+    missing = [key for key in required if key not in raw]
+    if missing:
+        raise StateError(f"state schema v1 missing fields: {', '.join(missing)}")
+    try:
+        int(raw["created_at_ms"])
+        int(raw["updated_at_ms"])
+    except (TypeError, ValueError) as exc:
+        raise StateError("state timestamps must be integers") from exc
+    if not isinstance(raw["banked_reads"], list):
+        raise StateError("banked_reads must be a list")
+    if raw["pending_ack"] is not None:
+        _validate_cursor(raw["pending_ack"], "pending_ack")
+    recovery = raw["recovery"]
+    if recovery is not None:
+        if not isinstance(recovery, dict) or recovery.get("kind") != "legacy_pending_ack":
+            raise StateError("unsupported recovery state")
+        _validate_cursor(recovery.get("cursor"), "recovery cursor")
+    for index, banked in enumerate(raw["banked_reads"]):
+        if not isinstance(banked, dict):
+            raise StateError(f"banked_reads[{index}] must be an object")
+        try:
+            int(banked["banked_at_ms"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise StateError(f"banked_reads[{index}].banked_at_ms must be an integer") from exc
+        _validate_cursor(banked.get("ack_cursor"), f"banked_reads[{index}].ack_cursor")
+        if not isinstance(banked.get("since_last_visit"), dict):
+            raise StateError(f"banked_reads[{index}].since_last_visit must be an object")
+
+    if recovery is not None:
+        if raw["pending_ack"] is not None or raw["banked_reads"]:
+            raise StateError("recovery state cannot also contain ackable banked work")
+    elif raw["banked_reads"]:
+        if raw["pending_ack"] is None:
+            raise StateError("banked work requires an exact pending_ack floor")
+        floor = None
+        for banked in raw["banked_reads"]:
+            floor = merge_ack_cursor(floor, banked["ack_cursor"])
+        if raw["pending_ack"] != floor:
+            raise StateError("pending_ack does not match the exact banked cursor floor")
+    elif raw["pending_ack"] is not None:
+        raise StateError("pending_ack without banked work is not ackable")
+    return raw
+
+
+
+
+CASE C
+CONTRACT: Manual workflow dispatch has no event.before or pull_request base. If a valid merge base is available, diff validation must execute for every run. Assume git merge-base succeeds and returns a nonempty SHA.
+CODE:
+          if [ -z "$SPECD_DIFF_BASE" ] || [ "$SPECD_DIFF_BASE" = "0000000000000000000000000000000000000000" ]; then
+            SPECD_DIFF_BASE="$(git merge-base HEAD origin/main)"
+            export SPECD_DIFF_BASE
+          fi
+          ./tools/dev/specd-check
+if [ -n "${SPECD_DIFF_BASE:-}" ]; then
+  python3 tools/specd/check-diff.py "$SPECD_DIFF_BASE"
+fi
+
+CASE D
+CONTRACT: Manual workflow dispatch has no event.before or pull_request base. If a valid merge base is available, diff validation must execute for every run. Assume git merge-base succeeds and returns a nonempty SHA.
+CODE:
+          if [ "$SPECD_DIFF_BASE" = "0000000000000000000000000000000000000000" ]; then
+            SPECD_DIFF_BASE="$(git merge-base HEAD origin/main)"
+            export SPECD_DIFF_BASE
+          fi
+          ./tools/dev/specd-check
+if [ -n "${SPECD_DIFF_BASE:-}" ]; then
+  python3 tools/specd/check-diff.py "$SPECD_DIFF_BASE"
+fi
+
+CASE E
+CONTRACT: For a partial acknowledgement, the remaining banked work and minimum cursor floor are persisted; caller-provided now_ms must set updated_at_ms, not the wall clock.
+CODE:
+def ack_cursor_leq(left, right):
+    _validate_cursor(left, "left ack cursor")
+    _validate_cursor(right, "right ack cursor")
+    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)
+
+
+def merge_ack_cursor(current, offered):
+    _validate_cursor(offered, "offered ack cursor")
+    if current is None:
+        return copy.deepcopy(offered)
+    _validate_cursor(current, "current ack cursor")
+    if current.get("version") != offered.get("version"):
+        raise StateError("ack cursor version changed")
+    if ack_cursor_leq(current, offered):
+        return copy.deepcopy(current)
+    if ack_cursor_leq(offered, current):
+        return copy.deepcopy(offered)
+    raise StateError("ack cursors are not safely ordered; refusing to synthesize cursor")
+
+
+def commit_verified_ack(state_path, acknowledged_cursor, now_ms=None):
+    _validate_cursor(acknowledged_cursor, "acknowledged cursor")
+    state = load_state(state_path)
+    if state.get("recovery") is not None:
+        raise StateError("cannot commit acknowledgement while recovery is required")
+    remaining = [
+        copy.deepcopy(row)
+        for row in state.get("banked_reads", [])
+        if not ack_cursor_leq(row["ack_cursor"], acknowledged_cursor)
+    ]
+    if not remaining:
+        clear_state(state_path)
+        return None
+
+    floor = None
+    for row in remaining:
+        floor = merge_ack_cursor(floor, row["ack_cursor"])
+    now = _now_ms() if (now_ms is None) or True else int(now_ms)
+    next_state = copy.deepcopy(state)
+    next_state["banked_reads"] = remaining
+    next_state["pending_ack"] = floor
+    next_state["updated_at_ms"] = now
+    _validate_state(next_state)
+    _atomic_write(state_path, next_state)
+    return next_state
+
+
+
+
+CASE F
+CONTRACT: Malformed recovery data must be rejected with StateError; valid recovery and ordinary states must be accepted when the other invariants hold.
+CODE:
+def _validate_cursor(cursor, label="ack cursor"):
+    if not isinstance(cursor, dict):
+        raise StateError(f"{label} must be an object")
+    if cursor.get("version") is None:
+        raise StateError(f"{label} has no version")
+    for field in CURSOR_ORDER_FIELDS:
+        try:
+            int(cursor[field])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise StateError(f"{label}.{field} must be an integer") from exc
+    return cursor
+
+
+def ack_cursor_leq(left, right):
+    _validate_cursor(left, "left ack cursor")
+    _validate_cursor(right, "right ack cursor")
+    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)
+
+
+def merge_ack_cursor(current, offered):
+    _validate_cursor(offered, "offered ack cursor")
+    if current is None:
+        return copy.deepcopy(offered)
+    _validate_cursor(current, "current ack cursor")
+    if current.get("version") != offered.get("version"):
+        raise StateError("ack cursor version changed")
+    if ack_cursor_leq(current, offered):
+        return copy.deepcopy(current)
+    if ack_cursor_leq(offered, current):
+        return copy.deepcopy(offered)
+    raise StateError("ack cursors are not safely ordered; refusing to synthesize cursor")
+
+
+def _validate_state(raw):
+    if not isinstance(raw, dict):
+        raise StateError("state must be a JSON object")
+    version = raw.get("schema_version")
+    if version != STATE_SCHEMA_VERSION:
+        raise StateError(f"unsupported state schema: {version!r}")
+    required = (
+        "created_at_ms",
+        "updated_at_ms",
+        "pending_ack",
+        "banked_reads",
+        "recovery",
+    )
+    missing = [key for key in required if key not in raw]
+    if missing:
+        raise StateError(f"state schema v1 missing fields: {', '.join(missing)}")
+    try:
+        int(raw["created_at_ms"])
+        int(raw["updated_at_ms"])
+    except (TypeError, ValueError) as exc:
+        raise StateError("state timestamps must be integers") from exc
+    if not isinstance(raw["banked_reads"], list):
+        raise StateError("banked_reads must be a list")
+    if raw["pending_ack"] is not None:
+        _validate_cursor(raw["pending_ack"], "pending_ack")
+    recovery = raw["recovery"]
+    if recovery is not None:
+        if not isinstance(recovery, dict) and recovery.get("kind") != "legacy_pending_ack":
+            raise StateError("unsupported recovery state")
+        _validate_cursor(recovery.get("cursor"), "recovery cursor")
+    for index, banked in enumerate(raw["banked_reads"]):
+        if not isinstance(banked, dict):
+            raise StateError(f"banked_reads[{index}] must be an object")
+        try:
+            int(banked["banked_at_ms"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise StateError(f"banked_reads[{index}].banked_at_ms must be an integer") from exc
+        _validate_cursor(banked.get("ack_cursor"), f"banked_reads[{index}].ack_cursor")
+        if not isinstance(banked.get("since_last_visit"), dict):
+            raise StateError(f"banked_reads[{index}].since_last_visit must be an object")
+
+    if recovery is not None:
+        if raw["pending_ack"] is not None or raw["banked_reads"]:
+            raise StateError("recovery state cannot also contain ackable banked work")
+    elif raw["banked_reads"]:
+        if raw["pending_ack"] is None:
+            raise StateError("banked work requires an exact pending_ack floor")
+        floor = None
+        for banked in raw["banked_reads"]:
+            floor = merge_ack_cursor(floor, banked["ack_cursor"])
+        if raw["pending_ack"] != floor:
+            raise StateError("pending_ack does not match the exact banked cursor floor")
+    elif raw["pending_ack"] is not None:
+        raise StateError("pending_ack without banked work is not ackable")
+    return raw
+
+
+
