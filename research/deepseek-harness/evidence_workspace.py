@@ -42,12 +42,12 @@ def query_sql(name, args):
 
 
 def run_sql(database, sql, *, readonly=True):
-    args = [DUCKDB, "-batch", "-bail", "-json"]
+    args = [DUCKDB, "-batch", "-bail", "-json", "-no-init"]
     if readonly:
         args.append("-readonly")
         sql = GUARD + sql
     result = subprocess.run([*args, str(database), "-c", sql], capture_output=True,
-                            timeout=8, check=True, env={"PATH":"/usr/bin:/bin", "HOME":"/tmp"})
+                            timeout=8, check=True, env={"PATH":"/usr/bin:/bin"})
     if len(result.stdout) > MAX_OUTPUT:
         raise ValueError("evidence output exceeds budget")
     return json.loads(result.stdout or b"[]")
