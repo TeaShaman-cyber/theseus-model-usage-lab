@@ -1,0 +1,18 @@
+0.00.066.681 I srv  llama_server: initializing ...
+0.00.066.715 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.068.040 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.071.718 I srv    load_model: loading model '/tmp/mul-js-review.EIxUGI/reviewer-matrix/weights.gguf'
+0.00.601.669 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.840.203 I cmn          init: llama threadpool init, n_threads = 4
+0.02.039.248 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.02.042.427 I srv  server_run_i: model loaded
+0.02.042.514 I srv  server_on_li: listening on http://127.0.0.1:18080
+0.03.005.540 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.005.631 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.21.092.857 I slot print_timing: id  0 | task 0 | prompt eval time =    6358.85 ms /   362 tokens (   17.57 ms per token,    56.93 tokens per second)
+0.21.092.882 I slot print_timing: id  0 | task 0 |        eval time =   11728.20 ms /    91 tokens (  130.31 ms per token,     7.67 tokens per second)
+0.21.092.883 I slot print_timing: id  0 | task 0 |       total time =   18087.05 ms /   453 tokens
+0.21.092.893 I slot print_timing: id  0 | task 0 |    graphs reused =         90
+0.21.092.894 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.21.094.485 I slot      release: id  0 | task 0 | stop processing: n_tokens = 452, truncated = 0
+0.21.094.542 I srv    operator(): operator(): cleaning up before exit...
