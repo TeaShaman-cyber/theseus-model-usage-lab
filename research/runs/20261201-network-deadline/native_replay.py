@@ -20,6 +20,22 @@ DELAY = .65
 FIXTURE = ROOT / "runs/20261201-reviewer-cpu-replay/first/fixture.sse"
 
 
+def send_fixture(writer, raw, case, prefix, first):
+    if case in ("late-eof", "early-eof"):
+        writer.write(prefix)
+        writer.flush()
+        if case == "late-eof":
+            time.sleep(DELAY)
+        return
+    if case == "late-line":
+        writer.write(first)
+        writer.flush()
+        time.sleep(DELAY)
+        raw = raw[len(first):]
+    writer.write(raw)
+    writer.flush()
+
+
 def replay(binary, raw, case, arm):
     marker = raw.index(b"data: [DONE]")
     prefix = raw[:marker]
@@ -28,6 +44,7 @@ def replay(binary, raw, case, arm):
 
     class Upstream(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
+            # Suppress local synthetic access logs.
             pass
 
         def do_POST(self):
@@ -37,23 +54,9 @@ def replay(binary, raw, case, arm):
             self.send_header("Content-Type", "text/event-stream")
             self.end_headers()
             try:
-                if case == "late-eof":
-                    self.wfile.write(prefix)
-                    self.wfile.flush()
-                    time.sleep(DELAY)
-                elif case == "late-line":
-                    self.wfile.write(first)
-                    self.wfile.flush()
-                    time.sleep(DELAY)
-                    self.wfile.write(raw[len(first):])
-                    self.wfile.flush()
-                elif case == "early-eof":
-                    self.wfile.write(prefix)
-                    self.wfile.flush()
-                else:
-                    self.wfile.write(raw)
-                    self.wfile.flush()
+                send_fixture(self.wfile, raw, case, prefix, first)
             except OSError:
+                # The synthetic client may cancel a delayed response.
                 pass
 
     upstream = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Upstream)
@@ -124,20 +127,24 @@ def replay(binary, raw, case, arm):
                "native_exit": native.get("exit"), "native_terminal": native.get("terminal_kind"),
                "exact_expected_prefix": exact, "custody": custody,
                "bytes": len(wire), "sha256": terminal["response_sha256"]}
-    passed = exact and custody and len(requests) == result["request_count"] == 1
-    if case == "normal":
-        passed = passed and result["passed"] and receipt["saved"]
-    else:
-        passed = passed and not receipt["saved"] and not receipt["done"] and receipt["native_exit"] != 0
-        if case.startswith("late-"):
-            if arm == "hard":
-                passed = passed and receipt["body_seconds"] < .4 and receipt["outcome"] == "timeout"
-            else:
-                passed = passed and receipt["body_seconds"] >= .5
-        elif case == "early-eof":
-            passed = passed and receipt["outcome"] != "timeout"
-    receipt["passed"] = bool(passed)
+    receipt["passed"] = replay_passes(receipt, result["passed"])
     return receipt
+
+
+def replay_passes(receipt, run_passed):
+    if not (receipt["exact_expected_prefix"] and receipt["custody"]
+            and receipt["upstream_count"] == receipt["request_count"] == 1):
+        return False
+    case, arm = receipt["case"], receipt["arm"]
+    if case == "normal":
+        return bool(run_passed and receipt["saved"])
+    if receipt["saved"] or receipt["done"] or receipt["native_exit"] == 0:
+        return False
+    if case == "early-eof":
+        return receipt["outcome"] != "timeout"
+    if arm == "hard":
+        return receipt["body_seconds"] < .4 and receipt["outcome"] == "timeout"
+    return receipt["body_seconds"] >= .5
 
 
 def main():

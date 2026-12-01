@@ -56,3 +56,12 @@ Next: integrate ownership and deadlines under existing tests, separate
 new logical model turns from retries, and define durable dispatch identity
 and recovery before enabling any automatic provider retry. Existing
 Sonar gate must pass for promotion; no change or bypass here.
+
+## Replay-tool maintenance
+
+2026-12-01: simplified/hardened replay source (admission.py) for
+Sonar. Original scripts and manifest remain at 2dcfd0d6fe5190d85802012ed1c7dc5d7099f608;
+recorded observations, source pins and receipt bytes are unchanged.
+The current manifest identifies maintained replay scripts; source.sha256
+(where present) describes the historical source, not a later working tree.
+Do not rerun paid calibration from this maintenance revision.

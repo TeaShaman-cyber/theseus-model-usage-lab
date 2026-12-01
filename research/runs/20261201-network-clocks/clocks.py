@@ -48,7 +48,7 @@ def oracle_rows():
 def sql_rows():
     query = Path(__file__).with_name("clocks.sql").read_text()
     return json.loads(subprocess.check_output(
-        ["/usr/local/bin/duckdb", "-json", "-c", query], text=True))
+        ["/usr/local/bin/duckdb", "-batch", "-bail", "-json"], input=query, text=True))
 
 
 if __name__ == "__main__":

@@ -16,7 +16,9 @@ DONE=b'data: [DONE]\n\n'
 
 def run(case, timeout, header, gap, terminal, deadline=6):
     class Handler(http.server.BaseHTTPRequestHandler):
-        def log_message(self,*args):pass
+        def log_message(self,*args):
+            # Keep local synthetic server logs out of the JSON receipt.
+            pass
         def do_GET(self):
             try:
                 time.sleep(header)

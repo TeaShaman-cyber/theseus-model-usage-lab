@@ -235,32 +235,17 @@ class ComparisonHandler(RelayHandler):
             from stream_evidence import StreamEvidence
             payload,row=self.admitted_payload()
             stream=StreamEvidence(row)
-            journal=getattr(self.server,"response_journal",None)
-            if journal is not None:
-                if (self.server.budget.arm!="packet" or not self.server.budget.plain
-                        or self.server.budget.allowed_paths != {}):
-                    raise ValueError("response custody limited to no-tool packets")
-                row.update(capture_status="NOT_SAVED",downstream_delivery="NOT_STARTED")
+            journal=self.prepare_journal(row)
             wire=self.provider_payload(payload)
             debug=getattr(self.server,"wire_debug",None)
-            if debug is not None:
-                if journal is None:
-                    raise ValueError("wire debugging requires private packet custody")
-                row["wire_capture_status"]="STARTED"
-                debug.start(payload,wire)
+            self.start_debug(debug,journal,row,payload,wire)
             connection=self.provider_connection()
             resources.callback(connection.close)
             connection.request("POST",self.provider_path(),body=wire,
                                headers={"Content-Type":"application/json","Accept":"text/event-stream"})
             response=connection.getresponse()
             resources.callback(response.close)
-            row["http"]=response.status
-            if debug is not None:
-                debug.response_headers(response)
-            if response.status!=200 or "text/event-stream" not in response.getheader("Content-Type",""):
-                if debug is not None:
-                    debug.error_body(response)
-                raise ValueError("provider response rejected")
+            self.check_response(response,debug,row)
             client=None
             source=response
             if debug is not None:
@@ -282,29 +267,69 @@ class ComparisonHandler(RelayHandler):
                 self.begin_stream()
             client.deliver(buffered)
         except (OSError,ValueError,TypeError,KeyError,http.client.HTTPException) as exc:
-            self.server.budget.failed=True
-            if sent:
-                row["downstream_delivery"]="FAILED"
-            try:
-                self.reject_request(row,sent,exc)
-            except OSError as delivery_error:
-                if row is not None:
-                    row["downstream_delivery"]="FAILED"
-                    row["downstream_error_class"]=type(delivery_error).__name__
+            self.record_failure(row,sent,exc)
         finally:
             if stream is not None:
-                call=stream.finish(start,time.time_ns())
-                if debug is not None:
-                    try:
-                        if not debug.started:
-                            raise ValueError("wire capture not started")
-                        debug.finish(row)
-                        row["wire_capture_status"]="SAVED"
-                    except (OSError,ValueError) as exc:
-                        row["wire_capture_status"]="ERROR"
-                        row["wire_capture_error_class"]=type(exc).__name__
-                    call["wire_capture_status"]=row["wire_capture_status"]
-                self.server.budget.observer.calls.append(call)
+                self.finish_review(stream,debug,row,start)
+
+    def prepare_journal(self,row):
+        journal=getattr(self.server,"response_journal",None)
+        if journal is None:
+            return None
+        budget=self.server.budget
+        if budget.arm!="packet" or not budget.plain or budget.allowed_paths != {}:
+            raise ValueError("response custody limited to no-tool packets")
+        row.update(capture_status="NOT_SAVED",downstream_delivery="NOT_STARTED")
+        return journal
+
+    @staticmethod
+    def start_debug(debug,journal,row,payload,wire):
+        if debug is None:
+            return
+        if journal is None:
+            raise ValueError("wire debugging requires private packet custody")
+        row["wire_capture_status"]="STARTED"
+        debug.start(payload,wire)
+
+    @staticmethod
+    def check_response(response,debug,row):
+        row["http"]=response.status
+        if debug is not None:
+            debug.response_headers(response)
+        if response.status==200 and "text/event-stream" in response.getheader("Content-Type",""):
+            return
+        if debug is not None:
+            debug.error_body(response)
+        raise ValueError("provider response rejected")
+
+    def record_failure(self,row,sent,exc):
+        self.server.budget.failed=True
+        if sent:
+            row["downstream_delivery"]="FAILED"
+        try:
+            self.reject_request(row,sent,exc)
+        except OSError as delivery_error:
+            if row is not None:
+                row["downstream_delivery"]="FAILED"
+                row["downstream_error_class"]=type(delivery_error).__name__
+
+    def finish_review(self,stream,debug,row,start):
+        call=stream.finish(start,time.time_ns())
+        if debug is not None:
+            self.finish_debug(debug,row)
+            call["wire_capture_status"]=row["wire_capture_status"]
+        self.server.budget.observer.calls.append(call)
+
+    @staticmethod
+    def finish_debug(debug,row):
+        try:
+            if not debug.started:
+                raise ValueError("wire capture not started")
+            debug.finish(row)
+            row["wire_capture_status"]="SAVED"
+        except (OSError,ValueError) as exc:
+            row["wire_capture_status"]="ERROR"
+            row["wire_capture_error_class"]=type(exc).__name__
 
     @staticmethod
     def save_final(journal,row,events,wire):

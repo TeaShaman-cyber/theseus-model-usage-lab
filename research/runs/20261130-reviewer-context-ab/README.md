@@ -30,3 +30,12 @@ provider results and Langfuse readback are preserved. No raw reasoning
 or private source is retained. The complete comparison remains partial;
 one correct control pair cannot establish recall or precision. No
 provider fallback, model judge, or new agent tool permission.
+
+## Replay-tool maintenance
+
+2026-12-01: simplified/hardened replay source (run_context.py) for
+Sonar. Original scripts and manifest remain at 2dcfd0d6fe5190d85802012ed1c7dc5d7099f608;
+recorded observations, source pins and receipt bytes are unchanged.
+The current manifest identifies maintained replay scripts; source.sha256
+(where present) describes the historical source, not a later working tree.
+Do not rerun paid calibration from this maintenance revision.

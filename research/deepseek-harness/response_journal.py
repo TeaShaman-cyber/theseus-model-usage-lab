@@ -10,23 +10,32 @@ FINAL_NAME = 'provider-final.json'
 TEMP_NAME = 'provider-final.tmp'
 
 
+def text_parts(events):
+    for event in events:
+        for choice in event.get('choices', []):
+            yield choice_text(choice)
+
+
+def choice_text(choice):
+    delta = choice.get('delta') or {}
+    if choice.get('index', 0) != 0 or delta.get('tool_calls') or delta.get('function_call'):
+        raise ValueError('not a single no-tool response')
+    part = delta.get('content')
+    if part is not None and not isinstance(part, str):
+        raise ValueError('non-text response')
+    return part
+
+
 def final_content(events):
     parts = []
     size = 0
-    for event in events:
-        for choice in event.get('choices', []):
-            delta = choice.get('delta') or {}
-            if choice.get('index', 0) != 0 or delta.get('tool_calls') or delta.get('function_call'):
-                raise ValueError('not a single no-tool response')
-            part = delta.get('content')
-            if part is None:
-                continue
-            if not isinstance(part, str):
-                raise ValueError('non-text response')
-            size += len(part.encode())
-            if size > MAX_FINAL_BYTES:
-                raise ValueError('response custody limit')
-            parts.append(part)
+    for part in text_parts(events):
+        if part is None:
+            continue
+        size += len(part.encode())
+        if size > MAX_FINAL_BYTES:
+            raise ValueError('response custody limit')
+        parts.append(part)
     content = ''.join(parts)
     if not content:
         raise ValueError('no final content')

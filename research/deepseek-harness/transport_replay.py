@@ -11,6 +11,8 @@ import time
 
 from cpu_transport import CPUHandler, run
 
+RESPONSE_FILE = "provider-response.sse"
+
 
 def variants(raw):
     marker = b'data: [DONE]'
@@ -38,6 +40,7 @@ def evaluate(case, r):
 def upstream(body, delayed):
     class Replay(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
+            # Suppress local synthetic access logs.
             pass
         def do_POST(self):
             if self.path != '/v1/chat/completions':
@@ -56,7 +59,7 @@ def upstream(body, delayed):
 
 
 def capture(directory, target):
-    for name in ('provider-response.sse','wire-terminal.json','wire-timing.jsonl'):
+    for name in (RESPONSE_FILE,'wire-terminal.json','wire-timing.jsonl'):
         p=directory/name
         if p.exists():
             target[name]=p.read_bytes()
@@ -79,7 +82,7 @@ def replay(binary, case, body):
         result=run(binary,handler=Handler,capture=lambda d:capture(d,records))
     finally:
         server.shutdown();server.server_close();thread.join(3)
-    raw=records.get('provider-response.sse',b'')
+    raw=records.get(RESPONSE_FILE,b'')
     terminal=json.loads(records.get('wire-terminal.json',b'{}'))
     timing=[json.loads(line) for line in records.get('wire-timing.jsonl',b'').splitlines()]
     sha=hashlib.sha256(raw).hexdigest()
@@ -103,7 +106,7 @@ def main(binary):
     if not generated['passed']:
         (directory/'replay.json').write_text(json.dumps({'generation':generated,'passed':False})+'\n')
         return False
-    fixture=raw['provider-response.sse']
+    fixture=raw[RESPONSE_FILE]
     (directory/'fixture.sse').write_bytes(fixture)
     rows=[replay(binary,k,v) for k,v in variants(fixture).items()]
     result={'generation':generated,'fixture_sha256':hashlib.sha256(fixture).hexdigest(),

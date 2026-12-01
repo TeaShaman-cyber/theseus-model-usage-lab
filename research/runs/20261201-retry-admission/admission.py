@@ -55,16 +55,24 @@ def execute(request, factory, *, deadline_seconds, clock=time.monotonic):
         with closing(factory(remaining)) as connection:
             if clock() >= deadline:
                 return Result("EXPIRED", starts, 0)
-            try:
-                connection.connect()
-            except ConnectionRefusedError:
-                # The sole admitted failure: explicit connect before any POST.
-                phase = "NOT_SENT"
+            phase = connect_phase(connection)
+            if phase == "NOT_SENT":
                 continue
-            except OSError:
+            if phase != "CONNECTED":
                 return Result("CONNECT_FAILED", starts, 0)
             remaining = deadline - clock()
             if remaining <= 0:
                 return Result("EXPIRED", starts, 0)
             connection.sock.settimeout(min(connection.timeout, remaining))
             return dispatch(connection, request, starts)
+
+
+def connect_phase(connection):
+    try:
+        connection.connect()
+    except ConnectionRefusedError:
+        # The sole admitted failure: explicit connect before any POST.
+        return "NOT_SENT"
+    except OSError:
+        return "CONNECT_FAILED"
+    return "CONNECTED"

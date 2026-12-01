@@ -55,6 +55,11 @@ def describe_request(body, version, scenario, turn, encode, tok):
            "reference_prompt_sha256":digest(rendered),
            "rendered_tool_result_markers":rendered.count("<tool_result>"),
            "scope":"PUBLIC_FIXTURE_LOOPBACK_ONLY"}
+    blocks, links = describe_messages(messages, version, scenario, turn)
+    return req,blocks,links
+
+
+def describe_messages(messages, version, scenario, turn):
     blocks, links = [], []
     for mi,m in enumerate(messages):
         role=m["role"]
@@ -71,7 +76,7 @@ def describe_request(body, version, scenario, turn, encode, tok):
             links.append(common|{"kind":"proposal","call_id":tc["id"],"tool":tc["function"]["name"]})
         if role=="tool":
             links.append(common|{"kind":"result","call_id":m["tool_call_id"],"tool":m.get("name")})
-    return req,blocks,links
+    return blocks, links
 
 
 def run_fixture(binary, scenario, observe):

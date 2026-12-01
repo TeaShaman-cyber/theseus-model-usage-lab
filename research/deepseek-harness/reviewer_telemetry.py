@@ -124,6 +124,13 @@ def generation(tree, call, mock):
              "reviewer.usage_known": isinstance(usage, dict) and bool(usage),
              "reviewer.proposed_count": len(call["proposed"]),
              "reviewer.proposed_keys": json.dumps([tree.call_key(cid) for cid, _ in call["proposed"]])}
+    attrs.update(generation_metrics(call, usage))
+    tree.add("reviewer.model", "generation", call["start"], call["end"], attrs,
+             outcome in {"stop", "tool_calls"})
+
+
+def generation_metrics(call, usage):
+    attrs = {}
     for src, dst in (("prompt_tokens", "input"), ("completion_tokens", "output")):
         if type((usage or {}).get(src)) is int:
             attrs["gen_ai.usage." + dst + "_tokens"] = usage[src]
@@ -136,8 +143,7 @@ def generation(tree, call, mock):
                          ("downstream_delivery", ("NOT_STARTED", "ATTEMPTED", "WRITTEN", "FAILED"))):
         if call.get(key) in allowed:
             attrs[REVIEWER_PREFIX + key] = call[key]
-    tree.add("reviewer.model", "generation", call["start"], call["end"], attrs,
-             outcome in {"stop", "tool_calls"})
+    return attrs
 
 
 def tool_outcome(event):

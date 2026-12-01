@@ -19,10 +19,7 @@ def save(path, row):
     tmp.replace(path)
 
 
-def preflight():
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    if head != HEAD:
-        raise ValueError("unexpected source revision")
+def fixture_rows():
     rows = []
     gold = {}
     for case in ("a", "b"):
@@ -39,6 +36,14 @@ def preflight():
         gold[case] = verdicts
         for line_no, text in enumerate(code.splitlines(),1):
             rows.append({"case":case,"line_no":line_no,"text":text,"source_sha256":digest(code)})
+    return rows, gold
+
+
+def preflight():
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    if head != HEAD:
+        raise ValueError("unexpected source revision")
+    rows, gold = fixture_rows()
     (ROOT/"fixture.ndjson").write_text("".join(json.dumps(r)+"\n" for r in rows))
     query = """SELECT "case", source_sha256, string_agg(text, chr(10) ORDER BY line_no) AS excerpt
         FROM read_json_auto('fixture.ndjson') WHERE line_no BETWEEN 54 AND 60

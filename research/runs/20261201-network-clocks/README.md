@@ -58,3 +58,12 @@ From this directory (Python 3.12, pinned DuckDB and openssl):
 Fresh measurements: python3 -B receipt.py (do not overwrite stored receipts).
 Next: source-pinned connection/attempt lifecycle, no reuse of poisoned
 connections, bounded cleanup, and retry admission without paid retries.
+
+## Replay-tool maintenance
+
+2026-12-01: simplified/hardened replay source (clocks.py) for
+Sonar. Original scripts and manifest remain at 2dcfd0d6fe5190d85802012ed1c7dc5d7099f608;
+recorded observations, source pins and receipt bytes are unchanged.
+The current manifest identifies maintained replay scripts; source.sha256
+(where present) describes the historical source, not a later working tree.
+Do not rerun paid calibration from this maintenance revision.

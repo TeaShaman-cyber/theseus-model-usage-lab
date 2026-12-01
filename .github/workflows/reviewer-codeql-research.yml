@@ -27,7 +27,7 @@ jobs:
           cp qa/codeql-network/fixture/control.py "$base/fixture/"
           printf 'baseline=%s\ncandidate=%s\n' 913ae5c6d0c4cc15f069a4fcf89004c9750e55ab "$(git rev-parse HEAD)" > "$out/provenance.txt"
           sha256sum "$base"/{before,after}/native_comparison.py "$base/fixture/control.py" > "$out/source-sha256.txt"
-          curl -fL --retry 2 -o "$base/bundle.tar.zst" https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-linux64.tar.zst
+          curl --proto "=https" --proto-redir "=https" -fL --retry 2 -o "$base/bundle.tar.zst" https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-linux64.tar.zst
           echo "ebdb5704296af9751b378a03b24fe1f7ede5727455905bb64a9a82939beb1b4b  $base/bundle.tar.zst" | sha256sum -c
           tar --zstd -xf "$base/bundle.tar.zst" -C "$base"
           rm "$base/bundle.tar.zst"

@@ -54,3 +54,12 @@ cmp schedules.json /tmp/network-schedules.json
 python3 -B loopback.py
 sha256sum -c SHA256SUMS
 ```
+
+## Replay-tool maintenance
+
+2026-12-01: simplified/hardened replay source (loopback.py) for
+Sonar. Original scripts and manifest remain at 2dcfd0d6fe5190d85802012ed1c7dc5d7099f608;
+recorded observations, source pins and receipt bytes are unchanged.
+The current manifest identifies maintained replay scripts; source.sha256
+(where present) describes the historical source, not a later working tree.
+Do not rerun paid calibration from this maintenance revision.
