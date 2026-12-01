@@ -76,14 +76,14 @@ def verify_capture(directory, row, raw):
             'wire_bytes': len(wire), 'events': len(events), 'final_chars': len(generated)}
 
 
-def run(binary):
+def run(binary, *, handler=CPUHandler, capture=None):
     recorder = Recorder()
     budget = CPUBudget(plain=True, allowed_paths={}, reasoning='off', observer=recorder)
     trace = {}
     with tempfile.TemporaryDirectory(prefix='dsh-cpu-transport-') as d:
         directory = Path(d)
         fd = os.open(d, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-        server = http.server.HTTPServer(('127.0.0.1', 0), CPUHandler)
+        server = http.server.HTTPServer(('127.0.0.1', 0), handler)
         server.budget = budget
         server.fixture_repo = None
         server.provider_key = 'loopback-only'
@@ -104,6 +104,8 @@ def run(binary):
             server.server_close()
             thread.join(3)
             os.close(fd)
+        if capture is not None:
+            capture(directory)
         row = budget.requests[0] if len(budget.requests) == 1 else {}
         result = {'model': MODEL, 'transport_only': True, 'native': trace,
                   'request_count': len(budget.requests), 'request': row,

@@ -2,7 +2,7 @@ name: Reviewer CPU transport pilot
 on:
   push:
     branches: [research/30-native-deepseek-harness]
-    paths: ['research/deepseek-harness/cpu_transport.py', '.github/workflows/reviewer-cpu-transport.yml']
+    paths: ['research/deepseek-harness/cpu_transport.py', 'research/deepseek-harness/transport_replay.py', '.github/workflows/reviewer-cpu-transport.yml']
 permissions:
   contents: read
 jobs:
@@ -62,7 +62,7 @@ jobs:
           test "$ready" = 1
           cd "$GITHUB_WORKSPACE"
           sudo -n -u nobody -- test -x /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh
-          python3 -B research/deepseek-harness/cpu_transport.py /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh > "$root/receipt/transport.json"
+          python3 -B research/deepseek-harness/transport_replay.py /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh "$root/receipt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
