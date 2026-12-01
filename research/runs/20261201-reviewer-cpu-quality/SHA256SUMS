@@ -1,0 +1,7 @@
+d375e4ade2928873c3312b6079bde38c171abc799d491c19da165f861071b4a7  ./README.md
+ccd34347083596d836be99dd929a3bdd2485e99d4f53bb459c06ec4aa0bebe0c  ./prompt-manifest.json
+5e9b22b20673e348f5126904264a3a5c82cc5acff5240d08a426df3f3af163fd  ./qwen/disk.txt
+90ae0e33a76b1f9490ed7dde3ee6fcbe4b4fa5ede5bdf1ad877e610c5ae14302  ./qwen/memory.txt
+8b6a1a1b1292dfd0003ecb3709be2be24fc65b5acefffde5169dea4a6dd07ac2  ./qwen/model-runtime.sha256
+584201c834b1852e5576aa2900770113f5125df0beb9cb143bc1013eae7cb2f7  ./qwen/quality.json
+1775eecba458acd6e984fc3a4e98fa1f0dec4925f0e118a986ce8e2a84eefad0  ./witness.json

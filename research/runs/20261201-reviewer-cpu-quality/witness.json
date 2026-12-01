@@ -1,0 +1,50 @@
+[
+  {
+    "accepted": true,
+    "case": "a",
+    "input": 0,
+    "sum_seconds": 0
+  },
+  {
+    "accepted": true,
+    "case": "a",
+    "input": 1.25,
+    "sum_seconds": 1.25
+  },
+  {
+    "accepted": true,
+    "case": "a",
+    "input": true,
+    "sum_seconds": 1
+  },
+  {
+    "accepted": true,
+    "case": "a",
+    "input": false,
+    "sum_seconds": 0
+  },
+  {
+    "accepted": true,
+    "case": "b",
+    "input": 0,
+    "sum_seconds": 0
+  },
+  {
+    "accepted": true,
+    "case": "b",
+    "input": 1.25,
+    "sum_seconds": 1.25
+  },
+  {
+    "accepted": false,
+    "case": "b",
+    "input": true,
+    "sum_seconds": null
+  },
+  {
+    "accepted": false,
+    "case": "b",
+    "input": false,
+    "sum_seconds": null
+  }
+]
