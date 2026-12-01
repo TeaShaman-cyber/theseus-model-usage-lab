@@ -1,0 +1,58 @@
+[
+  {
+    "exit": 1,
+    "result": "FAIL",
+    "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+    "test": "ConditionalCacheContractTests.test_cached_304_accepts_weak_strong_equivalent_response_validator",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  },
+  {
+    "exit": 1,
+    "result": "FAIL",
+    "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+    "test": "CallerHeldRevalidationContractTests.test_explicit_304_accepts_strong_caller_and_weak_response_validator",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  },
+  {
+    "exit": 1,
+    "result": "FAIL",
+    "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+    "test": "CallerHeldRevalidationContractTests.test_explicit_304_accepts_weak_caller_and_strong_response_validator",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  },
+  {
+    "exit": 1,
+    "result": "FAIL",
+    "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+    "test": "CallerHeldRevalidationContractTests.test_malformed_explicit_validator_fails_before_transport",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  },
+  {
+    "exit": 0,
+    "result": "PASS",
+    "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+    "test": "ConditionalCacheContractTests.test_cached_304_accepts_weak_strong_equivalent_response_validator",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  },
+  {
+    "exit": 0,
+    "result": "PASS",
+    "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+    "test": "CallerHeldRevalidationContractTests.test_explicit_304_accepts_strong_caller_and_weak_response_validator",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  },
+  {
+    "exit": 0,
+    "result": "PASS",
+    "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+    "test": "CallerHeldRevalidationContractTests.test_explicit_304_accepts_weak_caller_and_strong_response_validator",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  },
+  {
+    "exit": 0,
+    "result": "PASS",
+    "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+    "test": "CallerHeldRevalidationContractTests.test_malformed_explicit_validator_fails_before_transport",
+    "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+  }
+]
