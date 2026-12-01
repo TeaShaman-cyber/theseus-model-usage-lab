@@ -1,0 +1,85 @@
+{
+  "all_response_hashes_verified": true,
+  "models": {
+    "granite": {
+      "complete": 4,
+      "detected": 0,
+      "direct_detected": 2,
+      "input": 10386,
+      "mandatory_detected": 2,
+      "output": 119,
+      "requests": 4,
+      "seconds": 220.956,
+      "tools": 0,
+      "valid": 0,
+      "verified_results": 0
+    },
+    "phi3": {
+      "complete": 1,
+      "detected": 0,
+      "direct_detected": 0,
+      "input": 9406,
+      "mandatory_detected": 1,
+      "output": 439,
+      "requests": 4,
+      "seconds": 248.109,
+      "tools": 0,
+      "valid": 0,
+      "verified_results": 0
+    },
+    "phi4": {
+      "complete": 4,
+      "detected": 0,
+      "direct_detected": 2,
+      "input": 7218,
+      "mandatory_detected": 1,
+      "output": 217,
+      "requests": 4,
+      "seconds": 292.695,
+      "tools": 0,
+      "valid": 0,
+      "verified_results": 0
+    },
+    "qwen": {
+      "complete": 4,
+      "detected": 0,
+      "direct_detected": 1,
+      "input": 9190,
+      "mandatory_detected": 0,
+      "output": 8,
+      "requests": 4,
+      "seconds": 49.706,
+      "tools": 0,
+      "valid": 0,
+      "verified_results": 0
+    },
+    "smol": {
+      "complete": 1,
+      "detected": 0,
+      "direct_detected": 0,
+      "input": 8688,
+      "mandatory_detected": 0,
+      "output": 465,
+      "requests": 4,
+      "seconds": 114.705,
+      "tools": 0,
+      "valid": 0,
+      "verified_results": 0
+    }
+  },
+  "request_raw_hash_readback": "UNVERIFIED_sorted_json_object",
+  "run": 46587560933,
+  "total": {
+    "complete": 14,
+    "detected": 0,
+    "direct_detected": 5,
+    "input": 44888,
+    "mandatory_detected": 4,
+    "output": 1248,
+    "requests": 20,
+    "seconds": 926.171,
+    "tools": 0,
+    "valid": 0,
+    "verified_results": 0
+  }
+}
