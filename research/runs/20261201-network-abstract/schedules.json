@@ -1,0 +1,7682 @@
+[
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "COMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "INCOMPLETE",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "ERROR",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "candidate",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 1,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 1,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "COMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "INCOMPLETE",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "ERROR",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 44,
+    "outcome": "TOTAL_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 44,
+    "outcome": "IDLE_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 46,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 299,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 1,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 44,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 46,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 200,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 299,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 1,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 2,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 4,
+    "terminal": "reset"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "done"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "eof"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "malformed"
+  },
+  {
+    "gap_s": 301,
+    "header_s": 301,
+    "outcome": "HEADER_TIMEOUT",
+    "policy": "current",
+    "steps": 20,
+    "terminal": "reset"
+  }
+]

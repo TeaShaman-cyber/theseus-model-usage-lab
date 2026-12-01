@@ -1,0 +1,72 @@
+[
+  {
+    "body_seconds": null,
+    "case": "short-header-timeout",
+    "deadline": 6,
+    "done": false,
+    "error": "TimeoutError",
+    "outcome": "TIMEOUT",
+    "phase": "headers",
+    "seconds": 0.1222
+  },
+  {
+    "body_seconds": 0.0002,
+    "case": "long-header-control",
+    "deadline": 6,
+    "done": true,
+    "error": null,
+    "outcome": "COMPLETE",
+    "phase": "body",
+    "seconds": 0.3512
+  },
+  {
+    "body_seconds": 0.1202,
+    "case": "short-idle-timeout",
+    "deadline": 6,
+    "done": false,
+    "error": "TimeoutError",
+    "outcome": "TIMEOUT",
+    "phase": "body",
+    "seconds": 0.1209
+  },
+  {
+    "body_seconds": 0.3508,
+    "case": "long-idle-control",
+    "deadline": 6,
+    "done": true,
+    "error": null,
+    "outcome": "COMPLETE",
+    "phase": "body",
+    "seconds": 0.3514
+  },
+  {
+    "body_seconds": 0.3528,
+    "case": "line-deadline-overshoot",
+    "deadline": 0.08,
+    "done": false,
+    "error": "TimeoutError",
+    "outcome": "TIMEOUT",
+    "phase": "body",
+    "seconds": 0.3548
+  },
+  {
+    "body_seconds": 0.0002,
+    "case": "missing-done",
+    "deadline": 6,
+    "done": false,
+    "error": null,
+    "outcome": "INCOMPLETE",
+    "phase": "body",
+    "seconds": 0.0035
+  },
+  {
+    "body_seconds": 0.353,
+    "case": "late-eof-bypasses-deadline",
+    "deadline": 0.08,
+    "done": false,
+    "error": null,
+    "outcome": "INCOMPLETE",
+    "phase": "body",
+    "seconds": 0.3535
+  }
+]

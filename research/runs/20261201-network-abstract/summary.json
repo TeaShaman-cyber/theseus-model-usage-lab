@@ -1,0 +1,96 @@
+{
+  "counts": {
+    "candidate": {
+      "COMPLETE": 56,
+      "ERROR": 112,
+      "HEADER_TIMEOUT": 96,
+      "IDLE_TIMEOUT": 64,
+      "INCOMPLETE": 56,
+      "TOTAL_TIMEOUT": 96
+    },
+    "current": {
+      "COMPLETE": 14,
+      "ERROR": 28,
+      "HEADER_TIMEOUT": 288,
+      "IDLE_TIMEOUT": 128,
+      "INCOMPLETE": 14,
+      "TOTAL_TIMEOUT": 8
+    }
+  },
+  "loopback": [
+    {
+      "body_seconds": null,
+      "case": "short-header-timeout",
+      "deadline": 6,
+      "done": false,
+      "error": "TimeoutError",
+      "outcome": "TIMEOUT",
+      "phase": "headers",
+      "seconds": 0.1222
+    },
+    {
+      "body_seconds": 0.0002,
+      "case": "long-header-control",
+      "deadline": 6,
+      "done": true,
+      "error": null,
+      "outcome": "COMPLETE",
+      "phase": "body",
+      "seconds": 0.3512
+    },
+    {
+      "body_seconds": 0.1202,
+      "case": "short-idle-timeout",
+      "deadline": 6,
+      "done": false,
+      "error": "TimeoutError",
+      "outcome": "TIMEOUT",
+      "phase": "body",
+      "seconds": 0.1209
+    },
+    {
+      "body_seconds": 0.3508,
+      "case": "long-idle-control",
+      "deadline": 6,
+      "done": true,
+      "error": null,
+      "outcome": "COMPLETE",
+      "phase": "body",
+      "seconds": 0.3514
+    },
+    {
+      "body_seconds": 0.3528,
+      "case": "line-deadline-overshoot",
+      "deadline": 0.08,
+      "done": false,
+      "error": "TimeoutError",
+      "outcome": "TIMEOUT",
+      "phase": "body",
+      "seconds": 0.3548
+    },
+    {
+      "body_seconds": 0.0002,
+      "case": "missing-done",
+      "deadline": 6,
+      "done": false,
+      "error": null,
+      "outcome": "INCOMPLETE",
+      "phase": "body",
+      "seconds": 0.0035
+    },
+    {
+      "body_seconds": 0.353,
+      "case": "late-eof-bypasses-deadline",
+      "deadline": 0.08,
+      "done": false,
+      "error": null,
+      "outcome": "INCOMPLETE",
+      "phase": "body",
+      "seconds": 0.3535
+    }
+  ],
+  "lost_complete": 0,
+  "recovered_complete": 42,
+  "rows": 960,
+  "scenario_pairs": 480
+}
