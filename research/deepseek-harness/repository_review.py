@@ -1,6 +1,6 @@
 """Native repository review, separate from closed calibration packets."""
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from live import unique_fields
 
@@ -124,3 +124,54 @@ def continuation(review):
             "\nInspect the missing source and any relevant dependencies or tests. "
             "Reconsider previous conclusions; return the complete updated findings "
             "and any unresolved questions. Do not invent findings.")
+
+
+def source_key(raw, sources, root):
+    """Match an already known source identity; never open a model-selected path."""
+    if not isinstance(raw, str):
+        return None
+    path = PurePosixPath(raw)
+    if ".." in path.parts:
+        return None
+    if path.is_absolute():
+        if root is None:
+            return None
+        try:
+            path = path.relative_to(root)
+        except ValueError:
+            return None
+    key = str(path)
+    return key if key in sources else None
+
+
+def read_call_key(call, sources, root):
+    fn = call.get("function") or {}
+    if fn.get("name") != "read":
+        return None
+    try:
+        args = json.loads(fn.get("arguments", ""), object_pairs_hook=unique_fields)
+    except (ValueError, TypeError):
+        return None
+    return source_key(args.get("file_path"), sources, root) if isinstance(args, dict) else None
+
+
+def observed_reads(messages, sources, *, root=None):
+    """Count only correlated read results delivered in the model-facing history."""
+    pending = {}
+    seen = set()
+    observed = {}
+    for message in messages:
+        if message.get("role") == "assistant":
+            for call in message.get("tool_calls") or []:
+                cid = call.get("id")
+                if not isinstance(cid, str) or not cid or cid in seen:
+                    raise ValueError("ambiguous tool-call identity")
+                seen.add(cid)
+                pending[cid] = read_call_key(call, sources, root)
+        elif message.get("role") == "tool":
+            key = pending.pop(message.get("tool_call_id"), None)
+            if key is not None:
+                lines = read_lines(message.get("content"), sources[key])
+                if lines:
+                    observed.setdefault(key, set()).update(lines)
+    return observed

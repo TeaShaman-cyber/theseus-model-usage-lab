@@ -5,6 +5,40 @@ reviewer. Source inspection at exact revisions; no third-party code copied.
 
 **Model-specific prerequisite:** [MODEL-SPEC.md](MODEL-SPEC.md). High reasoning share is not a failure metric; do not shorten thinking solely because it dominates completion tokens.
 
+## Repository review profile (experimental, 2026-12-01)
+
+The owner's Hermes observation motivates this profile: long reasoning is
+normal, but a model may conclude before gathering sufficient evidence.
+Closed-packet controls below are historical experiments, not restrictions
+on the working reviewer.
+
+Use native read, grep and glob to inspect the target, callers, producers,
+tests and contracts at the reviewed revision. No finding-count quota.
+Report unresolved questions alongside findings. Exact source anchors
+and independent semantic adjudication are distinct from source delivery.
+A successful native final event does not establish coverage. Count
+correlated read results in model-facing history, not tool calls alone.
+`TARGET_READ` means the declared target lines were observed, NOT that
+dependencies were exhaustively inspected or the code is correct.
+Retain useful findings even when coverage is partial.
+
+When target evidence is missing, a specific continuation can use the
+same native session ID. This is a new deliberate model turn, not a
+network retry; do not loop merely to meet a call quota. Preserve
+reasoning and previous tool results. The output cap is an explicit
+experiment parameter within the provider range, not a fixed model
+policy; the native context is set to the documented 1048576 tokens.
+The current control uses 65536 output tokens and low effort only to
+match the previously observed configuration. No model quality claim
+from scripted responses.
+
+Source: repository_review.py; native control: repository_review_keyless.py.
+The current live relay and private wire journal have a 64 KiB request
+bound and the durable packet fence is single-request only. These are
+specific unresolved integration issues for long multi-turn histories,
+not a reason to truncate the model's reasoning or forbid reading tests.
+No paid multi-turn execution or promotion is implied by this profile.
+
 ## Observed calibration profile
 
 At df5e44870914d4187aaf258c114f1f9dfadefa7d, mandatory_context.py asks for

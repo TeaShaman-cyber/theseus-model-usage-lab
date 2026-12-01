@@ -81,3 +81,26 @@ class RepositoryReviewTests(unittest.TestCase):
         self.assertIn("2", message)
         r = assess(answer(), SOURCES, {"module.py"}, {"module.py": {1, 2}})
         self.assertIsNone(continuation(r))
+
+    def test_observed_reads_uses_actual_correlated_tool_history(self):
+        from repository_review import observed_reads
+        call = {"role":"assistant","tool_calls":[{"id":"r","function":{
+            "name":"read","arguments":json.dumps({"file_path":"./module.py"})}}]}
+        result = {"role":"tool","tool_call_id":"r","content":
+            "<content>\n2:     return 0\n</content>"}
+        self.assertEqual(observed_reads([call,result],SOURCES), {"module.py":{2}})
+        self.assertEqual(observed_reads([result,call],SOURCES), {})
+        self.assertEqual(observed_reads([call,dict(result,tool_call_id="other")],SOURCES), {})
+        self.assertEqual(observed_reads([call,dict(result,content="permission denied")],SOURCES), {})
+
+    def test_untrusted_path_does_not_contribute_evidence(self):
+        from repository_review import observed_reads
+        result = {"role":"tool","tool_call_id":"r","content":
+            "<content>\n2:     return 0\n</content>"}
+        for path in ("../module.py","/another/module.py","not-in-source.py"):
+            call = {"role":"assistant","tool_calls":[{"id":"r","function":{
+                "name":"read","arguments":json.dumps({"file_path":path})}}]}
+            self.assertEqual(observed_reads([call,result],SOURCES,root="/fixture"),{})
+        call = {"role":"assistant","tool_calls":[{"id":"r","function":{
+            "name":"read","arguments":json.dumps({"file_path":"/fixture/module.py"})}}]}
+        self.assertEqual(observed_reads([call,result],SOURCES,root="/fixture"),{"module.py":{2}})

@@ -24,7 +24,10 @@ repair from GitHub by exact identity.
   review time, independently executable failing witness; repaired
   control must reject that same witness or satisfy intended behavior.
 - Negative control is target-specific, not proof of bug-free PR.
-- Do not feed comment, later fix, or test oracle to the reviewer.
+- In blinded historical calibration, do not feed the later fix, evaluator's
+  known answer or post-review witness as the answer. In actual repository
+  review, existing tests, documentation and source at the reviewed revision
+  are normal evidence and should be available. Do not confuse these modes.
 - Split by whole PR and related defect family (including all its repair
   revisions), prefer time-forward held-out evaluation. Do not mix
   calibration examples with final test cases. Public code may already

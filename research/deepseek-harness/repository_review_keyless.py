@@ -8,7 +8,7 @@ import sys
 import tempfile
 import threading
 
-from repository_review import TASK, assess, continuation, read_lines, review_profile
+from repository_review import TASK, assess, continuation, observed_reads, review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import MODEL, check_result, serve
 
@@ -67,11 +67,9 @@ class Mock:
                 for m in body["messages"] if m.get("role")=="user"):
                 raise ValueError("missing targeted continuation")
         if index:
-            tool, args, marker = STEPS[index-1]
-            result = check_result(body["messages"], f"review_{index}", marker)
-            if tool == "read":
-                path = args["file_path"]
-                self.observed.setdefault(path, set()).update(read_lines(result,SOURCES[path]))
+            _, _, marker = STEPS[index-1]
+            check_result(body["messages"], f"review_{index}", marker)
+            self.observed = observed_reads(body["messages"], SOURCES)
             # Check the model-facing history, not just the native event log.
             history = [m.get("reasoning_content") for m in body["messages"]
                        if m.get("role") == "assistant"]
