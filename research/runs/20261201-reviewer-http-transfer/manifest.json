@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "http-a-old",
+    "input_bytes": 23777,
+    "input_sha256": "6ba07d421e3533599e112bf877ff09511776f77d84854a9b870c5eda3c51d878",
+    "prompt_sha256": "770d44622e0c68bdb02c211e2d39eacbf83ea0f3d92229723922e5e30e7b3a15",
+    "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+    "target": "http_transport.py"
+  },
+  {
+    "arm": "http-a-new",
+    "input_bytes": 24411,
+    "input_sha256": "c9123d35b4fe0f63e37518d0208cb44cd097eaa7bc202d2e14074688f4d4bb75",
+    "prompt_sha256": "b7b8c53401d96aadebc48c8bfe5ad3b7c1b8a31962bfa2b12e2f5b013d07e4da",
+    "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+    "target": "http_transport.py"
+  },
+  {
+    "arm": "http-b-old",
+    "input_bytes": 18777,
+    "input_sha256": "03cd37fd29ada8424e3af45fc61db275f9863c4474d42590639b7b23f995b047",
+    "prompt_sha256": "f71a1e0e7bacdfa6e1018f85ceee1e92188515a92460eb244edda7459b9cee4f",
+    "revision": "64553b5ee6cc13b50510db59b592195e0924d925",
+    "target": "client.py"
+  },
+  {
+    "arm": "http-b-new",
+    "input_bytes": 19047,
+    "input_sha256": "43b9a8740189190137840dfebae8a6aa8ba8359eb690cdbde5a5ad88253f7cb2",
+    "prompt_sha256": "b50c7eef9e7205debef63bbb85e61f9cf0e6c6d40ab689387769eb8b7dc72b0c",
+    "revision": "e0bd9500b2f74545d980d55592425c597952347f",
+    "target": "client.py"
+  }
+]
