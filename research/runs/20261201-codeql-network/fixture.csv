@@ -1,0 +1,8 @@
+"path","line","operation"
+"control.py",6,"request"
+"control.py",7,"getresponse"
+"control.py",8,"close"
+"control.py",14,"register-close"
+"control.py",15,"getresponse"
+"control.py",16,"register-close"
+"control.py",17,"readline"
