@@ -1,0 +1,34 @@
+#!/bin/bash
+# Run only from a new private per-attempt directory with the two Python files.
+set -euo pipefail
+umask 077
+cd -- "$(dirname -- "$0")"
+base=$PWD
+mode=${1:?mode}
+id=${2:?unique-run-id}
+head=${3:?source-head}
+runtime=${4:?runtime-seconds}
+delay=${5:-0}
+[[ "$mode" == mock || "$mode" == live ]]
+[[ "$id" =~ ^[a-z0-9-]{1,60}$ && "$head" =~ ^[0-9a-f]{40}$ ]]
+[[ "$runtime" =~ ^[0-9]{1,4}$ && "$delay" =~ ^[0-9]{1,3}$ ]]
+(( runtime > 0 && runtime <= 7500 ))
+[[ "$base" =~ ^/[a-zA-Z0-9_./-]+$ && "$(stat -c %a .)" == 700 ]]
+[[ "$(git -C "$HOME/work/theseus-model-usage-lab" rev-parse HEAD)" == "$head" ]]
+[[ ! -e "$mode" && ! -e start.json && ! -e exit.json ]]
+# Explicit paid authority belongs to the caller; never auto-restart or retry.
+if [[ "$mode" == live ]]; then
+    [[ "${THESEUS_ALLOW_ONE_LIVE:-}" == "$id" && "$delay" == 0 ]]
+fi
+# Exclusive local admission for this service launch, retained on failure.
+mkdir launch-reserved
+systemd-run --user --unit="theseus-reviewer-$id" \
+    --property=Type=exec --property=Restart=no --property=RuntimeMaxSec="$runtime" \
+    --property=TimeoutStartSec=40 --property=TimeoutStopSec=40 \
+    --property=KillMode=control-group \
+    --property="ExecStartPre=/usr/bin/python3 -B $base/lifecycle.py start $mode" \
+    --property="ExecStopPost=/usr/bin/python3 -B $base/lifecycle.py exit $mode" \
+    --setenv=PATH=/opt/node-v24.20.0-linux-x64/bin:/usr/local/bin:/usr/bin:/bin \
+    --setenv=THESEUS_RUN_ID="$id" --setenv=THESEUS_SOURCE_HEAD="$head" \
+    --setenv=THESEUS_MOCK_DELAY="$delay" \
+    /usr/bin/python3 -B "$base/run.py" "$mode"
