@@ -217,6 +217,9 @@ class ComparisonHandler(RelayHandler):
     def provider_path(self):
         return PATH
 
+    def validate_response_proposals(self, events):
+        validate_proposals(events,self.server.budget.arm,self.server.fixture_repo)
+
     def do_POST(self):
         row=None
         stream=None
@@ -263,7 +266,7 @@ class ComparisonHandler(RelayHandler):
             if not stream.done:
                 raise ValueError("incomplete stream")
             row["stream_done"]=True
-            validate_proposals(events,self.server.budget.arm,self.server.fixture_repo)
+            self.validate_response_proposals(events)
             if journal is not None and row.get("finish")=="stop":
                 self.save_final(journal,row,events,wire)
             if client is None:

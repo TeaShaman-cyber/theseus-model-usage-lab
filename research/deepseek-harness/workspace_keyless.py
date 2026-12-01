@@ -105,7 +105,7 @@ def file_sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def native_workspace(binary,mock,prepare,task):
+def native_workspace(binary,mock,prepare,task,*,server_factory=None,timeout=100):
     recorder=Recorder()
     with tempfile.TemporaryDirectory(prefix="dsh-evidence-",ignore_cleanup_errors=True) as tmp:
         root=Path(tmp);root.chmod(0o755)
@@ -114,7 +114,7 @@ def native_workspace(binary,mock,prepare,task):
         db,script=prepare(root)
         subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
         before=file_sha(db)
-        server=serve(mock,recorder)
+        server=serve(mock,recorder) if server_factory is None else server_factory(mock,recorder,db)
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         patch=root/"review.patch.yml"
         patch.write_text(profile_text(server.server_port,script,db,repo))
@@ -126,7 +126,7 @@ def native_workspace(binary,mock,prepare,task):
             proc=recorder.run(["sudo","-n","-u","nobody","--","env","-i",
                 *[f"{k}={v}" for k,v in env.items()],binary,"headless","--patch",str(patch),
                 "--json","--permission-mode","read-only","--approval-policy","never",task],
-                cwd=repo,env={"PATH":os.environ["PATH"]},timeout=100)
+                cwd=repo,env={"PATH":os.environ["PATH"]},timeout=timeout)
         finally:
             server.shutdown();server.server_close();thread.join(3)
             subprocess.run(["sudo","-n","rm","-rf","--",str(home)],check=True)
