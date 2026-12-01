@@ -116,8 +116,9 @@ no automatic deletion, migration or rearm. Final response custody records
 the logical ID and reservation SHA-256, separately from completion status.
 
 The test-only opt-in is not enabled by current production supervisors.
-The current multi-turn harness has only volatile request ordering; durable
-turn allocation/reconciliation is still required. No cross-directory or
+The repository-review experiment now records per-turn message-history
+identity (see REVIEW-POLICY.md); this is not durable supervisor-level
+logical turn allocation or crash reconciliation. No cross-directory or
 cross-host deduplication, exactly-once delivery or automatic retry is
 claimed. Do not mix fenced and unfenced writers in a retained directory.
 The trusted connection implementation is assumed to perform one POST.

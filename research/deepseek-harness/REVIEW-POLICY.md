@@ -33,11 +33,19 @@ match the previously observed configuration. No model quality claim
 from scripted responses.
 
 Source: repository_review.py; native control: repository_review_keyless.py.
-The current live relay and private wire journal have a 64 KiB request
-bound and the durable packet fence is single-request only. These are
-specific unresolved integration issues for long multi-turn histories,
-not a reason to truncate the model's reasoning or forbid reading tests.
-No paid multi-turn execution or promotion is implied by this profile.
+The repository-specific relay (repository_relay.py) accepts and captures
+up to 32 MiB of request bytes, instead of the legacy 64 KiB. It uses
+the existing buffered transport, response clocks and private capture.
+The same bound covers individual SSE lines; response and final capture
+are bounded at 32 MiB. These are resource safety bounds, not tokenizer
+limits or evidence of full 1M-token provider compatibility. Each turn
+has a private directory keyed by the canonical message history, and
+records the exact outgoing request before dispatch. Repeated identical
+history in the same retained directory is refused; changed history is
+not proof of a new logical turn after crash. No automatic replay.
+Native controls preserve 254625 synthetic reasoning characters and
+real read/search results across six exchanges. No paid multi-turn
+execution or semantic quality claim is implied by this control.
 
 ## Observed calibration profile
 

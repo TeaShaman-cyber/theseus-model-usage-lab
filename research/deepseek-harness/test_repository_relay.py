@@ -63,3 +63,32 @@ class RepositoryRelayTests(unittest.TestCase):
                              json.loads((turns[0]/"dispatch-reservation.json").read_bytes())["wire_sha256"])
             self.assertGreaterEqual(post()[0],400)
             self.assertEqual(len(provider.requests),1)
+
+    def test_large_final_text_saved_without_old_one_mib_cap(self):
+        from repository_relay import RepositoryHandler
+        from response_journal import ResponseJournal
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            fd = os.open(tmp,os.O_RDONLY|os.O_DIRECTORY)
+            self.addCleanup(os.close,fd)
+            journal = ResponseJournal(fd,"a"*64,advertised_tools=True,
+                                      final_limit=RepositoryHandler.request_limit)
+            content = "x" * (1024*1024+1)
+            events = [{"choices":[{"index":0,"delta":{"content":content}}]}]
+            journal.save({"http":200,"stream_done":True,"finish":"stop","tools":["read"]},
+                         events,b"{}")
+            self.assertEqual(json.loads((Path(tmp)/"provider-final.json").read_bytes())["final_content"],content)
+
+    def test_snapshot_rejects_symlink_and_git_metadata(self):
+        from repository_relay import validate_snapshot
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"file.py").write_text("pass")
+            validate_snapshot(root)
+            (root/"link").symlink_to("/etc/passwd")
+            with self.assertRaises(ValueError):
+                validate_snapshot(root)
+            (root/"link").unlink()
+            (root/".git").mkdir()
+            with self.assertRaises(ValueError):
+                validate_snapshot(root)

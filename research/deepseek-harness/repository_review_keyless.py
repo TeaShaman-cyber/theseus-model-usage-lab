@@ -53,12 +53,16 @@ class Mock:
             return marker + "x" * (254625-len(marker))
         return marker
 
-    def next(self, body):
+    def native_view(self, body):
         if self.long_reasoning:
             if body.get("model") != PROVIDER_MODEL or "thinking" in body:
                 raise ValueError("unexpected provider translation")
             self.provider_digests.append(hashlib.sha256(encoded(body)).hexdigest())
             body = {**body,"model":MODEL,"thinking":{"type":"enabled"}}
+        return body
+
+    def next(self, body):
+        body = self.native_view(body)
         index = self.count
         names = {t["function"]["name"] for t in body.get("tools", [])}
         if (body.get("model") != MODEL or body.get("reasoning_effort") != "low"

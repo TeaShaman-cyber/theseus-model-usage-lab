@@ -67,7 +67,7 @@ def allowed_path(raw, root):
     try:
         # The supervisor owns an immutable, symlink-free public source snapshot.
         target = (root / path).resolve()
-        return target.is_relative_to(root) and target.exists()
+        return target.is_relative_to(root)
     except (OSError, RuntimeError, ValueError):
         return False
 
@@ -117,7 +117,7 @@ class RepositoryHandler(ComparisonHandler):
         self.debug = WireDebug(fd, request_limit=self.request_limit)
         row.update(capture_status="NOT_SAVED",downstream_delivery="NOT_STARTED",
                    logical_id=identity,request_bytes=len(wire))
-        return ResponseJournal(fd,identity,advertised_tools=True), self.debug
+        return ResponseJournal(fd,identity,advertised_tools=True,final_limit=MAX_RESPONSE), self.debug
 
     def reserve_dispatch(self, journal, connection, path, wire, row):
         record = {"schema":1,"state":"RESERVED","logical_id":row["logical_id"],
@@ -139,6 +139,17 @@ class RepositoryHandler(ComparisonHandler):
         validate_proposals(events,self.server.fixture_repo)
 
 
+def validate_snapshot(root):
+    """Only regular files/directories in the supervisor's immutable snapshot."""
+    for directory, dirs, files in os.walk(root, followlinks=False):
+        for name in dirs + files:
+            path = Path(directory) / name
+            mode = path.lstat().st_mode
+            if name == ".git" or not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):
+                raise ValueError("repository snapshot contains unsupported entry")
+
+
+
 def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None):
     custody = custody.resolve(strict=True)
     info = custody.stat()
@@ -146,10 +157,13 @@ def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None):
         raise ValueError("private custody directory required")
     if mock_port is None and (budget.max_requests is None or deadlines is None or repo is None):
         raise ValueError("live review requires explicit budget, deadlines and source scope")
+    if repo is not None:
+        repo = repo.resolve(strict=True)
+        validate_snapshot(repo)
     server = http.server.HTTPServer(("127.0.0.1",0),RepositoryHandler)
     server.budget = budget
     server.custody = custody
-    server.fixture_repo = repo.resolve(strict=True) if repo is not None else None
+    server.fixture_repo = repo
     server.mock_port = mock_port
     server.provider_key = "loopback-only"
     server.network_deadlines = deadlines or NetworkDeadlines(120,600,610)

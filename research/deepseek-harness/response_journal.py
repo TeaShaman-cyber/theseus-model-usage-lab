@@ -1,4 +1,4 @@
-"""Opt-in local custody of completed no-tool responses, before client delivery."""
+"""Opt-in local custody of completed text responses, before client delivery."""
 import hashlib
 import json
 import os
@@ -26,14 +26,14 @@ def choice_text(choice):
     return part
 
 
-def final_content(events):
+def final_content(events, *, limit=MAX_FINAL_BYTES):
     parts = []
     size = 0
     for part in text_parts(events):
         if part is None:
             continue
         size += len(part.encode())
-        if size > MAX_FINAL_BYTES:
+        if size > limit:
             raise ValueError('response custody limit')
         parts.append(part)
     content = ''.join(parts)
@@ -43,7 +43,7 @@ def final_content(events):
 
 
 class ResponseJournal:
-    def __init__(self, directory_fd, prompt_sha256, *, advertised_tools=False):
+    def __init__(self, directory_fd, prompt_sha256, *, advertised_tools=False, final_limit=MAX_FINAL_BYTES):
         info = os.fstat(directory_fd)
         if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid()
                 or info.st_mode & 0o077):
@@ -52,6 +52,7 @@ class ResponseJournal:
             raise ValueError('invalid prompt identity')
         self.directory_fd = directory_fd
         self.advertised_tools = advertised_tools
+        self.final_limit = final_limit
         self.prompt_sha256 = prompt_sha256
 
     def save(self, row, events, wire):
@@ -59,7 +60,7 @@ class ResponseJournal:
                 or row.get('finish') != 'stop'
                 or (not self.advertised_tools and row.get('tools') != [])):
             raise ValueError('response not eligible for final custody')
-        content = final_content(events)
+        content = final_content(events, limit=self.final_limit)
         record = {
             'schema': 1, 'provider_complete': True,
             'prompt_sha256': self.prompt_sha256,
