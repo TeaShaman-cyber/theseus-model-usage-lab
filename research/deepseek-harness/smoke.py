@@ -85,7 +85,7 @@ class Mock:
                                 "function": {"name": name, "arguments": json.dumps(args)}}]}, "tool_calls"
 
 
-def serve(mock, observer=None, *, request_limit=1024 * 1024):
+def serve(mock, observer=None, *, request_limit=1024 * 1024, estimated_cost=None):
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
             # Keep mock HTTP traffic out of the evidence stream.
@@ -118,7 +118,8 @@ def serve(mock, observer=None, *, request_limit=1024 * 1024):
                                            "finish_reason": None}]),
                     dict(common, choices=[{"index": 0, "delta": {}, "finish_reason": reason}]),
                     dict(common, choices=[], usage={"prompt_tokens": 10, "completion_tokens": 5,
-                                                    "total_tokens": 15}),
+                                                    "total_tokens": 15,
+                                                    **({"estimated_cost":estimated_cost} if estimated_cost is not None else {})}),
                 ]
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")

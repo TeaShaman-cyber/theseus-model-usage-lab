@@ -92,3 +92,21 @@ class RepositoryRelayTests(unittest.TestCase):
             (root/".git").mkdir()
             with self.assertRaises(ValueError):
                 validate_snapshot(root)
+
+    def test_cost_guard_is_not_a_request_quota(self):
+        budget = RepositoryBudget(Recorder(), output_cap=65536, estimated_usd_limit=.01)
+        for i in range(25):
+            row = budget.admit(request(str(i)))
+            row.update(estimated_cost=.0001, stream_done=True)
+        self.assertEqual(len(budget.requests),25)
+        budget.requests[-1]["estimated_cost"] = .01
+        with self.assertRaisesRegex(ValueError,"estimated spend"):
+            budget.admit(request("next"))
+        self.assertEqual(len(budget.requests),25)
+
+    def test_missing_cost_is_not_assumed_free(self):
+        budget = RepositoryBudget(Recorder(), output_cap=65536, estimated_usd_limit=.01)
+        budget.admit(request("first"))
+        with self.assertRaisesRegex(ValueError,"unknown"):
+            budget.admit(request("second"))
+        self.assertEqual(len(budget.requests),1)

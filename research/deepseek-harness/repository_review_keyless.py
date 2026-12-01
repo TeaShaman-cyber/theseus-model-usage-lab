@@ -123,6 +123,27 @@ def resume_review(rec, proc, mock, args, repo):
     return proc, initial["coverage"], same_session
 
 
+def resume_after_spend(rec,proc,mock,budget,args,repo):
+    if (proc.returncode == 0 or mock.count != 2 or len(budget.requests) != 2
+            or budget.stop_reason != "estimated_spend_threshold"):
+        raise ValueError("expected local spend stop after two provider responses")
+    session=rec.events[0][1]["sessionId"]
+    # Synthetic supervisor explicitly authorizes a larger allowance.
+    # No previously sent request is retried and all old custody is retained.
+    budget.estimated_usd_limit=.02
+    budget.failed=False
+    budget.stop_reason=None
+    rec.events.clear()
+    rec.calls.clear()
+    proc=rec.run([*args,"--session-id",session,
+                  "Continue the same review using the evidence already gathered."],
+                 cwd=repo,env={"PATH":os.environ["PATH"]},timeout=100)
+    same_session=bool(rec.events and rec.events[0][1].get("sessionId")==session)
+    if not same_session:
+        raise ValueError("resume changed session identity")
+    return proc,"INCOMPLETE",same_session
+
+
 def result(case, mock, rec, proc, unchanged, first_coverage, same_session):
     final = rec.events[-1][1] if rec.events else {}
     if mock.errors or not native_completed(rec.events,proc.returncode,True):
@@ -151,7 +172,7 @@ def result(case, mock, rec, proc, unchanged, first_coverage, same_session):
 
 
 def run(binary, case, *, through_relay=False):
-    mock = Mock(case,long_reasoning=through_relay)
+    mock = Mock("explore" if case == "spend_resume" else case,long_reasoning=through_relay)
     rec = Recorder()
     with tempfile.TemporaryDirectory(prefix="dsh-repository-review-") as tmp:
         root = Path(tmp)
@@ -164,11 +185,14 @@ def run(binary, case, *, through_relay=False):
         home = root/"home"
         home.mkdir(mode=0o700)
         subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
-        upstream = serve(mock,None if through_relay else rec,request_limit=REQUEST_BYTES)
+        upstream = serve(mock,None if through_relay else rec,request_limit=REQUEST_BYTES,
+                         estimated_cost=.001 if case=="spend_resume" else None)
         if through_relay:
             custody = root/"custody"
             custody.mkdir(mode=0o700)
-            server = repository_server(RepositoryBudget(rec,output_cap=CAP),custody,
+            budget = RepositoryBudget(rec,output_cap=CAP,
+                                      estimated_usd_limit=.002 if case=="spend_resume" else None)
+            server = repository_server(budget,custody,
                                        mock_port=upstream.server_port,repo=repo)
         else:
             server = upstream
@@ -195,6 +219,8 @@ def run(binary, case, *, through_relay=False):
                            env={"PATH":os.environ["PATH"]},timeout=100)
             if case == "resume":
                 proc, first_coverage, same_session = resume_review(rec, proc, mock, args, repo)
+            if case == "spend_resume":
+                proc, first_coverage, same_session = resume_after_spend(rec,proc,mock,budget,args,repo)
         finally:
             for item,thread in zip(servers,threads):
                 item.shutdown()
@@ -242,4 +268,5 @@ def check_custody(custody, expected):
 if __name__=="__main__":
     binary = str(Path(sys.argv[1]).resolve(strict=True))
     print(json.dumps([run(binary,case) for case in ("early","explore","resume")]+
-                     [run(binary,"explore",through_relay=True)],sort_keys=True))
+                     [run(binary,"explore",through_relay=True),
+                      run(binary,"spend_resume",through_relay=True)],sort_keys=True))

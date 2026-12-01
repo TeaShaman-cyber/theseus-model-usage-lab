@@ -3,6 +3,7 @@ import hashlib
 import http.client
 import http.server
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import stat
@@ -28,11 +29,17 @@ def digest(data):
 
 
 class RepositoryBudget:
-    def __init__(self, observer, *, output_cap, max_requests=None):
+    def __init__(self, observer, *, output_cap, max_requests=None, estimated_usd_limit=None):
         if type(output_cap) is not int or not 1 <= output_cap <= 393216:
             raise ValueError("outside documented provider output range")
         if max_requests is not None and (type(max_requests) is not int or max_requests < 1):
             raise ValueError("invalid authorized request budget")
+        if estimated_usd_limit is not None and (
+                type(estimated_usd_limit) not in (int,float)
+                or not math.isfinite(estimated_usd_limit) or estimated_usd_limit <= 0):
+            raise ValueError("invalid estimated spend limit")
+        self.estimated_usd_limit = estimated_usd_limit
+        self.stop_reason = None
         self.output_cap = output_cap
         self.max_requests = max_requests
         self.observer = observer
@@ -52,10 +59,28 @@ class RepositoryBudget:
             raise ValueError("repository request outside configured profile")
         if self.max_requests is not None and len(self.requests) >= self.max_requests:
             raise ValueError("authorized request budget exhausted")
+        self.check_estimated_spend()
         row = {"provider":"deepinfra","model":PROVIDER_MODEL,"tools":sorted(names),
                "max_tokens":body["max_tokens"],"http":None,"finish":None,"usage":None}
         self.requests.append(row)
         return row
+
+
+    def check_estimated_spend(self):
+        """Admission threshold on prior estimates, not a hard billing cap."""
+        if self.estimated_usd_limit is None:
+            return
+        costs = []
+        for row in self.requests:
+            cost = row.get("estimated_cost",row.get("cost"))
+            if (not row.get("stream_done") or type(cost) not in (int,float)
+                    or not math.isfinite(cost) or cost < 0):
+                self.stop_reason = "estimated_cost_unknown"
+                raise ValueError("previous request cost unknown")
+            costs.append(cost)
+        if math.fsum(costs) >= self.estimated_usd_limit:
+            self.stop_reason = "estimated_spend_threshold"
+            raise ValueError("estimated spend threshold reached")
 
 
 def allowed_path(raw, root):
@@ -155,7 +180,8 @@ def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None):
     info = custody.stat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
         raise ValueError("private custody directory required")
-    if mock_port is None and (budget.max_requests is None or deadlines is None or repo is None):
+    if mock_port is None and ((budget.max_requests is None and budget.estimated_usd_limit is None)
+                              or deadlines is None or repo is None):
         raise ValueError("live review requires explicit budget, deadlines and source scope")
     if repo is not None:
         repo = repo.resolve(strict=True)
