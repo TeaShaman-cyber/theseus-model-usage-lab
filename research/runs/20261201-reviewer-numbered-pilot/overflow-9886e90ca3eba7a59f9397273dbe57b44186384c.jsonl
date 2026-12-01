@@ -1,0 +1,10 @@
+{"input": "positive_inf", "outcome": "OverflowError", "request_count": 0, "tool": "read_post"}
+{"input": "negative_inf", "outcome": "OverflowError", "request_count": 0, "tool": "read_post"}
+{"input": "json_exponent", "outcome": "OverflowError", "request_count": 0, "tool": "read_post"}
+{"input": "invalid_string", "outcome": "BLOCKED", "request_count": 0, "tool": "read_post"}
+{"input": "valid_integer", "outcome": "OK", "request_count": 1, "tool": "read_post"}
+{"input": "positive_inf", "outcome": "OverflowError", "request_count": 0, "tool": "read_comment"}
+{"input": "negative_inf", "outcome": "OverflowError", "request_count": 0, "tool": "read_comment"}
+{"input": "json_exponent", "outcome": "OverflowError", "request_count": 0, "tool": "read_comment"}
+{"input": "invalid_string", "outcome": "BLOCKED", "request_count": 0, "tool": "read_comment"}
+{"input": "valid_integer", "outcome": "OK", "request_count": 1, "tool": "read_comment"}

@@ -40,3 +40,38 @@ Canonical repo evidence governs reconstruction. Retain prior results:
   remain candidate methods, not automatically enabled model context or gates.
 - Actual deployment goal remains advisory native reviewer vs Codex;
   existing QA remains authoritative, no automatic publication or merge.
+
+## Observed live result (2026-12-01)
+
+One owner-authorized live request, exact source c9a68ac, run
+numbered-live-20261201, native DSH rc.5. Independent systemd service
+exited 0, review COMPLETED, HTTP200/stop/DONE, 538.323 seconds.
+2,386,188 observed bytes; no truncation. All four custody checks and
+independent strict validator replay passed. Three findings anchored at
+273, 259, 161; all three behavioral witnesses reproduced on original
+9886e90 and later fixed 115c2b7. First two repeat earlier findings;
+third is new to this comparison, direct invoke OverflowError for
+nonfinite IDs (ordinary CLI uses integer arguments, real reachability
+not established). Four historical ETag tests independently replayed:
+4 old FAIL, 4 fixed PASS; target family still missed. First finding is
+cache behavior, not established blocker. No general novelty/priority claim.
+
+Compared with previous unnumbered completed arm: strict anchors 1/3 ->
+3/3, accepted reviews 0 -> 1, three reproduced claims each; known
+target family missed in both. Input 6902 -> 7898; output 53705 -> 61504,
+reasoning 53308 -> 61057; seconds 352.479 -> 538.323; estimated USD
+0.01582077896 -> 0.01883184464. Cache 6784 -> 256; historical cap
+omitted versus explicit cap now, one stochastic sample each. No causal
+claim or Codex parity claim. Actual debit not reconciled.
+
+First observed independent live run crossing both 300s and 2 MiB.
+Grafana and Langfuse independently read back all four observations
+(start, agent, model, exit). No retries, no new infrastructure.
+Raw request/response/receipts retained owner-only on reviewer VM.
+Public aggregate contains derived observations, hashes, not raw reasoning.
+Existing witness.py.txt from reviewer-http-completed-transport reproduced
+prior claims again; new overflow witness and exact outputs archived here.
+Temporary historical source extraction is disposable after verification.
+Next quality research: bounded symbol/contract slices rather than ever
+larger reasoning budgets; evaluate on a held-out pair before generalizing.
+No paid call authorized by the archive.
