@@ -1,0 +1,67 @@
+{
+  "grafana": [
+    {
+      "trace_id": "0c20a083b2b29fa907f651ec03281ba2",
+      "spans": [
+        {
+          "name": "reviewer.bounded",
+          "status": "error"
+        },
+        {
+          "name": "reviewer.model",
+          "status": "error",
+          "outcome": "transport_error"
+        }
+      ]
+    },
+    {
+      "trace_id": "c08e292c3994ea1258888923d7730c6e",
+      "spans": [
+        {
+          "name": "reviewer.bounded",
+          "status": "error"
+        },
+        {
+          "name": "reviewer.model",
+          "status": "error",
+          "outcome": "transport_error"
+        }
+      ]
+    },
+    {
+      "trace_id": "2a042e30cbdd68ec9d332ba1a68b0ed0",
+      "spans": [
+        {
+          "name": "reviewer.bounded",
+          "status": "error"
+        },
+        {
+          "name": "reviewer.model",
+          "status": "error",
+          "outcome": "transport_error"
+        }
+      ]
+    },
+    {
+      "trace_id": "27523e1b43d261fce030ad640ea87d45",
+      "spans": [
+        {
+          "name": "reviewer.bounded",
+          "status": "error"
+        },
+        {
+          "name": "reviewer.model",
+          "status": "error",
+          "outcome": "transport_error"
+        }
+      ]
+    }
+  ],
+  "billing": {
+    "from_epoch": 1796093544,
+    "http": 200,
+    "items": [],
+    "months_returned": 1,
+    "to_epoch": 1796093551
+  }
+}
