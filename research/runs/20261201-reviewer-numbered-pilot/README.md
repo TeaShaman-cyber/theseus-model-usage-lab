@@ -72,6 +72,10 @@ Public aggregate contains derived observations, hashes, not raw reasoning.
 Existing witness.py.txt from reviewer-http-completed-transport reproduced
 prior claims again; new overflow witness and exact outputs archived here.
 Temporary historical source extraction is disposable after verification.
-Next quality research: bounded symbol/contract slices rather than ever
-larger reasoning budgets; evaluate on a held-out pair before generalizing.
+Interpretation correction (owner, #30): high reasoning share is normal for
+this model and not a defect. Context/contract selection remains a
+quality hypothesis, not a mandate to shorten thinking. Read the model
+reference at ../../deepseek-harness/MODEL-SPEC.md. Preserve measured
+results, adequate thinking, and separate cost from correctness.
+Evaluate on a held-out pair before generalizing.
 No paid call authorized by the archive.

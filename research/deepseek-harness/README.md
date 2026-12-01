@@ -1,5 +1,7 @@
 # Native DeepSeek Harness review pilot (#30)
 
+**Research entrypoint:** read [MODEL-SPEC.md](MODEL-SPEC.md) and [REVIEW-POLICY.md](REVIEW-POLICY.md) before interpreting model behavior or designing new experiments. Historical execution profiles below are dated evidence, not current defaults.
+
 Official upstream [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness), MIT, developer preview. Source inspection at 841f76d3c51966375ebed9b25512ebce4ac02079 (0.2.3-alpha.3). Published package selected instead of building master: @deepseek-ai/dsh 0.2.2-rc.5, release source commit 9bf478edde5b14e6a15d3802a8834bdca83f2d97; npm tarball integrity independently matched. Source release commit and registry package identity are separate evidence; no reproducible source-to-binary attestation claimed. Published headless/base/pi-ai package README and patch were inspected.
 
 Upstream [GitHub review example](https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/docs/user/guide/github-review.md) uses webhooks and read-only review sessions. We reuse the read-only intent but deliberately avoid a public listener and persistent service. Headless runs one task and supplies NDJSON terminal state; an exit 0 alone is insufficient. pi-ai custom route supports OpenAI Chat Completions, DeepSeek thinking format and explicit retries. The mock records actual wire fields, not just requested settings.

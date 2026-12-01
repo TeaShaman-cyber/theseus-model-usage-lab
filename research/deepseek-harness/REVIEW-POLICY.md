@@ -3,7 +3,9 @@
 2026-12-01. This note does not change the live protocol or promote the
 reviewer. Source inspection at exact revisions; no third-party code copied.
 
-## Observed current profile
+**Model-specific prerequisite:** [MODEL-SPEC.md](MODEL-SPEC.md). High reasoning share is not a failure metric; do not shorten thinking solely because it dominates completion tokens.
+
+## Observed calibration profile
 
 At df5e44870914d4187aaf258c114f1f9dfadefa7d, mandatory_context.py asks for
 concrete correctness findings in the target file, examination of supplied
@@ -17,7 +19,7 @@ search instruction or independent publication threshold. No tools in the
 current mandatory packet arm. The broader PR diff review and earlier
 single-invariant calibration are distinct task contracts.
 
-Latest live reasoning setting: low, provider max_tokens omitted, native
+At this historical checkpoint the live reasoning setting was: low, provider max_tokens omitted, native
 cap 65536, finite stream/process bounds, one request, zero retries.
 These are execution controls, not review scope or severity.
 
