@@ -211,6 +211,9 @@ class ComparisonHandler(RelayHandler):
     def provider_payload(self, payload):
         return provider_body(payload)
 
+    def provider_connection(self):
+        return http.client.HTTPSConnection(HOST,timeout=45)
+
     def do_POST(self):
         row=None
         stream=None
@@ -235,7 +238,7 @@ class ComparisonHandler(RelayHandler):
                     raise ValueError("wire debugging requires private packet custody")
                 row["wire_capture_status"]="STARTED"
                 debug.start(payload,wire)
-            connection=http.client.HTTPSConnection(HOST,timeout=45)
+            connection=self.provider_connection()
             connection.request("POST",PATH,body=wire,
                                headers={"Content-Type":"application/json","Accept":"text/event-stream"})
             response=connection.getresponse()
