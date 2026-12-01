@@ -214,6 +214,9 @@ class ComparisonHandler(RelayHandler):
     def provider_connection(self):
         return http.client.HTTPSConnection(HOST,timeout=45)
 
+    def provider_path(self):
+        return PATH
+
     def do_POST(self):
         row=None
         stream=None
@@ -239,7 +242,7 @@ class ComparisonHandler(RelayHandler):
                 row["wire_capture_status"]="STARTED"
                 debug.start(payload,wire)
             connection=self.provider_connection()
-            connection.request("POST",PATH,body=wire,
+            connection.request("POST",self.provider_path(),body=wire,
                                headers={"Content-Type":"application/json","Accept":"text/event-stream"})
             response=connection.getresponse()
             row["http"]=response.status

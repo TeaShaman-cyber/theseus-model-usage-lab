@@ -39,6 +39,9 @@ class CPUHandler(ComparisonHandler):
     def provider_connection(self):
         return http.client.HTTPConnection('127.0.0.1', 18080, timeout=45)
 
+    def provider_path(self):
+        return "/v1/chat/completions"
+
     def provider_payload(self, native):
         return payload(native)
 

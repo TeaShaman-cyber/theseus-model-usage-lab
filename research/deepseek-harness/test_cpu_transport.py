@@ -16,6 +16,7 @@ class CPUTransportTests(unittest.TestCase):
         with patch('cpu_transport.http.client.HTTPConnection') as conn:
             object.__new__(CPUHandler).provider_connection()
             conn.assert_called_once_with('127.0.0.1',18080,timeout=45)
+        self.assertEqual(object.__new__(CPUHandler).provider_path(), '/v1/chat/completions')
 
     def test_transport_comparison_not_semantic_judgment(self):
         self.assertTrue(transport_matches('not the desired answer','not the desired answer'))
