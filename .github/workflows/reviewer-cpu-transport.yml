@@ -62,7 +62,8 @@ jobs:
           test "$ready" = 1
           cd "$GITHUB_WORKSPACE"
           sudo -n -u nobody -- test -x /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh
-          python3 -B research/deepseek-harness/transport_replay.py /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh "$root/receipt"
+          cd "$root/receipt"
+          python3 -B "$GITHUB_WORKSPACE/research/deepseek-harness/transport_replay.py" /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

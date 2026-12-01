@@ -95,7 +95,8 @@ def replay(binary, case, body):
     return r
 
 
-def main(binary, directory):
+def main(binary):
+    directory = Path.cwd()
     # Only the fixed public cup-of-tea fixture is generated; raw private VM traces never enter this route.
     raw={}
     generated=run(binary,capture=lambda d:capture(d,raw))
@@ -112,4 +113,4 @@ def main(binary, directory):
 
 
 if __name__=='__main__':
-    raise SystemExit(0 if main(sys.argv[1],Path(sys.argv[2])) else 1)
+    raise SystemExit(0 if main(sys.argv[1]) else 1)
