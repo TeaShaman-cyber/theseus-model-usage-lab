@@ -49,7 +49,7 @@ class RepositoryReviewTests(unittest.TestCase):
                 assess(answer([row]), SOURCES, {"module.py"}, {})
 
     def test_read_only_profile(self):
-        profile = review_profile(12345)
+        profile = review_profile(12345, output_cap=65536)
         self.assertIn("baseURL: http://127.0.0.1:12345/v1", profile)
         self.assertNotIn("- id: tool-fs-search\n  disabled: true", profile)
         self.assertIn("write: false", profile)
@@ -67,3 +67,17 @@ class RepositoryReviewTests(unittest.TestCase):
         from repository_review import read_lines
         text = "<content>\n1: def f():\n2:     return 0\n</content>"
         self.assertEqual(read_lines([{"type":"text","text":text}], SOURCES["module.py"]), {1,2})
+
+    def test_profile_uses_provider_context_and_explicit_budget(self):
+        profile = review_profile(12345, output_cap=262144)
+        self.assertIn("contextWindow: 1048576", profile)
+        self.assertIn("maxTokens: 262144", profile)
+
+    def test_resume_targets_observed_gap_not_a_call_quota(self):
+        from repository_review import continuation
+        r = assess(answer(), SOURCES, {"module.py"}, {"module.py": {1}})
+        message = continuation(r)
+        self.assertIn("module.py", message)
+        self.assertIn("2", message)
+        r = assess(answer(), SOURCES, {"module.py"}, {"module.py": {1, 2}})
+        self.assertIsNone(continuation(r))

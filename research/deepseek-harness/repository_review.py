@@ -19,17 +19,20 @@ line), trigger, expected and observed. Unresolved contains explanatory strings.
 """
 
 
-def review_profile(port):
+def review_profile(port, *, output_cap):
     """Reuse the pinned native adapter; restore its read-only search tools."""
     if type(port) is not int or not 1 <= port <= 65535:
         raise ValueError("invalid loopback port")
+    if type(output_cap) is not int or not 1 <= output_cap <= 393216:
+        raise ValueError("outside documented provider output range")
     return ((ROOT / "live.patch.yml").read_text()
             .replace("MOCK_PORT", str(port))
             .replace('- id: tool-fs-search\n  disabled: true\n', '')
             .replace('reasoning: "off"', 'reasoning: low')
             .replace('thinkingFormat: deepseek',
                      'thinkingFormat: deepseek\n          supportsReasoningEffort: true')
-            .replace('maxTokens: 2048', 'maxTokens: 65536'))
+            .replace('contextWindow: 262144', 'contextWindow: 1048576')
+            .replace('maxTokens: 2048', f'maxTokens: {output_cap}'))
 
 
 def validate_finding(row, sources):
@@ -85,14 +88,39 @@ def read_lines(result, source):
     if not marker:
         return set()
     original = source.splitlines()
-    delivered = set()
-    for line in content.splitlines():
-        number, sep, body = line.partition(": ")
-        if sep and number.isascii() and number.isdecimal():
-            try:
-                n = int(number)
-            except ValueError:
-                continue
-            if 1 <= n <= len(original) and body == original[n-1]:
-                delivered.add(n)
-    return delivered
+    return {n for line in content.splitlines()
+            if (n := matching_line(line, original)) is not None}
+
+
+def matching_line(line, original):
+    number, sep, body = line.partition(": ")
+    if not sep or not number.isascii() or not number.isdecimal():
+        return None
+    try:
+        n = int(number)
+    except ValueError:
+        return None
+    return n if 1 <= n <= len(original) and body == original[n-1] else None
+
+
+def ranges(numbers):
+    spans = []
+    for n in numbers:
+        if spans and n == spans[-1][1]+1:
+            spans[-1][1] = n
+        else:
+            spans.append([n,n])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a,b in spans)
+
+
+def continuation(review):
+    """Suggest a targeted continuation only for an observable source gap."""
+    gaps = review["unread_target_lines"]
+    if not gaps:
+        return None
+    details = "\n".join(f"{path}: {ranges(lines)}" for path,lines in gaps.items())
+    return ("Continue the same review. The following original source lines were not "
+            "observed in the delivered tool evidence:\n" + details +
+            "\nInspect the missing source and any relevant dependencies or tests. "
+            "Reconsider previous conclusions; return the complete updated findings "
+            "and any unresolved questions. Do not invent findings.")
