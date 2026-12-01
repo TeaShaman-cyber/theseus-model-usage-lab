@@ -167,14 +167,18 @@ class RelayHandler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    request_limit = MAX_BODY
+
     def admitted_payload(self):
         if self.path != "/v1/chat/completions":
             raise ValueError("invalid endpoint")
         length = int(self.headers["Content-Length"])
-        if not 0 < length <= MAX_BODY:
+        if not 0 < length <= self.request_limit:
             raise ValueError("invalid body length")
         payload = self.rfile.read(length)
-        return payload, self.server.budget.admit(json.loads(payload))
+        if len(payload) != length:
+            raise ValueError("incomplete request body")
+        return payload, self.server.budget.admit(json.loads(payload, object_pairs_hook=unique_fields))
 
     def begin_stream(self):
         self.send_response(200)

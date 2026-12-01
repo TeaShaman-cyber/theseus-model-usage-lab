@@ -12,12 +12,12 @@ from response_journal import FINAL_NAME, TEMP_NAME
 MARKER = "dispatch-reservation.json"
 
 
-def envelope(connection, path, wire):
+def envelope(connection, path, wire, *, advertised_tools=False):
     body = json.loads(wire, object_pairs_hook=unique_fields)
     if not isinstance(body, dict):
         raise ValueError("invalid request object")
     model = body.get("model")
-    if not isinstance(model, str) or not model or body.get("tools"):
+    if not isinstance(model, str) or not model or (not advertised_tools and body.get("tools")):
         raise ValueError("invalid no-tool request model")
     if not isinstance(body.get("messages"), list):
         raise ValueError("invalid messages")

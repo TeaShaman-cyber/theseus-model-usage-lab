@@ -17,12 +17,13 @@ def encoded(value):
 
 
 class WireDebug:
-    def __init__(self, directory_fd):
+    def __init__(self, directory_fd, *, request_limit=MAX_REQUEST):
         info = os.fstat(directory_fd)
         if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid()
                 or info.st_mode & 0o077):
             raise ValueError('wire debug requires private owned directory')
         self.directory_fd = directory_fd
+        self.request_limit = request_limit
         self.body = None
         self.timing = None
         self.size = 0
@@ -50,7 +51,7 @@ class WireDebug:
         os.fsync(self.directory_fd)
 
     def start(self, native, wire):
-        if max(len(native), len(wire)) > MAX_REQUEST:
+        if max(len(native), len(wire)) > self.request_limit:
             raise ValueError('debug request bound')
         self.write_record('native-request.json', native)
         self.write_record('provider-request.json', wire)

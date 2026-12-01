@@ -85,7 +85,7 @@ class Mock:
                                 "function": {"name": name, "arguments": json.dumps(args)}}]}, "tool_calls"
 
 
-def serve(mock, observer=None):
+def serve(mock, observer=None, *, request_limit=1024 * 1024):
     class Handler(http.server.BaseHTTPRequestHandler):
         def log_message(self, *_):
             # Keep mock HTTP traffic out of the evidence stream.
@@ -107,7 +107,7 @@ def serve(mock, observer=None):
                 if self.path != "/v1/chat/completions":
                     raise ValueError("unexpected endpoint")
                 length = int(self.headers["Content-Length"])
-                if not 0 < length <= 1024 * 1024:
+                if not 0 < length <= request_limit:
                     raise ValueError("request size")
                 body = json.loads(self.rfile.read(length))
                 delta, reason = mock.next(body)

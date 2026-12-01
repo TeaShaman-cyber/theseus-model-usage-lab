@@ -88,15 +88,15 @@ class StreamEvidence:
         return {**self.row, "start": start, "end": end,
                 "proposed": [tuple(v) for v in self.proposed.values()]}
 
-def read_sse(response, evidence, *, forbidden=b"", deadline=None, max_stream=None):
+def read_sse(response, evidence, *, forbidden=b"", deadline=None, max_stream=None, max_line=MAX_BODY):
     """Bounded line-level SSE decoder; never forward a provider error as success."""
     limit = MAX_STREAM if max_stream is None else max_stream
     total = 0
-    while line := response.readline(MAX_BODY + 1):
+    while line := response.readline(max_line + 1):
         total += len(line)
         if deadline is not None and time.monotonic() > deadline:
             raise TimeoutError("stream deadline")
-        if len(line) > MAX_BODY or total > limit or (forbidden and forbidden in line):
+        if len(line) > max_line or total > limit or (forbidden and forbidden in line):
             raise ValueError("unsafe or excessive provider response")
         event = decode_sse_line(line, evidence)
         yield line, event

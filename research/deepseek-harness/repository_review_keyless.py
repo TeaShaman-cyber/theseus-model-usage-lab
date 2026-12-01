@@ -1,4 +1,5 @@
 """Actual native read/search loop with a scripted provider; no inference."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,9 +9,12 @@ import sys
 import tempfile
 import threading
 
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES
 from repository_review import TASK, assess, continuation, observed_reads, review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import MODEL, check_result, serve
+from provider_experiment import MODEL as PROVIDER_MODEL
+from wire_debug import encoded
 
 TARGET = "module.py"
 TEST_FILE = "test_module.py"
@@ -33,15 +37,28 @@ FINDING = {"path":TARGET,"line":2,"quote":"    return a - b",
 
 
 class Mock:
-    def __init__(self, case):
+    def __init__(self, case, *, long_reasoning=False):
         self.case = case
+        self.long_reasoning = long_reasoning
+        self.provider_digests = []
         self.count = 0
         self.errors = []
         self.observed = {}
         self.reasoning_retained = []
         self.prior_reasoning_retained = None
 
+    def reasoning(self, index):
+        marker = THINKING+f" {index}"
+        if self.long_reasoning and index == 0:
+            return marker + "x" * (254625-len(marker))
+        return marker
+
     def next(self, body):
+        if self.long_reasoning:
+            if body.get("model") != PROVIDER_MODEL or "thinking" in body:
+                raise ValueError("unexpected provider translation")
+            self.provider_digests.append(hashlib.sha256(encoded(body)).hexdigest())
+            body = {**body,"model":MODEL,"thinking":{"type":"enabled"}}
         index = self.count
         names = {t["function"]["name"] for t in body.get("tools", [])}
         if (body.get("model") != MODEL or body.get("reasoning_effort") != "low"
@@ -74,11 +91,11 @@ class Mock:
             history = [m.get("reasoning_content") for m in body["messages"]
                        if m.get("role") == "assistant"]
             self.reasoning_retained.append(all(
-                THINKING+f" {n}" in history for n in range(index)))
+                self.reasoning(n) in history for n in range(index)))
         if index == len(STEPS):
             return {"content":json.dumps({"findings":[FINDING],"unresolved":[]})}, "stop"
         tool,args,_ = STEPS[index]
-        return {"reasoning_content":THINKING+f" {index}",
+        return {"reasoning_content":self.reasoning(index),
                 "tool_calls":[{"index":0,"id":f"review_{index+1}","type":"function",
                     "function":{"name":tool,"arguments":json.dumps(args)}}]}, "tool_calls"
 
@@ -129,8 +146,8 @@ def result(case, mock, rec, proc, unchanged, first_coverage, same_session):
             "tool_facts":facts,"source_unchanged":unchanged}
 
 
-def run(binary, case):
-    mock = Mock(case)
+def run(binary, case, *, through_relay=False):
+    mock = Mock(case,long_reasoning=through_relay)
     rec = Recorder()
     with tempfile.TemporaryDirectory(prefix="dsh-repository-review-") as tmp:
         root = Path(tmp)
@@ -143,9 +160,18 @@ def run(binary, case):
         home = root/"home"
         home.mkdir(mode=0o700)
         subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
-        server = serve(mock,rec)
-        thread = threading.Thread(target=server.serve_forever,daemon=True)
-        thread.start()
+        upstream = serve(mock,None if through_relay else rec,request_limit=REQUEST_BYTES)
+        if through_relay:
+            custody = root/"custody"
+            custody.mkdir(mode=0o700)
+            server = repository_server(RepositoryBudget(rec,output_cap=CAP),custody,
+                                       mock_port=upstream.server_port,repo=repo)
+        else:
+            server = upstream
+        servers = [upstream,server] if through_relay else [server]
+        threads = [threading.Thread(target=item.serve_forever,daemon=True) for item in servers]
+        for thread in threads:
+            thread.start()
         patch = root/"review.patch.yml"
         patch.write_text(review_profile(server.server_port, output_cap=CAP))
         patch.chmod(0o644)
@@ -166,14 +192,50 @@ def run(binary, case):
             if case == "resume":
                 proc, first_coverage, same_session = resume_review(rec, proc, mock, args, repo)
         finally:
-            server.shutdown()
-            server.server_close()
-            thread.join(3)
+            for item,thread in zip(servers,threads):
+                item.shutdown()
+                item.server_close()
+                thread.join(3)
             subprocess.run(["sudo","-n","rm","-rf","--",str(home)],check=True)
         unchanged = all((repo/path).read_text()==source for path,source in SOURCES.items())
-        return result(case, mock, rec, proc, unchanged, first_coverage, same_session)
+        receipt = result(case, mock, rec, proc, unchanged, first_coverage, same_session)
+        if through_relay:
+            receipt.update(check_custody(custody,mock.provider_digests))
+        return receipt
+
+
+def check_custody(custody, expected):
+    delivered = []
+    sizes = []
+    finals = 0
+    for turn in custody.iterdir():
+        native = (turn/"native-request.json").read_bytes()
+        wire = (turn/"provider-request.json").read_bytes()
+        response = (turn/"provider-response.sse").read_bytes()
+        marker = json.loads((turn/"dispatch-reservation.json").read_bytes())
+        terminal = json.loads((turn/"wire-terminal.json").read_bytes())
+        if (marker["wire_sha256"] != hashlib.sha256(wire).hexdigest()
+                or terminal["response_sha256"] != hashlib.sha256(response).hexdigest()
+                or terminal["bytes"] != len(response) or terminal["truncated"]
+                or not terminal["stream_done"] or terminal["downstream_delivery"] != "WRITTEN"):
+            raise ValueError("turn custody mismatch")
+        if json.loads(native)["messages"] != json.loads(wire)["messages"]:
+            raise ValueError("history changed by relay")
+        delivered.append(hashlib.sha256(encoded(json.loads(wire))).hexdigest())
+        sizes.append(len(wire))
+        final = turn/"provider-final.json"
+        if final.exists():
+            receipt = json.loads(final.read_bytes())
+            if receipt["dispatch_sha256"] != hashlib.sha256((turn/"dispatch-reservation.json").read_bytes()).hexdigest():
+                raise ValueError("final binding mismatch")
+            finals += 1
+    if sorted(delivered) != sorted(expected) or max(sizes) <= 65536 or finals != 1:
+        raise ValueError("large-history control failed")
+    return {"relay_turns":len(sizes),"max_request_bytes":max(sizes),"final_receipts":finals,
+            "exact_custody":True,"synthetic_reasoning_chars":254625}
 
 
 if __name__=="__main__":
     binary = str(Path(sys.argv[1]).resolve(strict=True))
-    print(json.dumps([run(binary,case) for case in ("early","explore","resume")],sort_keys=True))
+    print(json.dumps([run(binary,case) for case in ("early","explore","resume")]+
+                     [run(binary,"explore",through_relay=True)],sort_keys=True))

@@ -43,7 +43,7 @@ def final_content(events):
 
 
 class ResponseJournal:
-    def __init__(self, directory_fd, prompt_sha256):
+    def __init__(self, directory_fd, prompt_sha256, *, advertised_tools=False):
         info = os.fstat(directory_fd)
         if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid()
                 or info.st_mode & 0o077):
@@ -51,11 +51,13 @@ class ResponseJournal:
         if not re.fullmatch(r'[0-9a-f]{64}', prompt_sha256):
             raise ValueError('invalid prompt identity')
         self.directory_fd = directory_fd
+        self.advertised_tools = advertised_tools
         self.prompt_sha256 = prompt_sha256
 
     def save(self, row, events, wire):
         if (row.get('http') != 200 or row.get('stream_done') is not True
-                or row.get('finish') != 'stop' or row.get('tools') != []):
+                or row.get('finish') != 'stop'
+                or (not self.advertised_tools and row.get('tools') != [])):
             raise ValueError('response not eligible for final custody')
         content = final_content(events)
         record = {

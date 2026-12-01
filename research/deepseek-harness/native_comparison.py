@@ -236,9 +236,8 @@ class ComparisonHandler(RelayHandler):
             from stream_evidence import StreamEvidence
             payload,row=self.admitted_payload()
             stream=StreamEvidence(row)
-            journal=self.prepare_journal(row)
             wire=self.provider_payload(payload)
-            debug=getattr(self.server,"wire_debug",None)
+            journal,debug=self.prepare_capture(resources,row,wire)
             self.start_debug(debug,journal,row,payload,wire)
             response,window=self.open_provider(resources,wire,journal,row)
             with body_guard(window) as check:
@@ -277,9 +276,7 @@ class ComparisonHandler(RelayHandler):
         connection=self.provider_connection()
         resources.callback(connection.close)
         path=self.provider_path()
-        dispatch=getattr(self.server,"packet_dispatch",None)
-        if dispatch is not None:
-            dispatch.reserve(journal,connection,path,wire,row)
+        self.reserve_dispatch(journal,connection,path,wire,row)
         connection.request("POST",path,body=wire,
                            headers={"Content-Type":"application/json","Accept":"text/event-stream"})
         if window is not None:
@@ -287,6 +284,14 @@ class ComparisonHandler(RelayHandler):
         response=connection.getresponse()
         resources.callback(response.close)
         return response,None
+
+    def reserve_dispatch(self,journal,connection,path,wire,row):
+        dispatch=getattr(self.server,"packet_dispatch",None)
+        if dispatch is not None:
+            dispatch.reserve(journal,connection,path,wire,row)
+
+    def prepare_capture(self,resources,row,wire):
+        return self.prepare_journal(row),getattr(self.server,"wire_debug",None)
 
     def prepare_journal(self,row):
         journal=getattr(self.server,"response_journal",None)
