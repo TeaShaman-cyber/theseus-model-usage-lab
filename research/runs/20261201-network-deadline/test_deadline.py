@@ -3,6 +3,9 @@ import http.client
 import http.server
 from pathlib import Path
 import socket
+import ssl
+import subprocess
+import tempfile
 import sys
 import threading
 import time
@@ -11,7 +14,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "deepseek-harness"))
 from stream_evidence import StreamEvidence, read_sse
 from wire_debug import CapturedResponse
-from candidate import read_hard_deadline
+from candidate import cancellation_handle, read_preserving_deadline
 
 DATA = b'data: {"choices":[{"index":0,"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\n'
 DONE = b'data: [DONE]\n\n'
@@ -27,8 +30,15 @@ class Capture:
         self.raw.extend(data)
 
 
-def run(case, reader, idle=.8, budget=DEADLINE):
+def run(case, reader, idle=.8, budget=DEADLINE, *, chunked=False, tls=None):
     class Handler(http.server.BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1" if chunked else "HTTP/1.0"
+
+        def body(self, data):
+            if chunked:
+                data = f"{len(data):x}\r\n".encode() + data + b"\r\n"
+            self.wfile.write(data)
+            self.wfile.flush()
         def log_message(self, *_):
             pass
 
@@ -36,37 +46,52 @@ def run(case, reader, idle=.8, budget=DEADLINE):
             try:
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")
+                if chunked:
+                    self.send_header("Transfer-Encoding", "chunked")
+                    self.send_header("Connection", "close")
                 self.end_headers()
                 if case == "late-line":
                     time.sleep(DELAY)
-                self.wfile.write(DATA)
-                self.wfile.flush()
+                self.body(DATA)
                 if case == "late-eof":
                     time.sleep(DELAY)
                 elif case == "trickle":
                     for _ in range(12):
-                        self.wfile.write(b":")
-                        self.wfile.flush()
+                        self.body(b":")
                         time.sleep(.03)
                 elif case == "partial":
-                    self.wfile.write(b"data: {")
-                    self.wfile.flush()
+                    self.body(b"data: {")
                     time.sleep(DELAY)
+                elif case in ("split-chunk", "split-done", "broken-chunk"):
+                    # Advertise 32 bytes but transmit only a partial body.
+                    partial = b"data: [DONE]" if case == "split-done" else b"data: {"
+                    self.wfile.write(b"20\r\n" + partial)
+                    self.wfile.flush()
+                    if case != "broken-chunk":
+                        time.sleep(DELAY)
+                    return
                 elif case in ("normal", "late-line"):
-                    self.wfile.write(DONE)
+                    self.body(DONE)
+                if chunked:
+                    self.wfile.write(b"0\r\n\r\n")
                     self.wfile.flush()
             except OSError:
                 pass
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    if tls is not None:
+        server.socket = tls[0].wrap_socket(server.socket, server_side=True)
     worker = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": .01})
     worker.start()
-    conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=idle)
+    if tls is None:
+        conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=idle)
+    else:
+        conn = http.client.HTTPSConnection("127.0.0.1", server.server_port, timeout=idle, context=tls[1])
     capture = Capture()
     evidence = StreamEvidence({})
     try:
         conn.request("GET", "/")
-        with conn.sock.dup() as cancellation_socket:
+        with cancellation_handle(conn.sock) as cancellation_socket:
             response = conn.getresponse()
             with response:
                 start = time.monotonic()
@@ -78,6 +103,8 @@ def run(case, reader, idle=.8, budget=DEADLINE):
                         outcome = "COMPLETE"
                 except TimeoutError:
                     outcome = "TIMEOUT"
+                except http.client.HTTPException:
+                    outcome = "ERROR"
                 elapsed = time.monotonic() - start
         return outcome, elapsed, bytes(capture.raw), evidence.done
     finally:
@@ -92,7 +119,7 @@ def original(response, evidence, _socket, deadline):
 
 
 def candidate(response, evidence, cancellation_socket, deadline):
-    return read_hard_deadline(response, evidence, cancellation_socket, deadline)
+    return read_preserving_deadline(response, evidence, cancellation_socket, deadline)
 
 
 class HardDeadlineTests(unittest.TestCase):
@@ -127,6 +154,51 @@ class HardDeadlineTests(unittest.TestCase):
     def test_earlier_idle_timeout_still_effective(self):
         outcome, elapsed, raw, done = run("late-line", candidate, idle=.04, budget=.8)
         self.assertEqual((outcome, raw, done), ("TIMEOUT", b"", False))
+        self.assertLess(elapsed, .25)
+
+
+class ChunkCustodyTests(unittest.TestCase):
+    def test_partial_chunk_preserved_on_deadline(self):
+        outcome, elapsed, raw, done = run("split-chunk", candidate, chunked=True)
+        self.assertEqual((outcome, raw, done), ("TIMEOUT", DATA + b"data: {", False))
+        self.assertLess(elapsed, .25)
+
+    def test_partial_done_not_accepted(self):
+        outcome, _, raw, done = run("split-done", candidate, chunked=True)
+        self.assertEqual((outcome, raw, done), ("TIMEOUT", DATA + b"data: [DONE]", False))
+
+    def test_truncated_chunk_before_deadline_retained_not_success(self):
+        outcome, _, raw, done = run("broken-chunk", candidate, chunked=True)
+        self.assertEqual((outcome, raw, done), ("ERROR", DATA + b"data: {", False))
+
+    def test_complete_chunked_stream_preserves_terminal_boundary(self):
+        outcome, _, raw, done = run("normal", candidate, chunked=True)
+        self.assertEqual((outcome, raw, done), ("COMPLETE", DATA + DONE[:-1], True))
+
+
+class TLSDeadlineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        directory = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(directory.cleanup)
+        cert = str(Path(directory.name) / "cert.pem")
+        key = str(Path(directory.name) / "key.pem")
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048",
+                        "-nodes", "-days", "1", "-subj", "/CN=127.0.0.1",
+                        "-addext", "subjectAltName=IP:127.0.0.1",
+                        "-keyout", key, "-out", cert], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        server = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        server.load_cert_chain(cert, key)
+        cls.tls = server, ssl.create_default_context(cafile=cert)
+
+    def test_https_complete(self):
+        outcome, _, raw, done = run("normal", candidate, tls=self.tls)
+        self.assertEqual((outcome, raw, done), ("COMPLETE", DATA + DONE[:-1], True))
+
+    def test_https_partial_chunk_cancelled_and_preserved(self):
+        outcome, elapsed, raw, done = run("split-chunk", candidate, chunked=True, tls=self.tls)
+        self.assertEqual((outcome, raw, done), ("TIMEOUT", DATA + b"data: {", False))
         self.assertLess(elapsed, .25)
 
 

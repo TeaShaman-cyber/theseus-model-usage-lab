@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "deepseek-harness"))
 from cpu_transport import CPUHandler, run
 from stream_evidence import read_sse
 from transport_replay import capture
-from candidate import read_hard_deadline
+from candidate import cancellation_handle, read_preserving_deadline
 
 BUDGET = .15
 DELAY = .65
@@ -64,7 +64,7 @@ def replay(binary, raw, case, arm):
         def getresponse(self):
             # Keep cancellation authority over the same connected socket even
             # when HTTP/1.0 getresponse transfers ownership to HTTPResponse.
-            handler.cancel_socket = self.sock.dup()
+            handler.cancel_socket = cancellation_handle(self.sock)
             return super().getresponse()
 
     class Handler(CPUHandler):
@@ -86,7 +86,7 @@ def replay(binary, raw, case, arm):
             start = time.monotonic()
             options = {"forbidden": self.server.provider_key.encode()}
             if arm == "hard":
-                reader = read_hard_deadline(response, stream, self.cancel_socket, start + BUDGET, **options)
+                reader = read_preserving_deadline(response, stream, self.cancel_socket, start + BUDGET, **options)
             else:
                 reader = read_sse(response, stream, deadline=start + BUDGET, **options)
             buffered, events = [], []

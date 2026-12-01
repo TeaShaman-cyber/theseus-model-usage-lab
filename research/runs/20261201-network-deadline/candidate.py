@@ -7,6 +7,11 @@ import time
 from stream_evidence import read_sse
 
 
+def cancellation_handle(connected):
+    """Duplicate the transport fd only for shutdown; works for TLS sockets too."""
+    return socket.fromfd(connected.fileno(), connected.family, connected.type, connected.proto)
+
+
 def read_hard_deadline(response, evidence, cancellation_socket, deadline, **options):
     """Cancel the underlying socket, not just the next decoded line.
 
@@ -45,3 +50,50 @@ def read_hard_deadline(response, evidence, cancellation_socket, deadline, **opti
     finally:
         finished.set()
         worker.join()
+
+class CapturedBody:
+    """Bounded line adapter over read1; retain observed partial body on failure.
+
+    The capture is the decoded HTTP entity, not TCP/TLS or chunk framing.
+    Successful reads stop at the decoder's terminal line, as before.
+    """
+    def __init__(self, source):
+        self.source = source.response
+        self.debug = source.debug
+        self.on_read = source.on_read
+        self.pending = bytearray()
+
+    def consume(self, size):
+        data = bytes(self.pending[:size])
+        del self.pending[:size]
+        self.debug.append(data)
+        if data and self.on_read is not None:
+            self.on_read()
+        return data
+
+    def readline(self, limit):
+        while True:
+            end = self.pending.find(b"\n", 0, limit)
+            if end >= 0:
+                return self.consume(end + 1)
+            if len(self.pending) >= limit:
+                return self.consume(limit)
+            data = self.source.read1(min(8192, limit - len(self.pending)))
+            if not data:
+                return self.consume(len(self.pending))
+            self.pending.extend(data)
+
+    def preserve_pending(self):
+        if self.pending:
+            self.debug.append(bytes(self.pending))
+            self.pending.clear()
+
+
+def read_preserving_deadline(response, evidence, cancellation_socket, deadline, **options):
+    source = CapturedBody(response)
+    try:
+        yield from read_hard_deadline(source, evidence, cancellation_socket, deadline, **options)
+    except (OSError, ValueError, http.client.HTTPException):
+        # Do not feed a truncated line to the SSE decoder just to capture it.
+        source.preserve_pending()
+        raise
