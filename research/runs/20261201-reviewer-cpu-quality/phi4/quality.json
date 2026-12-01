@@ -1,0 +1,393 @@
+{
+  "rows": [
+    {
+      "accepted": false,
+      "arm": "direct",
+      "case": "a",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "message_chars": [
+        6368
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "99716238567506eb862ba2df853aca9ee30e1ea726686fc56cf488af4c0333a5",
+      "raw": "```json\n{\n  \"completeness\": \"UNKNOWN\",\n  \"qa_coverage\": \"UNKNOWN\",\n  \"segments\": [\n    {\n      \"end\": 19,\n      \"path\": \"verify_trace.py\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 1,\n      \"text\": \"\\\"\\\"\\\"Aggregate verified daily trace receipts, checking exact parity with frozen metric arm.\\\"\\\"\\\"\\nimport argparse, json, pathlib, math\\nfrom batch import DAYS, KS, REV, expected_digest\\n\\ndef validate_curve(arm,total):\\n    assert type(total) is int and total>0\\n    eligible=arm['eligible']\\n    assert type(eligible) is int and eligible>=0\\n    def point(p):\\n        assert type(p['total']) is int and p['total']==total\\n        assert type(p['hit']) is int and 0<=p['hit']<=min(total,eligible)\\n        assert type(p['all']) is bool and p['all']==(p['hit']==total)\\n    point(arm['full'])\\n    assert set(arm['curve'])=={str(k) for k in KS}\\n    last_hit,last_bytes=0,2\\n    for k in KS:\\n        p=arm['curve'][str(k)]\\n        point(p)\\n        assert last_hit<=p['hit']<=min(k,arm['full']['hit'])\\n        assert type(p['bytes']) is int and p['bytes']>=last_bytes\\n        if not eligible:assert p['bytes']==2\\n        if eligible<=k:assert p['hit']==arm['full']['hit']\\n        last_hit,last_bytes=p['hit'],p['bytes']\\n\"\n    },\n    {\n      \"end\": 29,\n      \"path\": \"verify_trace.py\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 29,\n      \"text\": \"def aggregate(root,baseline):\\n    here=pathlib.Path(__file__).parent\\n    manifests=json.loads((here/'manifest.json').read_text())\\n    traces=json.loads((here/'trace-manifest.json').read_text())\\n    pins=json.loads((here/'non-lfs-digests.json').read_text())\\n    rows=[];counts={'valid':0,'invalid':0,'jdbc_target':0};nbytes=0;seconds=0\\n    for day in DAYS:\\n        d=json.loads((root/(day+'.json')).read_text())\\n        old=json.loads((baseline/(day+'.json')).read_text())\\n        assert d['day']==day and d['revision']==REV\\n        expected={x['path']:x for x in manifests[day]+manifests['labels']+[traces[day]]}\\n        assert len(d['files'])==len(expected)\\n        assert {x['path']:x['size'] for x in d['files']}=={p:x['size'] for p,x in expected.items()}\\n        for x in d['files']:\\n            e=expected[x['path']\\n            assert x['sha256']==expected_digest(e,pins)\\n        previous={x['path']:x['sha256'] for x in old['files",
+      "rejection": "incomplete",
+      "request": {
+        "cached_tokens": 0,
+        "capture_status": "NOT_SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "length",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "budget_exhausted",
+        "output_chars": 2434,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 6692,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 768,
+          "prompt_tokens": 1693,
+          "total_tokens": 2461
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "ca76313b0e8589c872f0eb9cf7d591fda2c462bd7b17405e880727a4fa6d6d3b",
+      "seconds": 162.497,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "trace": {},
+      "transport_complete": false,
+      "verdict": null,
+      "wire_bytes": 193340,
+      "wire_exact": true,
+      "wire_sha256": "c55c43a08bacc77574b120ec14e41346a995282e5e9fcbc2d7ac14d07526aea7"
+    },
+    {
+      "accepted": false,
+      "arm": "native",
+      "case": "b",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": "ValueError",
+      "message_chars": [
+        119,
+        6406,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "16706df2a1307e4a3cf5439e668ccd8a3c19b5587f00fec8276f30d0742b99c3",
+      "raw": "Based on the provided Python verifier code and the system reminder, I will review the code for concrete defects. I will prioritize the defects by impact and report up to three highest-impact supported defects.\n\nHere are the findings:\n\n1. Finding 1:\n   - Line: 19\n   - Quote: `assert type(p['total']) is int and p['total']==total`\n   - Trigger: The verifier checks if the 'total' field in the point function is an integer and equals the expected total.\n   - Expected: The 'total' field should be an integer and match the expected total.\n   - Observed: The observed behavior is not provided, so I cannot determine if there is a defect.\n   - Verdict: UNKNOWN\n\n2. Finding 2:\n   - Line: 21\n   - Quote: `assert type(p['hit']) is int and 0<=p['hit']<=min(total,eligible)`\n   - Trigger: The verifier checks if the 'hit' field in the point function is an integer and within the valid range.\n   - Expected: The 'hit' field should be an integer and within the range of 0 to the minimum of 'total' and 'eligible'.\n   - Observed: The observed behavior is not provided, so I cannot determine if there is a defect.\n   - Verdict: UNKNOWN\n\n3. Finding 3:\n   - Line: 22\n   - Quote: `assert type(p['all']) is bool and p['all']==(p['hit']==total)`\n   - Trigger: The verifier checks if the 'all' field in the point function is a boolean and correctly reflects the 'hit' and 'total' values.\n   - Expected: The 'all' field should be a boolean and correctly reflect the 'hit' and 'total' values.\n   - Observed: The observed behavior is not provided, so I cannot determine if there is a defect.\n   - Verdict: UNKNOWN\n\n4. Finding 4:\n   - Line: 27\n   - Quote: `assert set(arm['curve'])=={str(k) for k in KS}`\n   - Trigger: The verifier checks if the 'curve' field in the arm dictionary contains all the keys in KS as strings.\n   - Expected: The 'curve' field should contain all the keys in KS as strings.\n   - Observed: The observed behavior is not provided, so I cannot determine if there is a defect.\n   - Verdict: UNKNOWN\n\n5. Finding 5:\n   - Line: 32\n   - Quote: `assert all(x['sha256']==previous[x['path']] for x in d['files'] if x['path'] in previous)`\n   - Trigger: The verifier checks if the 'sha256' field in the new files matches the 'sha256' field in the previous files for the same path.\n   - Expected: The 'sha256' field should match for the same path in the new and previous files.\n   - Observed: The observed behavior is not provided, so I cannot determine if there is a defect.\n   - Verdict: UNKNOWN\n\n6. Finding 6:\n   - Line: 35\n   - Quote: `assert all(x['sha256']==previous[x['path']] for x in d['rows'] if x['path'] in previous)`\n   - Trigger: The verifier checks if the 'sha256' field in the new rows matches the 'sha256' field in the previous rows for the same path.\n   - Expected: The 'sha256' field should match for the same path in the new and previous rows.\n   - Observed: The observed behavior is not provided, so I cannot determine if there is a defect.\n   - Verdict: UNKNOWN\n\n7",
+      "rejection": "incomplete",
+      "request": {
+        "cached_tokens": 0,
+        "capture_status": "NOT_SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "length",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "budget_exhausted",
+        "output_chars": 2975,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 7573,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 768,
+          "prompt_tokens": 1851,
+          "total_tokens": 2619
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "1b03a1399959c34a7d74866bbe1fa8910f48e771de9b31562a78379a31da1e78",
+      "seconds": 169.51,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "trace": {
+        "events": [],
+        "exit": 1,
+        "terminal_kind": "max-tokens"
+      },
+      "transport_complete": false,
+      "verdict": null,
+      "wire_bytes": 193825,
+      "wire_exact": true,
+      "wire_sha256": "80d06663354e2d02dac8136fa084a13a06cdefaea8498b21ecc3703f4622aa18"
+    },
+    {
+      "accepted": false,
+      "arm": "numbered",
+      "case": "a",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": "ValueError",
+      "message_chars": [
+        119,
+        7149,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "cf8e6e879d6f3dbb1d1b8c2c322b972f47f1ebb01249b9cedc57cc067a1a2bfb",
+      "raw": "Based on the provided information and the target Python verifier code, here are three concrete defects with their respective impact levels:\n\nP1: Inconsistent data type for 'total' in `validate_curve` function (Line 0006)\nTrigger: The function `validate_curve` checks if the 'total' field in the 'arm' dictionary is an integer and greater than 0.\nObserved behavior: The function does not correctly handle cases where 'total' is not an integer or is not greater than 0.\nExpected behavior: The function should correctly validate that 'total' is an integer and greater than 0.\nSource line: 0006 | assert type(total) is int and total>0\n\nP0: Incorrect handling of 'eligible' field in `validate_curve` function (Line 0008)\nTrigger: The function `validate_curve` checks if the 'eligible' field in the 'arm' dictionary is an integer and greater than or equal to 0.\nObserved behavior: The function does not correctly handle cases where 'eligible' is not an integer or is less than 0.\nExpected behavior: The function should correctly validate that 'eligible' is an integer and greater than or equal to 0.\nSource line: 0008 | assert type(eligible) is int and eligible>=0\n\nP1: Incorrect handling of 'hit' field in `point` function (Line 0011)\nTrigger: The function `point` checks if the 'hit' field in the 'p' dictionary is an integer and within the range of 0 to the minimum of 'total' and 'eligible'.\nObserved behavior: The function does not correctly handle cases where 'hit' is not an integer or is outside the specified range.\nExpected behavior: The function should correctly validate that 'hit' is an integer and within the specified range.\nSource line: 0011 | assert type(p['hit']) is int and 0<=p['hit']<=min(total,eligible)\n\nP1: Incorrect handling of 'all' field in `point` function (Line 0012)\nTrigger: The function `point` checks if the 'all' field in the 'p' dictionary is a boolean and equal to the result of the expression (p['hit'] == total).\nObserved behavior: The function does not correctly handle cases where 'all' is not a boolean or does not match the expected boolean value.\nExpected behavior: The function should correctly validate that 'all' is a boolean and equal to the result of the expression (p['hit'] == total).\nSource line: 0012 | assert type(p['all']) is bool and p['all']==(p['hit']==total)\n\nP1: Incorrect handling of 'bytes' field in `point` function (Line 0021)\nTrigger: The function `point` checks if the 'bytes' field in the 'p' dictionary is an integer and greater than or equal to the 'last_bytes' value.\nObserved behavior: The function does not correctly handle cases where 'bytes' is not an integer or is less than 'last_bytes'.\nExpected behavior: The function should correctly validate that 'bytes' is an integer and greater than or equal to 'last_bytes'.\nSource line: 0021 | assert type(p['bytes']) is int and p['bytes']>=last_bytes\n\nP1: Incorrect handling of 'bytes' field in `point` function (Line 0022)\nTrigger: The function `point` checks if the 'bytes' field in the 'p' dictionary is an integer and equal to 2 when 'eligible' is False.\nObserved behavior: The function does not correctly handle cases where 'bytes' is not an integer or is not equal to 2 when 'eligible' is False.\nExpected behavior",
+      "rejection": "incomplete",
+      "request": {
+        "cached_tokens": 346,
+        "capture_status": "NOT_SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "length",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "budget_exhausted",
+        "output_chars": 3231,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 8317,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 768,
+          "prompt_tokens": 2132,
+          "total_tokens": 2900
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "3d61a77f7dbcc1065d8c12719e5b6f62da1d9d0832a40b84632b36ca2ba38b70",
+      "seconds": 177.699,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "trace": {
+        "events": [],
+        "exit": 1,
+        "terminal_kind": "max-tokens"
+      },
+      "transport_complete": false,
+      "verdict": null,
+      "wire_bytes": 194065,
+      "wire_exact": true,
+      "wire_sha256": "27e868f132c39b3e5e98ed851af2fe77dd255b1653a07222a10160c6f005f2af"
+    },
+    {
+      "accepted": false,
+      "arm": "direct",
+      "case": "b",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "message_chars": [
+        6406
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "16706df2a1307e4a3cf5439e668ccd8a3c19b5587f00fec8276f30d0742b99c3",
+      "raw": "```json\n{\n  \"completeness\": \"UNKNOWN\",\n  \"qa_coverage\": \"UNKNOWN\",\n  \"segments\": [\n    {\n      \"end\": 19,\n      \"path\": \"verify_trace.py\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 1,\n      \"text\": \"\\\"\\\"\\\"Aggregate verified daily trace receipts, checking exact parity with frozen metric arm.\\\"\\\"\\\"\\nimport argparse, json, pathlib, math\\nfrom batch import DAYS, KS, REV, expected_digest\\n\\ndef validate_curve(arm,total):\\n    assert type(total) is int and total>0\\n    eligible=arm['eligible']\\n    assert type(eligible) is int and eligible>=0\\n    def point(p):\\n        assert type(p['total']) is int and p['total']==total\\n        assert type(p['hit']) is int and 0<=p['hit']<=min(total,eligible)\\n        assert type(p['all']) is bool and p['all']==(p['hit']==total)\\n    point(arm['full'])\\n    assert set(arm['curve'])=={str(k) for k in KS}\\n    last_hit,last_bytes=0,2\\n    for k in KS:\\n        p=arm['curve'][str(k)]\\n        point(p)\\n        assert last_hit<=p['hit']<=min(k,arm['full']['hit'])\\n        assert type(p['bytes']) is int and p['bytes']>=last_bytes\\n        if not eligible:assert p['bytes']==2\\n        if eligible<=k:assert p['hit']==arm['full']['hit']\\n        last_hit,last_bytes=p['hit'],p['bytes']\\n\",\n      \"finding\": [\n        {\n          \"line\": 19,\n          \"quote\": \"assert set(arm['curve'])=={str(k) for k in KS}\\n\",\n          \"trigger\": \"The verifier promises to check for exact parity with the frozen metric arm.\",\n          \"expected\": \"The set of keys in 'arm['curve']' should match the set of keys in KS after converting them to strings.\",\n          \"observed\": \"UNKNOWN\",\n          \"type\": \"P2\"\n        }\n      ]\n    },\n    {\n      \"end\": 38,\n      \"path\": \"verify_trace.py\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 38,\n      \"text\": \"for k in KS:\\n        p=arm['curve'][str(k)]\\n        point(p)\\n        assert last_hit<=p['hit']<=min(k,arm['full']['hit'])\\n        assert type(p['bytes']) is int and p['bytes']>=last_bytes\\n        if not eligible:assert p['bytes']==2\\n        if eligible<=k:assert p['hit']==arm['full']['hit']\\n        last_hit,last_bytes=p['hit'],p['bytes']\\n\",\n      \"finding\": [\n        {\n          \"line\": 38,\n          \"quote\": \"assert type(p['bytes']) is int and p['bytes']>=last_bytes\\n\",\n          \"trigger\": \"The verifier promises to check for numeric measurements and receipt integrity.\",\n          \"expected\": \"The 'bytes' field in each point should be an integer and should not be less than the",
+      "rejection": "incomplete",
+      "request": {
+        "cached_tokens": 0,
+        "capture_status": "NOT_SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "length",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "budget_exhausted",
+        "output_chars": 2601,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 6730,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 768,
+          "prompt_tokens": 1696,
+          "total_tokens": 2464
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "66c05601e8966123ad31207457f89e9bb511950f26aaae33103839f2da965165",
+      "seconds": 162.076,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "trace": {},
+      "transport_complete": false,
+      "verdict": null,
+      "wire_bytes": 193557,
+      "wire_exact": true,
+      "wire_sha256": "d96f5fdd9488da7fc1d85632a8449034b1b318df81eae79cf6531b40f67aea1b"
+    },
+    {
+      "accepted": false,
+      "arm": "native",
+      "case": "a",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": "ValueError",
+      "message_chars": [
+        119,
+        6368,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "99716238567506eb862ba2df853aca9ee30e1ea726686fc56cf488af4c0333a5",
+      "raw": "Based on the provided Python verifier code and the system reminder, I will review the code for concrete defects. I will prioritize the defects by impact and report up to three highest-impact supported defects.\n\nHere are the findings:\n\n1. Defect Type: P0 (Critical)\n   - Line: 14\n   - Quote: `assert type(p['total']) is int and p['total']==total`\n   - Trigger: The verifier checks if the 'total' field in the point function is an integer and equals the expected total.\n   - Expected: The 'total' field should be an integer and match the expected total.\n   - Observed: If the 'total' field is not an integer or does not match the expected total, the assertion will fail.\n   - Finding: The verifier does not handle the case where 'total' is not an integer or does not match the expected total. This could lead to incorrect validation of the trace receipts.\n\n2. Defect Type: P1 (Urgent)\n   - Line: 19\n   - Quote: `assert type(p['bytes']) is int and p['bytes']>=last_bytes`\n   - Trigger: The verifier checks if the 'bytes' field in the point function is an integer and greater than or equal to the last bytes.\n   - Expected: The 'bytes' field should be an integer and greater than or equal to the last bytes.\n   - Observed: If the 'bytes' field is not an integer or is less than the last bytes, the assertion will fail.\n   - Finding: The verifier does not handle the case where 'bytes' is not an integer or is less than the last bytes. This could lead to incorrect validation of the trace receipts.\n\n3. Defect Type: P1 (Urgent)\n   - Line: 23\n   - Quote: `assert type(p['bytes']) is int and p['bytes']>=last_bytes`\n   - Trigger: The verifier checks if the 'bytes' field in the point function is an integer and greater than or equal to the last bytes.\n   - Expected: The 'bytes' field should be an integer and greater than or equal to the last bytes.\n   - Observed: If the 'bytes' field is not an integer or is less than the last bytes, the assertion will fail.\n   - Finding: The verifier does not handle the case where 'bytes' is not an integer or is less than the last bytes. This could lead to incorrect validation of the trace receipts.\n\n4. Defect Type: P0 (Critical)\n   - Line: 31\n   - Quote: `assert all(x['sha256']==previous[x['path']] for x in d['files'] if x['path'] in previous)`\n   - Trigger: The verifier checks if the 'sha256' field in the files of the current day matches the 'sha256' field in the files of the previous day.\n   - Expected: The 'sha256' field in the files of the current day should match the 'sha256' field in the files of the previous day for the same path.\n   - Observed: If the 'sha256' field does not match for the same path, the assertion will fail.\n   - Finding: The verifier does not handle the case where the 'sha256' field does not match for the same path. This could lead to incorrect validation of the trace receipts.\n\n5. Defect Type: P1 (Urgent)\n   - Line: 35\n   - Quote: `assert all(x['sha256']==previous[x['path']] for x in d['files'] if x['path'] in previous)`\n   - Trigger: The verifier checks if the 'sha256' field in the files of the current",
+      "rejection": "incomplete",
+      "request": {
+        "cached_tokens": 0,
+        "capture_status": "NOT_SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "length",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "budget_exhausted",
+        "output_chars": 3082,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 7535,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 768,
+          "prompt_tokens": 1847,
+          "total_tokens": 2615
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "525f576afb5b333f2a21ccb43d51cfcc82858bca5279091b814a6f84b4be0f1d",
+      "seconds": 170.156,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "trace": {
+        "events": [],
+        "exit": 1,
+        "terminal_kind": "max-tokens"
+      },
+      "transport_complete": false,
+      "verdict": null,
+      "wire_bytes": 193918,
+      "wire_exact": true,
+      "wire_sha256": "f6d1102cdb4157fb86279ffde8d89e4fcc209f32dbaa2bb4a57ea871ff352629"
+    },
+    {
+      "accepted": false,
+      "arm": "numbered",
+      "case": "b",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 430,
+      "final_chars": 2008,
+      "final_sha_matches": true,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        7187,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "d34d030d4bafe234766a44fffd0cf60390b6e94f29a162587ced15106a7afffe",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "Based on the provided information and the target code for the Python receipt verifier, here are three concrete defects with their respective impact levels:\n\nP1: Ineligible Curve Points\nTrigger: The verifier checks if the 'eligible' field is an integer and greater than or equal to 0.\nObserved: The verifier does not check if the 'eligible' field is greater than the 'full' hit count.\nExpected: The 'eligible' field should not exceed the 'full' hit count for a given curve point.\nFinding: Line 0008 | `eligible=arm['eligible']` | Trigger: The verifier does not check if `eligible` exceeds `full` hit count. Expected: `eligible` should not exceed `full` hit count.\n\nP1: Invalid Curve Point Values\nTrigger: The verifier checks if the 'curve' field contains valid curve points.\nObserved: The verifier does not check if the 'curve' field contains valid curve point values.\nExpected: The 'curve' field should contain valid curve point values.\nFinding: Line 0014 | `point(arm['full'])` | Trigger: The verifier does not check if the 'curve' field contains valid curve point values. Expected: The 'curve' field should contain valid curve point values.\n\nP0: Missing Curve Point Check\nTrigger: The verifier does not check if the 'curve' field contains valid curve point values.\nObserved: The verifier does not check if the 'curve' field contains valid curve point values.\nExpected: The 'curve' field should contain valid curve point values.\nFinding: Line 0014 | `point(arm['full'])` | Trigger: The verifier does not check if the 'curve' field contains valid curve point values. Expected: The 'curve' field should contain valid curve point values.\n\nThese defects are related to the verification of curve points in the receipt verifier. The first defect is related to the eligibility of curve points, while the second and third defects are related to the validity of curve point values. These defects can lead to incorrect verification results and potentially compromise the integrity of the receipt verification process.",
+      "rejection": "JSONDecodeError",
+      "request": {
+        "cached_tokens": 346,
+        "capture_sha256": "5c1a24d88282e2f735677385e080212bb0dad3b092e5896e3fe3e0691e1bea30",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 2008,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 8355,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 428,
+          "prompt_tokens": 2135,
+          "total_tokens": 2563
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "511f4c3700113b533e2ad43d4e119bccab4b283ec647a6edba81dd9830a288f1",
+      "request_sha_matches": true,
+      "seconds": 109.187,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "verdict": null,
+      "wire_bytes": 108598,
+      "wire_exact": true,
+      "wire_sha256": "8b2f4ae1738b4db20eabbe8465b91eecf99104c159a7a98207770b12b4cf38bd",
+      "wire_sha_matches": true
+    }
+  ]
+}

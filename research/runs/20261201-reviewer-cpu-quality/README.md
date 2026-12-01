@@ -31,3 +31,33 @@ Input/output totals direct 3489/1536, native 3771/74, numbered 4657/53;
 wall seconds 65.684/33.776/35.577. Completion benefit does not imply semantic
 quality or cost-effectiveness. Phi4 job still in progress at this archive;
 no results claimed. 103 tests both VMs and four non-model CI checks passed.
+
+## Final readback (2026-12-01)
+
+Both matrix jobs completed successfully. Phi-4-mini Q4 artifact 15452818812,
+ZIP SHA256 d42735cb5aaf0a47bc3201d6e5c5495fefb8d68f4b98c80e64a9268e88a4745f.
+All twelve rows independently checked against reconstructed prompt/source
+pins, one request, captured-wire verification flag, sampling settings and
+strict validator replay. Phi4 direct and native both 0/2 complete (length),
+numbered 1/2 complete (fixed case); all 0/2 accepted. Input/output totals
+3389/1536, 3698/1536, 4267/1196; wall seconds 324.573, 339.666, 286.886.
+Neither model identified the known boolean-seconds defect in any arm.
+Phi4 direct copies evidence schema; native describes checks and incorrectly
+calls intended assertion rejection a defect. Numbered original reports
+correct existing checks as broken, exceeds three findings, hits output cap.
+Numbered fixed invents eligible <= full hits requirement and claims absent
+curve validation despite point(p) in loop; duplicate claims and incorrect
+anchors. No confirmed new defect. These are source-based manual assessments,
+not exhaustive semantic scoring of every truncated sentence. Qwen's shorter
+native responses are invalid prose, not successful reviews. In total 5/12
+complete generations, zero strict accepted; seven length-limited. All six
+CI checks passed on execution head. No inference retry, no paid API use.
+
+Conclusion: native context altered generation behavior, not demonstrated
+quality improvement. Same model weights and provider cap within each model;
+input size and actual generated tokens differ, so not matched realized compute.
+Fixed control only for known defect, one pair and one run per cell. Earlier
+small-model ROI studies are not a matched baseline. Next prospective contrast:
+plain source instead of JSON serialization and shorter task/response contract,
+then test evidence selection or constrained generation separately; do not
+promote reviewer or weaken acceptance based on this pilot.
