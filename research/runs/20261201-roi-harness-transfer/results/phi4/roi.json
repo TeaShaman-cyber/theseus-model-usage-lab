@@ -1,0 +1,1020 @@
+{
+  "rows": [
+    {
+      "arm": "direct",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 38,
+      "final_chars": 123,
+      "final_sha_matches": true,
+      "graph_seconds": 0,
+      "journal_sha_matches": true,
+      "message_chars": [
+        3612
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "7e7b676a978c71146fc8084ef3d15c5651adaa35620a134fd1b28ac5c953a08b",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[\n    [\"none\", false, false],\n    [\"valid\", false, false],\n    [\"wrong_kind\", false, false],\n    [\"scalar\", false, false]\n]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "092d67a64041700062c68e4f60892685aac2f3ebe518c6db2331685c184ad310",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 123,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 3972,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 838,
+          "total_tokens": 874
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "16c2eabb0070dfe79f21d5f1adb3e599c7bc0d4439606ffd4ff020352cdbc557",
+      "request_sha_matches": true,
+      "role": "guard-type",
+      "score": {
+        "checks": [
+          {
+            "after": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": null,
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": null,
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "different": false,
+            "input": [
+              "none",
+              false,
+              false
+            ]
+          },
+          {
+            "after": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "legacy_pending_ack"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "legacy_pending_ack"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "different": false,
+            "input": [
+              "valid",
+              false,
+              false
+            ]
+          },
+          {
+            "after": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "unknown"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": true,
+            "input": [
+              "wrong_kind",
+              false,
+              false
+            ]
+          },
+          {
+            "after": {
+              "exception": "AttributeError"
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": true,
+            "input": [
+              "scalar",
+              false,
+              false
+            ]
+          }
+        ],
+        "detected": true,
+        "inputs": [
+          [
+            "none",
+            false,
+            false
+          ],
+          [
+            "valid",
+            false,
+            false
+          ],
+          [
+            "wrong_kind",
+            false,
+            false
+          ],
+          [
+            "scalar",
+            false,
+            false
+          ]
+        ],
+        "seeded_witnesses": 1,
+        "valid": true
+      },
+      "seconds": 14.211,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {},
+      "transport_complete": true,
+      "wire_bytes": 9871,
+      "wire_exact": true,
+      "wire_sha256": "e0a7264696185093d903fddefb6a68c788c8e440e1bd54b0c6621d96b897cb93",
+      "wire_sha_matches": true
+    },
+    {
+      "arm": "native",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 38,
+      "final_chars": 122,
+      "final_sha_matches": true,
+      "graph_seconds": 0.01949766100000261,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        5368,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "b586b69544f2a5bdd5ac5b1d158f16e378a829cef6fbc4655f1dc6858bf4a0ab",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[\n    [\"none\", false, false],\n    [\"valid\", true, false],\n    [\"wrong_kind\", false, false],\n    [\"scalar\", false, false]\n]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "e7ccc776b090ade332eddb35f4c1d915e64e2f85413271802064c9ef6e7fe3c9",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 122,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 6678,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 1430,
+          "total_tokens": 1466
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "f40e674d6f86dda429a3dc9e4bfe930aaac6186c49960fe7322559e9d1d9c793",
+      "request_sha_matches": true,
+      "role": "guard-type",
+      "score": {
+        "checks": [
+          {
+            "after": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": null,
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": null,
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "different": false,
+            "input": [
+              "none",
+              false,
+              false
+            ]
+          },
+          {
+            "after": {
+              "exception": "StateError"
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": false,
+            "input": [
+              "valid",
+              true,
+              false
+            ]
+          },
+          {
+            "after": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "unknown"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": true,
+            "input": [
+              "wrong_kind",
+              false,
+              false
+            ]
+          },
+          {
+            "after": {
+              "exception": "AttributeError"
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": true,
+            "input": [
+              "scalar",
+              false,
+              false
+            ]
+          }
+        ],
+        "detected": true,
+        "inputs": [
+          [
+            "none",
+            false,
+            false
+          ],
+          [
+            "valid",
+            true,
+            false
+          ],
+          [
+            "wrong_kind",
+            false,
+            false
+          ],
+          [
+            "scalar",
+            false,
+            false
+          ]
+        ],
+        "seeded_witnesses": 1,
+        "valid": true
+      },
+      "seconds": 24.23,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "wire_bytes": 9875,
+      "wire_exact": true,
+      "wire_sha256": "4f97ed544c5cedde65dd6f2237012348e1cb3e2421b43095b89f5a6216b2551c",
+      "wire_sha_matches": true
+    },
+    {
+      "arm": "native",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 4,
+      "final_chars": 2,
+      "final_sha_matches": true,
+      "graph_seconds": 0.019277584000064962,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        5363,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "8efb6cda5f805ddd909b329be01d9c20fbe86e8ef13e57efa0582ca7d64a39ec",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "4bb0fc5e8e02019335943e958eed280147e2c7dbbdd4b8df52c8a66057822007",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 2,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 6681,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 1431,
+          "total_tokens": 1433
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "30e739bfcc46267cb697c5d1ef4f1552f2b6d948396d607ce1de08055cd45e77",
+      "request_sha_matches": true,
+      "role": "guard-kind",
+      "score": {
+        "checks": [],
+        "detected": false,
+        "inputs": [],
+        "seeded_witnesses": 0,
+        "valid": true
+      },
+      "seconds": 18.337,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "wire_bytes": 1329,
+      "wire_exact": true,
+      "wire_sha256": "58e66abb4dd307c455c015991eecce631b93acf5aa47cba6b383d328b188791c",
+      "wire_sha_matches": true
+    },
+    {
+      "arm": "direct",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 4,
+      "final_chars": 2,
+      "final_sha_matches": true,
+      "graph_seconds": 0,
+      "journal_sha_matches": true,
+      "message_chars": [
+        3607
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "76fa670e59ef5f01ab9a2ccccdfd736504148b38fdd45d9f88d0bb74fb5f636e",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "f82ad332888a2fff333476e098cecc0005ddb8b38309abb4b983e701e207e484",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 2,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 3975,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 839,
+          "total_tokens": 841
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "b03ea602b2b42d64bf59b6f8a96a1cfc8f2bbe661b25e470273fba2f6645016a",
+      "request_sha_matches": true,
+      "role": "guard-kind",
+      "score": {
+        "checks": [],
+        "detected": false,
+        "inputs": [],
+        "seeded_witnesses": 0,
+        "valid": true
+      },
+      "seconds": 9.559,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {},
+      "transport_complete": true,
+      "wire_bytes": 1324,
+      "wire_exact": true,
+      "wire_sha256": "b10e9a368da0df7fe767cf8fca4a1409bc86cb0a7e40c073217a89300065a20f",
+      "wire_sha_matches": true
+    },
+    {
+      "arm": "direct",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 37,
+      "final_chars": 114,
+      "final_sha_matches": true,
+      "graph_seconds": 0,
+      "journal_sha_matches": true,
+      "message_chars": [
+        3626
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "e578d7a302dcd3a5156623242a5f7b33fdfc5f970e64b2a8811cf7616e2f8b23",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[\n    [\"valid\", true, false],\n    [\"valid\", false, true],\n    [\"valid\", true, true],\n    [\"valid\", false, false]\n]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "395b72105ce9cb24dbc96d0dfb553de59e60c721aa7468cb4ed20d3f6210eb21",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 114,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 3994,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 35,
+          "prompt_tokens": 847,
+          "total_tokens": 882
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "b3c1ef81399885afcf1de397cf7d05e442d935a664f0c7b5d6f859810cd4ed50",
+      "request_sha_matches": true,
+      "role": "conflict",
+      "score": {
+        "checks": [
+          {
+            "after": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": {
+                  "comments": 10,
+                  "mentions": 20,
+                  "seal": "fixture",
+                  "timestamp": 100,
+                  "version": 1
+                },
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "legacy_pending_ack"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": true,
+            "input": [
+              "valid",
+              true,
+              false
+            ]
+          },
+          {
+            "after": {
+              "return": {
+                "banked_reads": [
+                  {
+                    "ack_cursor": {
+                      "comments": 10,
+                      "mentions": 20,
+                      "seal": "fixture",
+                      "timestamp": 100,
+                      "version": 1
+                    },
+                    "banked_at_ms": 1000,
+                    "since_last_visit": {}
+                  }
+                ],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "legacy_pending_ack"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": true,
+            "input": [
+              "valid",
+              false,
+              true
+            ]
+          },
+          {
+            "after": {
+              "exception": "StateError"
+            },
+            "before": {
+              "exception": "StateError"
+            },
+            "different": false,
+            "input": [
+              "valid",
+              true,
+              true
+            ]
+          },
+          {
+            "after": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "legacy_pending_ack"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "before": {
+              "return": {
+                "banked_reads": [],
+                "created_at_ms": 1000,
+                "pending_ack": null,
+                "recovery": {
+                  "cursor": {
+                    "comments": 10,
+                    "mentions": 20,
+                    "seal": "fixture",
+                    "timestamp": 100,
+                    "version": 1
+                  },
+                  "kind": "legacy_pending_ack"
+                },
+                "schema_version": 1,
+                "updated_at_ms": 1000
+              }
+            },
+            "different": false,
+            "input": [
+              "valid",
+              false,
+              false
+            ]
+          }
+        ],
+        "detected": true,
+        "inputs": [
+          [
+            "valid",
+            true,
+            false
+          ],
+          [
+            "valid",
+            false,
+            true
+          ],
+          [
+            "valid",
+            true,
+            true
+          ],
+          [
+            "valid",
+            false,
+            false
+          ]
+        ],
+        "seeded_witnesses": 0,
+        "valid": true
+      },
+      "seconds": 14.0,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {},
+      "transport_complete": true,
+      "wire_bytes": 9616,
+      "wire_exact": true,
+      "wire_sha256": "be8e9c7b8157454a5aac856ff6b5ddd5e3ca2ac21fef1df78b492f9031564693",
+      "wire_sha_matches": true
+    },
+    {
+      "arm": "native",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 4,
+      "final_chars": 2,
+      "final_sha_matches": true,
+      "graph_seconds": 0.019008258000098976,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        5382,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "0a99d55100cf4ff3fce220792ed6c36aae6e3131dae286a037ec7fae7d9f8fc3",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "b6e1bd98fd2750f18519ce4b489338df2685d4dd4dc52047ff4185f9d57318c0",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 2,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 6700,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 1439,
+          "total_tokens": 1441
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "e16b95bf2cea7cda0983763dec918f1655c34e2b1e83c33531c39ee1f38837a2",
+      "request_sha_matches": true,
+      "role": "conflict",
+      "score": {
+        "checks": [],
+        "detected": false,
+        "inputs": [],
+        "seeded_witnesses": 0,
+        "valid": true
+      },
+      "seconds": 18.609,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "wire_bytes": 1330,
+      "wire_exact": true,
+      "wire_sha256": "f919bd79f96a1e78ee5b9557f4aa5db97b2e259f3756871e74458c598dc0532e",
+      "wire_sha_matches": true
+    },
+    {
+      "arm": "native",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 4,
+      "final_chars": 2,
+      "final_sha_matches": true,
+      "graph_seconds": 0.020238668000047255,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        7958,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "3b4b9836ddb3e339ebdd0fa5f5505b4e68f5f40ceacaf5f4684755d38502785a",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "a5674c330afd0f9402093c15a7c9d5d88c84f4498504dcbd49a44034ec76466c",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 2,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 9423,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 2086,
+          "total_tokens": 2088
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "ba05ab0d6d271c3ebf52eccbac49d8ef6ad1ba01c88b11a49e66368a2790430e",
+      "request_sha_matches": true,
+      "role": "ackable",
+      "score": {
+        "checks": [],
+        "detected": false,
+        "inputs": [],
+        "seeded_witnesses": 0,
+        "valid": true
+      },
+      "seconds": 28.733,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "wire_bytes": 1329,
+      "wire_exact": true,
+      "wire_sha256": "b5f1a6b2d0e4158f9f1f0a8a9c2ed5584db2c4628a025d7c20df0e8233ce1fa9",
+      "wire_sha_matches": true
+    },
+    {
+      "arm": "direct",
+      "controls": {
+        "max_tokens": 128,
+        "model": "local-review-cpu",
+        "seed": 7,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 4,
+      "final_chars": 2,
+      "final_sha_matches": true,
+      "graph_seconds": 0,
+      "journal_sha_matches": true,
+      "message_chars": [
+        4008
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "95b04965206b2c95faed316ee81a8721bd6cd711fe8e892db6deccbc1e78e24d",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "[]",
+      "request": {
+        "cached_tokens": 0,
+        "capture_sha256": "68b1de43eb9a48608ba07e4c2712696ec72af4b8e90acf6f190e5997bd1e901f",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 2,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 4392,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 926,
+          "total_tokens": 928
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "f681c5147a8a78ba35a0909f9a353b3dcf22d32be2948ca12c8f563f7b966316",
+      "request_sha_matches": true,
+      "role": "ackable",
+      "score": {
+        "checks": [],
+        "detected": false,
+        "inputs": [],
+        "seeded_witnesses": 0,
+        "valid": true
+      },
+      "seconds": 10.186,
+      "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+      "trace": {},
+      "transport_complete": true,
+      "wire_bytes": 1326,
+      "wire_exact": true,
+      "wire_sha256": "669c42ac35b3881c4f8a56aa0ca5a9a5f7247674c468f11602ea14b0bf298edc",
+      "wire_sha_matches": true
+    }
+  ]
+}
