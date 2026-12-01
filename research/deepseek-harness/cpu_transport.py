@@ -76,7 +76,7 @@ def verify_capture(directory, row, raw):
             'wire_bytes': len(wire), 'events': len(events), 'final_chars': len(generated)}
 
 
-def run(binary, *, handler=CPUHandler, capture=None):
+def run(binary, *, handler=CPUHandler, capture=None, network_deadlines=None):
     recorder = Recorder()
     budget = CPUBudget(plain=True, allowed_paths={}, reasoning='off', observer=recorder)
     trace = {}
@@ -85,6 +85,7 @@ def run(binary, *, handler=CPUHandler, capture=None):
         fd = os.open(d, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         server = http.server.HTTPServer(('127.0.0.1', 0), handler)
         server.budget = budget
+        server.network_deadlines = network_deadlines
         server.fixture_repo = None
         server.provider_key = 'loopback-only'
         server.response_journal = ResponseJournal(fd, hashlib.sha256(PROMPT.encode()).hexdigest())

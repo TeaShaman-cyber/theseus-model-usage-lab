@@ -2,7 +2,7 @@ name: Reviewer CodeQL research
 on:
   push:
     branches: [research/30-native-deepseek-harness]
-    paths: ['qa/codeql-network/**', '.github/workflows/reviewer-codeql-research.yml']
+    paths: ['research/deepseek-harness/native_comparison.py', 'research/deepseek-harness/network_deadline.py', 'qa/codeql-network/**', '.github/workflows/reviewer-codeql-research.yml']
   workflow_dispatch:
 permissions:
   contents: read

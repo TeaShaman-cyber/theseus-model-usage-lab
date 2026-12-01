@@ -123,6 +123,7 @@ class WireDebug:
         self.write_record('wire-terminal.json', encoded({
             'schema': 1, 'bytes': self.size, 'response_sha256': self.digest.hexdigest(),
             'truncated': self.truncated, 'timing_truncated': self.timing_truncated,
+            **({'network_timeout_kind': row['network_timeout_kind']} if 'network_timeout_kind' in row else {}),
             **{k: row.get(k) for k in ('http', 'finish', 'stream_done', 'outcome',
                                        'transport_error_class', 'capture_status',
                                        'downstream_delivery', 'usage', 'reasoning_tokens')},

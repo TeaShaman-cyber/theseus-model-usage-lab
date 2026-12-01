@@ -85,3 +85,15 @@ Run `python3 -B workspace_keyless.py /path/to/pinned/dsh` from this directory.
 The scripted model checks real native tool lifecycle and exact source rows;
 it does not measure autonomous model retrieval or review correctness.
 See `research/runs/20261130-reviewer-workspace` for calibration results.
+
+### Opt-in response deadlines
+
+The native comparison relay accepts a supervisor-owned `NetworkDeadlines`
+profile (header/body/total seconds). No live provider path enables it by
+default. The total clock starts before dispatch, and header/body watchdogs
+cancel the connected socket; neither DNS/connect nor request write is
+forcibly interrupted. The total clock is not renewed between response
+phases. Socket idle timeout remains independent. Watchdogs are joined before
+resource release. Partial observed SSE bytes are retained under existing
+private debug bounds and an unterminated terminal line is never accepted
+by the shared SSE decoder. No automatic retry or change to spending policy.

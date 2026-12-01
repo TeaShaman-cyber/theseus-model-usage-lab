@@ -106,6 +106,8 @@ def read_sse(response, evidence, *, forbidden=b"", deadline=None, max_stream=Non
 
 def decode_sse_line(line, evidence):
     if line.strip() == b"data: [DONE]":
+        if not line.endswith(b"\n"):
+            raise ValueError("incomplete terminal line")
         evidence.done = True
         return None
     if not line.startswith(b"data: "):

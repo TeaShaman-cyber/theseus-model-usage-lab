@@ -1,6 +1,7 @@
 """Capped file vs DuckDB native-agent pilot on a public synthetic fixture."""
 import ast
 from contextlib import ExitStack
+from network_deadline import ResponseWindow, body_guard, DeadlineReader, DeadlineExpired
 import hashlib
 import http.client
 import json
@@ -239,21 +240,19 @@ class ComparisonHandler(RelayHandler):
             wire=self.provider_payload(payload)
             debug=getattr(self.server,"wire_debug",None)
             self.start_debug(debug,journal,row,payload,wire)
-            connection=self.provider_connection()
-            resources.callback(connection.close)
-            connection.request("POST",self.provider_path(),body=wire,
-                               headers={"Content-Type":"application/json","Accept":"text/event-stream"})
-            response=connection.getresponse()
-            resources.callback(response.close)
-            self.check_response(response,debug,row)
-            client=None
-            source=response
-            if debug is not None:
-                client=BufferedClient(self,row)
-                sent=True
-                client.start()
-                source=debug.wrap(response,client.pulse)
-            buffered,events=self.deliver_stream(source,stream)
+            response,window=self.open_provider(resources,wire)
+            with body_guard(window) as check:
+                self.check_response(response,debug,row)
+                client=None
+                source=response
+                if debug is not None:
+                    client=BufferedClient(self,row)
+                    sent=True
+                    client.start()
+                    source=debug.wrap(response,client.pulse)
+                if check is not None:
+                    source=DeadlineReader(source,check)
+                buffered,events=self.deliver_stream(source,stream)
             if not stream.done:
                 raise ValueError("incomplete stream")
             row["stream_done"]=True
@@ -271,6 +270,19 @@ class ComparisonHandler(RelayHandler):
         finally:
             if stream is not None:
                 self.finish_review(stream,debug,row,start)
+
+    def open_provider(self,resources,wire):
+        policy=getattr(self.server,"network_deadlines",None)
+        window=ResponseWindow(policy) if policy is not None else None
+        connection=self.provider_connection()
+        resources.callback(connection.close)
+        connection.request("POST",self.provider_path(),body=wire,
+                           headers={"Content-Type":"application/json","Accept":"text/event-stream"})
+        if window is not None:
+            return window.headers(connection,resources),window
+        response=connection.getresponse()
+        resources.callback(response.close)
+        return response,None
 
     def prepare_journal(self,row):
         journal=getattr(self.server,"response_journal",None)
@@ -304,6 +316,9 @@ class ComparisonHandler(RelayHandler):
 
     def record_failure(self,row,sent,exc):
         self.server.budget.failed=True
+        if row is not None and isinstance(exc,DeadlineExpired):
+            row["network_timeout_kind"]=exc.kind
+            exc=TimeoutError(exc.kind)
         if sent:
             row["downstream_delivery"]="FAILED"
         try:
