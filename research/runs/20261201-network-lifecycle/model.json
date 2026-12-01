@@ -1,0 +1,94 @@
+{
+  "original": {
+    "states": 20,
+    "edges": 23,
+    "shortest_counterexamples": {
+      "exit/1/1": [
+        [
+          "start",
+          "send",
+          "dispatched"
+        ],
+        [
+          "dispatched",
+          "getresponse",
+          "headers/attached"
+        ],
+        [
+          "headers/attached",
+          "done-before-http-end",
+          "done/attached/0"
+        ],
+        [
+          "done/attached/0",
+          "recorder-fault",
+          "final/attached/0/1"
+        ],
+        [
+          "final/attached/0/1",
+          "unwind",
+          "exit/1/1"
+        ]
+      ],
+      "exit/1/0": [
+        [
+          "start",
+          "send",
+          "dispatched"
+        ],
+        [
+          "dispatched",
+          "getresponse",
+          "headers/attached"
+        ],
+        [
+          "headers/attached",
+          "done+drain",
+          "done/attached/1"
+        ],
+        [
+          "done/attached/1",
+          "recorder-fault",
+          "final/attached/1/1"
+        ],
+        [
+          "final/attached/1/1",
+          "unwind",
+          "exit/1/0"
+        ]
+      ],
+      "exit/0/1": [
+        [
+          "start",
+          "send",
+          "dispatched"
+        ],
+        [
+          "dispatched",
+          "getresponse",
+          "headers/detached"
+        ],
+        [
+          "headers/detached",
+          "done-before-http-end",
+          "done/detached/0"
+        ],
+        [
+          "done/detached/0",
+          "recorder-ok",
+          "final/detached/0/0"
+        ],
+        [
+          "final/detached/0/0",
+          "unwind",
+          "exit/0/1"
+        ]
+      ]
+    }
+  },
+  "owned": {
+    "states": 17,
+    "edges": 23,
+    "shortest_counterexamples": {}
+  }
+}
