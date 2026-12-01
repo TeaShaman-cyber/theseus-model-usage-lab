@@ -45,3 +45,32 @@ direct outcomes match prior detection counts for these three models;
 Granite/Phi3 still running at last readback; no completed result claimed.
 No external paid inference. 106 tests on both VMs, four standard checks
 SUCCESS at execution head 54e1f50. No overall matrix conclusion yet.
+
+## Final readback
+
+All five jobs completed SUCCESS on execution head 54e1f502994b39c4bd089412a7777c0174bb7253.
+Granite artifact 15456744501 ZIP SHA256
+57b9dac559e87a450da449c4c2d55cb0c6494719aae866616c05a7e946708aa2;
+Phi3 artifact 15456623363 ZIP SHA256
+c34282ded0637f1ddfd096eec8e8d6742dade199e8a7c56515ac41666713971d.
+All five ZIP hashes verified. All 40 rows independently checked against
+reconstructed prompt/source hashes, one request, wire verification flags,
+128-token cap, seed7, temperature0, strict candidates and executable witness
+replay. Granite detected 2/3 -> 2/3, valid 4/4 -> 3/4. Phi3 detected
+0/3 -> 1/3, valid 0/4 -> 1/4. Fresh direct reproduces previous detection
+counts for all five models; 17/20 exact output strings and all 20 finish
+states match the original constrained experiment.
+
+Total direct/native: valid 15/20 -> 16/20, model-by-mutation detections
+5/15 -> 4/15, distinct mutation coverage 3/3 -> 2/3 (conflict lost),
+verified witness counts 8 -> 6, matched seeded-prefix witnesses 2 -> 3.
+All ten negative-control arms find no differences (invalid arms separately
+counted, not evidence of clean verdict). Input tokens 19492 -> 36631,
+output 983 -> 977, summed roundtrip wall seconds 361.332 -> 681.722
+(not total workflow elapsed or isolated inference throughput). No paid API.
+Phi3 individually benefits, Qwen and Phi4 regress, Granite/Smol unchanged
+in mutation detection. Thus no aggregate ROI improvement for this exact
+mandatory graph + native DSH path on the old small-model task set. This
+is not an autonomous tool-use result nor a general conclusion about other
+tasks. Original deterministic grid remains sufficient. No new prompt or
+architecture changes proposed as a substitute for the measured outcome.

@@ -1,8 +1,16 @@
-6163cf138a0cdf5b5225d5262b7e7201648eed0101ae64068cb7a2a39cc1d129  ./README.md
+1068cfbb658b58bf667feab4f12b72350c17fec3f90f97916afe7218eb6e17f9  ./README.md
 c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540  ./forum_state.py.txt
 18567c95d03bbbd3e13158dba95f1fa328103624681e8143a318e68ce0294fad  ./historical-baseline.json
 53261d714c970ecb7f3ff8b5ea3dd08253d5c76c92c7224ce94af7576168487a  ./manifest.json
 c14691854d69cdfd66c9fb4f53aaefcdce34c08bda37019a294b54a2bb9445d1  ./mutants.py
+a3b8ff63a2a31803318687155a6bc7c3a1a00c9229a15dda976321985da7db9d  ./results/granite/disk.txt
+a01398140160635e284c7ce5941382883e018446dd67efa5432a7d6e92abbf45  ./results/granite/memory.txt
+00a3c4feb8264eb0c0ccacef81fcc47f18381c82bc7521a81a4ed6b24670255c  ./results/granite/model-runtime.sha256
+71bf845bbd52afbf5615ca9cc0cf9f62b0156b46c98989705dd682eadd1a07bb  ./results/granite/roi.json
+17246382b46b5ded01eb3a61117ef91dad9ea3a4c2c59ab72f7c995a5390026c  ./results/phi3/disk.txt
+3f8d22fadbbe082dddb556df56c7cba1b55372dccc49490777be87e835ce1fee  ./results/phi3/memory.txt
+a6d7435c03eb960cc1ac1bbaf55e434832fd8d57152d4e6d2c35aebbd8354f0f  ./results/phi3/model-runtime.sha256
+839c3ceae70577f8e133a0997e623712bcde9f49e8a89f58f1c01eec4cdb0e5e  ./results/phi3/roi.json
 17246382b46b5ded01eb3a61117ef91dad9ea3a4c2c59ab72f7c995a5390026c  ./results/phi4/disk.txt
 dff749d24681611c4fcfb63f43d260b6d44e4bde2ab71fe25ede7761710a8547  ./results/phi4/memory.txt
 659818f784fdad1c915c92aba0d4aad3f69673a27acadf604590468fb8d833cd  ./results/phi4/model-runtime.sha256
@@ -15,4 +23,5 @@ ec1c77495d5ff1df20f46ced42be6de1da5b342c714f2489f0f2b5eaec2ec915  ./results/smol
 2550083a4c31c6117e89e198542ca9955de34f815789f1e379cf8d159d449f57  ./results/smol/memory.txt
 10b481f11bb0de1d69c53becdc8c185e291265bc83c35f816e8654315553390c  ./results/smol/model-runtime.sha256
 67dcee9b80cfceef71b802038d8ed4aa5780c7bfa7c81f226b2a06738cb95962  ./results/smol/roi.json
+4f123b1aea822e86fae65ab522c0d7a21677ba737eb64d718d940004cd156614  ./summary.json
 c3f8179df97743eaa821e53a347f3b90ac94b713ff329e19f4b42c80c097a6a1  ./swarm.py.txt
