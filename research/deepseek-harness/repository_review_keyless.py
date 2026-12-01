@@ -83,6 +83,52 @@ class Mock:
                     "function":{"name":tool,"arguments":json.dumps(args)}}]}, "tool_calls"
 
 
+def resume_review(rec, proc, mock, args, repo):
+    if not native_completed(rec.events, proc.returncode, True):
+        raise ValueError("initial native session failed")
+    initial = assess(rec.events[-1][1]["text"], SOURCES, {TARGET}, mock.observed)
+    session = rec.events[0][1]["sessionId"]
+    prompt = continuation(initial)
+    if initial["coverage"] != "PARTIAL" or prompt is None:
+        raise ValueError("expected observable evidence gap")
+    # Deliberate continuation, not a transport retry.
+    rec.events.clear()
+    rec.calls.clear()
+    proc = rec.run([*args, "--session-id", session, prompt], cwd=repo,
+                   env={"PATH": os.environ["PATH"]}, timeout=100)
+    same_session = bool(rec.events and rec.events[0][1].get("sessionId") == session)
+    if not same_session or mock.prior_reasoning_retained is not True:
+        raise ValueError("native session identity or reasoning history lost")
+    return proc, initial["coverage"], same_session
+
+
+def result(case, mock, rec, proc, unchanged, first_coverage, same_session):
+    final = rec.events[-1][1] if rec.events else {}
+    if mock.errors or not native_completed(rec.events,proc.returncode,True):
+        raise ValueError(f"native control failed: {mock.errors}; {proc.stderr[-1200:]}")
+    review = assess(final.get("text",""),SOURCES,{TARGET},mock.observed)
+    facts = tool_facts(rec.events,rec.calls)
+    if not (unchanged and facts["correlated"]):
+        raise ValueError("tool loop or source integrity failed")
+    expected = "PARTIAL" if case == "early" else "TARGET_READ"
+    if review["coverage"] != expected:
+        raise ValueError(f"unexpected coverage: {review}")
+    if case != "early" and (review["findings"] != [FINDING]
+                      or set(mock.observed)!=set(SOURCES)
+                      or any(mock.observed[path]!=set(range(1,len(source.splitlines())+1))
+                             for path,source in SOURCES.items())):
+        raise ValueError("repository evidence missing")
+    if case != "early" and (len(mock.reasoning_retained)!=len(STEPS)
+                            or not all(mock.reasoning_retained)):
+        raise ValueError("tool-turn reasoning history lost")
+    return {"case":case,"prior_reasoning_retained":mock.prior_reasoning_retained,"initial_coverage":first_coverage,"same_session":same_session,"native_exit":proc.returncode,
+            "request_count":mock.count,"coverage":review["coverage"],
+            "observed":{k:sorted(v) for k,v in mock.observed.items()},
+            "unread_target_lines":review["unread_target_lines"],
+            "findings":len(review["findings"]),"reasoning_retained":mock.reasoning_retained,
+            "tool_facts":facts,"source_unchanged":unchanged}
+
+
 def run(binary, case):
     mock = Mock(case)
     rec = Recorder()
@@ -118,53 +164,14 @@ def run(binary, case):
             proc = rec.run([*args,TASK+"\nReview module.py."],cwd=repo,
                            env={"PATH":os.environ["PATH"]},timeout=100)
             if case == "resume":
-                if not native_completed(rec.events,proc.returncode,True):
-                    raise ValueError("initial native session failed")
-                initial = assess(rec.events[-1][1]["text"],SOURCES,{TARGET},mock.observed)
-                first_coverage = initial["coverage"]
-                session = rec.events[0][1]["sessionId"]
-                prompt = continuation(initial)
-                if first_coverage != "PARTIAL" or prompt is None:
-                    raise ValueError("expected observable evidence gap")
-                # Deliberate continuation, not a transport retry.
-                # Compare only new events/calls.
-                rec.events.clear()
-                rec.calls.clear()
-                proc = rec.run([*args,"--session-id",session,prompt],cwd=repo,
-                               env={"PATH":os.environ["PATH"]},timeout=100)
-                same_session = bool(rec.events and rec.events[0][1].get("sessionId")==session)
-                if not same_session:
-                    raise ValueError("native session identity changed")
+                proc, first_coverage, same_session = resume_review(rec, proc, mock, args, repo)
         finally:
             server.shutdown()
             server.server_close()
             thread.join(3)
             subprocess.run(["sudo","-n","rm","-rf","--",str(home)],check=True)
         unchanged = all((repo/path).read_text()==source for path,source in SOURCES.items())
-        final = rec.events[-1][1] if rec.events else {}
-        if mock.errors or not native_completed(rec.events,proc.returncode,True):
-            raise ValueError(f"native control failed: {mock.errors}; {proc.stderr[-1200:]}")
-        review = assess(final.get("text",""),SOURCES,{TARGET},mock.observed)
-        facts = tool_facts(rec.events,rec.calls)
-        if not (unchanged and facts["correlated"]):
-            raise ValueError("tool loop or source integrity failed")
-        expected = "PARTIAL" if case == "early" else "TARGET_READ"
-        if review["coverage"] != expected:
-            raise ValueError(f"unexpected coverage: {review}")
-        if case != "early" and (review["findings"] != [FINDING]
-                          or set(mock.observed)!=set(SOURCES)
-                          or any(mock.observed[path]!=set(range(1,len(source.splitlines())+1))
-                                 for path,source in SOURCES.items())):
-            raise ValueError("repository evidence missing")
-        if case != "early" and (len(mock.reasoning_retained)!=len(STEPS)
-                                or not all(mock.reasoning_retained)):
-            raise ValueError("tool-turn reasoning history lost")
-        return {"case":case,"prior_reasoning_retained":mock.prior_reasoning_retained,"initial_coverage":first_coverage,"same_session":same_session,"native_exit":proc.returncode,
-                "request_count":mock.count,"coverage":review["coverage"],
-                "observed":{k:sorted(v) for k,v in mock.observed.items()},
-                "unread_target_lines":review["unread_target_lines"],
-                "findings":len(review["findings"]),"reasoning_retained":mock.reasoning_retained,
-                "tool_facts":facts,"source_unchanged":unchanged}
+        return result(case, mock, rec, proc, unchanged, first_coverage, same_session)
 
 
 if __name__=="__main__":

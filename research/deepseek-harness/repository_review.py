@@ -155,6 +155,23 @@ def read_call_key(call, sources, root):
     return source_key(args.get("file_path"), sources, root) if isinstance(args, dict) else None
 
 
+def register_calls(message, pending, seen, sources, root):
+    for call in message.get("tool_calls") or []:
+        cid = call.get("id")
+        if not isinstance(cid, str) or not cid or cid in seen:
+            raise ValueError("ambiguous tool-call identity")
+        seen.add(cid)
+        pending[cid] = read_call_key(call, sources, root)
+
+
+def record_read(message, pending, observed, sources):
+    key = pending.pop(message.get("tool_call_id"), None)
+    if key is not None:
+        lines = read_lines(message.get("content"), sources[key])
+        if lines:
+            observed.setdefault(key, set()).update(lines)
+
+
 def observed_reads(messages, sources, *, root=None):
     """Count only correlated read results delivered in the model-facing history."""
     pending = {}
@@ -162,16 +179,7 @@ def observed_reads(messages, sources, *, root=None):
     observed = {}
     for message in messages:
         if message.get("role") == "assistant":
-            for call in message.get("tool_calls") or []:
-                cid = call.get("id")
-                if not isinstance(cid, str) or not cid or cid in seen:
-                    raise ValueError("ambiguous tool-call identity")
-                seen.add(cid)
-                pending[cid] = read_call_key(call, sources, root)
+            register_calls(message, pending, seen, sources, root)
         elif message.get("role") == "tool":
-            key = pending.pop(message.get("tool_call_id"), None)
-            if key is not None:
-                lines = read_lines(message.get("content"), sources[key])
-                if lines:
-                    observed.setdefault(key, set()).update(lines)
+            record_read(message, pending, observed, sources)
     return observed
