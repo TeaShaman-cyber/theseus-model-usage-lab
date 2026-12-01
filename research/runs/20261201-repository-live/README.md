@@ -13,3 +13,16 @@ Source snapshot obtained anonymously from Git, exact revision and file
 hashes checked. Each turn retained privately, public aggregate only.
 A scripted control on the full snapshot proves delivery, not model quality.
 An incomplete result is never a clean review.
+
+## Observed real run
+
+Source ee3d37d, full snapshot 70/70 Git blob hashes checked. Native
+agent ran 103.13 seconds, made 12 complete HTTP200/tool_calls exchanges,
+29/29 tools correlated, 14 files read including 306/306 target lines.
+Largest request 244279 bytes; 415679 response bytes. No network error
+or incomplete SSE. Local request-count admission rejected the next
+request, native exit1, no final review. Provider estimated cost
+USD 0.00903015512; actual debit unknown. This was our pilot design
+failure, not model failure. The runner removed the native home; raw
+wire and event history survive but direct native resume of this run
+is unavailable. See live-aggregate.json and the v2 follow-up.
