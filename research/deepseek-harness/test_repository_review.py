@@ -1,0 +1,69 @@
+"""Review evidence and coverage are distinct from a native final message."""
+import json
+import unittest
+
+from repository_review import assess, review_profile
+
+SOURCES = {"module.py": "def f():\n    return 0\n", "test_module.py": "assert f() == 1\n"}
+
+
+def finding(line=2, quote="    return 0"):
+    return {"path": "module.py", "line": line, "quote": quote,
+            "trigger": "call f", "expected": "1", "observed": "0"}
+
+
+def answer(findings=(), unresolved=()):
+    return json.dumps({"findings": list(findings), "unresolved": list(unresolved)})
+
+
+class RepositoryReviewTests(unittest.TestCase):
+    def test_early_final_is_partial_not_clean(self):
+        r = assess(answer(), SOURCES, {"module.py"}, {})
+        self.assertEqual(r["coverage"], "PARTIAL")
+        self.assertEqual(r["unread_target_lines"], {"module.py": [1, 2]})
+
+    def test_partial_read_does_not_certify_whole_target(self):
+        r = assess(answer([finding()]), SOURCES, {"module.py"}, {"module.py": {2}})
+        self.assertEqual(r["coverage"], "PARTIAL")
+        self.assertEqual(len(r["findings"]), 1)
+
+    def test_complete_source_read_is_not_clean_certificate(self):
+        r = assess(answer(), SOURCES, {"module.py"}, {"module.py": {1, 2}})
+        self.assertEqual(r["coverage"], "TARGET_READ")
+        self.assertNotIn("verdict", r)
+
+    def test_no_arbitrary_finding_count_quota(self):
+        rows = [dict(finding(), trigger=f"scenario {i}") for i in range(7)]
+        r = assess(answer(rows), SOURCES, {"module.py"}, {"module.py": {1, 2}})
+        self.assertEqual(r["findings"], rows)
+
+    def test_unknown_evidence_remains_visible(self):
+        r = assess(answer([finding()], ["API contract unknown"]), SOURCES,
+                   {"module.py"}, {"module.py": {1, 2}})
+        self.assertEqual(r["coverage"], "PARTIAL")
+        self.assertEqual(r["unresolved"], ["API contract unknown"])
+
+    def test_false_anchor_rejected(self):
+        for row in (finding(2, "wrong"), dict(finding(), path="../module.py")):
+            with self.assertRaises(ValueError):
+                assess(answer([row]), SOURCES, {"module.py"}, {})
+
+    def test_read_only_profile(self):
+        profile = review_profile(12345)
+        self.assertIn("baseURL: http://127.0.0.1:12345/v1", profile)
+        self.assertNotIn("- id: tool-fs-search\n  disabled: true", profile)
+        self.assertIn("write: false", profile)
+        self.assertIn("- id: tool-bash\n  disabled: true", profile)
+        self.assertIn("reasoning: low", profile)
+
+    def test_delivery_records_only_returned_original_lines(self):
+        from repository_review import read_lines
+        result = "<path>/fixture/module.py</path>\n<type>file</type>\n<content>\n2:     return 0\n</content>"
+        self.assertEqual(read_lines(result, SOURCES["module.py"]), {2})
+        self.assertEqual(read_lines(result.replace("return 0", "return 9"), SOURCES["module.py"]), set())
+        self.assertEqual(read_lines("read denied", SOURCES["module.py"]), set())
+
+    def test_tool_text_projection_supported(self):
+        from repository_review import read_lines
+        text = "<content>\n1: def f():\n2:     return 0\n</content>"
+        self.assertEqual(read_lines([{"type":"text","text":text}], SOURCES["module.py"]), {1,2})
