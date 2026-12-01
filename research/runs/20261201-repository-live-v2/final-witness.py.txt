@@ -1,0 +1,62 @@
+"""Offline behavior witnesses for the completed repository review."""
+import io
+import json
+from pathlib import Path
+import socket
+import tempfile
+import urllib.error
+from email.message import Message
+from types import SimpleNamespace
+import http_transport as h
+
+
+def deny(*args, **kwargs):
+    raise RuntimeError("network disabled")
+
+
+socket.socket.connect = deny
+
+
+def invoke(cache, data, headers, status=200, *, caller=None, raise304=False):
+    def request(*args, **kwargs):
+        if raise304:
+            raise urllib.error.HTTPError("http://fixture.invalid", 304,
+                                         "Not Modified", headers, io.BytesIO(b""))
+        return SimpleNamespace(data=data, headers=headers, status=status)
+    return h.invoke("read", "read_post", {"post_id": 6108}, requester=request,
+                    cache_path=cache, if_none_match=caller)
+
+
+rows = []
+for exception in (False, True):
+    for explicit in (False, True):
+        with tempfile.TemporaryDirectory() as d:
+            cache = Path(d) / "cache.json"
+            assert invoke(cache, {"post": {"id": 6108}}, {"ETag": '"v1"'})["cache_status"] == "STORED"
+            headers = Message()
+            headers["ETag"] = '"v1"'
+            headers["Cache-Control"] = "no-store"
+            result = invoke(cache, None, headers, 304, caller='"v1"' if explicit else None,
+                            raise304=exception)
+            retained = cache.exists() and bool(json.loads(cache.read_text())["entries"])
+            follow = invoke(cache, None, {"ETag": '"v1"'}, 304)
+            rows.append({"case": "304_no_store", "exception_path": exception,
+                         "explicit": explicit, "status": result["status"],
+                         "cache_status": result.get("cache_status"), "body_returned": "data" in result,
+                         "retained": retained, "follow_status": follow["status"],
+                         "follow_cache_status": follow.get("cache_status")})
+for values in (["private", "no-store"], ["no-store", "private"], ["private"]):
+    with tempfile.TemporaryDirectory() as d:
+        cache = Path(d) / "cache.json"
+        headers = Message()
+        for v in values:
+            headers["Cache-Control"] = v
+        headers["ETag"] = '"v1"'
+        result = invoke(cache, {"post": {"id": 6108}}, headers)
+        rows.append({"case": "repeated_cache_control", "headers": values, "status": result["status"],
+                     "cache_status": result.get("cache_status"), "persisted": cache.exists()})
+assert all(r["retained"] and r["follow_cache_status"] == "REVALIDATED" for r in rows[:4])
+assert rows[4]["persisted"] and rows[4]["cache_status"] == "STORED"
+assert not rows[5]["persisted"] and rows[5]["cache_status"] == "NO_STORE"
+assert rows[6]["persisted"]
+print(json.dumps(rows, sort_keys=True))

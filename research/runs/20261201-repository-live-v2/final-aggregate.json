@@ -1,0 +1,561 @@
+{
+  "actual_billing": "UNKNOWN",
+  "cached_tokens": 944768,
+  "cached_tokens_unknown_turns": 0,
+  "coverage": "PARTIAL",
+  "estimated_usd": 0.02354518992,
+  "estimated_usd_threshold": 0.05,
+  "files_read": {
+    ".github/workflows/qa.yml": 15,
+    ".gitignore": 9,
+    "CHANGELOG.md": 57,
+    "README.md": 131,
+    "client.py": 92,
+    "docs/qa/semantic-contract-corpus/manifest.json": 65,
+    "docs/v1-contract.md": 123,
+    "forum.py": 1073,
+    "forum_cache.py": 168,
+    "http_transport.py": 306,
+    "mcp.json": 15,
+    "setup.cfg": 8,
+    "tests/test_client_auth.py": 82,
+    "tests/test_conditional_cache.py": 425,
+    "tests/test_forum_wrapper.py": 515,
+    "tests/test_http_transport.py": 367,
+    "tests/test_release_contract.py": 93,
+    "tests/test_transport_conformance.py": 405,
+    "tools/dev/check": 50
+  },
+  "final_content_sha256": "98e6d23c226851d4349444b28ed6de2dd913364a22335de536f68fba9205fdcc",
+  "final_receipt_sha256": "73d3175f29b454b9bff609f42a349a3ec12ba3ef508c8bd77c08f4a5edc5c2da",
+  "initial_invocation": "12374badaba8415f919ffd85f3d63026",
+  "initial_stop": "out_of_repository_glob_proposals_rejected",
+  "max_request_bytes": 367351,
+  "native_facts": {
+    "initial": {
+      "budget_exhausted": 0,
+      "completed": false,
+      "correlated": false,
+      "incomplete_streams": 0,
+      "model_calls": 14,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 31,
+      "tool_requested": 34,
+      "tool_results": 31,
+      "transport_errors": 1,
+      "usage_unknown": 0
+    },
+    "resume": {
+      "budget_exhausted": 0,
+      "completed": true,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 6,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 7,
+      "tool_requested": 7,
+      "tool_results": 7,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    }
+  },
+  "new_requests": 6,
+  "prior_history_preserved": true,
+  "prior_requests": 14,
+  "reasoning_tokens": 49390,
+  "requests": 20,
+  "resume_head": "baceba75abe82dbe7c7fa28ef85e5a5b9278279d",
+  "resume_invocation": "e0da3cd0fc804c0d8593f7be1a26ed36",
+  "review": {
+    "coverage": "PARTIAL",
+    "findings": [
+      {
+        "expected": "A no-store response must not leave the cached body usable. The 304 path should inspect `Cache-Control`, invalidate the cache entry, and fail closed rather than replaying the cached body. The contract requires the persistent cache to obey `Cache-Control: no-store`.",
+        "line": 202,
+        "observed": "The 304 branches only inspect the response `ETag`; they never check `Cache-Control`. `_cached_revalidation` returns the cached body with `status=OK` and `cache_status=REVALIDATED`, and the no-store entry remains on disk for future requests. The explicit-`if_none_match` branch similarly returns `NOT_MODIFIED` without invalidating the cache.",
+        "path": "http_transport.py",
+        "quote": "        if response_status == 304:",
+        "trigger": "A matching cached entry exists and the server answers the conditional GET with HTTP 304 plus `Cache-Control: no-store` (headers are available on either the normal response path or the HTTPError path at line 222)."
+      },
+      {
+        "expected": "All `Cache-Control` field values must be examined; any `no-store` directive should prevent storing the body and should invalidate an older entry.",
+        "line": 94,
+        "observed": "`_header` uses `headers.get(name)`, which for `http.client.HTTPMessage` returns only the first matching header value. The later `no-store` field is invisible to `_cache_control_no_store`, so the response can be stored with `cache_status=STORED` even though it carries a no-store directive.",
+        "path": "http_transport.py",
+        "quote": "    value = _header(headers, \"Cache-Control\")",
+        "trigger": "A successful public GET returns an `ETag` and repeated `Cache-Control` header fields where the first field does not contain `no-store` but a later field does, e.g. `Cache-Control: private` followed by `Cache-Control: no-store`."
+      }
+    ],
+    "unread_target_lines": {},
+    "unresolved": [
+      "No existing test exercises a 304 response carrying `Cache-Control: no-store`, so the fail-closed expectation is inferred from README.md and docs/v1-contract.md rather than confirmed by a failing test.",
+      "The documented retry policy specifies only numeric `Retry-After`; behavior for an HTTP-date or otherwise non-numeric value is unspecified. The current parser treats it as absent, causing the default one-second retry rather than honoring or conservatively skipping the requested wait.",
+      "An explicit `if_none_match` request that receives a 304 without any response `ETag` is accepted as `NOT_MODIFIED`. It is not explicit in the contract whether a response validator echo must be required for the explicit-validator path, so I did not classify this as a finding."
+    ]
+  },
+  "run_id": "repository-final-live-20261201",
+  "same_session": true,
+  "seconds": 484.2106115080096,
+  "session_id": "session-af96bc05-5268-46e0-ae8e-7e5dd88dcc48",
+  "source_head": "79b9badd16b9c564ca5ca003c7019a5d5e6c979b",
+  "source_revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+  "source_unchanged": true,
+  "status": "COMPLETED",
+  "telemetry": {
+    "initial_exit": {
+      "langfuse_observations": 1,
+      "trace_id": "4fd6ed5d8f5d5ac739aa646922b28051"
+    },
+    "initial_review": {
+      "langfuse_observations": 46,
+      "trace_id": "89e31c6159fecce85557bc6399bb584e"
+    },
+    "initial_start": {
+      "langfuse_observations": 1,
+      "trace_id": "3d6e3c3fa3967de5e7c75805be20b43d"
+    },
+    "resume_exit": {
+      "langfuse_observations": 1,
+      "trace_id": "9124ecbde332dfe9b836b6b3ff11c43b"
+    },
+    "resume_review": {
+      "langfuse_observations": 14,
+      "trace_id": "264768bd833a4cffde9eaba083e5ff80"
+    },
+    "resume_start": {
+      "langfuse_observations": 1,
+      "trace_id": "8874a0ecd787e787d54b1b3c37bfe79d"
+    }
+  },
+  "turns": [
+    {
+      "cached_tokens": 2048,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00085577912,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "504a05456a8dc0687b30c73077da050ae6ad96b7c40620cb526149872356beab",
+      "reasoning_tokens": 89,
+      "request_bytes": 39125,
+      "request_sha256": "93b9a158013646a02746d3e54d54d673eab98090c8ee433f80b648e936c298bd",
+      "reserved": true,
+      "response_bytes": 9362,
+      "response_sha256": "01292a5fa25a88758c1a3d30fefbc03787210465960ffc3f49f6d646bb38ef73",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 241,
+        "prompt_tokens": 9996,
+        "total_tokens": 10237
+      }
+    },
+    {
+      "cached_tokens": 60672,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.0019161116800000002,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "23bf4aa07bdba5194ad952ecb02fe745f4aa20758c17b1bcb4e5c28b0dfa7ad8",
+      "reasoning_tokens": 5759,
+      "request_bytes": 248601,
+      "request_sha256": "d4d3e3755392b2b8a6a65531c13666734ff89ff85c97d1cbce96201145952885",
+      "reserved": true,
+      "response_bytes": 233503,
+      "response_sha256": "74423caf225a5afe5b6744a9be6781a21df40e54cd0bcb25934361db159abac4",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 5878,
+        "prompt_tokens": 60770,
+        "total_tokens": 66648
+      }
+    },
+    {
+      "cached_tokens": 74496,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.0011718722400000001,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "bbc66e9e512b1ce11998a5ca75d71a7fb2d1b372e27daa1d824abb6965bfc315",
+      "reasoning_tokens": 2757,
+      "request_bytes": 310569,
+      "request_sha256": "09bac56bd543691a0819cdec603de7eaf50f3299751ce50969f6dd2b82d3634c",
+      "reserved": true,
+      "response_bytes": 113994,
+      "response_sha256": "3c60b6558f41fb37828975d5998558de2db6ba5e87021a653c63f2754bb709c5",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 2868,
+        "prompt_tokens": 75615,
+        "total_tokens": 78483
+      }
+    },
+    {
+      "cached_tokens": 87424,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.0007719185600000001,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "c97adcd435e134ab4f71779ebaa98290c6ab24be442f3683001706f0218ad3e6",
+      "reasoning_tokens": 1663,
+      "request_bytes": 359950,
+      "request_sha256": "f7557d46d0439556ac97e04b05c4aa32ad154c3d51deaad0d1a6df0ef80266c7",
+      "reserved": true,
+      "response_bytes": 69224,
+      "response_sha256": "fa2d8640abc9dc9241654e1597c36157991f3c0f24721e5d56859e2e33793de1",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 1721,
+        "prompt_tokens": 87515,
+        "total_tokens": 89236
+      }
+    },
+    {
+      "cached_tokens": 78464,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00270048016,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "a0cb036ad2b35d1c0683e10c5fba193da59136ecf9bbc1a785b6f7f9a5bff5ba",
+      "reasoning_tokens": 8008,
+      "request_bytes": 325120,
+      "request_sha256": "e1ff86f3938f4af5bb35cfbeca98e9471337d3049c1b2292f841476a96bc3810",
+      "reserved": true,
+      "response_bytes": 325349,
+      "response_sha256": "3b918052d4004a656f1d41227d66ac5fa84d10536d1396de1bbe7ef30f6cb375",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 8112,
+        "prompt_tokens": 79330,
+        "total_tokens": 87442
+      }
+    },
+    {
+      "cached_tokens": 10112,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00139800528,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "71f38efa5c17063e3366be28dba84a1d9f0fb8e987d551bc7c34620a310c9438",
+      "reasoning_tokens": 34,
+      "request_bytes": 95735,
+      "request_sha256": "26e7f262c1bd0add9449080c6aa38b307406c760a99296320540648273f07d5f",
+      "reserved": true,
+      "response_bytes": 4871,
+      "response_sha256": "722790a2c61d5d0df445ae93398cc1cdfaea0fc86283ebc7bbd462bbe62c771a",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 105,
+        "prompt_tokens": 23759,
+        "total_tokens": 23864
+      }
+    },
+    {
+      "cached_tokens": 89216,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.0038610510399999997,
+      "finish": "stop",
+      "http": 200,
+      "id": "20fd64e16177aff2a13da462d7e3d7477831d09cc8e8a4169f11de25410a8179",
+      "reasoning_tokens": 11572,
+      "request_bytes": 367351,
+      "request_sha256": "f999c90abadb3cc7f14c7d358b61d986ed2e8c0329bfc132f950052cc8653817",
+      "reserved": true,
+      "response_bytes": 487474,
+      "response_sha256": "65339a5119af11be29264049c7adce882aaeb2acdc4bd44491f90071c15e8f43",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 12198,
+        "prompt_tokens": 89344,
+        "total_tokens": 101542
+      }
+    },
+    {
+      "cached_tokens": 48000,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.001915018,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "f0d87178704fc1c7eeeb5e4d54d4c2d58c236aaa63db2cf63f622e406fa5fda2",
+      "reasoning_tokens": 3639,
+      "request_bytes": 222987,
+      "request_sha256": "575a8ff36be5c5449493196bae992635094c7a5bedc358949808c992f3f56713",
+      "reserved": true,
+      "response_bytes": 152160,
+      "response_sha256": "363b1224fdf530969c5067a2cfeafa26eefae0466b42ae2d06a148e45179b9e7",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 3817,
+        "prompt_tokens": 54650,
+        "total_tokens": 58467
+      }
+    },
+    {
+      "cached_tokens": 24192,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.0019666404800000002,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "969d9172bd60b58f67572e4b372f88a3bf6f37033cd5d7aa943c6ff513f04d14",
+      "reasoning_tokens": 1376,
+      "request_bytes": 158830,
+      "request_sha256": "70be7cf2d22cb292818013e223eef920de3d7d62176e7ad11fceccafae759ff1",
+      "reserved": true,
+      "response_bytes": 62128,
+      "response_sha256": "d75628bf9d8d553cf41b99b3ae8394000ba7d2697bf7746300de89d5c1c93c3f",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 1536,
+        "prompt_tokens": 38926,
+        "total_tokens": 40462
+      }
+    },
+    {
+      "cached_tokens": 47616,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00027679904,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "caf2c9198860d69799acfb5e3de228ddf3dbd6b8ab9e8ec60e3bcd3c6cd8bff2",
+      "reasoning_tokens": 337,
+      "request_bytes": 194529,
+      "request_sha256": "f73d74ef3527d66604b60aae59b16e182d614ecd782036e341757de45a3fbd9e",
+      "reserved": true,
+      "response_bytes": 19187,
+      "response_sha256": "859ac93a87285d2bee74f0bde8329bfd8dea3f0207872898a7fa2895bd80e0fa",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 447,
+        "prompt_tokens": 47671,
+        "total_tokens": 48118
+      }
+    },
+    {
+      "cached_tokens": 23808,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00016280152,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "976ea4483fb90393d48e05fcdf5a68507f4fea75a20780a02ecf7ca534c0c96a",
+      "reasoning_tokens": 34,
+      "request_bytes": 96867,
+      "request_sha256": "27a5ca2b2838d7f4307e100f6683fb88e9279ba7de400b5ca0a7595a1228f58a",
+      "reserved": true,
+      "response_bytes": 9751,
+      "response_sha256": "0495a81e61d4056019e3807fa55ea6728fa73d33414aee9183cd80398a5fd7da",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 245,
+        "prompt_tokens": 24020,
+        "total_tokens": 24265
+      }
+    },
+    {
+      "cached_tokens": 58368,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00043257592000000005,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "e15ae161b738c44eaf4c021c295873cf4097687966e94a74bd5156171aba929f",
+      "reasoning_tokens": 68,
+      "request_bytes": 247723,
+      "request_sha256": "970309f5b53139e8ff736ae6d2ec66ecb0051bc3d50c6f179d3d9f2808349fd8",
+      "reserved": true,
+      "response_bytes": 6701,
+      "response_sha256": "cafa7b439e470b4cdfbc34fa35f56a8f51327e7a001d3b43068f0e20bc960850",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 143,
+        "prompt_tokens": 60602,
+        "total_tokens": 60745
+      }
+    },
+    {
+      "cached_tokens": 73088,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.0005240687200000001,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "7071ac4982252ba40dd6604bc18f1517c2686119a53b742246023468fb35ad0a",
+      "reasoning_tokens": 754,
+      "request_bytes": 303091,
+      "request_sha256": "0a7644c663ccd61cccd49313eb1f43b453749a56c98544309729057206e2a60d",
+      "reserved": true,
+      "response_bytes": 32110,
+      "response_sha256": "5a577a8a3f3a676744dfde15bf6c04158a89e6acf924b2a7f56d68953c8342d8",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 816,
+        "prompt_tokens": 73795,
+        "total_tokens": 74611
+      }
+    },
+    {
+      "cached_tokens": 43904,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00084114576,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "863dc4646b3af91184039171f05af938fa87067310976021c031d31d9b132616",
+      "reasoning_tokens": 1747,
+      "request_bytes": 183717,
+      "request_sha256": "14d43883ff543741a01b0e142216c2277a99c14990768410d03cb1ee7621d1ac",
+      "reserved": true,
+      "response_bytes": 78086,
+      "response_sha256": "0eaa0d7a6fb115906ae7229b758c1e1030e6483be7ca92c035a7e60e01019014",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 1982,
+        "prompt_tokens": 45224,
+        "total_tokens": 47206
+      }
+    },
+    {
+      "cached_tokens": 1152,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00012226088000000002,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "d78f8b44a48ca4726768d724c81e90f6a6882d07f17815f8e7ec8ce8700db1fe",
+      "reasoning_tokens": 27,
+      "request_bytes": 7521,
+      "request_sha256": "b34138391a2448dbcf25877dded89af3d36c3ec4e77d80cbc37dfd7ef87fd490",
+      "reserved": true,
+      "response_bytes": 5973,
+      "response_sha256": "1ceb5f7e5334af3c5a2e49c94b95e5843098e885f78be348b68cc024731c29c3",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 138,
+        "prompt_tokens": 1951,
+        "total_tokens": 2089
+      }
+    },
+    {
+      "cached_tokens": 40448,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00059460912,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "2774e0f06d6a04bf40b9bfcea07c2a4f1b782582101ba1b1aa7be6be5107c398",
+      "reasoning_tokens": 504,
+      "request_bytes": 176713,
+      "request_sha256": "41196124ffd22f889c561cdf4814be127b623a2fe3affd4c7a1e8a7f54146948",
+      "reserved": true,
+      "response_bytes": 27858,
+      "response_sha256": "811aa2e515f0f5cee5726b5a4f051b5a36347e163b6d59b933fa96a603091e1d",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 684,
+        "prompt_tokens": 43250,
+        "total_tokens": 43934
+      }
+    },
+    {
+      "cached_tokens": 67072,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00194766768,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "bc38acad6cecc48b823f10b5201199901381358a24c484ad5a0b3b5861f8b2d1",
+      "reasoning_tokens": 5809,
+      "request_bytes": 276269,
+      "request_sha256": "a9a1847af5f0ac001f29bb6f420da4f4967de82f5295b119257a264ec5f36d24",
+      "reserved": true,
+      "response_bytes": 231105,
+      "response_sha256": "b927f5d156ba4f44e45b75ba7aedbc80a54db872e2e1280abe63e83a5cb9c8d8",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 5878,
+        "prompt_tokens": 67300,
+        "total_tokens": 73178
+      }
+    },
+    {
+      "cached_tokens": 66560,
+      "downstream_delivery": "FAILED",
+      "estimated_cost": 0.0018162144000000002,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "749b9b6d4360071491c8ac80471ba8c2433ebfeb7c1ede5c9f44b7b3718acafd",
+      "reasoning_tokens": 5140,
+      "request_bytes": 275740,
+      "request_sha256": "c859fc96b19abec542d8241c43e3ea4d75fe2871c75cbbf9282221be279dd3af",
+      "reserved": true,
+      "response_bytes": 209005,
+      "response_sha256": "1fd84c1def0fe45672a7e0c4bcb35157d1f8d999d31ed7a2a316f62026ff9eb0",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 5301,
+        "prompt_tokens": 67193,
+        "total_tokens": 72494
+      }
+    },
+    {
+      "cached_tokens": 1024,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00004123055999999999,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "04a91a6a209256c523b70f0eedcc804f623d4ca41f622f7bc6d1799c2fb409a5",
+      "reasoning_tokens": 0,
+      "request_bytes": 4566,
+      "request_sha256": "23dc3d3e400232347052c43788df2e3908e67eceae67e2167c91936e8b6da947",
+      "reserved": true,
+      "response_bytes": 3789,
+      "response_sha256": "5619e8d27deffbba099f2a18a45e0e501342e8748786c73ae32515730018c5fb",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 1165,
+        "total_tokens": 1248
+      }
+    },
+    {
+      "cached_tokens": 47104,
+      "downstream_delivery": "WRITTEN",
+      "estimated_cost": 0.00022893976000000002,
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "60b3a1a4f1c546722a42ab3de8977d1ba69263b637b320e921b08a21c113f110",
+      "reasoning_tokens": 73,
+      "request_bytes": 193102,
+      "request_sha256": "5418a4aea265185918a5463cae02774dd0d3bad6e9af3b210511ab254d201e84",
+      "reserved": true,
+      "response_bytes": 8300,
+      "response_sha256": "da4f7298d8e25db707daa841efdac8069bfae9cc2d64c671180cbd41bbbb49e0",
+      "stream_done": true,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 201,
+        "prompt_tokens": 47424,
+        "total_tokens": 47625
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 52394,
+    "prompt_tokens": 999500,
+    "total_tokens": 1051894
+  }
+}
