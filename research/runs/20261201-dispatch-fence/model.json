@@ -1,0 +1,43 @@
+{
+  "candidate": {
+    "edges": 54,
+    "shortest_violation": null,
+    "states": 28
+  },
+  "nonexclusive": {
+    "edges": 162,
+    "shortest_violation": [
+      "A:reserve",
+      "B:reserve",
+      "A:sync",
+      "A:send",
+      "B:send"
+    ],
+    "states": 63
+  },
+  "rearm": {
+    "edges": 190,
+    "shortest_violation": [
+      "A:reserve",
+      "A:sync",
+      "A:send",
+      "delete-marker",
+      "B:reserve",
+      "B:sync",
+      "B:send"
+    ],
+    "states": 79
+  },
+  "send_before_sync": {
+    "edges": 112,
+    "shortest_violation": [
+      "A:reserve",
+      "A:send",
+      "storage-crash",
+      "A:restart",
+      "A:reserve",
+      "A:send"
+    ],
+    "states": 56
+  }
+}
