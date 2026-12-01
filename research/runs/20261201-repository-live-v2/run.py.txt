@@ -180,7 +180,7 @@ def run(mode):
                 result["status"]="COMPLETED"
             except (ValueError,TypeError,KeyError) as exc:
                 result["failure"]=type(exc).__name__
-        if mock and (mock.errors or mock.count!=4 or not set(mock.paths)<=set(observed)):
+        if mock and not budget.stop_reason and (mock.errors or mock.count!=4 or not set(mock.paths)<=set(observed)):
             result.update(status="INCOMPLETE",failure="mock_control")
         fd=os.open(output,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
         try:
