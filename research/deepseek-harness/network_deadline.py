@@ -1,5 +1,5 @@
 """Opt-in post-dispatch response deadlines for one-shot HTTP connections."""
-from contextlib import contextmanager, nullcontext
+from contextlib import nullcontext
 from dataclasses import dataclass
 import http.client
 import math
@@ -28,38 +28,40 @@ class DeadlineExpired(TimeoutError):
         self.kind = kind
 
 
-@contextmanager
-def watchdog(handle, deadline, reason):
-    expired = threading.Event()
+class Watchdog:
+    def __init__(self, handle, deadline, reason):
+        self.handle = handle
+        self.deadline = deadline
+        self.reason = reason
+        self.expired = threading.Event()
 
-    def cancel():
-        expired.set()
+    def cancel(self):
+        self.expired.set()
         try:
-            handle.shutdown(socket.SHUT_RDWR)
+            self.handle.shutdown(socket.SHUT_RDWR)
         except OSError:
             # Peer may already be closed; monotonic deadline remains authoritative.
             pass
 
-    def check():
-        if expired.is_set() or time.monotonic() >= deadline:
-            raise DeadlineExpired(reason)
+    def check(self):
+        if self.expired.is_set() or time.monotonic() >= self.deadline:
+            raise DeadlineExpired(self.reason)
 
-    check()
-    timer = threading.Timer(max(0, deadline - time.monotonic()), cancel)
-    timer.start()
-    completed = False
-    try:
+    def __enter__(self):
+        self.check()
+        self.timer = threading.Timer(max(0, self.deadline - time.monotonic()), self.cancel)
+        self.timer.start()
+        return self.check
+
+    def __exit__(self, exc_type, exc, traceback):
         try:
-            yield check
-            completed = True
-        except (OSError, ValueError, http.client.HTTPException):
-            check()
-            raise
-    finally:
-        timer.cancel()
-        timer.join()
-        if completed:
-            check()
+            if isinstance(exc, (OSError, ValueError, http.client.HTTPException)):
+                self.check()
+        finally:
+            self.timer.cancel()
+            self.timer.join()
+        if exc_type is None:
+            self.check()
 
 
 class ResponseWindow:
@@ -71,8 +73,8 @@ class ResponseWindow:
 
     def phase(self, end, reason):
         if self.total <= end:
-            return watchdog(self.handle, self.total, "TOTAL_TIMEOUT")
-        return watchdog(self.handle, end, reason)
+            return Watchdog(self.handle, self.total, "TOTAL_TIMEOUT")
+        return Watchdog(self.handle, end, reason)
 
     def headers(self, connection, resources):
         sock = connection.sock

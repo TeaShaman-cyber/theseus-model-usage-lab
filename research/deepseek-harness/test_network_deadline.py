@@ -200,3 +200,22 @@ class CaptureDeadlineTests(unittest.TestCase):
             server.load_cert_chain(cert, key)
             client = ssl.create_default_context(cafile=cert)
             self.assert_partial(capture_trial("chunk", server, client))
+
+
+class WatchdogCleanupTests(unittest.TestCase):
+    def test_timer_is_joined_on_normal_and_exception_exit(self):
+        import socket
+        from network_deadline import Watchdog
+        for fail in (False, True):
+            left, right = socket.socketpair()
+            with self.subTest(fail=fail), left, right:
+                guard = Watchdog(left, time.monotonic()+1, "BODY_TIMEOUT")
+                if fail:
+                    with self.assertRaises(RuntimeError), guard:
+                        raise RuntimeError("synthetic caller error")
+                else:
+                    with guard:
+                        pass  # Successful early exit must retire the watchdog.
+                self.assertFalse(guard.timer.is_alive())
+                left.sendall(b"x")
+                self.assertEqual(right.recv(1), b"x")
