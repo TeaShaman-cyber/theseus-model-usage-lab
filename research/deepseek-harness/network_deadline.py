@@ -47,16 +47,19 @@ def watchdog(handle, deadline, reason):
     check()
     timer = threading.Timer(max(0, deadline - time.monotonic()), cancel)
     timer.start()
+    completed = False
     try:
         try:
             yield check
+            completed = True
         except (OSError, ValueError, http.client.HTTPException):
             check()
             raise
     finally:
         timer.cancel()
         timer.join()
-    check()
+        if completed:
+            check()
 
 
 class ResponseWindow:

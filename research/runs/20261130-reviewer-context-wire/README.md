@@ -86,3 +86,6 @@ recorded observations, source pins and receipt bytes are unchanged.
 The current manifest identifies maintained replay scripts; source.sha256
 (where present) describes the historical source, not a later working tree.
 Do not rerun paid calibration from this maintenance revision.
+
+Follow-up simplification at source base 0dc71247fffa37679520356d1cf6b15b37ede56a;
+original receipts are unchanged.

@@ -63,20 +63,25 @@ def describe_messages(messages, version, scenario, turn):
     blocks, links = [], []
     for mi,m in enumerate(messages):
         role=m["role"]
-        content=m.get("content")
-        shape="array" if isinstance(content,list) else "string" if isinstance(content,str) else "null"
         common={"version":version,"scenario":scenario,"turn":turn,"message_index":mi,"role":role}
-        parts=content if isinstance(content,list) else [{"type":"text","text":content or ""}]
-        for bi,b in enumerate(parts):
-            text=b.get("text","") if isinstance(b,dict) else ""
-            blocks.append(common|{"block_index":bi,"shape":shape,"kind":b.get("type","unknown"),
-                                  "chars":len(text),"sha256":digest(text),
-                                  "system_reminder":text.startswith("<system-reminder>")})
+        blocks.extend(describe_blocks(m.get("content"), common))
         for tc in m.get("tool_calls") or []:
             links.append(common|{"kind":"proposal","call_id":tc["id"],"tool":tc["function"]["name"]})
         if role=="tool":
             links.append(common|{"kind":"result","call_id":m["tool_call_id"],"tool":m.get("name")})
     return blocks, links
+
+
+def describe_blocks(content, common):
+    shape="array" if isinstance(content,list) else "string" if isinstance(content,str) else "null"
+    parts=content if isinstance(content,list) else [{"type":"text","text":content or ""}]
+    blocks=[]
+    for bi,b in enumerate(parts):
+        text=b.get("text","") if isinstance(b,dict) else ""
+        blocks.append(common|{"block_index":bi,"shape":shape,"kind":b.get("type","unknown"),
+                              "chars":len(text),"sha256":digest(text),
+                              "system_reminder":text.startswith("<system-reminder>")})
+    return blocks
 
 
 def run_fixture(binary, scenario, observe):

@@ -53,18 +53,25 @@ def execute(request, factory, *, deadline_seconds, clock=time.monotonic):
             return Result(outcome, starts, 0)
         starts += 1
         with closing(factory(remaining)) as connection:
-            if clock() >= deadline:
-                return Result("EXPIRED", starts, 0)
-            phase = connect_phase(connection)
-            if phase == "NOT_SENT":
-                continue
-            if phase != "CONNECTED":
-                return Result("CONNECT_FAILED", starts, 0)
-            remaining = deadline - clock()
-            if remaining <= 0:
-                return Result("EXPIRED", starts, 0)
-            connection.sock.settimeout(min(connection.timeout, remaining))
-            return dispatch(connection, request, starts)
+            result = attempt(connection, request, starts, deadline, clock)
+        if result is not None:
+            return result
+        phase = "NOT_SENT"
+
+
+def attempt(connection, request, starts, deadline, clock):
+    if clock() >= deadline:
+        return Result("EXPIRED", starts, 0)
+    phase = connect_phase(connection)
+    if phase == "NOT_SENT":
+        return None
+    if phase != "CONNECTED":
+        return Result("CONNECT_FAILED", starts, 0)
+    remaining = deadline - clock()
+    if remaining <= 0:
+        return Result("EXPIRED", starts, 0)
+    connection.sock.settimeout(min(connection.timeout, remaining))
+    return dispatch(connection, request, starts)
 
 
 def connect_phase(connection):
