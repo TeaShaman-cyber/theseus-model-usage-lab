@@ -1,5 +1,6 @@
 """Capped file vs DuckDB native-agent pilot on a public synthetic fixture."""
 import ast
+from contextlib import ExitStack
 import hashlib
 import http.client
 import json
@@ -221,9 +222,12 @@ class ComparisonHandler(RelayHandler):
         validate_proposals(events,self.server.budget.arm,self.server.fixture_repo)
 
     def do_POST(self):
+        with ExitStack() as resources:
+            self.handle_review(resources)
+
+    def handle_review(self, resources):
         row=None
         stream=None
-        connection=None
         sent=False
         debug=None
         start=time.time_ns()
@@ -245,9 +249,11 @@ class ComparisonHandler(RelayHandler):
                 row["wire_capture_status"]="STARTED"
                 debug.start(payload,wire)
             connection=self.provider_connection()
+            resources.callback(connection.close)
             connection.request("POST",self.provider_path(),body=wire,
                                headers={"Content-Type":"application/json","Accept":"text/event-stream"})
             response=connection.getresponse()
+            resources.callback(response.close)
             row["http"]=response.status
             if debug is not None:
                 debug.response_headers(response)
@@ -299,8 +305,6 @@ class ComparisonHandler(RelayHandler):
                         row["wire_capture_error_class"]=type(exc).__name__
                     call["wire_capture_status"]=row["wire_capture_status"]
                 self.server.budget.observer.calls.append(call)
-            if connection is not None:
-                connection.close()
 
     @staticmethod
     def save_final(journal,row,events,wire):
