@@ -1,0 +1,91 @@
+{
+  "case": "http-a",
+  "contract_scope": "HTTP validator behavior and single-validator input policy",
+  "fixed": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+  "fixed_pass": 4,
+  "note": "exact later regression tests run on both revisions with socket connect disabled; tests never in model input",
+  "old_fail": 4,
+  "old_pass": 0,
+  "original": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+  "pr": 50,
+  "replay": [
+    {
+      "exit": 1,
+      "output": "F\n======================================================================\nFAIL: test_cached_304_accepts_weak_strong_equivalent_response_validator (test_conditional_cache.ConditionalCacheContractTests.test_cached_304_accepts_weak_strong_equivalent_response_validator)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<archive>/9886e90ca3eba7a59f9397273dbe57b44186384c/tests/test_conditional_cache.py\", line 115, in test_cached_304_accepts_weak_strong_equivalent_response_validator\n    self.assertEqual(second[\"status\"], \"OK\")\nAssertionError: 'BLOCKED' != 'OK'\n- BLOCKED\n+ OK\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nFAILED (failures=1)\n",
+      "pr": 50,
+      "result": "FAIL",
+      "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+      "test": "test_cached_304_accepts_weak_strong_equivalent_response_validator",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    },
+    {
+      "exit": 1,
+      "output": "F\n======================================================================\nFAIL: test_explicit_304_accepts_strong_caller_and_weak_response_validator (test_conditional_cache.CallerHeldRevalidationContractTests.test_explicit_304_accepts_strong_caller_and_weak_response_validator)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<archive>/9886e90ca3eba7a59f9397273dbe57b44186384c/tests/test_conditional_cache.py\", line 400, in test_explicit_304_accepts_strong_caller_and_weak_response_validator\n    self.assertEqual(result[\"status\"], \"NOT_MODIFIED\")\nAssertionError: 'BLOCKED' != 'NOT_MODIFIED'\n- BLOCKED\n+ NOT_MODIFIED\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n",
+      "pr": 50,
+      "result": "FAIL",
+      "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+      "test": "test_explicit_304_accepts_strong_caller_and_weak_response_validator",
+      "test_class": "CallerHeldRevalidationContractTests",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    },
+    {
+      "exit": 1,
+      "output": "F\n======================================================================\nFAIL: test_explicit_304_accepts_weak_caller_and_strong_response_validator (test_conditional_cache.CallerHeldRevalidationContractTests.test_explicit_304_accepts_weak_caller_and_strong_response_validator)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<archive>/9886e90ca3eba7a59f9397273dbe57b44186384c/tests/test_conditional_cache.py\", line 414, in test_explicit_304_accepts_weak_caller_and_strong_response_validator\n    self.assertEqual(result[\"status\"], \"NOT_MODIFIED\")\nAssertionError: 'BLOCKED' != 'NOT_MODIFIED'\n- BLOCKED\n+ NOT_MODIFIED\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "pr": 50,
+      "result": "FAIL",
+      "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+      "test": "test_explicit_304_accepts_weak_caller_and_strong_response_validator",
+      "test_class": "CallerHeldRevalidationContractTests",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    },
+    {
+      "exit": 1,
+      "output": "F\n======================================================================\nFAIL: test_malformed_explicit_validator_fails_before_transport (test_conditional_cache.CallerHeldRevalidationContractTests.test_malformed_explicit_validator_fails_before_transport)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<archive>/9886e90ca3eba7a59f9397273dbe57b44186384c/tests/test_conditional_cache.py\", line 428, in test_malformed_explicit_validator_fails_before_transport\n    self.assertEqual(result[\"status\"], \"BLOCKED\", validator)\nAssertionError: 'OK' != 'BLOCKED'\n- OK\n+ BLOCKED\n : c1-v1\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n",
+      "pr": 50,
+      "result": "FAIL",
+      "revision": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+      "test": "test_malformed_explicit_validator_fails_before_transport",
+      "test_class": "CallerHeldRevalidationContractTests",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n",
+      "pr": 50,
+      "result": "PASS",
+      "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+      "test": "test_cached_304_accepts_weak_strong_equivalent_response_validator",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 50,
+      "result": "PASS",
+      "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+      "test": "test_explicit_304_accepts_strong_caller_and_weak_response_validator",
+      "test_class": "CallerHeldRevalidationContractTests",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 50,
+      "result": "PASS",
+      "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+      "test": "test_explicit_304_accepts_weak_caller_and_strong_response_validator",
+      "test_class": "CallerHeldRevalidationContractTests",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 50,
+      "result": "PASS",
+      "revision": "115c2b701135943d70534a3fe4a37bb6a9dcfdd5",
+      "test": "test_malformed_explicit_validator_fails_before_transport",
+      "test_class": "CallerHeldRevalidationContractTests",
+      "test_sha256": "c98badd3f3093f9f84436dcf1e41915c06a783fdbe08147435d3607e37511b72"
+    }
+  ]
+}

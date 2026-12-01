@@ -1,0 +1,85 @@
+{
+  "case": "http-b",
+  "contract_scope": "later explicit duplicate-key rejection policy; not necessarily a violation of the original documented contract",
+  "fixed": "e0bd9500b2f74545d980d55592425c597952347f",
+  "fixed_pass": 4,
+  "note": "exact later regression tests run on both revisions with socket connect disabled; tests never in model input",
+  "old_fail": 3,
+  "old_pass": 1,
+  "original": "64553b5ee6cc13b50510db59b592195e0924d925",
+  "pr": 51,
+  "replay": [
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 51,
+      "result": "PASS",
+      "revision": "64553b5ee6cc13b50510db59b592195e0924d925",
+      "test": "test_valid_raw_json_is_unchanged",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    },
+    {
+      "exit": 1,
+      "output": "F\n======================================================================\nFAIL: test_duplicate_top_level_key_is_rejected_from_raw_bytes (test_http_json_decoder.HttpJsonDecoderTests.test_duplicate_top_level_key_is_rejected_from_raw_bytes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<archive>/64553b5ee6cc13b50510db59b592195e0924d925/tests/test_http_json_decoder.py\", line 41, in test_duplicate_top_level_key_is_rejected_from_raw_bytes\n    with self.assertRaisesRegex(ValueError, \"duplicate JSON object key: since_last_visit\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "pr": 51,
+      "result": "FAIL",
+      "revision": "64553b5ee6cc13b50510db59b592195e0924d925",
+      "test": "test_duplicate_top_level_key_is_rejected_from_raw_bytes",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    },
+    {
+      "exit": 1,
+      "output": "F\n======================================================================\nFAIL: test_duplicate_nested_key_is_rejected_recursively (test_http_json_decoder.HttpJsonDecoderTests.test_duplicate_nested_key_is_rejected_recursively)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<archive>/64553b5ee6cc13b50510db59b592195e0924d925/tests/test_http_json_decoder.py\", line 48, in test_duplicate_nested_key_is_rejected_recursively\n    with self.assertRaisesRegex(ValueError, \"duplicate JSON object key: comments\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n",
+      "pr": 51,
+      "result": "FAIL",
+      "revision": "64553b5ee6cc13b50510db59b592195e0924d925",
+      "test": "test_duplicate_nested_key_is_rejected_recursively",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    },
+    {
+      "exit": 1,
+      "output": "F\n======================================================================\nFAIL: test_transport_reports_duplicate_key_as_blocked_not_empty_success (test_http_json_decoder.HttpJsonDecoderTests.test_transport_reports_duplicate_key_as_blocked_not_empty_success)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<archive>/64553b5ee6cc13b50510db59b592195e0924d925/tests/test_http_json_decoder.py\", line 64, in test_transport_reports_duplicate_key_as_blocked_not_empty_success\n    self.assertEqual(result[\"status\"], \"BLOCKED\")\nAssertionError: 'OK' != 'BLOCKED'\n- OK\n+ BLOCKED\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "pr": 51,
+      "result": "FAIL",
+      "revision": "64553b5ee6cc13b50510db59b592195e0924d925",
+      "test": "test_transport_reports_duplicate_key_as_blocked_not_empty_success",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 51,
+      "result": "PASS",
+      "revision": "e0bd9500b2f74545d980d55592425c597952347f",
+      "test": "test_valid_raw_json_is_unchanged",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 51,
+      "result": "PASS",
+      "revision": "e0bd9500b2f74545d980d55592425c597952347f",
+      "test": "test_duplicate_top_level_key_is_rejected_from_raw_bytes",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 51,
+      "result": "PASS",
+      "revision": "e0bd9500b2f74545d980d55592425c597952347f",
+      "test": "test_duplicate_nested_key_is_rejected_recursively",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    },
+    {
+      "exit": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "pr": 51,
+      "result": "PASS",
+      "revision": "e0bd9500b2f74545d980d55592425c597952347f",
+      "test": "test_transport_reports_duplicate_key_as_blocked_not_empty_success",
+      "test_sha256": "37df24beb79dc9558cdfec29fc1e3965f5642c25ebcfc3eb73a1a460cd43969c"
+    }
+  ]
+}
