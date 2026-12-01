@@ -1,0 +1,415 @@
+{
+  "grammar_sha256": "f4d89679e4c4a2cf724afe63f87840ce4887ebc839968d2c83b51de063d37cd6",
+  "rows": [
+    {
+      "direct_bytes": 3612,
+      "direct_sha256": "7e7b676a978c71146fc8084ef3d15c5651adaa35620a134fd1b28ac5c953a08b",
+      "graph": {
+        "calls": [
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:merge_ack_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:ack_cursor_leq",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:ack_cursor_leq",
+            "calls"
+          ]
+        ],
+        "completeness": "UNKNOWN",
+        "limitations": "Static direct-call candidates; global bindings, dynamic calls and QA coverage are not resolved.",
+        "qa_coverage": "UNKNOWN",
+        "revision": "2a8cd41a194c00841e367919ce8449f9e0814119",
+        "seed": "forum_state.py:_validate_state",
+        "segments": [
+          {
+            "end": 31,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 21,
+            "symbol": "_validate_cursor",
+            "text": "def _validate_cursor(cursor, label=\"ack cursor\"):\n    if not isinstance(cursor, dict):\n        raise StateError(f\"{label} must be an object\")\n    if cursor.get(\"version\") is None:\n        raise StateError(f\"{label} has no version\")\n    for field in CURSOR_ORDER_FIELDS:\n        try:\n            int(cursor[field])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"{label}.{field} must be an integer\") from exc\n    return cursor\n"
+          },
+          {
+            "end": 37,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 34,
+            "symbol": "ack_cursor_leq",
+            "text": "def ack_cursor_leq(left, right):\n    _validate_cursor(left, \"left ack cursor\")\n    _validate_cursor(right, \"right ack cursor\")\n    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)\n"
+          },
+          {
+            "end": 51,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 40,
+            "symbol": "merge_ack_cursor",
+            "text": "def merge_ack_cursor(current, offered):\n    _validate_cursor(offered, \"offered ack cursor\")\n    if current is None:\n        return copy.deepcopy(offered)\n    _validate_cursor(current, \"current ack cursor\")\n    if current.get(\"version\") != offered.get(\"version\"):\n        raise StateError(\"ack cursor version changed\")\n    if ack_cursor_leq(current, offered):\n        return copy.deepcopy(current)\n    if ack_cursor_leq(offered, current):\n        return copy.deepcopy(offered)\n    raise StateError(\"ack cursors are not safely ordered; refusing to synthesize cursor\")\n"
+          },
+          {
+            "end": 138,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 84,
+            "symbol": "_validate_state",
+            "text": "def _validate_state(raw):\n    if not isinstance(raw, dict):\n        raise StateError(\"state must be a JSON object\")\n    version = raw.get(\"schema_version\")\n    if version != STATE_SCHEMA_VERSION:\n        raise StateError(f\"unsupported state schema: {version!r}\")\n    required = (\n        \"created_at_ms\",\n        \"updated_at_ms\",\n        \"pending_ack\",\n        \"banked_reads\",\n        \"recovery\",\n    )\n    missing = [key for key in required if key not in raw]\n    if missing:\n        raise StateError(f\"state schema v1 missing fields: {', '.join(missing)}\")\n    try:\n        int(raw[\"created_at_ms\"])\n        int(raw[\"updated_at_ms\"])\n    except (TypeError, ValueError) as exc:\n        raise StateError(\"state timestamps must be integers\") from exc\n    if not isinstance(raw[\"banked_reads\"], list):\n        raise StateError(\"banked_reads must be a list\")\n    if raw[\"pending_ack\"] is not None:\n        _validate_cursor(raw[\"pending_ack\"], \"pending_ack\")\n    recovery = raw[\"recovery\"]\n    if recovery is not None:\n        if not isinstance(recovery, dict) or recovery.get(\"kind\") != \"legacy_pending_ack\":\n            raise StateError(\"unsupported recovery state\")\n        _validate_cursor(recovery.get(\"cursor\"), \"recovery cursor\")\n    for index, banked in enumerate(raw[\"banked_reads\"]):\n        if not isinstance(banked, dict):\n            raise StateError(f\"banked_reads[{index}] must be an object\")\n        try:\n            int(banked[\"banked_at_ms\"])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"banked_reads[{index}].banked_at_ms must be an integer\") from exc\n        _validate_cursor(banked.get(\"ack_cursor\"), f\"banked_reads[{index}].ack_cursor\")\n        if not isinstance(banked.get(\"since_last_visit\"), dict):\n            raise StateError(f\"banked_reads[{index}].since_last_visit must be an object\")\n\n    if recovery is not None:\n        if raw[\"pending_ack\"] is not None or raw[\"banked_reads\"]:\n            raise StateError(\"recovery state cannot also contain ackable banked work\")\n    elif raw[\"banked_reads\"]:\n        if raw[\"pending_ack\"] is None:\n            raise StateError(\"banked work requires an exact pending_ack floor\")\n        floor = None\n        for banked in raw[\"banked_reads\"]:\n            floor = merge_ack_cursor(floor, banked[\"ack_cursor\"])\n        if raw[\"pending_ack\"] != floor:\n            raise StateError(\"pending_ack does not match the exact banked cursor floor\")\n    elif raw[\"pending_ack\"] is not None:\n        raise StateError(\"pending_ack without banked work is not ackable\")\n    return raw\n"
+          }
+        ],
+        "symbols": [
+          "forum_state.py:_validate_cursor",
+          "forum_state.py:_validate_state",
+          "forum_state.py:ack_cursor_leq",
+          "forum_state.py:merge_ack_cursor"
+        ],
+        "unresolved_count": 43
+      },
+      "native_bytes": 5368,
+      "native_sha256": "b586b69544f2a5bdd5ac5b1d158f16e378a829cef6fbc4655f1dc6858bf4a0ab",
+      "role": "guard-type"
+    },
+    {
+      "direct_bytes": 3607,
+      "direct_sha256": "76fa670e59ef5f01ab9a2ccccdfd736504148b38fdd45d9f88d0bb74fb5f636e",
+      "graph": {
+        "calls": [
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:merge_ack_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:ack_cursor_leq",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:ack_cursor_leq",
+            "calls"
+          ]
+        ],
+        "completeness": "UNKNOWN",
+        "limitations": "Static direct-call candidates; global bindings, dynamic calls and QA coverage are not resolved.",
+        "qa_coverage": "UNKNOWN",
+        "revision": "2a8cd41a194c00841e367919ce8449f9e0814119",
+        "seed": "forum_state.py:_validate_state",
+        "segments": [
+          {
+            "end": 31,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 21,
+            "symbol": "_validate_cursor",
+            "text": "def _validate_cursor(cursor, label=\"ack cursor\"):\n    if not isinstance(cursor, dict):\n        raise StateError(f\"{label} must be an object\")\n    if cursor.get(\"version\") is None:\n        raise StateError(f\"{label} has no version\")\n    for field in CURSOR_ORDER_FIELDS:\n        try:\n            int(cursor[field])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"{label}.{field} must be an integer\") from exc\n    return cursor\n"
+          },
+          {
+            "end": 37,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 34,
+            "symbol": "ack_cursor_leq",
+            "text": "def ack_cursor_leq(left, right):\n    _validate_cursor(left, \"left ack cursor\")\n    _validate_cursor(right, \"right ack cursor\")\n    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)\n"
+          },
+          {
+            "end": 51,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 40,
+            "symbol": "merge_ack_cursor",
+            "text": "def merge_ack_cursor(current, offered):\n    _validate_cursor(offered, \"offered ack cursor\")\n    if current is None:\n        return copy.deepcopy(offered)\n    _validate_cursor(current, \"current ack cursor\")\n    if current.get(\"version\") != offered.get(\"version\"):\n        raise StateError(\"ack cursor version changed\")\n    if ack_cursor_leq(current, offered):\n        return copy.deepcopy(current)\n    if ack_cursor_leq(offered, current):\n        return copy.deepcopy(offered)\n    raise StateError(\"ack cursors are not safely ordered; refusing to synthesize cursor\")\n"
+          },
+          {
+            "end": 138,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 84,
+            "symbol": "_validate_state",
+            "text": "def _validate_state(raw):\n    if not isinstance(raw, dict):\n        raise StateError(\"state must be a JSON object\")\n    version = raw.get(\"schema_version\")\n    if version != STATE_SCHEMA_VERSION:\n        raise StateError(f\"unsupported state schema: {version!r}\")\n    required = (\n        \"created_at_ms\",\n        \"updated_at_ms\",\n        \"pending_ack\",\n        \"banked_reads\",\n        \"recovery\",\n    )\n    missing = [key for key in required if key not in raw]\n    if missing:\n        raise StateError(f\"state schema v1 missing fields: {', '.join(missing)}\")\n    try:\n        int(raw[\"created_at_ms\"])\n        int(raw[\"updated_at_ms\"])\n    except (TypeError, ValueError) as exc:\n        raise StateError(\"state timestamps must be integers\") from exc\n    if not isinstance(raw[\"banked_reads\"], list):\n        raise StateError(\"banked_reads must be a list\")\n    if raw[\"pending_ack\"] is not None:\n        _validate_cursor(raw[\"pending_ack\"], \"pending_ack\")\n    recovery = raw[\"recovery\"]\n    if recovery is not None:\n        if not isinstance(recovery, dict) or recovery.get(\"kind\") != \"legacy_pending_ack\":\n            raise StateError(\"unsupported recovery state\")\n        _validate_cursor(recovery.get(\"cursor\"), \"recovery cursor\")\n    for index, banked in enumerate(raw[\"banked_reads\"]):\n        if not isinstance(banked, dict):\n            raise StateError(f\"banked_reads[{index}] must be an object\")\n        try:\n            int(banked[\"banked_at_ms\"])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"banked_reads[{index}].banked_at_ms must be an integer\") from exc\n        _validate_cursor(banked.get(\"ack_cursor\"), f\"banked_reads[{index}].ack_cursor\")\n        if not isinstance(banked.get(\"since_last_visit\"), dict):\n            raise StateError(f\"banked_reads[{index}].since_last_visit must be an object\")\n\n    if recovery is not None:\n        if raw[\"pending_ack\"] is not None or raw[\"banked_reads\"]:\n            raise StateError(\"recovery state cannot also contain ackable banked work\")\n    elif raw[\"banked_reads\"]:\n        if raw[\"pending_ack\"] is None:\n            raise StateError(\"banked work requires an exact pending_ack floor\")\n        floor = None\n        for banked in raw[\"banked_reads\"]:\n            floor = merge_ack_cursor(floor, banked[\"ack_cursor\"])\n        if raw[\"pending_ack\"] != floor:\n            raise StateError(\"pending_ack does not match the exact banked cursor floor\")\n    elif raw[\"pending_ack\"] is not None:\n        raise StateError(\"pending_ack without banked work is not ackable\")\n    return raw\n"
+          }
+        ],
+        "symbols": [
+          "forum_state.py:_validate_cursor",
+          "forum_state.py:_validate_state",
+          "forum_state.py:ack_cursor_leq",
+          "forum_state.py:merge_ack_cursor"
+        ],
+        "unresolved_count": 43
+      },
+      "native_bytes": 5363,
+      "native_sha256": "8efb6cda5f805ddd909b329be01d9c20fbe86e8ef13e57efa0582ca7d64a39ec",
+      "role": "guard-kind"
+    },
+    {
+      "direct_bytes": 3626,
+      "direct_sha256": "e578d7a302dcd3a5156623242a5f7b33fdfc5f970e64b2a8811cf7616e2f8b23",
+      "graph": {
+        "calls": [
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:merge_ack_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:ack_cursor_leq",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:ack_cursor_leq",
+            "calls"
+          ]
+        ],
+        "completeness": "UNKNOWN",
+        "limitations": "Static direct-call candidates; global bindings, dynamic calls and QA coverage are not resolved.",
+        "qa_coverage": "UNKNOWN",
+        "revision": "2a8cd41a194c00841e367919ce8449f9e0814119",
+        "seed": "forum_state.py:_validate_state",
+        "segments": [
+          {
+            "end": 31,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 21,
+            "symbol": "_validate_cursor",
+            "text": "def _validate_cursor(cursor, label=\"ack cursor\"):\n    if not isinstance(cursor, dict):\n        raise StateError(f\"{label} must be an object\")\n    if cursor.get(\"version\") is None:\n        raise StateError(f\"{label} has no version\")\n    for field in CURSOR_ORDER_FIELDS:\n        try:\n            int(cursor[field])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"{label}.{field} must be an integer\") from exc\n    return cursor\n"
+          },
+          {
+            "end": 37,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 34,
+            "symbol": "ack_cursor_leq",
+            "text": "def ack_cursor_leq(left, right):\n    _validate_cursor(left, \"left ack cursor\")\n    _validate_cursor(right, \"right ack cursor\")\n    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)\n"
+          },
+          {
+            "end": 51,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 40,
+            "symbol": "merge_ack_cursor",
+            "text": "def merge_ack_cursor(current, offered):\n    _validate_cursor(offered, \"offered ack cursor\")\n    if current is None:\n        return copy.deepcopy(offered)\n    _validate_cursor(current, \"current ack cursor\")\n    if current.get(\"version\") != offered.get(\"version\"):\n        raise StateError(\"ack cursor version changed\")\n    if ack_cursor_leq(current, offered):\n        return copy.deepcopy(current)\n    if ack_cursor_leq(offered, current):\n        return copy.deepcopy(offered)\n    raise StateError(\"ack cursors are not safely ordered; refusing to synthesize cursor\")\n"
+          },
+          {
+            "end": 138,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 84,
+            "symbol": "_validate_state",
+            "text": "def _validate_state(raw):\n    if not isinstance(raw, dict):\n        raise StateError(\"state must be a JSON object\")\n    version = raw.get(\"schema_version\")\n    if version != STATE_SCHEMA_VERSION:\n        raise StateError(f\"unsupported state schema: {version!r}\")\n    required = (\n        \"created_at_ms\",\n        \"updated_at_ms\",\n        \"pending_ack\",\n        \"banked_reads\",\n        \"recovery\",\n    )\n    missing = [key for key in required if key not in raw]\n    if missing:\n        raise StateError(f\"state schema v1 missing fields: {', '.join(missing)}\")\n    try:\n        int(raw[\"created_at_ms\"])\n        int(raw[\"updated_at_ms\"])\n    except (TypeError, ValueError) as exc:\n        raise StateError(\"state timestamps must be integers\") from exc\n    if not isinstance(raw[\"banked_reads\"], list):\n        raise StateError(\"banked_reads must be a list\")\n    if raw[\"pending_ack\"] is not None:\n        _validate_cursor(raw[\"pending_ack\"], \"pending_ack\")\n    recovery = raw[\"recovery\"]\n    if recovery is not None:\n        if not isinstance(recovery, dict) or recovery.get(\"kind\") != \"legacy_pending_ack\":\n            raise StateError(\"unsupported recovery state\")\n        _validate_cursor(recovery.get(\"cursor\"), \"recovery cursor\")\n    for index, banked in enumerate(raw[\"banked_reads\"]):\n        if not isinstance(banked, dict):\n            raise StateError(f\"banked_reads[{index}] must be an object\")\n        try:\n            int(banked[\"banked_at_ms\"])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"banked_reads[{index}].banked_at_ms must be an integer\") from exc\n        _validate_cursor(banked.get(\"ack_cursor\"), f\"banked_reads[{index}].ack_cursor\")\n        if not isinstance(banked.get(\"since_last_visit\"), dict):\n            raise StateError(f\"banked_reads[{index}].since_last_visit must be an object\")\n\n    if recovery is not None:\n        if raw[\"pending_ack\"] is not None or raw[\"banked_reads\"]:\n            raise StateError(\"recovery state cannot also contain ackable banked work\")\n    elif raw[\"banked_reads\"]:\n        if raw[\"pending_ack\"] is None:\n            raise StateError(\"banked work requires an exact pending_ack floor\")\n        floor = None\n        for banked in raw[\"banked_reads\"]:\n            floor = merge_ack_cursor(floor, banked[\"ack_cursor\"])\n        if raw[\"pending_ack\"] != floor:\n            raise StateError(\"pending_ack does not match the exact banked cursor floor\")\n    elif raw[\"pending_ack\"] is not None:\n        raise StateError(\"pending_ack without banked work is not ackable\")\n    return raw\n"
+          }
+        ],
+        "symbols": [
+          "forum_state.py:_validate_cursor",
+          "forum_state.py:_validate_state",
+          "forum_state.py:ack_cursor_leq",
+          "forum_state.py:merge_ack_cursor"
+        ],
+        "unresolved_count": 43
+      },
+      "native_bytes": 5382,
+      "native_sha256": "0a99d55100cf4ff3fce220792ed6c36aae6e3131dae286a037ec7fae7d9f8fc3",
+      "role": "conflict"
+    },
+    {
+      "direct_bytes": 4008,
+      "direct_sha256": "95b04965206b2c95faed316ee81a8721bd6cd711fe8e892db6deccbc1e78e24d",
+      "graph": {
+        "calls": [
+          [
+            "forum_state.py:_legacy_state",
+            "forum_state.py:_empty_state",
+            "calls"
+          ],
+          [
+            "forum_state.py:_legacy_state",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:_validate_state",
+            "forum_state.py:merge_ack_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:ack_cursor_leq",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:ackable_cursor",
+            "forum_state.py:load_state",
+            "calls"
+          ],
+          [
+            "forum_state.py:load_state",
+            "forum_state.py:_empty_state",
+            "calls"
+          ],
+          [
+            "forum_state.py:load_state",
+            "forum_state.py:_legacy_state",
+            "calls"
+          ],
+          [
+            "forum_state.py:load_state",
+            "forum_state.py:_now_ms",
+            "calls"
+          ],
+          [
+            "forum_state.py:load_state",
+            "forum_state.py:_validate_state",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:_validate_cursor",
+            "calls"
+          ],
+          [
+            "forum_state.py:merge_ack_cursor",
+            "forum_state.py:ack_cursor_leq",
+            "calls"
+          ]
+        ],
+        "completeness": "UNKNOWN",
+        "limitations": "Static direct-call candidates; global bindings, dynamic calls and QA coverage are not resolved.",
+        "qa_coverage": "UNKNOWN",
+        "revision": "2a8cd41a194c00841e367919ce8449f9e0814119",
+        "seed": "forum_state.py:ackable_cursor",
+        "segments": [
+          {
+            "end": 18,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 17,
+            "symbol": "_now_ms",
+            "text": "def _now_ms():\n    return time.time_ns() // 1_000_000\n"
+          },
+          {
+            "end": 31,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 21,
+            "symbol": "_validate_cursor",
+            "text": "def _validate_cursor(cursor, label=\"ack cursor\"):\n    if not isinstance(cursor, dict):\n        raise StateError(f\"{label} must be an object\")\n    if cursor.get(\"version\") is None:\n        raise StateError(f\"{label} has no version\")\n    for field in CURSOR_ORDER_FIELDS:\n        try:\n            int(cursor[field])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"{label}.{field} must be an integer\") from exc\n    return cursor\n"
+          },
+          {
+            "end": 37,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 34,
+            "symbol": "ack_cursor_leq",
+            "text": "def ack_cursor_leq(left, right):\n    _validate_cursor(left, \"left ack cursor\")\n    _validate_cursor(right, \"right ack cursor\")\n    return all(int(left[field]) <= int(right[field]) for field in CURSOR_ORDER_FIELDS)\n"
+          },
+          {
+            "end": 51,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 40,
+            "symbol": "merge_ack_cursor",
+            "text": "def merge_ack_cursor(current, offered):\n    _validate_cursor(offered, \"offered ack cursor\")\n    if current is None:\n        return copy.deepcopy(offered)\n    _validate_cursor(current, \"current ack cursor\")\n    if current.get(\"version\") != offered.get(\"version\"):\n        raise StateError(\"ack cursor version changed\")\n    if ack_cursor_leq(current, offered):\n        return copy.deepcopy(current)\n    if ack_cursor_leq(offered, current):\n        return copy.deepcopy(offered)\n    raise StateError(\"ack cursors are not safely ordered; refusing to synthesize cursor\")\n"
+          },
+          {
+            "end": 62,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 54,
+            "symbol": "_empty_state",
+            "text": "def _empty_state(now_ms):\n    return {\n        \"schema_version\": STATE_SCHEMA_VERSION,\n        \"created_at_ms\": int(now_ms),\n        \"updated_at_ms\": int(now_ms),\n        \"pending_ack\": None,\n        \"banked_reads\": [],\n        \"recovery\": None,\n    }\n"
+          },
+          {
+            "end": 81,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 65,
+            "symbol": "_legacy_state",
+            "text": "def _legacy_state(raw, path):\n    if not isinstance(raw, dict):\n        raise StateError(\"legacy state must be an object\")\n    pending = raw.get(\"pending_ack\")\n    if pending is None and not raw:\n        observed = int(path.stat().st_mtime * 1000)\n        return _empty_state(observed)\n    if not isinstance(pending, dict):\n        raise StateError(\"unversioned state is not a recognized legacy pending-ack file\")\n    _validate_cursor(pending, \"legacy pending ack\")\n    observed = int(path.stat().st_mtime * 1000)\n    state = _empty_state(observed)\n    state[\"recovery\"] = {\n        \"kind\": \"legacy_pending_ack\",\n        \"cursor\": copy.deepcopy(pending),\n    }\n    return state\n"
+          },
+          {
+            "end": 138,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 84,
+            "symbol": "_validate_state",
+            "text": "def _validate_state(raw):\n    if not isinstance(raw, dict):\n        raise StateError(\"state must be a JSON object\")\n    version = raw.get(\"schema_version\")\n    if version != STATE_SCHEMA_VERSION:\n        raise StateError(f\"unsupported state schema: {version!r}\")\n    required = (\n        \"created_at_ms\",\n        \"updated_at_ms\",\n        \"pending_ack\",\n        \"banked_reads\",\n        \"recovery\",\n    )\n    missing = [key for key in required if key not in raw]\n    if missing:\n        raise StateError(f\"state schema v1 missing fields: {', '.join(missing)}\")\n    try:\n        int(raw[\"created_at_ms\"])\n        int(raw[\"updated_at_ms\"])\n    except (TypeError, ValueError) as exc:\n        raise StateError(\"state timestamps must be integers\") from exc\n    if not isinstance(raw[\"banked_reads\"], list):\n        raise StateError(\"banked_reads must be a list\")\n    if raw[\"pending_ack\"] is not None:\n        _validate_cursor(raw[\"pending_ack\"], \"pending_ack\")\n    recovery = raw[\"recovery\"]\n    if recovery is not None:\n        if not isinstance(recovery, dict) or recovery.get(\"kind\") != \"legacy_pending_ack\":\n            raise StateError(\"unsupported recovery state\")\n        _validate_cursor(recovery.get(\"cursor\"), \"recovery cursor\")\n    for index, banked in enumerate(raw[\"banked_reads\"]):\n        if not isinstance(banked, dict):\n            raise StateError(f\"banked_reads[{index}] must be an object\")\n        try:\n            int(banked[\"banked_at_ms\"])\n        except (KeyError, TypeError, ValueError) as exc:\n            raise StateError(f\"banked_reads[{index}].banked_at_ms must be an integer\") from exc\n        _validate_cursor(banked.get(\"ack_cursor\"), f\"banked_reads[{index}].ack_cursor\")\n        if not isinstance(banked.get(\"since_last_visit\"), dict):\n            raise StateError(f\"banked_reads[{index}].since_last_visit must be an object\")\n\n    if recovery is not None:\n        if raw[\"pending_ack\"] is not None or raw[\"banked_reads\"]:\n            raise StateError(\"recovery state cannot also contain ackable banked work\")\n    elif raw[\"banked_reads\"]:\n        if raw[\"pending_ack\"] is None:\n            raise StateError(\"banked work requires an exact pending_ack floor\")\n        floor = None\n        for banked in raw[\"banked_reads\"]:\n            floor = merge_ack_cursor(floor, banked[\"ack_cursor\"])\n        if raw[\"pending_ack\"] != floor:\n            raise StateError(\"pending_ack does not match the exact banked cursor floor\")\n    elif raw[\"pending_ack\"] is not None:\n        raise StateError(\"pending_ack without banked work is not ackable\")\n    return raw\n"
+          },
+          {
+            "end": 151,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 141,
+            "symbol": "load_state",
+            "text": "def load_state(state_path):\n    path = pathlib.Path(state_path)\n    if not path.exists():\n        return _empty_state(_now_ms())\n    try:\n        raw = json.loads(path.read_text())\n    except (OSError, json.JSONDecodeError) as exc:\n        raise StateError(f\"could not read durable state: {exc}\") from exc\n    if isinstance(raw, dict) and \"schema_version\" not in raw:\n        return _legacy_state(raw, path)\n    return _validate_state(raw)\n"
+          },
+          {
+            "end": 225,
+            "path": "forum_state.py",
+            "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540",
+            "start": 218,
+            "symbol": "ackable_cursor",
+            "text": "def ackable_cursor(state_path):\n    state = load_state(state_path)\n    if state.get(\"recovery\") is not None:\n        raise StateError(\"durable state recovery is required before acknowledgement\")\n    cursor = state.get(\"pending_ack\")\n    if cursor is None or not state.get(\"banked_reads\"):\n        raise StateError(\"no durably banked inbox cursor is pending\")\n    return copy.deepcopy(cursor)\n"
+          }
+        ],
+        "symbols": [
+          "forum_state.py:_empty_state",
+          "forum_state.py:_legacy_state",
+          "forum_state.py:_now_ms",
+          "forum_state.py:_validate_cursor",
+          "forum_state.py:_validate_state",
+          "forum_state.py:ack_cursor_leq",
+          "forum_state.py:ackable_cursor",
+          "forum_state.py:load_state",
+          "forum_state.py:merge_ack_cursor"
+        ],
+        "unresolved_count": 68
+      },
+      "native_bytes": 7958,
+      "native_sha256": "3b4b9836ddb3e339ebdd0fa5f5505b4e68f5f40ceacaf5f4684755d38502785a",
+      "role": "ackable"
+    }
+  ],
+  "source": "2a8cd41a194c00841e367919ce8449f9e0814119",
+  "source_sha256": "c6ff14c48bf413a159fbbb99439fefc7b8ce995817de7777c3e9413faab90540"
+}

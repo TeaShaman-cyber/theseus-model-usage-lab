@@ -1,0 +1,109 @@
+name: Reviewer ROI harness transfer
+on:
+  push:
+    branches: [research/30-native-deepseek-harness]
+    paths: ['research/deepseek-harness/roi_transfer.py', '.github/workflows/reviewer-roi-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[run-roi-transfer]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: phi4
+            repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF
+            revision: 7ff82c2aaa4dde30121698a973765f39be5288c0
+            file: microsoft_Phi-4-mini-instruct-Q4_K_M.gguf
+            size: 2491874688
+            sha: 01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2
+          - model: qwen
+            repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+            revision: 9217f5db79a29953eb74d5343926648285ec7e67
+            file: qwen2.5-0.5b-instruct-q4_k_m.gguf
+            size: 491400032
+            sha: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+          - model: smol
+            repo: HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF
+            revision: 2d4a76a30b4af41ecd395c35725ac11688d4cfe4
+            file: smollm2-1.7b-instruct-q4_k_m.gguf
+            size: 1055609536
+            sha: decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33
+          - model: granite
+            repo: ibm-granite/granite-3.3-2b-instruct-GGUF
+            revision: 7cdf86ccd1f1bb3491c9b7017b033f2e51367397
+            file: granite-3.3-2b-instruct-Q4_K_M.gguf
+            size: 1545303328
+            sha: ac71e9e32c0bea919b409c5918f69ca74339854b0319c5065e4e9fb6d95c4852
+          - model: phi3
+            repo: microsoft/Phi-3-mini-4k-instruct-gguf
+            revision: a64113399c2f6b8ad3e11c394733a2ddadaa7f33
+            file: Phi-3-mini-4k-instruct-q4.gguf
+            size: 2393231072
+            sha: 8a83c7fb9049a9b2e92266fa7ad04933bb53aa1e85136b7b30f1b8000ff2edef
+    env:
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.20.0'
+      - name: Pinned DuckDB evidence runtime
+        run: sh qa/install-duckdb.sh
+      - name: Pinned public CPU model and native harness
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/reviewer-cpu"
+          mkdir -p "$root/runtime" "$root/receipt" /tmp/reviewer-cpu-dsh
+          chmod 755 /tmp/reviewer-cpu-dsh
+          free -b > "$root/receipt/memory.txt"
+          df -B1 "$root" > "$root/receipt/disk.txt"
+          python3 -B - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          assert next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))>=8*1024**2
+          PY
+          cp research/deepseek-harness/package*.json /tmp/reviewer-cpu-dsh/
+          npm ci --prefix /tmp/reviewer-cpu-dsh --ignore-scripts --no-audit --no-fund
+          chmod -R a+rX /tmp/reviewer-cpu-dsh
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 180 -o "$root/runtime/runtime.tar.gz" https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 600 -o "$root/runtime/weights.gguf" https://huggingface.co/${{ matrix.repo }}/resolve/${{ matrix.revision }}/${{ matrix.file }}
+          cd "$root/runtime"
+          test "$(stat -c %s weights.gguf)" = ${{ matrix.size }}
+          printf '%s  %s\n' be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 runtime.tar.gz ${{ matrix.sha }} weights.gguf > "$root/receipt/model-runtime.sha256"
+          sha256sum -c "$root/receipt/model-runtime.sha256"
+          tar -xzf runtime.tar.gz --no-same-owner --no-same-permissions
+      - name: Matched historical ROI tasks through graph and native runtime
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/reviewer-cpu"
+          server=$(find "$root/runtime" -type f -name llama-server -print)
+          test -x "$server"
+          cd "$(dirname "$server")"
+          "$server" -m "$root/runtime/weights.gguf" --host 127.0.0.1 --port 18080 --alias local-review-cpu -ngl 0 -t 4 -c 4096 -np 1 --no-context-shift --cache-ram 0 > "$root/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in $(seq 1 120); do
+            kill -0 "$pid"
+            if curl --noproxy '*' --fail --silent --max-time 1 http://127.0.0.1:18080/health >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          cd "$GITHUB_WORKSPACE"
+          sudo -n -u nobody -- test -x /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh
+          cd "$root/receipt"
+          python3 -B "$GITHUB_WORKSPACE/research/deepseek-harness/roi_transfer.py" /tmp/reviewer-cpu-dsh/node_modules/.bin/dsh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewer-roi-transfer-${{ matrix.model }}
+          path: ${{ runner.temp }}/reviewer-cpu/receipt
+          retention-days: 7
+          if-no-files-found: error

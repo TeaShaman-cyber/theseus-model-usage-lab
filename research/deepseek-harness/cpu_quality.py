@@ -104,12 +104,12 @@ def capture_summary(p, row, raw):
     return result
 
 
-def run_case(binary,case,arm):
-    code=source(case);prompt=prompt_for(case,arm);trace={};recorder=Recorder()
+def run_prompt(binary,prompt,arm,handler=QualityHandler):
+    trace={};recorder=Recorder()
     budget=QualityBudget(prompt,recorder)
     with tempfile.TemporaryDirectory(prefix='dsh-cpu-quality-') as d:
         p=Path(d);fd=os.open(d,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
-        server=http.server.HTTPServer(('127.0.0.1',0),QualityHandler)
+        server=http.server.HTTPServer(('127.0.0.1',0),handler)
         server.budget=budget;server.fixture_repo=None;server.provider_key='loopback-only'
         pin=hashlib.sha256(prompt.encode()).hexdigest()
         server.response_journal=ResponseJournal(fd,pin);server.wire_debug=WireDebug(fd)
@@ -129,11 +129,18 @@ def run_case(binary,case,arm):
         complete=(not error and not budget.failed and not reads and not trace.get('events')
                   and len(budget.requests)==1 and row.get('finish')=='stop' and row.get('stream_done') is True
                   and captured.get('wire_exact') is True and captured.get('provider_to_native_exact') is True)
-        result={'case':case,'arm':arm,'prompt_sha256':pin,'source_sha256':hashlib.sha256(code.encode()).hexdigest(),
+        result={'arm':arm,'prompt_sha256':pin,
                 'request_count':len(budget.requests),'request':row,'trace':trace,'error':error,
                 'seconds':round(time.monotonic()-start,3),'transport_complete':bool(complete),**captured}
-        result.update(assess(raw,code,complete))
         return result
+
+
+def run_case(binary,case,arm):
+    code=source(case)
+    result=run_prompt(binary,prompt_for(case,arm),arm)
+    result.update(case=case,source_sha256=hashlib.sha256(code.encode()).hexdigest())
+    result.update(assess(result.get("raw", ""),code,result["transport_complete"]))
+    return result
 
 
 if __name__=='__main__':
