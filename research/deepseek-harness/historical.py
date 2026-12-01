@@ -145,6 +145,12 @@ def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off",
         (repo / WORKFLOW_PATH).write_text(source)
         (repo / "tools/dev").mkdir(parents=True)
         (repo / CHECKER_PATH).write_text(checker)
+        # Public fixture only: the isolated native UID must traverse and read it
+        # even when the supervisor uses a private umask for its evidence files.
+        for directory in (repo, repo / "tools", repo / "tools/dev"):
+            directory.chmod(0o755)
+        for fixture in (repo / WORKFLOW_PATH, repo / CHECKER_PATH):
+            fixture.chmod(0o644)
         home = root / "home"
         home.mkdir(mode=0o700)
         subprocess.run(["sudo", "-n", "chown", "nobody", str(home)], check=True)
@@ -157,6 +163,7 @@ def agent(binary, port, source, checker, trace, *, packet=None, reasoning="off",
             profile = profile.replace("thinkingFormat: deepseek", "thinkingFormat: deepseek\n          supportsReasoningEffort: true")
         profile = profile.replace("maxTokens: 2048", f"maxTokens: {output_cap}")
         patch.write_text(profile)
+        patch.chmod(0o644)
         node = shutil.which("node")
         env = {"PATH": str(Path(node).parent) + ":/usr/bin:/bin", "HOME": str(home),
                "DSH_HOME": str(home / ".dsh"), "DSH_MOCK_KEY": "loopback-only",

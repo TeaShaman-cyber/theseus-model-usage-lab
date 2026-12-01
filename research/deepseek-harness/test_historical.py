@@ -69,3 +69,29 @@ class HistoricalTests(unittest.TestCase):
         proc.returncode = 1
         with self.assertRaises(ValueError):
             collect_agent_result(proc, {})
+
+    def test_native_fixture_permissions_under_private_umask(self):
+        import os
+        import subprocess
+        from pathlib import Path
+        from unittest.mock import patch
+        from historical import agent, WORKFLOW_PATH, CHECKER_PATH
+
+        def execute(args, **kwargs):
+            if 'headless' not in args:
+                return subprocess.CompletedProcess(args, 0, '', '')
+            repo = kwargs['cwd']
+            profile = Path(args[args.index('--patch')+1])
+            for path in (repo, repo/'tools', repo/'tools/dev'):
+                self.assertEqual(path.stat().st_mode & 0o777, 0o755)
+            for path in (repo/WORKFLOW_PATH, repo/CHECKER_PATH, profile):
+                self.assertEqual(path.stat().st_mode & 0o777, 0o644)
+            self.assertEqual((repo.parent/'home').stat().st_mode & 0o777, 0o700)
+            return subprocess.CompletedProcess(args,0,'{"type":"session","sessionId":"s"}\n{"type":"final","sessionId":"s","reason":{"kind":"completed"},"text":"fixture"}\n','')
+
+        old = os.umask(0o077)
+        try:
+            with patch('historical.subprocess.run', side_effect=execute):
+                self.assertEqual(agent('dsh',1234,'public fixture','public checker',{},packet='fixture'), ('fixture', []))
+        finally:
+            os.umask(old)
