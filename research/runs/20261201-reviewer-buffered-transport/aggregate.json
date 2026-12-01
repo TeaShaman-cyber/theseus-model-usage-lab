@@ -1,0 +1,29 @@
+{
+  "billing": {
+    "from": 1796096578,
+    "http": 200,
+    "items": [
+      {
+        "cost": 0,
+        "rate": 0.000009800000000000001,
+        "type": "input_tokens",
+        "units": 6901
+      },
+      {
+        "cost": 2,
+        "rate": 0.0000294,
+        "type": "output_tokens",
+        "units": 54264
+      }
+    ],
+    "to": 1796096944
+  },
+  "final_chars": 0,
+  "lexical_units": 50188,
+  "max_12gram_frequency": 8,
+  "reasoning_chars_including_rejected_last_line": 222662,
+  "repeated_12gram_fraction": 0.01847459991629631,
+  "response_bytes": 2097366,
+  "response_sha256": "d340df704c77d4ce1ebc7f7d5fd9e6f4be940ede538301ed69be3226fb69062a",
+  "sse_events": 5531
+}

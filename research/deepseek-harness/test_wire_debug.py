@@ -104,3 +104,30 @@ class WireDebugTests(unittest.TestCase):
                 self.assertEqual((p/'native-stderr.txt').read_bytes(),b'oops')
                 self.assertEqual(json.loads((p/'native-process.json').read_text()),{'exit':1,'truncated':{'native-stdout.ndjson':True,'native-stderr.txt':False}})
             finally: os.close(fd)
+
+    def test_buffered_client_heartbeat_does_not_release_model_content(self):
+        from native_comparison import BufferedClient
+        handler = Mock()
+        row = {}
+        client = BufferedClient(handler, row)
+        client.start()
+        handler.begin_stream.assert_called_once()
+        self.assertEqual(handler.wfile.write.call_args.args[0], b': relay buffering\n\n')
+        with patch('native_comparison.time.monotonic', return_value=client.next_pulse + 1):
+            client.pulse()
+        self.assertEqual(handler.wfile.write.call_count, 2)
+        client.deliver([b'data: verified\n\n'])
+        self.assertEqual(handler.wfile.write.call_args.args[0], b'data: verified\n\n')
+        self.assertEqual(row['downstream_delivery'], 'WRITTEN')
+
+    def test_early_disconnect_does_not_interrupt_upstream_collection(self):
+        from native_comparison import BufferedClient
+        handler = Mock()
+        handler.begin_stream.side_effect = BrokenPipeError()
+        row = {}
+        client = BufferedClient(handler, row)
+        client.start()
+        client.pulse()
+        with self.assertRaises(BrokenPipeError):
+            client.deliver([b'data: verified\n\n'])
+        self.assertEqual(row['downstream_delivery'], 'FAILED')

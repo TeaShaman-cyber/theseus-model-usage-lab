@@ -104,8 +104,8 @@ class WireDebug:
             flags[name] = len(data) > MAX_NATIVE_LOG
         self.write_record('native-process.json', encoded({'exit': proc.returncode, 'truncated': flags}))
 
-    def wrap(self, response):
-        return CapturedResponse(response, self)
+    def wrap(self, response, on_read=None):
+        return CapturedResponse(response, self, on_read)
 
     def error_body(self, response):
         data = response.read(MAX_ERROR + 1)
@@ -130,11 +130,14 @@ class WireDebug:
 
 
 class CapturedResponse:
-    def __init__(self, response, debug):
+    def __init__(self, response, debug, on_read=None):
         self.response = response
         self.debug = debug
+        self.on_read = on_read
 
     def readline(self, limit):
         data = self.response.readline(limit)
         self.debug.append(data)
+        if data and self.on_read is not None:
+            self.on_read()
         return data

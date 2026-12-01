@@ -167,7 +167,50 @@ def validate_file(args,repo=None):
         raise ToolPolicyError("read_window")
 
 
+class BufferedClient:
+    """Keep the HTTP client alive without releasing unvalidated model content."""
+    def __init__(self, handler, row):
+        self.handler = handler
+        self.row = row
+        self.error = None
+        self.next_pulse = 0
+
+    def failed(self, exc):
+        self.error = exc
+        self.row["downstream_delivery"] = "FAILED"
+
+    def start(self):
+        self.row["downstream_delivery"] = "ATTEMPTED"
+        try:
+            self.handler.begin_stream()
+        except OSError as exc:
+            self.failed(exc)
+        self.pulse()
+
+    def pulse(self):
+        now = time.monotonic()
+        if self.error is not None or now < self.next_pulse:
+            return
+        try:
+            self.handler.wfile.write(b": relay buffering\n\n")
+            self.handler.wfile.flush()
+            self.next_pulse = now + 10
+        except OSError as exc:
+            self.failed(exc)
+
+    def deliver(self, buffered):
+        if self.error is not None:
+            raise self.error
+        for line in buffered:
+            self.handler.wfile.write(line)
+        self.handler.wfile.flush()
+        self.row["downstream_delivery"] = "WRITTEN"
+
+
 class ComparisonHandler(RelayHandler):
+    def provider_payload(self, payload):
+        return provider_body(payload)
+
     def do_POST(self):
         row=None
         stream=None
@@ -185,7 +228,7 @@ class ComparisonHandler(RelayHandler):
                         or self.server.budget.allowed_paths != {}):
                     raise ValueError("response custody limited to no-tool packets")
                 row.update(capture_status="NOT_SAVED",downstream_delivery="NOT_STARTED")
-            wire=provider_body(payload)
+            wire=self.provider_payload(payload)
             debug=getattr(self.server,"wire_debug",None)
             if debug is not None:
                 if journal is None:
@@ -203,7 +246,13 @@ class ComparisonHandler(RelayHandler):
                 if debug is not None:
                     debug.error_body(response)
                 raise ValueError("provider response rejected")
-            source=debug.wrap(response) if debug is not None else response
+            client=None
+            source=response
+            if debug is not None:
+                client=BufferedClient(self,row)
+                sent=True
+                client.start()
+                source=debug.wrap(response,client.pulse)
             buffered,events=self.deliver_stream(source,stream)
             if not stream.done:
                 raise ValueError("incomplete stream")
@@ -211,18 +260,22 @@ class ComparisonHandler(RelayHandler):
             validate_proposals(events,self.server.budget.arm,self.server.fixture_repo)
             if journal is not None and row.get("finish")=="stop":
                 self.save_final(journal,row,events,wire)
-            sent=True
-            row["downstream_delivery"]="ATTEMPTED"
-            self.begin_stream()
-            for line in buffered:
-                self.wfile.write(line)
-            self.wfile.flush()
-            row["downstream_delivery"]="WRITTEN"
+            if client is None:
+                client=BufferedClient(self,row)
+                sent=True
+                row["downstream_delivery"]="ATTEMPTED"
+                self.begin_stream()
+            client.deliver(buffered)
         except (OSError,ValueError,TypeError,KeyError,http.client.HTTPException) as exc:
             self.server.budget.failed=True
             if sent:
                 row["downstream_delivery"]="FAILED"
-            self.reject_request(row,sent,exc)
+            try:
+                self.reject_request(row,sent,exc)
+            except OSError as delivery_error:
+                if row is not None:
+                    row["downstream_delivery"]="FAILED"
+                    row["downstream_error_class"]=type(delivery_error).__name__
         finally:
             if stream is not None:
                 call=stream.finish(start,time.time_ns())

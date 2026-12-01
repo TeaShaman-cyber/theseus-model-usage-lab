@@ -133,3 +133,15 @@ class StreamTests(unittest.TestCase):
         s=StreamEvidence({})
         with self.assertRaises(ValueError):
             s.observe(event({"tool_calls":{"index":0}}))
+
+    def test_stream_limit_is_bound_at_reader_start(self):
+        import stream_evidence as se
+        raw = wire(event({'content':'fixture'})) + b'data: [DONE]\n'
+        class ChangingLimit(io.BytesIO):
+            def readline(self, limit):
+                se.MAX_STREAM = 1
+                return super().readline(limit)
+        with patch.object(se, 'MAX_STREAM', len(raw)):
+            evidence = StreamEvidence({})
+            self.assertEqual(b''.join(line for line,_ in se.read_sse(ChangingLimit(raw),evidence)), raw)
+            self.assertTrue(evidence.done)
