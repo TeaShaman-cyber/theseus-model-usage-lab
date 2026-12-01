@@ -1,0 +1,1 @@
+{"mock":true,"delay_ms":800,"cases":[{"idle_ms":100,"outcome":"REJECTED","reason":{"kind":"error","error":{"message":"pi-ai stream idle timeout after 100ms","code":"TIMEOUT"}},"exit":1,"requests":1,"server_broken_pipe":true},{"idle_ms":2000,"outcome":"COMPLETED","reason":{"kind":"completed"},"exit":0,"requests":1}],"paid_calls":0}
