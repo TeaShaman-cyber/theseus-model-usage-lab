@@ -25,3 +25,26 @@ explicit THESEUS_ALLOW_ONE_LIVE equal to the new run ID. Never reuse
 the old consumed attempt directory or treat absent response as permission
 to resend. Actual spending cannot be inferred from local admission.
 No inference is authorized by this archive.
+
+## Observed controls
+
+Source 726a8571a3a7da4cdd67f1e814edadfce4fd2c4c; actual pinned DSH
+rc.5, local mock provider, no paid requests. Both transient units
+were observed active after launch returned; later separate readback:
+
+- Slow mock: 15s response delay, 17.808s total, service exit0,
+  COMPLETED, one mock POST, 4/4 custody checks, 236 response bytes.
+- Forced timeout: RuntimeMaxSec=8s, mock delay20s, service timeout,
+  killed TERM, reservation present, 22 observed response bytes,
+  no experiment receipt, review UNKNOWN. No remaining Python/Node/DSH
+  processes in post-run ps check.
+- Duplicate launch of the completed directory rejected.
+- Both lifecycle starts/ends and successful final review independently
+  retrieved in Grafana and Langfuse: five trace IDs, six observations
+  each; timeout exit Grafana span STATUS_CODE_ERROR.
+
+control-receipts.json contains only synthetic aggregate receipts and
+trace IDs. The control demonstrates separation from the launch command,
+not survival beyond the original 300s limit or through a VM reboot.
+A forced process stop does not establish a provider-side outcome.
+The previous paid attempt remains consumed. No automatic replay.
