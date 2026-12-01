@@ -132,6 +132,10 @@ def generation(tree, call, mock):
             attrs[REVIEWER_PREFIX + key] = call[key]
     if type(call.get("stream_done")) is bool:
         attrs["reviewer.stream_done"] = call["stream_done"]
+    for key, allowed in (("capture_status", ("NOT_SAVED", "SAVED", "ERROR")),
+                         ("downstream_delivery", ("NOT_STARTED", "ATTEMPTED", "WRITTEN", "FAILED"))):
+        if call.get(key) in allowed:
+            attrs[REVIEWER_PREFIX + key] = call[key]
     tree.add("reviewer.model", "generation", call["start"], call["end"], attrs,
              outcome in {"stop", "tool_calls"})
 

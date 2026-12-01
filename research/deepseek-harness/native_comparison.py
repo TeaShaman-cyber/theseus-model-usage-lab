@@ -172,13 +172,21 @@ class ComparisonHandler(RelayHandler):
         row=None
         stream=None
         connection=None
+        sent=False
         start=time.time_ns()
         try:
             from stream_evidence import StreamEvidence
             payload,row=self.admitted_payload()
             stream=StreamEvidence(row)
+            journal=getattr(self.server,"response_journal",None)
+            if journal is not None:
+                if (self.server.budget.arm!="packet" or not self.server.budget.plain
+                        or self.server.budget.allowed_paths != {}):
+                    raise ValueError("response custody limited to no-tool packets")
+                row.update(capture_status="NOT_SAVED",downstream_delivery="NOT_STARTED")
+            wire=provider_body(payload)
             connection=http.client.HTTPSConnection(HOST,timeout=45)
-            connection.request("POST",PATH,body=provider_body(payload),
+            connection.request("POST",PATH,body=wire,
                                headers={"Content-Type":"application/json","Accept":"text/event-stream"})
             response=connection.getresponse()
             row["http"]=response.status
@@ -187,16 +195,33 @@ class ComparisonHandler(RelayHandler):
             buffered,events=self.deliver_stream(response,stream)
             if not stream.done:
                 raise ValueError("incomplete stream")
+            row["stream_done"]=True
             validate_proposals(events,self.server.budget.arm,self.server.fixture_repo)
+            if journal is not None and row.get("finish")=="stop":
+                self.save_final(journal,row,events,wire)
+            sent=True
+            row["downstream_delivery"]="ATTEMPTED"
             self.begin_stream()
             for line in buffered:
                 self.wfile.write(line)
             self.wfile.flush()
+            row["downstream_delivery"]="WRITTEN"
         except (OSError,ValueError,TypeError,KeyError,http.client.HTTPException) as exc:
             self.server.budget.failed=True
-            self.reject_request(row,False,exc)
+            if sent:
+                row["downstream_delivery"]="FAILED"
+            self.reject_request(row,sent,exc)
         finally:
             if stream is not None:
                 self.server.budget.observer.calls.append(stream.finish(start,time.time_ns()))
             if connection is not None:
                 connection.close()
+
+    @staticmethod
+    def save_final(journal,row,events,wire):
+        try:
+            row["capture_sha256"]=journal.save(row,events,wire)
+            row["capture_status"]="SAVED"
+        except (OSError,ValueError) as exc:
+            row["capture_status"]="ERROR"
+            row["capture_error_class"]=type(exc).__name__

@@ -90,3 +90,14 @@ assert.equal(score({...good,model_calls:0}),'false,true');
             payload,_=project(events,calls,10,100,0,True,"a"*40)
             spans=payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
             self.assertIn("tool."+expected,{s["name"] for s in spans})
+
+    def test_journal_status_export_without_response_content(self):
+        _, calls = self.fixture()
+        call = dict(calls[-1], capture_status="SAVED", downstream_delivery="FAILED",
+                    final_content="PRIVATE_RESPONSE", capture_sha256="PRIVATE_HASH")
+        payload, _ = project([], [call], 1, 100, None, False, "a"*40, mode="direct")
+        serialized = json.dumps(payload)
+        self.assertIn("reviewer.capture_status", serialized)
+        self.assertIn("reviewer.downstream_delivery", serialized)
+        self.assertNotIn("PRIVATE_RESPONSE", serialized)
+        self.assertNotIn("PRIVATE_HASH", serialized)
