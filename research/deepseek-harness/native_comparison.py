@@ -173,6 +173,7 @@ class ComparisonHandler(RelayHandler):
         stream=None
         connection=None
         sent=False
+        debug=None
         start=time.time_ns()
         try:
             from stream_evidence import StreamEvidence
@@ -185,14 +186,25 @@ class ComparisonHandler(RelayHandler):
                     raise ValueError("response custody limited to no-tool packets")
                 row.update(capture_status="NOT_SAVED",downstream_delivery="NOT_STARTED")
             wire=provider_body(payload)
+            debug=getattr(self.server,"wire_debug",None)
+            if debug is not None:
+                if journal is None:
+                    raise ValueError("wire debugging requires private packet custody")
+                row["wire_capture_status"]="STARTED"
+                debug.start(payload,wire)
             connection=http.client.HTTPSConnection(HOST,timeout=45)
             connection.request("POST",PATH,body=wire,
                                headers={"Content-Type":"application/json","Accept":"text/event-stream"})
             response=connection.getresponse()
             row["http"]=response.status
+            if debug is not None:
+                debug.response_headers(response)
             if response.status!=200 or "text/event-stream" not in response.getheader("Content-Type",""):
+                if debug is not None:
+                    debug.error_body(response)
                 raise ValueError("provider response rejected")
-            buffered,events=self.deliver_stream(response,stream)
+            source=debug.wrap(response) if debug is not None else response
+            buffered,events=self.deliver_stream(source,stream)
             if not stream.done:
                 raise ValueError("incomplete stream")
             row["stream_done"]=True
@@ -213,7 +225,18 @@ class ComparisonHandler(RelayHandler):
             self.reject_request(row,sent,exc)
         finally:
             if stream is not None:
-                self.server.budget.observer.calls.append(stream.finish(start,time.time_ns()))
+                call=stream.finish(start,time.time_ns())
+                if debug is not None:
+                    try:
+                        if not debug.started:
+                            raise ValueError("wire capture not started")
+                        debug.finish(row)
+                        row["wire_capture_status"]="SAVED"
+                    except (OSError,ValueError) as exc:
+                        row["wire_capture_status"]="ERROR"
+                        row["wire_capture_error_class"]=type(exc).__name__
+                    call["wire_capture_status"]=row["wire_capture_status"]
+                self.server.budget.observer.calls.append(call)
             if connection is not None:
                 connection.close()
 
