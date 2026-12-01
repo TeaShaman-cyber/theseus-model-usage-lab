@@ -1,0 +1,151 @@
+"""One deliberate continuation of the retained native review; no retries."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import stat
+import sys
+import time
+
+BASE = Path(__file__).resolve().parent
+PRIOR = BASE.parent
+OLD = PRIOR / "live"
+g = runpy.run_path(str(PRIOR / "run.py"))
+RepositoryBudget = g["RepositoryBudget"]
+Recorder = g["Recorder"]
+WireDebug = g["WireDebug"]
+encoded = g["encoded"]
+CAP = g["CAP"]
+TARGET = g["TARGET"]
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class ResumeBudget(RepositoryBudget):
+    """Require the retained evidence and a distinct continuation before dispatch."""
+    def __init__(self, observer, prior, history, prompt):
+        super().__init__(observer, output_cap=CAP,
+                         estimated_usd_limit=prior["estimated_usd_threshold"])
+        self.requests = [{"stream_done": True, "estimated_cost": c}
+                         for c in prior["costs_reported"]]
+        self.previous_count = len(self.requests)
+        self.history = history
+        self.prompt = prompt
+        self.continuity = False
+
+    def admit(self, body):
+        if not self.continuity:
+            actual = [m for m in body["messages"] if m.get("role") != "system"]
+            if actual[:len(self.history)] != self.history:
+                self.stop_reason = "retained_history_mismatch"
+                raise ValueError(self.stop_reason)
+            if not any(m.get("role") == "user" and self.prompt in str(m.get("content"))
+                       for m in actual[len(self.history):]):
+                self.stop_reason = "continuation_prompt_missing"
+                raise ValueError(self.stop_reason)
+            self.continuity = True
+        return super().admit(body)
+
+
+def main():
+    os.umask(0o077)
+    assert sys.argv[1:] == ["live"]
+    prior = load(OLD / "experiment-receipt.json")
+    assert prior["status"] == "INCOMPLETE" and prior["workspace_retained"]
+    assert prior["requests"] == 14 and prior["estimated_usd_threshold"] == .05
+    assert len(prior["costs_reported"]) == 14
+    assert all(t["stream_done"] and not t["truncated"] for t in prior["turns"])
+    assert load(PRIOR / "exit.json")["review_status"] == "INCOMPLETE"
+    root = Path(load(OLD / "workspace.json")["path"])
+    assert root.parent == Path("/var/tmp") and root.name.startswith("dsh-retained-review-")
+    assert root.is_dir() and not root.is_symlink() and stat.S_IMODE(root.stat().st_mode) == 0o700
+    repo, home = root / "repo", root / "home"
+    original = g["sources"](repo)
+    assert {k:digest(v.encode()) for k,v in original.items()} == load(PRIOR / "source-hashes.json")
+    custody = OLD / "turns"
+    before = set(custody.iterdir())
+    assert len(before) == 14
+    _, verified = g["inspect"](custody, original, repo)
+    assert len(verified) == 14
+    last = max(before, key=lambda p:(p/"provider-request.json").stat().st_mtime_ns)
+    assert load(last/"wire-terminal.json")["transport_error_class"] == "ToolPolicyError"
+    history = [m for m in load(last/"provider-request.json")["messages"] if m.get("role")!="system"]
+    prompt = ("Continue the same review from the evidence you already collected. "
+              "The repository root is " + str(repo) + ". "
+              "All source, tests and documentation are in this repository. "
+              "Use relative paths within it; do not search /tmp, /var/tmp, "
+              "/workspace or anywhere outside this repository. "
+              "If you have enough evidence, deliver your complete final JSON review now. "
+              "If more evidence is needed, read it within the repository. "
+              "Report unresolved issues honestly, and do not invent findings.")
+    out = BASE/"live"
+    out.mkdir(mode=0o700)
+    rec = Recorder()
+    budget = ResumeBudget(rec, prior, history, prompt)
+    relay = g["start"](g["repository_server"](budget,custody,mock_port=None,
+                    repo=repo,deadlines=g["NetworkDeadlines"](120,600,610)))
+    patch = root/"resume.patch.yml"
+    patch.write_text(g["review_profile"](relay[0].server_port, output_cap=CAP))
+    patch.chmod(0o644)
+    env = {"PATH":str(Path(shutil.which("node")).parent)+":/usr/bin:/bin",
+           "HOME":str(home),"DSH_HOME":str(home/".dsh"),"DSH_MOCK_KEY":"loopback-only",
+           "LANG":"C.UTF-8","DSH_PERMISSION_MODE":"read-only","DSH_TELEMETRY_MODE":"DISABLED","CI":"true"}
+    result = {"status":"INCOMPLETE","session_id":prior["session_id"],
+              "source_head":os.environ["THESEUS_SOURCE_HEAD"],
+              "prior_requests":len(before),"prior_estimated_usd":sum(prior["costs_reported"]),
+              "estimated_usd_threshold":budget.estimated_usd_limit}
+    started = time.monotonic()
+    proc = None
+    root.chmod(0o755)
+    try:
+        proc = rec.run(["sudo","-n","-u","nobody","--","env","-i",
+                        *[f"{k}={v}" for k,v in env.items()],g["BINARY"],"headless",
+                        "--patch",str(patch),"--json","--permission-mode","read-only",
+                        "--approval-policy","never","--session-id",prior["session_id"],prompt],
+                        cwd=repo,env={"PATH":os.environ["PATH"]},timeout=7350)
+    except Exception as exc:
+        result["failure"]=type(exc).__name__
+    finally:
+        g["stop"](relay)
+        root.chmod(0o700)
+    assert g["sources"](repo)==original
+    observed,rows = g["inspect"](custody,original,repo)
+    costs = [c.get("estimated_cost",c.get("cost")) for c in rec.calls]
+    result.update(seconds=time.monotonic()-started, native_exit=rec.exit_code,
+                  prior_history_preserved=budget.continuity,
+                  same_session=bool(rec.events and rec.events[0][1].get("sessionId")==prior["session_id"]),
+                  requests=len(rows),new_requests=len(rows)-len(before),
+                  new_costs_reported=costs,files_read={p:len(lines) for p,lines in observed.items()},
+                  target_lines=len(original[TARGET].splitlines()),source_unchanged=True,turns=rows,
+                  workspace_retained=True)
+    if budget.stop_reason:
+        result["failure"]=budget.stop_reason
+    if proc is not None and not budget.failed and budget.continuity and result["same_session"] and g["native_completed"](rec.events,proc.returncode,True):
+        try:
+            result["review"]=g["assess"](rec.events[-1][1]["text"],original,{TARGET},observed)
+            result["status"]="COMPLETED"
+        except (ValueError,TypeError,KeyError) as exc:
+            result["failure"]=type(exc).__name__
+    fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        debug=WireDebug(fd)
+        if proc is not None:
+            debug.native_logs(proc)
+        debug.write_record("experiment-receipt.json",encoded(result))
+        telemetry=g["finish_attempt"](rec,result,mode="bounded",mock=False,scope="PUBLICATION_SAFE")
+        debug.write_record("telemetry-receipt.json",encoded(telemetry))
+    finally:
+        os.close(fd)
+    return result["status"]=="COMPLETED"
+
+
+if __name__=="__main__":
+    raise SystemExit(0 if main() else 1)
