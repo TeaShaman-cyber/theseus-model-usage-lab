@@ -59,3 +59,9 @@ Reproduce with Python 3.12 and pinned DuckDB:
 Next: source-bound stable identity from the actual supervisor turn and
 request envelope; integrate admission with existing response custody
 without conflating dispatch reservation with completion.
+
+Maintenance: source base 51f5aaf7be88cb33dc0830547ebcebe0619717e9.
+The worker now receives an inherited directory fd instead of opening a
+command-line path; reservation filenames are SHA-256-derived safe basenames.
+The experiment model and recorded results are unchanged. This is a new
+prototype layout, not a migration of live reservations.

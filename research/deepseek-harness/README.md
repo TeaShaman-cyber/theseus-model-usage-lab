@@ -97,3 +97,25 @@ phases. Socket idle timeout remains independent. Watchdogs are joined before
 resource release. Partial observed SSE bytes are retained under existing
 private debug bounds and an unterminated terminal line is never accepted
 by the shared SSE decoder. No automatic retry or change to spending policy.
+
+### Opt-in single-packet dispatch identity
+
+A trusted supervisor may attach `PacketDispatch(directory_fd, logical_id)`
+to the comparison server as `packet_dispatch`. This is supported only with
+the no-tool packet response journal, on the same private directory inode.
+The directory represents one logical packet; it must already be durably
+created and retained across process restarts. The ID is supplied by the
+supervisor, never derived from an arrival counter or generated on retry.
+The actual POST connection scheme/host/port/path, wire model and SHA-256
+of the exact outgoing body are recorded under a fixed exclusive filename.
+File and directory fsync must complete before request dispatch. Existing
+reservation, final or temporary response custody blocks a new dispatch;
+no automatic deletion, migration or rearm. Final response custody records
+the logical ID and reservation SHA-256, separately from completion status.
+
+The test-only opt-in is not enabled by current production supervisors.
+The current multi-turn harness has only volatile request ordering; durable
+turn allocation/reconciliation is still required. No cross-directory or
+cross-host deduplication, exactly-once delivery or automatic retry is
+claimed. Do not mix fenced and unfenced writers in a retained directory.
+The trusted connection implementation is assumed to perform one POST.

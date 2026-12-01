@@ -1,4 +1,5 @@
 """Research-only conservative dispatch fence on a private durable directory."""
+import hashlib
 import json
 import os
 import re
@@ -19,12 +20,16 @@ def validate(directory_fd, identity, wire_sha256):
             raise ValueError("invalid identity or digest")
 
 
+def marker_name(identity):
+    return hashlib.sha256(identity.encode("ascii")).hexdigest()
+
+
 def reserve(directory_fd, identity, wire_sha256):
     validate(directory_fd, identity, wire_sha256)
     data = (json.dumps({"schema":1,"id":identity,"wire_sha256":wire_sha256,
                         "state":"RESERVED"}, sort_keys=True)+"\n").encode()
     try:
-        fd = os.open(identity, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW,
+        fd = os.open(marker_name(identity), os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW,
                      0o600, dir_fd=directory_fd)
     except FileExistsError as exc:
         raise AlreadyReserved(identity) from exc

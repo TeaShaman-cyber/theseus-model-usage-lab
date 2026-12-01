@@ -240,7 +240,7 @@ class ComparisonHandler(RelayHandler):
             wire=self.provider_payload(payload)
             debug=getattr(self.server,"wire_debug",None)
             self.start_debug(debug,journal,row,payload,wire)
-            response,window=self.open_provider(resources,wire)
+            response,window=self.open_provider(resources,wire,journal,row)
             with body_guard(window) as check:
                 self.check_response(response,debug,row)
                 client=None
@@ -271,12 +271,16 @@ class ComparisonHandler(RelayHandler):
             if stream is not None:
                 self.finish_review(stream,debug,row,start)
 
-    def open_provider(self,resources,wire):
+    def open_provider(self,resources,wire,journal,row):
         policy=getattr(self.server,"network_deadlines",None)
         window=ResponseWindow(policy) if policy is not None else None
         connection=self.provider_connection()
         resources.callback(connection.close)
-        connection.request("POST",self.provider_path(),body=wire,
+        path=self.provider_path()
+        dispatch=getattr(self.server,"packet_dispatch",None)
+        if dispatch is not None:
+            dispatch.reserve(journal,connection,path,wire,row)
+        connection.request("POST",path,body=wire,
                            headers={"Content-Type":"application/json","Accept":"text/event-stream"})
         if window is not None:
             return window.headers(connection,resources),window

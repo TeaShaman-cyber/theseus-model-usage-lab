@@ -67,6 +67,8 @@ class ResponseJournal:
             **{key: row.get(key) for key in ('model', 'http', 'finish', 'usage',
                 'reasoning_tokens', 'reasoning_chars', 'output_chars', 'cached_tokens', 'estimated_cost')},
         }
+        if row.get("dispatch_status") == "RESERVED":
+            record.update(logical_id=row["logical_id"], dispatch_sha256=row["dispatch_sha256"])
         data = (json.dumps(record, ensure_ascii=False, sort_keys=True)+'\n').encode()
         self.commit(data)
         return hashlib.sha256(data).hexdigest()

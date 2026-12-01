@@ -11,7 +11,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from fence import dispatch_once, AlreadyReserved
+from fence import dispatch_once, AlreadyReserved, marker_name
 
 ID = "a"*64
 WIRE = hashlib.sha256(b"synthetic request").hexdigest()
@@ -59,14 +59,14 @@ class FenceTests(unittest.TestCase):
     def test_incomplete_or_corrupt_record_blocks(self):
         for raw in (b"", b"not-json"):
             with self.subTest(raw=raw):
-                marker = self.path / ID
+                marker = self.path / marker_name(ID)
                 marker.write_bytes(raw)
                 with self.assertRaises(AlreadyReserved):
                     self.invoke(lambda: self.fail("corrupt marker rearmed"))
                 marker.unlink()
 
     def test_symlink_blocks_without_following(self):
-        (self.path/ID).symlink_to("missing")
+        (self.path/marker_name(ID)).symlink_to("missing")
         with self.assertRaises(AlreadyReserved):
             self.invoke()
         self.assertFalse((self.path/"missing").exists())
@@ -98,7 +98,7 @@ class FenceTests(unittest.TestCase):
 
     def test_reservation_precedes_effect(self):
         def check():
-            row = json.loads((self.path/ID).read_bytes())
+            row = json.loads((self.path/marker_name(ID)).read_bytes())
             self.assertEqual(row, {"schema":1,"id":ID,"wire_sha256":WIRE,"state":"RESERVED"})
         self.invoke(check)
 
@@ -113,9 +113,9 @@ class FenceTests(unittest.TestCase):
         return server
 
     def worker(self, server, mode):
-        return subprocess.Popen([sys.executable,"-B",str(SCRIPT),str(self.path),
+        return subprocess.Popen([sys.executable,"-B",str(SCRIPT),str(self.fd),
                                  str(server.server_port),ID,WIRE,mode],
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, pass_fds=(self.fd,))
 
     def finish(self, process):
         out, err = process.communicate(timeout=10)

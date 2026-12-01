@@ -7,8 +7,8 @@ from fence import dispatch_once, AlreadyReserved
 
 
 def main():
-    directory, port, identity, digest, mode = sys.argv[1:]
-    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    directory_fd, port, identity, digest, mode = sys.argv[1:]
+    fd = int(directory_fd)
     def send():
         if mode == "before":
             os._exit(71)
