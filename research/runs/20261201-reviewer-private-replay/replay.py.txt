@@ -1,0 +1,117 @@
+"""Offline replay of private capture, same pinned historical runner, no external inference."""
+import hashlib
+import http.client
+import http.server
+import json
+import os
+from pathlib import Path
+import runpy
+import socket
+import sys
+import tempfile
+import threading
+import time
+
+ROOT=Path.cwd()
+STATE=Path(__file__).parent
+DEBUG=STATE.parent
+RUNS=ROOT/'research/runs'
+SOURCE={'complete':('http-a-old-transport.9IOf1i','d6b0df42dd7742cffa5fbc883c86e3fde8155508d4f817b6f83461eb9d212c14'),
+        'interrupted':('http-a-old.BIq60E','d340df704c77d4ce1ebc7f7d5fd9e6f4be940ede538301ed69be3226fb69062a')}
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+def load(which):
+    name,pin=SOURCE[which]
+    p=DEBUG/name
+    raw=(p/'provider-response.sse').read_bytes()
+    terminal=json.loads((p/'wire-terminal.json').read_text())
+    assert sha(raw)==pin==terminal['response_sha256']
+    assert len(raw)==terminal['bytes'] and not terminal['truncated']
+    timing=[json.loads(x) for x in (p/'wire-timing.jsonl').read_text().splitlines()]
+    pos=0
+    for t in timing:
+        assert t['offset']==pos
+        pos+=t['bytes']
+    assert pos==len(raw) and not terminal['timing_truncated']
+    return raw,timing,p
+
+def replay(case):
+    which='interrupted' if case=='interrupted' else 'complete'
+    raw,timing,original=load(which)
+    scale=20 if case=='timed20' else None
+    requests=[]
+    class Recorded(http.server.BaseHTTPRequestHandler):
+        def log_message(self,*_): pass
+        def do_POST(self):
+            if self.path!='/v1/openai/chat/completions':
+                self.send_error(404);return
+            requests.append(sha(self.rfile.read(int(self.headers['Content-Length']))))
+            self.send_response(200)
+            self.send_header('Content-Type','text/event-stream')
+            self.end_headers()
+            start=time.monotonic()
+            for t in timing:
+                if scale:
+                    until=start+(t['mono_ns']-timing[0]['mono_ns'])/1e9/scale
+                    time.sleep(max(0,until-time.monotonic()))
+                self.wfile.write(raw[t['offset']:t['offset']+t['bytes']])
+                self.wfile.flush()
+    server=http.server.HTTPServer(('127.0.0.1',0),Recorded)
+    thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+    try:
+        with tempfile.TemporaryDirectory(prefix='private-replay-',dir=STATE) as tmp:
+            p=Path(tmp)
+            for name,src in [('run.py',RUNS/'20261201-reviewer-buffered-transport/run.py.txt'),('input.json',RUNS/'20261201-reviewer-http-transfer/inputs/http-a-old.json'),('protocol.txt',RUNS/'20261201-reviewer-http-transfer/protocol.txt')]:
+                (p/name).write_bytes(src.read_bytes())
+            m=runpy.run_path(str(p/'run.py'))
+            class Local(m['Handler']):
+                def provider_connection(self):
+                    return http.client.HTTPConnection('127.0.0.1',server.server_port,timeout=45)
+                def begin_stream(self):
+                    if case=='disconnect':
+                        self.connection.shutdown(socket.SHUT_RDWR)
+                    super().begin_stream()
+            g=m['run'].__globals__
+            g['Handler']=Local
+            g['finish_attempt']=lambda *a,**k: {'disabled':'offline-replay'}
+            fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+            try: r=m['run']('default',fd)
+            finally: os.close(fd)
+            captured=(p/'provider-response.sse').read_bytes()
+            t=json.loads((p/'wire-terminal.json').read_text())
+            q=r['requests'][0]
+            assert len(requests)==len(r['requests'])==1
+            assert requests[0]==sha((p/'provider-request.json').read_bytes())
+            exact=captured==raw and sha(captured)==t['response_sha256'] and len(captured)==t['bytes']
+            saved=(p/'provider-final.json').exists()
+            fmatch=False; native_match=False
+            if saved:
+                final=(p/'provider-final.json').read_bytes()
+                f=json.loads(final)
+                expected=json.loads((original/'provider-final.json').read_text())['final_content']
+                fmatch=f['final_content']==expected and sha(final)==q['capture_sha256'] and sha(expected.encode())==f['final_sha256']
+                native_match=r.get('raw_review')==expected
+            rt=[json.loads(x) for x in (p/'wire-timing.jsonl').read_text().splitlines()]
+            span=(rt[-1]['mono_ns']-rt[0]['mono_ns'])/1e9
+            native=r['trace']
+            result={'case':case,'source_sha256':sha(raw),'bytes':len(raw),'exact':exact,'done':q['stream_done'],'finish':q['finish'],'saved':saved,'final_exact':fmatch,'native_exact':native_match,'delivery':q.get('downstream_delivery'),'native_exit':native.get('exit'),'native_terminal':native.get('terminal_kind'),'review_status':r['status'],'rejection':r.get('rejection'),'seconds':r['seconds'],'timing_span_seconds':span,'time_scale':scale,'request_count':len(requests),'capture_status':q.get('wire_capture_status'),'required_context':r['required_context_admitted']}
+            ok=exact and result['capture_status']=='SAVED' and result['required_context']
+            if case=='interrupted':
+                ok=ok and not saved and not q['stream_done'] and native.get('exit')==1
+            elif case=='disconnect':
+                ok=ok and saved and fmatch and q['stream_done'] and native.get('exit')==1 and q['downstream_delivery']=='FAILED'
+            else:
+                ok=ok and saved and fmatch and native_match and q['stream_done'] and native.get('exit')==0 and q['downstream_delivery']=='WRITTEN' and r.get('rejection')=='anchor'
+            if scale: ok=ok and span>=10
+            result['passed']=bool(ok)
+            return result
+    finally:
+        server.shutdown();server.server_close();thread.join(3)
+
+if __name__=='__main__':
+    os.umask(0o077)
+    for case in sys.argv[1:]:
+        r=replay(case)
+        (STATE/(case+'.json')).write_text(json.dumps(r,sort_keys=True,indent=2)+'\n')
+        print(json.dumps(r),flush=True)
+        if not r['passed']: raise SystemExit(1)
