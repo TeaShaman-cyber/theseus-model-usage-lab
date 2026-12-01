@@ -1,0 +1,43 @@
+{
+  "admitted": 4,
+  "truth_rows": 60,
+  "variants": {
+    "candidate": {
+      "edges": 39,
+      "shortest_violation": null,
+      "states": 30
+    },
+    "extra_start": {
+      "edges": 58,
+      "shortest_violation": [
+        "reserve",
+        "connect-refused",
+        "reserve",
+        "connect-refused",
+        "reserve"
+      ],
+      "states": 44
+    },
+    "renew_budget": {
+      "edges": 41,
+      "shortest_violation": [
+        "clock-expires",
+        "reserve"
+      ],
+      "states": 30
+    },
+    "retry_unknown": {
+      "edges": 58,
+      "shortest_violation": [
+        "reserve",
+        "connect-ok",
+        "dispatch",
+        "lost-response",
+        "reserve",
+        "connect-ok",
+        "dispatch"
+      ],
+      "states": 44
+    }
+  }
+}
