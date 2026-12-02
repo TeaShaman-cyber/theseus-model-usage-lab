@@ -1,0 +1,131 @@
+name: Qwen Coder matched CPU calibration
+on:
+  push:
+    branches: [research/34-cpu-coder-calibration]
+    paths: ['research/nemotron-reviewer/qwen_coder_calibration.py', '.github/workflows/reviewer-qwen-coder-calibration.yml']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[run-qwen-coder]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        model: [qwen, coder05, coder15]
+        family: [coverage, median, allocation]
+        include:
+          - model: coder05
+            repo: Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF
+            revision: ebb2015119c907b064c512bf053e945850b5875f
+            file: qwen2.5-coder-0.5b-instruct-q4_k_m.gguf
+            size: 491400064
+            sha: 1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32
+          - model: coder15
+            repo: Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF
+            revision: f86cb2c1fa58255f8052cc32aeede1b7482d4361
+            file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+            size: 1117320768
+            sha: cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046
+          - model: qwen
+            repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+            revision: 9217f5db79a29953eb74d5343926648285ec7e67
+            file: qwen2.5-0.5b-instruct-q4_k_m.gguf
+            size: 491400032
+            sha: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+    env:
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: research/deepseek-harness:research/nemotron-reviewer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify fixed experiment schedule
+        run: python3 -B -m unittest discover -s research/nemotron-reviewer -p test_qwen_coder_calibration.py
+      - name: Pinned public CPU model and runtime
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/reviewer-cpu"
+          mkdir -p "$root/runtime" "$root/receipt"
+          free -b > "$root/receipt/memory.txt"
+          df -B1 "$root" > "$root/receipt/disk.txt"
+          python3 -B - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          assert next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))>=8*1024**2
+          PY
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 180 -o "$root/runtime/runtime.tar.gz" https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 600 -o "$root/runtime/weights.gguf" https://huggingface.co/${{ matrix.repo }}/resolve/${{ matrix.revision }}/${{ matrix.file }}
+          cd "$root/runtime"
+          test "$(stat -c %s weights.gguf)" = ${{ matrix.size }}
+          printf '%s  %s\n' be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 runtime.tar.gz ${{ matrix.sha }} weights.gguf > "$root/receipt/model-runtime.sha256"
+          sha256sum -c "$root/receipt/model-runtime.sha256"
+          tar -xzf runtime.tar.gz --no-same-owner --no-same-permissions
+      - name: Matched local CPU review calls
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/reviewer-cpu"
+          server=$(find "$root/runtime" -type f -name llama-server -print)
+          test -x "$server"
+          cd "$(dirname "$server")"
+          "$server" -m "$root/runtime/weights.gguf" --host 127.0.0.1 --port 18080 --alias local-review-cpu -ngl 0 -t 4 -c 8192 -np 1 --no-context-shift --cache-ram 0 > "$root/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in $(seq 1 120); do
+            kill -0 "$pid"
+            if curl --noproxy '*' --fail --silent --max-time 1 http://127.0.0.1:18080/health >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          cd "$GITHUB_WORKSPACE"
+          curl --noproxy '*' --fail --silent --max-time 10 http://127.0.0.1:18080/props > "$root/receipt/server-props.json"
+          git rev-parse HEAD > "$root/receipt/source-revision.txt"
+          python3 -B research/nemotron-reviewer/qwen_coder_calibration.py run ${{ matrix.model }} ${{ matrix.family }} "$root/receipt/coder-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cpu-coder-${{ matrix.model }}-${{ matrix.family }}
+          path: ${{ runner.temp }}/reviewer-cpu/receipt
+          retention-days: 7
+          if-no-files-found: error
+
+  aggregate:
+    if: always() && github.run_attempt == 1 && contains(github.event.head_commit.message, '[run-qwen-coder]')
+    needs: cpu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: research/deepseek-harness:research/nemotron-reviewer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cpu-coder-*
+          path: ${{ runner.temp }}/coder-shards
+      - name: Verify shard identities and replay all scores
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/coder-shards"
+          mkdir -p "$RUNNER_TEMP/coder-aggregate"
+          for model in qwen coder05 coder15; do
+            for family in coverage median allocation; do
+              if test -f "$root/cpu-coder-$model-$family/coder-receipt.json"; then
+                test "$(cat "$root/cpu-coder-$model-$family/source-revision.txt")" = "$GITHUB_SHA"
+              fi
+            done
+          done
+          python3 -B research/nemotron-reviewer/qwen_coder_calibration.py combine "$root" "$RUNNER_TEMP/coder-aggregate/aggregate.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: coder-aggregate
+          path: ${{ runner.temp }}/coder-aggregate
+          retention-days: 7
+          if-no-files-found: warn
