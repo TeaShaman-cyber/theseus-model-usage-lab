@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "cached_tokens": 0,
+    "capture_sha256": "8ed4ad163fb8481f655f62dfb92d0539ae7785889e5e78e50d51398e6d3e28b3",
+    "case": "a",
+    "completed": true,
+    "dispatch_sha256": "421154843a67bd70e5f237a7d338ce023fef192719897573b8dcd0a1ec4de781",
+    "dispatch_status": "RESERVED",
+    "finish": "stop",
+    "http": 200,
+    "logical_id": "cff55b1376bc1e38c435ff8f9c3b3bd6b3c1ae2dea69a8a8b5d375f9c92cdc2e",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "outcome": "stop",
+    "output_chars": 704,
+    "prompt_sha256": "cf8e6e879d6f3dbb1d1b8c2c322b972f47f1ebb01249b9cedc57cc067a1a2bfb",
+    "quality": {
+      "accepted": true,
+      "rejection": null,
+      "review": {
+        "findings": [
+          {
+            "expected": "The verifier should reject with an assertion failure during row validation because all five arms are required (line 0068 accesses all five unconditionally).",
+            "line": 50,
+            "observed": "Line 0050 only asserts that present names are in the valid set ('M','T','D','MT','MTD'), not that all required names exist. The row passes validation, then the verifier crashes with KeyError at line 0068 when accessing the missing arm during group computation.",
+            "quote": "                for name,a in r['arms'][mode].items():",
+            "trigger": "A daily JSON row whose arms[mode] dict contains 'M' but omits one of 'T', 'D', 'MT', 'MTD' (e.g., only 'M' and 'T' are present)."
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "target_anchor_present": false,
+      "verdict": "BUG"
+    },
+    "reasoning_chars": 207899,
+    "reasoning_present": true,
+    "reasoning_tokens": 60364,
+    "seconds": 622.232,
+    "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+    "stream_done": true,
+    "tools": [],
+    "usage": {
+      "completion_tokens": 60563,
+      "prompt_tokens": 2270,
+      "total_tokens": 62833
+    }
+  },
+  "deepseek_branch": "a063299f341eb27c588849e69544108cd0ef96a0",
+  "execution": "two concurrent requests; no remaining presentation service observed; exact service exit code not recovered",
+  "independent_readback": "PASS: exact source, prompt controls, request/dispatch/response/journal hashes, SSE completion, usage and 8 known witness controls",
+  "live_calls": 2,
+  "nemotron_tests": 30,
+  "rows": [
+    {
+      "arm": "text-json",
+      "cached_tokens": 0,
+      "capture_sha256": "bb314fc490642a3d31ad0941d03c967240486a16476c5f6c497ed929fbc67bc9",
+      "case": "a",
+      "completed": true,
+      "dispatch_sha256": "2448e09cde3a4a2bcb222fad9b025c99713c08238fc63547e3a301969d6279a4",
+      "dispatch_status": "RESERVED",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "e6444d4a0f18d4ce2bb7bd8e02ae423324cdbe9e8f82d9316d19644a83e13f6a",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 1198,
+      "prompt_sha256": "c7aabc7a92f21f2305aef6f3305a1419b9a1df315cfed7509a0427e075f274ff",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "Accept the day: valid==0 is a legitimate count (line 55 permits jdbc_target<=valid, i.e. 0, and line 57 explicitly allows every count to be >=0); aggregate it with counts['valid'] unchanged.",
+              "line": 54,
+              "observed": "Line 54 raises AssertionError, rejecting the entire batch and producing no certification even though the evidence is well-formed.",
+              "quote": "        assert d['span_counts']['valid']>0",
+              "trigger": "A well-formed day record whose span_counts.valid is 0 (e.g. {\"valid\":0,\"invalid\":0,\"jdbc_target\":0}) while all other per-day checks pass."
+            },
+            {
+              "expected": "Reject the receipt: seconds is a numeric measurement and a boolean is malformed, consistent with the strict type checks used for other numeric fields (e.g. lines 6, 8, 57).",
+              "line": 59,
+              "observed": "math.isfinite(True) is True and True>=0 is True, so the assertion passes and `seconds += True` silently adds 1 to sum_seconds; malformed evidence is accepted and the seconds total is corrupted.",
+              "quote": "        assert math.isfinite(d['seconds']) and d['seconds']>=0",
+              "trigger": "A well-formed day record with \"seconds\": true (JSON boolean); all other fields valid."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "target_anchor_present": true,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 65787,
+      "reasoning_present": true,
+      "reasoning_tokens": 17607,
+      "response_bytes": 1665394,
+      "response_sha256": "2c4730f3a6ad0b9a13b5497892d50afe411490d9cf3d63dcf7b7838993e3d4fb",
+      "seconds": 176.913,
+      "semantic_disposition": "line 59 known defect independently reproduced; line 54 requirement not established",
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 17925,
+        "prompt_tokens": 2168,
+        "total_tokens": 20093
+      }
+    },
+    {
+      "arm": "text-free",
+      "cached_tokens": 0,
+      "capture_sha256": "64439ed4a1651d127ea1e33d4b7d5bea33c627b77d2a898e0f01f40876f8f01d",
+      "case": "a",
+      "completed": true,
+      "dispatch_sha256": "447a608fd249851b9f81be31f4c82bf4c17bc0f10486be934fbbaed5908b9eea",
+      "dispatch_status": "RESERVED",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "625492a706d5a6ae121ba199808f5c1ee288270d27641c44facbc3c7425e32a8",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 40,
+      "prompt_sha256": "c7aabc7a92f21f2305aef6f3305a1419b9a1df315cfed7509a0427e075f274ff",
+      "quality": {
+        "accepted": false,
+        "rejection": "verdict",
+        "target_anchor_present": false,
+        "verdict": null
+      },
+      "reasoning_chars": 210699,
+      "reasoning_present": true,
+      "reasoning_tokens": 59710,
+      "response_bytes": 5321772,
+      "response_sha256": "142df33fb3c110d862dcdb6be21c2c7f11df94ffc434a089d7f002c37ad06fa3",
+      "seconds": 691.843,
+      "semantic_disposition": "UNKNOWN with null findings rejected by strict schema; known target missed",
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 59726,
+        "prompt_tokens": 2168,
+        "total_tokens": 61894
+      }
+    }
+  ],
+  "shared_tests": 154,
+  "source_commit": "fb647a0c133a4c8a900f1193198fe5eafdfaa47b"
+}
