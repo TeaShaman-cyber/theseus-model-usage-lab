@@ -32,7 +32,7 @@ def admit(body,prior):
 
 class State:
     def __init__(self,root):
-        self.root=root;self.requests=[];self.errors=[];self.rows=[];self.prior=None;self.projected=None
+        self.root=root;self.requests=[];self.errors=[];self.rows=[];self.prior=None;self.projected=None;self.attempts=0
 
 
 class Relay(http.server.BaseHTTPRequestHandler):
@@ -41,16 +41,17 @@ class Relay(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         s=self.server.state
         try:
-            index=len(s.requests)+1
+            s.attempts+=1
+            index=s.attempts
             if self.path!='/v1/chat/completions' or index not in (1,2):
                 raise ValueError('outside two-turn arithmetic experiment')
             size=int(self.headers['Content-Length'])
             if not 0<size<=65536: raise ValueError('request size')
             raw=self.rfile.read(size)
             if len(raw)!=size: raise ValueError('partial request')
+            with (s.root/f'native-ingress-{index}.json').open('xb') as f: f.write(raw)
             body=json.loads(raw,object_pairs_hook=unique_fields)
             messages=admit(body,s.prior)
-            (s.root/f'native-ingress-{index}.json').write_bytes(raw)
             s.requests.append(body)
             if index==2: s.projected=messages
             folder=s.root/f'turn-{index}'
