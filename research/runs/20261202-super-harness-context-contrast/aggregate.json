@@ -1,0 +1,118 @@
+{
+  "completed_calls": 2,
+  "deepseek_branch": "a063299f341eb27c588849e69544108cd0ef96a0",
+  "independent_readback": "PASS: exact task and controls, raw hashes, terminal usage, response journals and semantic witness",
+  "interrupted_attempt": {
+    "bytes": 2459923,
+    "disposition": "controller timeout; no final; no observed open capture handles",
+    "done": false,
+    "events": 8951,
+    "http": 200,
+    "reasoning_chars": 95277,
+    "sha256": "c95f99a4181fb7cdcf5b0d4c6d7e27dbf7712434fbfd38587e124aa26d82fa60",
+    "visible_chars": 0
+  },
+  "invocation_id": "eca4abab21a74f14aa48910a9dae7ff1",
+  "live_calls": 3,
+  "missing_arm_controls": {
+    "a": "KeyError D; no certified result",
+    "b": "KeyError D; no certified result",
+    "valid_controls": "both accepted"
+  },
+  "rows": [
+    {
+      "arm": "recorded",
+      "cached_tokens": 0,
+      "capture_sha256": "900b56c897df29c1a60b8a7fd9ec9766b5147b20ae0e2a9d5233304c9e6aaa99",
+      "case": "a",
+      "completed": true,
+      "dispatch_sha256": "3a345e8676006fa11507114a43597d7a6caae9178ed448e8b63670bae9110d7e",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "d233b78b26ff66dbd13e85bd4e661700f0885cfbd9623b6d4bc93278437b228a",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 38,
+      "prompt_sha256": "cf8e6e879d6f3dbb1d1b8c2c322b972f47f1ebb01249b9cedc57cc067a1a2bfb",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "target_anchor_present": false,
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_chars": 118370,
+      "reasoning_present": true,
+      "reasoning_tokens": 33586,
+      "response_bytes": 3011448,
+      "response_sha256": "65064f8770e2ec105759a415d44d5053dad456eda2d6bf1588132aa4b92db83d",
+      "seconds": 287.323,
+      "semantic_disposition": "known target missed; abstained",
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 33602,
+        "prompt_tokens": 2438,
+        "total_tokens": 36040
+      }
+    },
+    {
+      "arm": "minimal",
+      "cached_tokens": 0,
+      "capture_sha256": "8ed4ad163fb8481f655f62dfb92d0539ae7785889e5e78e50d51398e6d3e28b3",
+      "case": "a",
+      "completed": true,
+      "dispatch_sha256": "421154843a67bd70e5f237a7d338ce023fef192719897573b8dcd0a1ec4de781",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "73a351d7098af72997f176edb06074bad76531225c4ceabdf8ec5c1517e39ac6",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "cff55b1376bc1e38c435ff8f9c3b3bd6b3c1ae2dea69a8a8b5d375f9c92cdc2e",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 704,
+      "prompt_sha256": "cf8e6e879d6f3dbb1d1b8c2c322b972f47f1ebb01249b9cedc57cc067a1a2bfb",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "The verifier should reject with an assertion failure during row validation because all five arms are required (line 0068 accesses all five unconditionally).",
+              "line": 50,
+              "observed": "Line 0050 only asserts that present names are in the valid set ('M','T','D','MT','MTD'), not that all required names exist. The row passes validation, then the verifier crashes with KeyError at line 0068 when accessing the missing arm during group computation.",
+              "quote": "                for name,a in r['arms'][mode].items():",
+              "trigger": "A daily JSON row whose arms[mode] dict contains 'M' but omits one of 'T', 'D', 'MT', 'MTD' (e.g., only 'M' and 'T' are present)."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "target_anchor_present": false,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 207899,
+      "reasoning_present": true,
+      "reasoning_tokens": 60364,
+      "response_bytes": 4897018,
+      "response_sha256": "35e3427be63d617673c113939bfa6a078f0a5f740185ca8c8188c6b7cbdd19ac",
+      "seconds": 622.232,
+      "semantic_disposition": "known target missed; missing-arm KeyError reproduced on a/b but rejection meets stated contract; assertion-specific requirement not established",
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 60563,
+        "prompt_tokens": 2270,
+        "total_tokens": 62833
+      }
+    }
+  ],
+  "service_state": "inactive/dead exit0",
+  "source_commit": "3e9f771b0ad32701ba7502ecb00b01add62fb0e8"
+}
