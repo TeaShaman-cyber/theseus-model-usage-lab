@@ -1,0 +1,1281 @@
+{
+  "model": "qwen",
+  "rows": [
+    {
+      "plan": {
+        "id": "sample_238",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "a7ac87e5666a14fa3d151fae8c6df010207eaecb92d54848e3d622f070e6d9f8",
+        "wire_sha256": "018fc0fb28f180c87c97f9be0b74b72535fce94166c3b8c7816766c2a616634d"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 6,
+        "final_chars": 3,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          289
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "a7ac87e5666a14fa3d151fae8c6df010207eaecb92d54848e3d622f070e6d9f8",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[0]",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "abcd8a03499f4ba9747442d5956ea8e076506c40560b68407e3021a4ab925593",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 3,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 495,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 123,
+            "total_tokens": 127
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "018fc0fb28f180c87c97f9be0b74b72535fce94166c3b8c7816766c2a616634d",
+        "request_sha_matches": true,
+        "seconds": 0.897,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1817,
+        "wire_exact": true,
+        "wire_sha256": "8a256c24c6e48a8c12c0479d38ea7d25e748bea11725fc3979116770815ee662",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_356",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "3a40ecd5eb6775e92937a182e4bada91d08c0be41db014d5d8f390e1ee720203",
+        "wire_sha256": "d6e8b1a89318ca08846569c47b1fe327a2c2fd908408358d5cdb84dbd5fc3ed5"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 9,
+        "final_chars": 6,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          361
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "3a40ecd5eb6775e92937a182e4bada91d08c0be41db014d5d8f390e1ee720203",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[1, 2]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "83c403110fdcb748823903e0772a73627afb727b5b4e0611b39c0b3a5cc71e97",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 6,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 572,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 124,
+            "total_tokens": 131
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d6e8b1a89318ca08846569c47b1fe327a2c2fd908408358d5cdb84dbd5fc3ed5",
+        "request_sha_matches": true,
+        "seconds": 0.604,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 2575,
+        "wire_exact": true,
+        "wire_sha256": "0c102266afc963b56a0da5630a0df42e0f53d23302bbb6d4997c20a2221ba8ad",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_611",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "ef0ee3b89760b01961a23fa5b70b319ab7db6730865796bb79b00d14902277c2",
+        "wire_sha256": "6289f522897f7612d509d49e9a7f6ca466ea97eee6478737f01429a51a1f53da"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 22,
+        "final_chars": 24,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          216
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "ef0ee3b89760b01961a23fa5b70b319ab7db6730865796bb79b00d14902277c2",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[[-6, -3, -3, -3, 1, 0]]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "39caf9c042f7ef9dc4a522fe08053b1037c3ea7a6abdf710174e4f7621c19a7f",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 24,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 419,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 88,
+            "total_tokens": 108
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "6289f522897f7612d509d49e9a7f6ca466ea97eee6478737f01429a51a1f53da",
+        "request_sha_matches": true,
+        "seconds": 0.655,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 5794,
+        "wire_exact": true,
+        "wire_sha256": "445ed403fea9fef05139377ee25347f22b0194672f4540dcab1147790a7ab0f3",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_758",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "05be33e0010a5277839e75ed79fc112ad3e439e7aab8431ec23811b2326739c6",
+        "wire_sha256": "f6405e85408bf4baeb925007417a952ad580901ab535574fde72b3432f342944"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 6,
+        "final_chars": 6,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          230
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "05be33e0010a5277839e75ed79fc112ad3e439e7aab8431ec23811b2326739c6",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[True]",
+        "request": {
+          "cached_tokens": 53,
+          "capture_sha256": "9386ba5aeab454a2fd56743a983edce4fefdf8432128f1871a3f17b92d3d9528",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 6,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 434,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 87,
+            "total_tokens": 91
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f6405e85408bf4baeb925007417a952ad580901ab535574fde72b3432f342944",
+        "request_sha_matches": true,
+        "seconds": 0.322,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1832,
+        "wire_exact": true,
+        "wire_sha256": "867390f4a1b972771c65055186dfb434deee3ccc2dac9992f6825444d4cc10e2",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_793",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "b0d8bc3075110894878af3658b2321b5f7174ef63523914b38c021cd55f5070f",
+        "wire_sha256": "e6aa1befa61a840d1f9cec273db0fad13dd67ac13889f821b0605db4a1bb4ef1"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 4,
+        "final_chars": 1,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          347
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "b0d8bc3075110894878af3658b2321b5f7174ef63523914b38c021cd55f5070f",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "4",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "a8ca667cf4cafe75dbe36afddc9d0a30ed80788e21d5a85f785dff51bf36b9ef",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 1,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 554,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 129,
+            "total_tokens": 131
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "e6aa1befa61a840d1f9cec273db0fad13dd67ac13889f821b0605db4a1bb4ef1",
+        "request_sha_matches": true,
+        "seconds": 0.551,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1323,
+        "wire_exact": true,
+        "wire_sha256": "9706b5a7682fd9c257d99102386b537ace4a019651b309cbd6b29f1bb12af950",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_174",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "faa8fee87ae85c4d2d7e0df0dec54556fc16d4f314f2f7a2e265d830dc295465",
+        "wire_sha256": "a1f22de373e8e604c91fe210071c44d1b06562207e70eb088882e33a145ee25b"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 12,
+        "final_chars": 9,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          207
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "faa8fee87ae85c4d2d7e0df0dec54556fc16d4f314f2f7a2e265d830dc295465",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[3, 2, 1]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "35ced0fa3ca52380724441ccdedc73e2e022d07d1daab3639e2895f23f05c071",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 9,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 410,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 88,
+            "total_tokens": 98
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "a1f22de373e8e604c91fe210071c44d1b06562207e70eb088882e33a145ee25b",
+        "request_sha_matches": true,
+        "seconds": 0.461,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 3320,
+        "wire_exact": true,
+        "wire_sha256": "3a41f342f74e4e16a5b65403ce468409b49f546b44c1bfabe11e40d947cd6ee7",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_274",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "47c602afe89d5302d1380b02d849e685e7fa1e724b92e2ac1d86786f0bb85540",
+        "wire_sha256": "1496e37454f1322765671f090cd258cf1daf3230854c6b965738daf2e1a40b20"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 4,
+        "final_chars": 1,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          286
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "47c602afe89d5302d1380b02d849e685e7fa1e724b92e2ac1d86786f0bb85540",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "4",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "0938aafe5581b60af8dd4ba3b55b53696b50a337420c88bb2faa959fd4a5de04",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 1,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 492,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 107,
+            "total_tokens": 109
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "1496e37454f1322765671f090cd258cf1daf3230854c6b965738daf2e1a40b20",
+        "request_sha_matches": true,
+        "seconds": 0.422,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1323,
+        "wire_exact": true,
+        "wire_sha256": "86c940474342f3dfef5cf63401ac6cb99b169bd13183d21c41a5340ad3b90ad3",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_475",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "71774a22cbe5c63df0c65f20aa8c2be6b2db9db9fbfd1b14123a18058c7645df",
+        "wire_sha256": "9e81e15ef01486ca50efea673fc505df6aa2893b8a1f31193d6342b9f959f64b"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 6,
+        "final_chars": 3,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          245
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "71774a22cbe5c63df0c65f20aa8c2be6b2db9db9fbfd1b14123a18058c7645df",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[1]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "4acc224ae354533faaec228835af452adf04d17f1190bc8951c6de365c147758",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 3,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 449,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 87,
+            "total_tokens": 91
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "9e81e15ef01486ca50efea673fc505df6aa2893b8a1f31193d6342b9f959f64b",
+        "request_sha_matches": true,
+        "seconds": 0.346,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1830,
+        "wire_exact": true,
+        "wire_sha256": "9c6ab1dfd3c7f50ead4c5c64ac2c579b27d9bb890a01d15e1b92504d19bc0067",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_352",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "d4a85b9df993d5559cf1e9b5ec57596989eeef0f710ce2a0b7fac906b5a30881",
+        "wire_sha256": "d2e6e8835d1ccf44de946072577323564fee7e606862445a6441437a9787b3bc"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 6,
+        "final_chars": 3,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          203
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "d4a85b9df993d5559cf1e9b5ec57596989eeef0f710ce2a0b7fac906b5a30881",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[0]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "ea1160a83415890205873effa7ace3b639be6d3f8688af1b6e8f3fa5b7bfb50c",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 3,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 405,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 81,
+            "total_tokens": 85
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d2e6e8835d1ccf44de946072577323564fee7e606862445a6441437a9787b3bc",
+        "request_sha_matches": true,
+        "seconds": 0.289,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1829,
+        "wire_exact": true,
+        "wire_sha256": "e0a8d883f63591ee4a2920f8233b18d746a45311b22685b21e2dcf04fd9d987d",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_223",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "c9bb4d39ca98fbf9510288e77f904f939ade21c95cfd11b60e6d068944c641ef",
+        "wire_sha256": "c611ca7b72f4995214ae9dddd5c7bba6d2465d05a568ad2e6fc6c9a35f562b66"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 9,
+        "final_chars": 15,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          389
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "c9bb4d39ca98fbf9510288e77f904f939ade21c95cfd11b60e6d068944c641ef",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```python\n3\n```",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "0b371162f158b42adaa9f80d7a4a6ee8e9c4047f1913fa5709081205e00cb9c0",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 15,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 596,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 149,
+            "total_tokens": 156
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "c611ca7b72f4995214ae9dddd5c7bba6d2465d05a568ad2e6fc6c9a35f562b66",
+        "request_sha_matches": true,
+        "seconds": 0.78,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 2588,
+        "wire_exact": true,
+        "wire_sha256": "42be35b9023dbf20af6c1d541febd3a49b516c72e6f0d07aa0db1512c59638fd",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": false
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_498",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "56af4c3541a8788ec562a1a8e438615f61a847406d5b45ebeccae31414d123f5",
+        "wire_sha256": "4614dc0c0e5c4ef99523b4ed92c255f4ef4a262f6868d999c270614e2b2de904"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 18,
+        "final_chars": 15,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          232
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "56af4c3541a8788ec562a1a8e438615f61a847406d5b45ebeccae31414d123f5",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[2, 2, 2, 3, 3]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "233ab02ace430d9582a0efae9406e0debc32a0b2b2aa8dc65f38ec8ddbaff67d",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 15,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 435,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 97,
+            "total_tokens": 113
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "4614dc0c0e5c4ef99523b4ed92c255f4ef4a262f6868d999c270614e2b2de904",
+        "request_sha_matches": true,
+        "seconds": 0.652,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 4797,
+        "wire_exact": true,
+        "wire_sha256": "614836f63b334f2c06d99b80fb819aff1f51ca9fd6e2333d2fbdbe30555be09d",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_260",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "fe6035121dae889ccda5230fa322bebbf239c1e9e86882864f4bbe7bb5a087b9",
+        "wire_sha256": "26ca07c978b72572db0a599ee5b36ea6eaa064421305e891086bd9e96f32160b"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 21,
+        "final_chars": 18,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          258
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "fe6035121dae889ccda5230fa322bebbf239c1e9e86882864f4bbe7bb5a087b9",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[1, 2, 3, 4, 5, 6]",
+        "request": {
+          "cached_tokens": 52,
+          "capture_sha256": "0e99a030e92be67c04e5e9655a90b8fd0d9bea97578a7d4aeb68c2ae7c6f5b03",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 18,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 461,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 106,
+            "total_tokens": 125
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "26ca07c978b72572db0a599ee5b36ea6eaa064421305e891086bd9e96f32160b",
+        "request_sha_matches": true,
+        "seconds": 0.719,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 5552,
+        "wire_exact": true,
+        "wire_sha256": "acd2177ea63d6e35952f27c0b13f20e430cf99f9bdb462f3c5c79e6746cb526d",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_775",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "691f2c818862e3cdbb9af9bed370f4172186391665cf2f010c6d3808f8489575",
+        "wire_sha256": "5b3e686870131b0185da487ab5044df321d51bf06b67bf78c0309f782c5b216b"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 18,
+        "final_chars": 15,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          302
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "691f2c818862e3cdbb9af9bed370f4172186391665cf2f010c6d3808f8489575",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[1, 6, 1, 3, 1]",
+        "request": {
+          "cached_tokens": 51,
+          "capture_sha256": "606214c9eb73cbe627aba9444168b318ea844b061546fdc82141a7fe8ab064aa",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 15,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 507,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 116,
+            "total_tokens": 132
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "5b3e686870131b0185da487ab5044df321d51bf06b67bf78c0309f782c5b216b",
+        "request_sha_matches": true,
+        "seconds": 0.741,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 4799,
+        "wire_exact": true,
+        "wire_sha256": "f175c4d65b53efa07768f5552505cfd334a23e9d085583f5b7949ca92e2846b3",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_300",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "83f9fe7921f5a2ce2a6510b6d8464a4544e6bf403437e6705775c2187989f063",
+        "wire_sha256": "b4fc16258aeb54c9f19bac14c139bdb3ccdfa4e609862803a3ba817e6ea47b02"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 12,
+        "final_chars": 9,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          303
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "83f9fe7921f5a2ce2a6510b6d8464a4544e6bf403437e6705775c2187989f063",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[3, 2, 3]",
+        "request": {
+          "cached_tokens": 55,
+          "capture_sha256": "d8f96291af8a14cacca73cbc5a90642fba9e1039e23c38fcd9542010e28da76f",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 9,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 509,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 114,
+            "total_tokens": 124
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "b4fc16258aeb54c9f19bac14c139bdb3ccdfa4e609862803a3ba817e6ea47b02",
+        "request_sha_matches": true,
+        "seconds": 0.585,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 3322,
+        "wire_exact": true,
+        "wire_sha256": "c1b51e8aaa9098c648df9b4ccdc7fb2ae1f29ae3c57e57753717fa51c808a69f",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_741",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "d6429c2343f826d7032fe0291a7d566be077a72dda3c76485ed3e22919032c72",
+        "wire_sha256": "c3b5ed54d5fcaf6be76dcb958b27af54a4aa6740bec903e56c28813360ed86dc"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 6,
+        "final_chars": 3,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          269
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "d6429c2343f826d7032fe0291a7d566be077a72dda3c76485ed3e22919032c72",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "'5'",
+        "request": {
+          "cached_tokens": 51,
+          "capture_sha256": "67ac70093297f198fff54166e59acf5854ec7f5b49a7d00fa030a9adc84301c5",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 3,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 473,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 121,
+            "total_tokens": 125
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "c3b5ed54d5fcaf6be76dcb958b27af54a4aa6740bec903e56c28813360ed86dc",
+        "request_sha_matches": true,
+        "seconds": 0.527,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1831,
+        "wire_exact": true,
+        "wire_sha256": "46a4674b5f2beb57dae7e549d867f240116a2dd02c4d179f13403450cfd8a07b",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": false
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_178",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "80a4ab4cefdf73c976f063ba81c7c328bc12cde3544fcce4eef6bbfc5a7d44b9",
+        "wire_sha256": "738b772064c801834a6bf99f2cf1d98edb2ff76a5c8a6a18f571dc59114a7850"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 6,
+        "final_chars": 3,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          203
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "80a4ab4cefdf73c976f063ba81c7c328bc12cde3544fcce4eef6bbfc5a7d44b9",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[2]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "89b718506e91b8b9b2cd053f50565484f4216f0f6e13e97aef8226e1862fce4a",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 3,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 405,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 89,
+            "total_tokens": 93
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "738b772064c801834a6bf99f2cf1d98edb2ff76a5c8a6a18f571dc59114a7850",
+        "request_sha_matches": true,
+        "seconds": 0.343,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1825,
+        "wire_exact": true,
+        "wire_sha256": "f699fdcc1583c2002305f77b638db0413fb1aec9b86245fb045b4650632c2362",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    },
+    {
+      "plan": {
+        "id": "sample_147",
+        "model": "qwen",
+        "profile": "author",
+        "prompt_sha256": "7db5896c95b13abfbeaa15480e471a9016869ce3584bb099206c72b24e03ea56",
+        "wire_sha256": "c774e3f35461cf3604b90dab7ed13ac8b77b4beb332a109ce4240e80914dcfe6"
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0.7
+        },
+        "error": null,
+        "events": 9,
+        "final_chars": 6,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          231
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "7db5896c95b13abfbeaa15480e471a9016869ce3584bb099206c72b24e03ea56",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "[1, 1]",
+        "request": {
+          "cached_tokens": 50,
+          "capture_sha256": "3b1ce5f581662be705e0367b4b4d946b2e09f9d6460fb7d31949a9692bb79d11",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 6,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 434,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 88,
+            "total_tokens": 95
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "c774e3f35461cf3604b90dab7ed13ac8b77b4beb332a109ce4240e80914dcfe6",
+        "request_sha_matches": true,
+        "seconds": 0.414,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 2575,
+        "wire_exact": true,
+        "wire_sha256": "9dc5589b61f316be91bf07586e3554234d7918861df3fae22df087aedcc5a2d0",
+        "wire_sha_matches": true
+      },
+      "score": {
+        "correct": false,
+        "valid": true
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}
