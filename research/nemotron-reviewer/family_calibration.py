@@ -31,6 +31,22 @@ def wire(model,case):
                        'stream':True,'stream_options':{'include_usage':True},'temperature':1,'top_p':.95}).encode()
 
 
+def full_wire(model,case,baseline_wire,*,minimal=False):
+    """Only the pinned full receipt-verifier cases; no arbitrary review input."""
+    from quality_pair import plan, replay_messages
+    from cpu_quality import prompt_for
+    pin=next((r for r in plan() if r['case']==case),None)
+    if pin is None:
+        raise ValueError('unknown pinned full case')
+    messages=replay_messages(baseline_wire,pin)
+    if minimal:
+        messages=[{'role':'user','content':prompt_for(case,'numbered')}]
+    body=json.loads(baseline_wire)
+    for key in ('model','max_tokens','chat_template_kwargs','reasoning_budget','thinking_token_budget','reasoning_effort'):
+        body.pop(key,None)
+    return json.dumps({**body,**PROFILES[model],'messages':messages}).encode()
+
+
 def estimate(input_tokens,cached_tokens,output_tokens):
     """Published promotional rate sensitivity, not an actual debit."""
     if not all(type(v) is int and v>=0 for v in (input_tokens,cached_tokens,output_tokens)) or cached_tokens>input_tokens:
@@ -38,10 +54,22 @@ def estimate(input_tokens,cached_tokens,output_tokens):
     return ((input_tokens-cached_tokens)*.098+cached_tokens*.003+output_tokens*.294)/1000000
 
 
-def exchange(folder, model, case):
-    payload=wire(model,case)
+def exchange(folder, model, case, *, baseline_wire=None, minimal=False):
+    if baseline_wire is None:
+        if minimal:
+            raise ValueError('minimal arm requires pinned full baseline')
+        payload=wire(model,case)
+        case_source,task=source(case),prompt(case)
+        evaluate=lambda raw:score(case,raw)
+    else:
+        from packet import source as full_source
+        from cpu_quality import prompt_for
+        from quality_pair import evaluate as full_evaluate
+        payload=full_wire(model,case,baseline_wire,minimal=minimal)
+        case_source,task=full_source(case),prompt_for(case,'numbered')
+        evaluate=lambda raw:full_evaluate(case,raw,True)
     sha=lambda data:hashlib.sha256(data).hexdigest()
-    row={'model':PROFILES[model]['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(source(case).encode()),'prompt_sha256':sha(prompt(case).encode())}
+    row={'model':PROFILES[model]['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(case_source.encode()),'prompt_sha256':sha(task.encode())}
     evidence=StreamEvidence(row);start=time.monotonic()
     folder.mkdir(mode=0o700)
     with ExitStack() as stack:
@@ -65,7 +93,7 @@ def exchange(folder, model, case):
         finally:
             row.update(stream_done=evidence.done,outcome=evidence.outcome(),seconds=round(time.monotonic()-start,3));debug.finish(row)
     row['completed']=bool(row.get('capture_sha256') and row['outcome']=='stop' and not row.get('transport_error'))
-    row['quality']=score(case,json.loads((folder/'provider-final.json').read_bytes())['final_content']) if row['completed'] else None
+    row['quality']=evaluate(json.loads((folder/'provider-final.json').read_bytes())['final_content']) if row['completed'] else None
     (folder/'result.json').write_text(json.dumps(row,sort_keys=True,indent=2)+'\n')
     return row
 
