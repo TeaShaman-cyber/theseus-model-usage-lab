@@ -1,0 +1,66 @@
+{
+  "execution_source": "83fc0b6509b8423da6e6f1e904a54d2ab9a75c42",
+  "interpretation": "One admitted locally, zero HTTP responses, zero model outputs, eleven not started. Header timeout does not establish model incapability or quota refusal. No retry.",
+  "invocation": "b88c07c38bcd4512af2adef12751b09b",
+  "manifest_sha256": "cc2ccdc59ce9b2eae7347da608b531bdaf40564b8c302b5f1cefa457c7ecd802",
+  "planned": 12,
+  "recovered": [],
+  "rows": [
+    {
+      "completed": false,
+      "custody_verified": true,
+      "dispatch_sha256": "6655608695149f7817f4cfad9e9d9398d09790c4054adab3993ae68557cd3f46",
+      "http": null,
+      "outcome": "transport_error",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-a",
+        "id": "coverage-a-original-glm-flash",
+        "model": "glm-flash",
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "representation": "numbered-text",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d",
+        "wire_sha256": "63f70ae779d53810846bb984392b309ed5da3856d9377b78c0ebe823e2e93a83"
+      },
+      "wire_bytes": 0,
+      "wire_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "STOPPED",
+  "stop_reason": "provider_http_None",
+  "terminal_transport": {
+    "case": "glm-schema:original:coverage-a",
+    "completed": false,
+    "dispatch_sha256": "6655608695149f7817f4cfad9e9d9398d09790c4054adab3993ae68557cd3f46",
+    "dispatch_status": "RESERVED",
+    "finish": null,
+    "http": null,
+    "logical_id": "63f70ae779d53810846bb984392b309ed5da3856d9377b78c0ebe823e2e93a83",
+    "model": "z-ai/glm-5.3-flash",
+    "network_timeout_kind": "HEADER_TIMEOUT",
+    "outcome": "transport_error",
+    "output_chars": 0,
+    "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+    "quality": null,
+    "reasoning_chars": 0,
+    "seconds": 120.037,
+    "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d",
+    "stream_done": false,
+    "tools": [],
+    "transport_error": true,
+    "transport_error_class": "DeadlineExpired"
+  },
+  "unresolved": [
+    "coverage-a-typed-glm-flash",
+    "coverage-b-typed-glm-flash",
+    "coverage-b-original-glm-flash",
+    "median-a-typed-glm-flash",
+    "median-a-original-glm-flash",
+    "median-b-original-glm-flash",
+    "median-b-typed-glm-flash",
+    "allocation-a-original-glm-flash",
+    "allocation-a-typed-glm-flash",
+    "allocation-b-typed-glm-flash",
+    "allocation-b-original-glm-flash"
+  ]
+}
