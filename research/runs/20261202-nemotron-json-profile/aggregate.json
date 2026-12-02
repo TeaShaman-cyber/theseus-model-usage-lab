@@ -1,0 +1,111 @@
+{
+  "baseline": [
+    {
+      "case": "receipt-old",
+      "done": true,
+      "finish": "stop",
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "passed": true,
+      "prompt_sha256": "66009e406dda0ae6291db335cfffa4e1ba4f15a543bd643dbeb5ea5b7ba0cf4d",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1755,
+      "seconds": 26.715,
+      "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+      "usage": {
+        "completion_tokens": 1809,
+        "prompt_tokens": 573,
+        "total_tokens": 2382
+      },
+      "wire_bytes": 187086
+    },
+    {
+      "case": "receipt-fixed",
+      "done": true,
+      "finish": "stop",
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "passed": true,
+      "prompt_sha256": "967e92df2b7e1321fd9946328b92063540cb0cfe9004aa11c5adf7f7a9389824",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "CLEAN"
+      },
+      "reasoning_tokens": 1058,
+      "seconds": 16.293,
+      "source_sha256": "19ba840c39bec89a03b11fbd866abefda4f674ced2c667ccf12d2338d137a915",
+      "usage": {
+        "completion_tokens": 1082,
+        "prompt_tokens": 573,
+        "total_tokens": 1655
+      },
+      "wire_bytes": 118593
+    }
+  ],
+  "baseline_commit": "a063299f341eb27c588849e69544108cd0ef96a0",
+  "billing": "UNKNOWN; advertised free endpoint",
+  "json_mode": [
+    {
+      "case": "receipt-old",
+      "done": true,
+      "finish": "stop",
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "passed": true,
+      "prompt_sha256": "66009e406dda0ae6291db335cfffa4e1ba4f15a543bd643dbeb5ea5b7ba0cf4d",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1692,
+      "seconds": 16.711,
+      "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+      "usage": {
+        "completion_tokens": 1746,
+        "prompt_tokens": 572,
+        "total_tokens": 2318
+      },
+      "wire_bytes": 181921
+    },
+    {
+      "case": "receipt-fixed",
+      "done": true,
+      "finish": "stop",
+      "http": 200,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "passed": true,
+      "prompt_sha256": "967e92df2b7e1321fd9946328b92063540cb0cfe9004aa11c5adf7f7a9389824",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "CLEAN"
+      },
+      "reasoning_tokens": 2452,
+      "seconds": 26.821,
+      "source_sha256": "19ba840c39bec89a03b11fbd866abefda4f674ced2c667ccf12d2338d137a915",
+      "usage": {
+        "completion_tokens": 2482,
+        "prompt_tokens": 574,
+        "total_tokens": 3056
+      },
+      "wire_bytes": 261438
+    }
+  ],
+  "new_calls": 2,
+  "source_commit": "dba4f8a012eecd24005e7e647598a78f9e922e54",
+  "wire_comparison": "All provider fields except response_format and generated working-directory path match for each pair. Source/task prompts identical. Single samples, no causal quality/latency claim."
+}

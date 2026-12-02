@@ -1,0 +1,9 @@
+# Nemotron JSON-mode comparison (#32)
+
+2026-12-02. Independent branch `research/32-nemotron-reviewer` from a063299. Source dba4f8a adds only the Nemotron-specific model note, candidate JSON handler and its tests. See [model spec](../../nemotron-reviewer/MODEL-SPEC.md) for NVIDIA primary sources and candidate reasoning/history controls. No DeepSeek source or previous receipts changed.
+
+Two existing synthetic receipt cases, original and repaired, with Lightning NIM and native DSH rc.5, explicit no-tool mode, reasoning enabled. Candidate uses JSONReviewHandler instead of baseline NIMLightningHandler, with the same packet runner, sampling, output limit and response clocks. Two actual new requests, no additional requests during recovery of the missing chat response. Captured requests compare equal except response_format and per-run generated working-directory path in the third message. Both source and task prompt hashes match baseline. Actual billing UNKNOWN (advertised free endpoint).
+
+Both baseline and JSON-mode pairs: 2/2 strict correct verdicts, exact native/journal delivery, HTTP200, stop and DONE. Baseline 43.008 s, 4037 total tokens, 2813 reasoning tokens. JSON mode 43.532 s, 5374 total tokens, 4144 reasoning tokens. No improvement established; visible reasoning retained in both arms. Stochastic individual samples do not demonstrate latency or quality effects. Existing synthetic witness and exact line anchor re-adjudicated from private final bytes; wire and journal SHA256 verified. Two candidate profile unit tests PASS. Full multi-turn or model-specific thinking/history behavior not verified.
+
+Raw captures retained owner-private in `~/.local/share/theseus-reviewer-live/nim-json-profile-20261202` on primary VM; public branch records aggregate only. The common transport and witness remain unchanged; model-specific settings isolated. Do not treat JSON mode as universally superior or deploy production QA on these results.
