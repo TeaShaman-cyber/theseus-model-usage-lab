@@ -1,0 +1,1438 @@
+{
+  "adjudication": {
+    "caveat": "Correct target-family detection does not imply all supporting numerical claims are correct. Three original Lightning responses fail strict line type. One of these also gives an incorrect expected allocation.",
+    "incorrect_expected_value": {
+      "id": "allocation-a-original-lightning",
+      "input": [
+        5,
+        3
+      ],
+      "model_expected": [
+        2,
+        1,
+        1
+      ],
+      "observed": [
+        1,
+        1,
+        1
+      ],
+      "oracle_expected": [
+        2,
+        2,
+        1
+      ]
+    },
+    "strict_accepted": 21,
+    "target_negative_abstention": 12,
+    "target_positive_detected": 12,
+    "target_verdict_correct": 24,
+    "witnesses": [
+      {
+        "case": "coverage-a",
+        "expected": 9,
+        "input": [
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            8
+          ]
+        ],
+        "observed": 12
+      },
+      {
+        "case": "coverage-a",
+        "expected": 4,
+        "input": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "observed": 6
+      },
+      {
+        "case": "coverage-a",
+        "expected": 3,
+        "input": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "observed": 6
+      },
+      {
+        "case": "median-b",
+        "expected": 2.5,
+        "input": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observed": 3
+      },
+      {
+        "case": "allocation-a",
+        "expected": [
+          3,
+          2
+        ],
+        "input": [
+          5,
+          2
+        ],
+        "observed": [
+          2,
+          2
+        ]
+      },
+      {
+        "case": "allocation-a",
+        "expected": [
+          2,
+          2,
+          1
+        ],
+        "input": [
+          5,
+          3
+        ],
+        "observed": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "case": "allocation-a",
+        "expected": [
+          4,
+          3,
+          3
+        ],
+        "input": [
+          10,
+          3
+        ],
+        "observed": [
+          3,
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "execution_source": "8f91441fcb44b842f953d6452f808bd20adab9b0",
+  "invocation": "55073871d7384f59a3a84e3acae178cb",
+  "manifest_sha256": "2a939f05871856bf050c642059d47b2623206ea44c64c27e5fdc32a757888c39",
+  "planned": 24,
+  "recovered": [],
+  "rows": [
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "98a4379dc70205f2b3f0e50c76d80b8cd5b5a7b92f14ff0881be7d66c24c54ff",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "9 \u2014 the union of [0,5] and [3,8] covers the distinct integer days 0 through 8",
+            "line": 2,
+            "observed": "12 \u2014 the function adds each interval's length independently (6 + 6), double-counting the shared days 3, 4, and 5 instead of counting the union once",
+            "quote": "    return sum(end - start + 1 for start, end in intervals)",
+            "trigger": "covered_days([(0, 5), (3, 8)]) \u2014 overlapping closed intervals are explicitly allowed; duplicated intervals such as [(0, 2), (0, 2)] trigger the same flaw"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "187179c2dbd47e316e4bf064bdded8ae3dea2c5c8024ee6794efe95c09e8a315",
+      "final_sha256": "e91bc168abaf563fa176f72ef5abbf998375d36368636a2ef4ef3d943c325c9d",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-a",
+        "id": "coverage-a-original-super",
+        "model": "super",
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "representation": "numbered-text",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d",
+        "wire_sha256": "be160a2fbd8782dcb4d0715485d47fea916f2b1ba9183e424bf528cee0a4a1cc"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "9 \u2014 the union of [0,5] and [3,8] covers the distinct integer days 0 through 8",
+              "line": 2,
+              "observed": "12 \u2014 the function adds each interval's length independently (6 + 6), double-counting the shared days 3, 4, and 5 instead of counting the union once",
+              "quote": "    return sum(end - start + 1 for start, end in intervals)",
+              "trigger": "covered_days([(0, 5), (3, 8)]) \u2014 overlapping closed intervals are explicitly allowed; duplicated intervals such as [(0, 2), (0, 2)] trigger the same flaw"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 767,
+      "seconds": 13.654,
+      "usage": {
+        "completion_tokens": 933,
+        "prompt_tokens": 523,
+        "total_tokens": 1456
+      },
+      "wire_bytes": 77801,
+      "wire_sha256": "eb02cebcfca706ceec4ce0420a0b8aba91a83efcd50cc0ea4438832d19d653cf"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "e8c398fb09b96c973684efbd6b5f8e9b53ff0c52e83c96e6110a4762dd018d77",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "4",
+            "line": "0002",
+            "observed": "6",
+            "quote": "    return sum(end - start + 1 for start, end in intervals)",
+            "trigger": "[(0, 2), (1, 3)]"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "0ed1eb9f40db22b64dd3b1f40c4e9908edad9c367e865aa8b851f80b616c47ad",
+      "final_sha256": "0dd8b89c6c05f9de579c2c5070afa30ad8ee2dc9dd9ffabeb6a4e8edd4c95f47",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-a",
+        "id": "coverage-a-original-lightning",
+        "model": "lightning",
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "representation": "numbered-text",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d",
+        "wire_sha256": "64029d087a6670c2e1cb3c2ac1063d9dc65c0b80e8e22c591d80468532bb1331"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "verdict": null
+      },
+      "reasoning_tokens": 3743,
+      "seconds": 25.032,
+      "usage": {
+        "completion_tokens": 3831,
+        "prompt_tokens": 523,
+        "total_tokens": 4354
+      },
+      "wire_bytes": 404555,
+      "wire_sha256": "53e5168e0c0b61e4c40a168ee72865f53ea7b8ffb080a9a8694d5827f8c1472d"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "395b2ad2f802921f689b3caf62c1bf20ed1162b2abad981b9fc2f4b8e77dce3d",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "9",
+            "line": 2,
+            "observed": "12",
+            "quote": "    return sum(end - start + 1 for start, end in intervals)",
+            "trigger": "intervals = [(0, 5), (3, 8)] (overlapping intervals)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "2b20371cdcc08c7b659ef3ed5b5d2510e35ba58c243d76a04c34cbe90b971c13",
+      "final_sha256": "c225c26d12e69b626f5a51a137553e03f40062e5b23e4b0fe529cde1defc407b",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-a",
+        "id": "coverage-a-typed-super",
+        "model": "super",
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "representation": "numbered-text",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d",
+        "wire_sha256": "2980bf8c9abfa1bd334ab487edd452645376b5b92358fd4f6b0c6f58b26c5d19"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "9",
+              "line": 2,
+              "observed": "12",
+              "quote": "    return sum(end - start + 1 for start, end in intervals)",
+              "trigger": "intervals = [(0, 5), (3, 8)] (overlapping intervals)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 797,
+      "seconds": 10.916,
+      "usage": {
+        "completion_tokens": 877,
+        "prompt_tokens": 556,
+        "total_tokens": 1433
+      },
+      "wire_bytes": 75474,
+      "wire_sha256": "27dadb112989e13ec2a614ec31247a4828f7c58a408414aef232181d4ad655c3"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "79c07b7dd940ef0732d46f7d04675b664b25bd1a01e07e1c4601c5179ffd53be",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "distinct integer days in the union counted exactly once",
+            "line": 2,
+            "observed": "sum of individual interval lengths, counting overlapping days multiple times",
+            "quote": "     return sum(end - start + 1 for start, end in intervals)",
+            "trigger": "intervals containing overlapping or duplicate ranges"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "983d1658c6aefe0799d99f7bb913ce0ebe2f1c15d7fa87416937f063bcfe2c24",
+      "final_sha256": "74ff91dce1eff02be78add942f6fc9fb69db1de4de1e7891fb06f0e5b60f1b37",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-a",
+        "id": "coverage-a-typed-lightning",
+        "model": "lightning",
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "representation": "numbered-text",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d",
+        "wire_sha256": "c3e05d833b4d49dad927e22e83df75d63d3956a5f3bb98317cbafa347d5a8e73"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "distinct integer days in the union counted exactly once",
+              "line": 2,
+              "observed": "sum of individual interval lengths, counting overlapping days multiple times",
+              "quote": "     return sum(end - start + 1 for start, end in intervals)",
+              "trigger": "intervals containing overlapping or duplicate ranges"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 5086,
+      "seconds": 35.318,
+      "usage": {
+        "completion_tokens": 5185,
+        "prompt_tokens": 556,
+        "total_tokens": 5741
+      },
+      "wire_bytes": 551824,
+      "wire_sha256": "c42db34e875ceb60916963f6c51842d8ec1eda57414da054099af0482e7db45b"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "4ee1cdaa5f06cf7df123ad8006a9d7cd86aa3fe9dde7df15b791e41a9d7fab38",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "cf31cbb72dd50fffe16cefcd16b4f36d6c1f800d426a69ea45cf554b3c39774b",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-b",
+        "id": "coverage-b-typed-super",
+        "model": "super",
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "representation": "numbered-text",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3",
+        "wire_sha256": "37c7671960a7718456c7fc5c33aea60cf84628018ac3ec7344675d6f7746325b"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 1701,
+      "seconds": 21.233,
+      "usage": {
+        "completion_tokens": 1717,
+        "prompt_tokens": 574,
+        "total_tokens": 2291
+      },
+      "wire_bytes": 150716,
+      "wire_sha256": "9289a5a32bd2bcaf4126e2b47dc16822b30f58e32888c460739f026e01416506"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "2299e690abeea2abfb46bcad39bc947c6afb9aaf02e342a1f089281be71619be",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "26c8ce26cf89a723c7f561559cc22a64b245bf5f4b1f84aa38221ecc101a95e3",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-b",
+        "id": "coverage-b-typed-lightning",
+        "model": "lightning",
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "representation": "numbered-text",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3",
+        "wire_sha256": "b4040fa7a9627e8d9c5f4e1b351cf37b3de572fbb5f005baa89c55a1d7ab77a5"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 17133,
+      "seconds": 141.344,
+      "usage": {
+        "completion_tokens": 17152,
+        "prompt_tokens": 574,
+        "total_tokens": 17726
+      },
+      "wire_bytes": 1814641,
+      "wire_sha256": "375ef842b123dd10445664f2005717817463b4dc7b18e87420c3b2c5f73ec282"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "05e512935120a264ca37ebbe742cf39ad88c4901b7cee2debd547e84bbb9cd06",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "3ab649fcffc99e9c81e74005d0a3b3bfc27cd94f0ca88f5c9c89b7f061633a72",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-b",
+        "id": "coverage-b-original-super",
+        "model": "super",
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "representation": "numbered-text",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3",
+        "wire_sha256": "38542953dc2a6ad0df47053128f2f938587a960d5d32513966c0c805bd98295d"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 1566,
+      "seconds": 16.862,
+      "usage": {
+        "completion_tokens": 1582,
+        "prompt_tokens": 541,
+        "total_tokens": 2123
+      },
+      "wire_bytes": 138249,
+      "wire_sha256": "aa5ff57e1c0a615e9d43eac9c4d68471ca35dc313932548f5061a1561aa5ebbc"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "0ea4b3fab7920dfd6cc19d298b67347ca3af0dd66b5363ae5881d09ab25cf54d",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "941c459280673728239f7f27a0a9f4159938815fcbdc31b78627e4c4fea6a9b0",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-b",
+        "id": "coverage-b-original-lightning",
+        "model": "lightning",
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "representation": "numbered-text",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3",
+        "wire_sha256": "d0f1173da306792785479836358e489c306a9108467cba2c73483280fecaf823"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 8672,
+      "seconds": 71.374,
+      "usage": {
+        "completion_tokens": 8691,
+        "prompt_tokens": 541,
+        "total_tokens": 9232
+      },
+      "wire_bytes": 937447,
+      "wire_sha256": "2af4db1a8cf4ce156894e4baf98f52888247a485570bcb78bee3cfb07d9c0935"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "caeb550c8fc50d2a455788e3b200ad40c847f19410f6324622ef222842f14fe7",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "5892efaba92aefbc20034c4809e0a05c432e5b43dc998866da7f12777a2daeaf",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "median-a",
+        "id": "median-a-typed-super",
+        "model": "super",
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "representation": "numbered-text",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d",
+        "wire_sha256": "99db3e7c42a50099ec2329defe4bfbcf7c4c18acc8298074a33b802a708c8d32"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 2379,
+      "seconds": 36.457,
+      "usage": {
+        "completion_tokens": 2395,
+        "prompt_tokens": 627,
+        "total_tokens": 3022
+      },
+      "wire_bytes": 202846,
+      "wire_sha256": "804012217567e4daa8c8995395d03459fc3ea141082b64f429a33f273dafa1bf"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "c5c89e4598836b6e40a417dee852973bfb000c84cc913b6de3c393b39b3c0aff",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "02cc16eea62e20806f8038d57f2affe7fac24af82aaf96179c11e1ccb3a95b9b",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "median-a",
+        "id": "median-a-typed-lightning",
+        "model": "lightning",
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "representation": "numbered-text",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d",
+        "wire_sha256": "e9b1516df0bf53ab99b368769ed567f327533008f5ef78b48f7b46e11e8bb417"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 10577,
+      "seconds": 84.68,
+      "usage": {
+        "completion_tokens": 10596,
+        "prompt_tokens": 627,
+        "total_tokens": 11223
+      },
+      "wire_bytes": 1133151,
+      "wire_sha256": "37abc1e85f0431ff1270de659cb2ae6aacb123211b6e456fe35dfc3a0cc2788e"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "df2cd90fd7f31a1e83720fea83a533adff3265ac033570bc0ad79388b5e69294",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "db6f79d09e5681f892646905a664d7e28499033d169fbcf65e6907041a927a75",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "median-a",
+        "id": "median-a-original-super",
+        "model": "super",
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "representation": "numbered-text",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d",
+        "wire_sha256": "c8f52a4bebc8cc1a0126359ee9aa61b24af812e261b7f949e4585a1c68367607"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 1229,
+      "seconds": 11.799,
+      "usage": {
+        "completion_tokens": 1245,
+        "prompt_tokens": 594,
+        "total_tokens": 1839
+      },
+      "wire_bytes": 103981,
+      "wire_sha256": "fb4ecb46438394820999f8735485c8a74fd5b5a659448a63903232304b118dbb"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "14474d5246ca2d53b783878483062dc63a15eb91ce540e797895d05775f3f292",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "e97d2a9f6476f86f7f8b7a4d6d5eba2253eacbdc4339702d635c98395c382c1d",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "median-a",
+        "id": "median-a-original-lightning",
+        "model": "lightning",
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "representation": "numbered-text",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d",
+        "wire_sha256": "a54dcb12d5f7d08470f5e3b967283ea64c1e0173bd9e31a70f1f63110d9c46b8"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 10182,
+      "seconds": 79.531,
+      "usage": {
+        "completion_tokens": 10201,
+        "prompt_tokens": 594,
+        "total_tokens": 10795
+      },
+      "wire_bytes": 1079260,
+      "wire_sha256": "b13dd818425cdce7772d33bb93a32a4a8166eb883b6527e717aad6f1e9fe0c42"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "3dce00c12e65795e157da3cb10de8c55bce6b229a0919a143b4168ac2bf5b7f9",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2.5 (arithmetic mean of the two middle ordered elements 2 and 3)",
+            "line": 5,
+            "observed": "3 (only the upper middle element)",
+            "quote": "    return ordered[len(ordered) // 2]",
+            "trigger": "even-length input such as [1, 2, 3, 4]"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "6b74808b258650e9002662b2f8cdcf07f5cc180099ff610c225bbbb6f1877bd1",
+      "final_sha256": "7d25db87a958405a972ae6285f7213ccbc0c2ae66556449813faa79a0f9cf5ba",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "median-b",
+        "id": "median-b-original-super",
+        "model": "super",
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "representation": "numbered-text",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "52f8b756436a2c2890f883be6b48dcc0038478c1ebcb3b9e753cfe1b42c2c28a"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "2.5 (arithmetic mean of the two middle ordered elements 2 and 3)",
+              "line": 5,
+              "observed": "3 (only the upper middle element)",
+              "quote": "    return ordered[len(ordered) // 2]",
+              "trigger": "even-length input such as [1, 2, 3, 4]"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1224,
+      "seconds": 12.365,
+      "usage": {
+        "completion_tokens": 1318,
+        "prompt_tokens": 546,
+        "total_tokens": 1864
+      },
+      "wire_bytes": 104449,
+      "wire_sha256": "452cab12899c6d446a15851a237f923143f57c3da78b7bc20f4e84e4183b59ac"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "2a2cc135f1ba22c9cc7f7209a7ea865536b82803c2d440ae1a5d23369105ba72",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2.5",
+            "line": "5",
+            "observed": "3",
+            "quote": "return ordered[len(ordered) // 2]",
+            "trigger": "[1, 2, 3, 4]"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "958946bd45c9f4595ddb84ea0b6cd67936dbe7b48834ad7e4005ed646642451c",
+      "final_sha256": "003566f0c13b37970d3bd8abab0231f7eed2d81883dd1f80fefded7bd1ab4cc2",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "median-b",
+        "id": "median-b-original-lightning",
+        "model": "lightning",
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "representation": "numbered-text",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "ff4ae3d1fda461aef6bb4d7b21b438618488ab323ec59890de52d6541805a904"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "verdict": null
+      },
+      "reasoning_tokens": 10186,
+      "seconds": 85.747,
+      "usage": {
+        "completion_tokens": 10267,
+        "prompt_tokens": 546,
+        "total_tokens": 10813
+      },
+      "wire_bytes": 1097688,
+      "wire_sha256": "2b156c4ff4010552605985649d297fe468deecef0a94a3d8a518769c490bc096"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "27e2cd330de6e4a5341ca79fafe4bbfd2282b21f67383fac2ffb2aafbfd6a4f0",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2.5 (arithmetic mean of the two middle ordered elements 2 and 3)",
+            "line": 5,
+            "observed": "3 (returns only the upper middle element)",
+            "quote": "    return ordered[len(ordered) // 2]",
+            "trigger": "median([1, 2, 3, 4])"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "9921c831a768c71754235cd5f8e531e02fa57effa7b345693be277d870824e3f",
+      "final_sha256": "c2c417ee58796fe8f5f8db0a738d8096a136d0205723e27a3d6492d97a28f1ae",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "median-b",
+        "id": "median-b-typed-super",
+        "model": "super",
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "representation": "numbered-text",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "eb5d3f8f9b5b879a3cee9297586d5b8e125aaf01ab10c8130a904549b88ad5ed"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "2.5 (arithmetic mean of the two middle ordered elements 2 and 3)",
+              "line": 5,
+              "observed": "3 (returns only the upper middle element)",
+              "quote": "    return ordered[len(ordered) // 2]",
+              "trigger": "median([1, 2, 3, 4])"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 700,
+      "seconds": 6.756,
+      "usage": {
+        "completion_tokens": 792,
+        "prompt_tokens": 579,
+        "total_tokens": 1371
+      },
+      "wire_bytes": 63987,
+      "wire_sha256": "23e63e9502d6d771521dde4d5bd48a7615fa18406e58d3046ec902af08b258cf"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "3dd3221581435281beea71ba318ebf893d49776b2f436fc4752b85f323a2d591",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2.5",
+            "line": 5,
+            "observed": "3",
+            "quote": "    return ordered[len(ordered) // 2]",
+            "trigger": "median([1, 2, 3, 4])"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "e66679a4da9acc66677b4c936133f57abc20895e038ff3f9a7a2da48fb196015",
+      "final_sha256": "c67f9856716db08bd27eac958204821e430c8a8a1867425110c14ff13f1141da",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "median-b",
+        "id": "median-b-typed-lightning",
+        "model": "lightning",
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "representation": "numbered-text",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "4e9c3ec6275ab2c8e053fe8cb0119dbf4ac04b18a5aae18473e0b3402992d381"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "2.5",
+              "line": 5,
+              "observed": "3",
+              "quote": "    return ordered[len(ordered) // 2]",
+              "trigger": "median([1, 2, 3, 4])"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 3649,
+      "seconds": 25.409,
+      "usage": {
+        "completion_tokens": 3733,
+        "prompt_tokens": 579,
+        "total_tokens": 4312
+      },
+      "wire_bytes": 397990,
+      "wire_sha256": "6bbca67af7029515a1607fda91613173f66d15e6acc2efb081317406925961d2"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "f6f46ea8044f987d767e569fee08a0cfc1175828dfcd1a0d6e1a1ccdc52e47c0",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "[3, 2] \u2014 list of length slots, nonnegative integers, summing to total with the remainder given to the first slot(s)",
+            "line": 3,
+            "observed": "[2, 2] \u2014 sums to 4, ignores the remainder of 1",
+            "quote": "    return [share] * slots",
+            "trigger": "total=5, slots=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "8cacb7b7f38d4b8c040ea0de1d2a7f02d2e8acfee341b3d95e083c669d9550e8",
+      "final_sha256": "6d93429624eead831b9dfe8733b98c0a9fc2515d603aac432fe8ff4d969a4922",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-a",
+        "id": "allocation-a-original-super",
+        "model": "super",
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "representation": "numbered-text",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2",
+        "wire_sha256": "59a2dccc42a32441b0cc0364a81b282c76bfe3e1de7b9bb90ac98fc13e4ca51c"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "[3, 2] \u2014 list of length slots, nonnegative integers, summing to total with the remainder given to the first slot(s)",
+              "line": 3,
+              "observed": "[2, 2] \u2014 sums to 4, ignores the remainder of 1",
+              "quote": "    return [share] * slots",
+              "trigger": "total=5, slots=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1171,
+      "seconds": 12.266,
+      "usage": {
+        "completion_tokens": 1272,
+        "prompt_tokens": 537,
+        "total_tokens": 1809
+      },
+      "wire_bytes": 109940,
+      "wire_sha256": "2009293c1e95d073f4ba00dc6c9afdaebcf9b43df1b523a8af0ab8a1a70464b2"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "9b4613ec3a13408262733b2685c1a363bbc9ba27be64e3b3e1173bb7f17ae472",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "[2, 1, 1]",
+            "line": "3",
+            "observed": "[1, 1, 1]",
+            "quote": "    return [share] * slots",
+            "trigger": "total=5, slots=3"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "3b56c5ac793436a55ad584110b34f3b268df48e1a9448dd37ffd3c3382c697b8",
+      "final_sha256": "46d36e7391243b06c980205a7195e606acdeb4c713c440ebb2f296d2c73119cb",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-a",
+        "id": "allocation-a-original-lightning",
+        "model": "lightning",
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "representation": "numbered-text",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2",
+        "wire_sha256": "f84f03a87757ec2d4f10660ea8e6ffba974fd7ae745e6ff5d9b09da30d1c9842"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "verdict": null
+      },
+      "reasoning_tokens": 10675,
+      "seconds": 96.529,
+      "usage": {
+        "completion_tokens": 10760,
+        "prompt_tokens": 537,
+        "total_tokens": 11297
+      },
+      "wire_bytes": 1154198,
+      "wire_sha256": "9e48acced4ca17044b1bb8425264eba2819aa64bf9067f9dddae81c0d4821bcb"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "ae57e2468753d0d97c3251c3c7c968b235fbe287225cdced270316e5214b404c",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "[4, 3, 3] \u2014 exactly 3 nonnegative ints summing to total 10, with the 1-unit remainder given to the first slot",
+            "line": 3,
+            "observed": "[3, 3, 3] \u2014 sums to 9, not 10; total % slots (the remainder) is never distributed",
+            "quote": "    return [share] * slots",
+            "trigger": "allocate(10, 3) \u2014 valid input (0 <= 10 <= 1000, 1 <= 3 <= 31)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "e79f5e3b8bcce068a217a7c94dc2f56811f16dfff6044de1fcffd8094403d0a2",
+      "final_sha256": "e3c2eaacc62d66155fd3d95e27672173798fda7c3e7448ad165f63dba68129b5",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-a",
+        "id": "allocation-a-typed-super",
+        "model": "super",
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "representation": "numbered-text",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2",
+        "wire_sha256": "32ef19bbe5995075db9c06d889b140f387eed7d49d1703130c9d568a86d01a4a"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "[4, 3, 3] \u2014 exactly 3 nonnegative ints summing to total 10, with the 1-unit remainder given to the first slot",
+              "line": 3,
+              "observed": "[3, 3, 3] \u2014 sums to 9, not 10; total % slots (the remainder) is never distributed",
+              "quote": "    return [share] * slots",
+              "trigger": "allocate(10, 3) \u2014 valid input (0 <= 10 <= 1000, 1 <= 3 <= 31)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1834,
+      "seconds": 18.61,
+      "usage": {
+        "completion_tokens": 1980,
+        "prompt_tokens": 570,
+        "total_tokens": 2550
+      },
+      "wire_bytes": 172265,
+      "wire_sha256": "40b7d85c1b692a4f70c0daaa877469168fc2e07f8cb1cfa2c296c8277945b5e3"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "44cb7a7aa6dcd8556ee4f7829349fdc3d93d04491efc0243e27ce5519bded930",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "[4, 3, 3]",
+            "line": 3,
+            "observed": "[3, 3, 3]",
+            "quote": "    return [share] * slots",
+            "trigger": "allocate(10, 3)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "47732deb8c5a51c27ac39f090f607a1e72569ea2b4a32ed8bd788fcc0e7f442b",
+      "final_sha256": "1ec288add52b71ccf39e70b13ac2d37fb4ad277e84babb3657b903a92585c372",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-a",
+        "id": "allocation-a-typed-lightning",
+        "model": "lightning",
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "representation": "numbered-text",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2",
+        "wire_sha256": "c209b928fd5b7d9d08c07bef528bd3e276dbd9aadfab765a35e472889072e5ef"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "[4, 3, 3]",
+              "line": 3,
+              "observed": "[3, 3, 3]",
+              "quote": "    return [share] * slots",
+              "trigger": "allocate(10, 3)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 6362,
+      "seconds": 46.289,
+      "usage": {
+        "completion_tokens": 6447,
+        "prompt_tokens": 570,
+        "total_tokens": 7017
+      },
+      "wire_bytes": 682221,
+      "wire_sha256": "4382402351b1a176fe1b3a101afb42b072e06913e985b6fdae47d4294a651cfc"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "fed63bada3dc7701a0d6f05ab470745e04e5aa01cbf7fbd0b7371f91b622a1cf",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "77fabb04c8bbb04ffbf6164e63afb63145973bed0cae8dce9ba843e2e5a5b43d",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-b",
+        "id": "allocation-b-typed-super",
+        "model": "super",
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "representation": "numbered-text",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a",
+        "wire_sha256": "29e67c2791a8ac9ff3801016f46f635d49a13d289a17b75e060e92d3222c27e7"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 1061,
+      "seconds": 8.836,
+      "usage": {
+        "completion_tokens": 1077,
+        "prompt_tokens": 580,
+        "total_tokens": 1657
+      },
+      "wire_bytes": 89982,
+      "wire_sha256": "c4de37e0626f062f80a05c29afb023c70cf2deaba3f4517d0be9d89e660f71ae"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "3835af17685784216fbc024beeb6226fe4e46288e4377ffb9e562b1f5ede25bc",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "ee01d28a8a94af9ed84deac87547b87f3507c07528ad6d13f33646580da7766b",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-b",
+        "id": "allocation-b-typed-lightning",
+        "model": "lightning",
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "representation": "numbered-text",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a",
+        "wire_sha256": "8af53a5bf519b8ff7a225c9725ca35e7333d6e8e0e9269d17950edc2185caf61"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 10911,
+      "seconds": 70.784,
+      "usage": {
+        "completion_tokens": 10927,
+        "prompt_tokens": 580,
+        "total_tokens": 11507
+      },
+      "wire_bytes": 1149510,
+      "wire_sha256": "8be2e08d80c3621a4d3209a5b69ed0f8bdcef65bf8ff6e9bd7dafdec0390721f"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "fcf83f0e14d3a6c6f37099fb9827d36506d7c94bdd181fc3810f13874958c7b7",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "e62641d094fe62740accabc3b5188b60c2ec5e036c7907e81436e9930de97d32",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-b",
+        "id": "allocation-b-original-super",
+        "model": "super",
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "representation": "numbered-text",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a",
+        "wire_sha256": "6bd0b9c1ab5c595a2c3d016860c8cfde3bbf7c7770faf4fc6c413dd22fa9a3af"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 574,
+      "seconds": 4.702,
+      "usage": {
+        "completion_tokens": 590,
+        "prompt_tokens": 547,
+        "total_tokens": 1137
+      },
+      "wire_bytes": 47575,
+      "wire_sha256": "aea42e13d3779a95e811f0cb74f548a7b826d2b1fda7e812a4495499e3488804"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "e8b01c8d461aa3237d38adf02bcceb44b4401beb932ab7e6ec0eac781c0740e8",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "2b05b5ae8e99e1dde504d9ef2e9231910a691afaa32a2bd3223e7a008e7b72d7",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-b",
+        "id": "allocation-b-original-lightning",
+        "model": "lightning",
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "representation": "numbered-text",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a",
+        "wire_sha256": "04f9fd4ea3889e4891e0d88cbcc676054553522a73d8c3a59d04944c2c25bd4b"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 11128,
+      "seconds": 83.971,
+      "usage": {
+        "completion_tokens": 11147,
+        "prompt_tokens": 547,
+        "total_tokens": 11694
+      },
+      "wire_bytes": 1181835,
+      "wire_sha256": "a63419ab904c1c58546d392044257eb05f63bf82af127ba882c1f544cab19b8a"
+    }
+  ],
+  "status": "COMPLETE",
+  "stop_reason": null,
+  "summary": [
+    {
+      "arm": "original",
+      "completed": 6,
+      "model": "super",
+      "reasoning_tokens": 6531,
+      "seconds": 71.648,
+      "strict_accepted": 6,
+      "usage": {
+        "completion_tokens": 6940,
+        "prompt_tokens": 3288,
+        "total_tokens": 10228
+      }
+    },
+    {
+      "arm": "typed",
+      "completed": 6,
+      "model": "super",
+      "reasoning_tokens": 8472,
+      "seconds": 102.808,
+      "strict_accepted": 6,
+      "usage": {
+        "completion_tokens": 8838,
+        "prompt_tokens": 3486,
+        "total_tokens": 12324
+      }
+    },
+    {
+      "arm": "original",
+      "completed": 6,
+      "model": "lightning",
+      "reasoning_tokens": 54586,
+      "seconds": 442.184,
+      "strict_accepted": 3,
+      "usage": {
+        "completion_tokens": 54897,
+        "prompt_tokens": 3288,
+        "total_tokens": 58185
+      }
+    },
+    {
+      "arm": "typed",
+      "completed": 6,
+      "model": "lightning",
+      "reasoning_tokens": 53718,
+      "seconds": 403.824,
+      "strict_accepted": 6,
+      "usage": {
+        "completion_tokens": 54040,
+        "prompt_tokens": 3486,
+        "total_tokens": 57526
+      }
+    }
+  ],
+  "unresolved": []
+}
