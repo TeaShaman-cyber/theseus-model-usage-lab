@@ -1,0 +1,387 @@
+{
+  "cost_sensitivity": {
+    "cache_savings": 0.08975295999999999,
+    "cached": 944768,
+    "cached_cost": 0.002834304,
+    "historical_estimated_usd": 0.02354518992,
+    "hypothetical_100_percent_cache_total": 0.018402336,
+    "input": 999500,
+    "no_cache_total": 0.113354836,
+    "output": 52394,
+    "output_cost": 0.015403835999999999,
+    "output_share": 0.652653034868923,
+    "published_rate_source": "https://deepinfra.com/blog/deepseek-v4-1-flash-api-benchmarks",
+    "rate_date": "2026-11-17",
+    "rate_per_million_usd": {
+      "cached_input": 0.003,
+      "output": 0.294,
+      "uncached_input": 0.098
+    },
+    "reasoning": 49390,
+    "repriced_total": 0.023601876,
+    "saving_10000_cached": 3e-05,
+    "saving_10000_output": 0.00294,
+    "saving_10000_uncached": 0.00098,
+    "uncached_cost": 0.005363736
+  },
+  "independent_readback": "PASS",
+  "live_nim_calls": 8,
+  "new_paid_deepinfra_calls": 0,
+  "profiles": {
+    "bolt": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 65536,
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "skip_special_tokens": false
+    },
+    "lightning": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 32768,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reasoning_budget": -1
+    },
+    "super": {
+      "max_tokens": 131072,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "reasoning_effort": "high"
+    },
+    "ultra": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 32768,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "rows": [
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "1a96cee83dbe21b27119cff109acc8957586be920db51bc20a63418c5f793b13",
+      "case": "receipt-old",
+      "completed": true,
+      "dispatch_sha256": "fe95e9064802be5b0c47c25c3c2bc219cff035a3156022fec8c3a0ba83e36a5b",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "1443928b67a9cf0811468a7b6111d6ef72bb9c42356e5c74ef021b6f49f21df1",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "db36c2d29cf3fee25ae4db9ba599b5b48cbeafff0838444759eb7aecd000fd3f",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "stop",
+      "output_chars": 154,
+      "profile": "lightning",
+      "prompt_sha256": "66009e406dda0ae6291db335cfffa4e1ba4f15a543bd643dbeb5ea5b7ba0cf4d",
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 8251,
+      "reasoning_present": true,
+      "reasoning_tokens": 2144,
+      "response_bytes": 230664,
+      "response_sha256": "09b5245dfd99122f3a235c4bdd8a74f3fe84c03b66706f3c36aa0f7dc42c9861",
+      "seconds": 18.796,
+      "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 2198,
+        "prompt_tokens": 405,
+        "total_tokens": 2603
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "756a7aeaa5b93c82ff6e7729a0827ee3fb8f7005349f8fe61d8e302c029ace6d",
+      "case": "receipt-fixed",
+      "completed": true,
+      "dispatch_sha256": "d79f486bb6242bc896938150762ad7463d85b7157a95a55d639e13cf9f658f48",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "d39de9060327273a95b0e8035dd836e7df792a084fc79fa5272d7e3a13528f7f",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "73e01545fecfd1c5aea6300be7e1369e34995265160eb108b60865e9b9d51f95",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "outcome": "stop",
+      "output_chars": 64,
+      "profile": "lightning",
+      "prompt_sha256": "967e92df2b7e1321fd9946328b92063540cb0cfe9004aa11c5adf7f7a9389824",
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "CLEAN"
+      },
+      "reasoning_chars": 10248,
+      "reasoning_present": true,
+      "reasoning_tokens": 2711,
+      "response_bytes": 280958,
+      "response_sha256": "17a1bf51c87d88a8bb4ce7e157caeecaccf2629cb790f56902108019f1dbe4a1",
+      "seconds": 22.532,
+      "source_sha256": "19ba840c39bec89a03b11fbd866abefda4f674ced2c667ccf12d2338d137a915",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 2735,
+        "prompt_tokens": 406,
+        "total_tokens": 3141
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "1dce9616bdd935bb32161c927bab2301b00e7b76226a5fae509963178843a580",
+      "case": "receipt-old",
+      "completed": true,
+      "dispatch_sha256": "790e4da3c5854a5015fbc0258691fd4fa13b72a874a62a2481b38bfb40c7f3b5",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "a974e3e1d5c71b12d2d23bdef31e5636149d324d7188523d915837594e21fca1",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "cf2d2b22b0845f598bf0733e3b9a54684dcb72c86059a72244ce70ee788b558c",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "outcome": "stop",
+      "output_chars": 144,
+      "profile": "ultra",
+      "prompt_sha256": "66009e406dda0ae6291db335cfffa4e1ba4f15a543bd643dbeb5ea5b7ba0cf4d",
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 1941,
+      "reasoning_present": true,
+      "reasoning_tokens": 489,
+      "response_bytes": 31413,
+      "response_sha256": "990652c74672a02534af6877da975fc1c2e48edb47f138db26b4ad7330c9b609",
+      "seconds": 9.643,
+      "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 537,
+        "prompt_tokens": 405,
+        "total_tokens": 942
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "f77fc9d1b49f27d302e89e9e93e295fb810150cb715297b52a511929704f4895",
+      "case": "receipt-fixed",
+      "completed": true,
+      "dispatch_sha256": "6c7538ace0cc45066b0e23ff92a61ae620236857631666493ee110478012cec3",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "d39de9060327273a95b0e8035dd836e7df792a084fc79fa5272d7e3a13528f7f",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "366c86f5113a8e1ef376046559412000214a6ac825e8ee0853974294c1b4d45d",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "outcome": "stop",
+      "output_chars": 64,
+      "profile": "ultra",
+      "prompt_sha256": "967e92df2b7e1321fd9946328b92063540cb0cfe9004aa11c5adf7f7a9389824",
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "CLEAN"
+      },
+      "reasoning_chars": 1879,
+      "reasoning_present": true,
+      "reasoning_tokens": 478,
+      "response_bytes": 33315,
+      "response_sha256": "58ad499dfbbb594c4f37edb864f47fd59f1599663f97e6d99a4cce7cee4fec8b",
+      "seconds": 14.01,
+      "source_sha256": "19ba840c39bec89a03b11fbd866abefda4f674ced2c667ccf12d2338d137a915",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 502,
+        "prompt_tokens": 406,
+        "total_tokens": 908
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "86ac7eb3dcd32a94ec344e7b6103afc105e6421a3b993280d7ad21d0c18183f8",
+      "case": "receipt-old",
+      "completed": true,
+      "dispatch_sha256": "0a0f680eee1bec8fde39712de1299e2a4a6a80779e1d5b19619c20fc67f245bf",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "da3a35c6e63f168448d0d2d0531d4e3eaf008408c454b120b70f9353cdf657ab",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "397b49ce7294f2ce4f1bc6b47b9eb126c490f40221145b3b6fa93abc2f3c7495",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 137,
+      "profile": "super",
+      "prompt_sha256": "66009e406dda0ae6291db335cfffa4e1ba4f15a543bd643dbeb5ea5b7ba0cf4d",
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 1846,
+      "reasoning_present": true,
+      "reasoning_tokens": 448,
+      "response_bytes": 42979,
+      "response_sha256": "6f08e4a0f72af3da2cbf060ffd23a9450c05a934d2ff6db7bd65bc1474ee4cb8",
+      "seconds": 3.966,
+      "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 490,
+        "prompt_tokens": 405,
+        "total_tokens": 895
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "96fc7747fb7bda203228c3def95c92da243b4a44c91b94236adb8201821c2a54",
+      "case": "receipt-fixed",
+      "completed": true,
+      "dispatch_sha256": "6bdf952ef856b2175e294ebea3aea0796350dd729ab14f0c834a357a9936f7f1",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "d39de9060327273a95b0e8035dd836e7df792a084fc79fa5272d7e3a13528f7f",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "b9419657ab55d1bd58e0c7f63888ca6fa0176c5043a394274ac0b41063807529",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 64,
+      "profile": "super",
+      "prompt_sha256": "967e92df2b7e1321fd9946328b92063540cb0cfe9004aa11c5adf7f7a9389824",
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "CLEAN"
+      },
+      "reasoning_chars": 2598,
+      "reasoning_present": true,
+      "reasoning_tokens": 744,
+      "response_bytes": 62983,
+      "response_sha256": "6a1d7e9c8aca75b3066f9f49018a5dd113f839f87d7663386197274622fd0f5b",
+      "seconds": 5.098,
+      "source_sha256": "19ba840c39bec89a03b11fbd866abefda4f674ced2c667ccf12d2338d137a915",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 768,
+        "prompt_tokens": 406,
+        "total_tokens": 1174
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "5c3fe337c6b6e849df564b73d57a8e6a7311419e3b33f3bbea980795f52dea54",
+      "case": "receipt-old",
+      "completed": true,
+      "diagnostic": "correct targeted defect and original line, indentation violates exact quote contract; normalization is diagnostic only, strict rejection preserved",
+      "dispatch_sha256": "a31af943c1d5d4f863fc2e85c2d1b9c0280404952997d318c6fdfc3ca3cb1417",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "a7a6c54688d27fe59e3073e6120ae005aede059eddf1d4eaafc332ee7da1ad3d",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "b2834b64af801ffeec7efcc9f75e7de2928dd6619b1bcd6e1ced2c17e48b28ad",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "outcome": "stop",
+      "output_chars": 158,
+      "profile": "bolt",
+      "prompt_sha256": "66009e406dda0ae6291db335cfffa4e1ba4f15a543bd643dbeb5ea5b7ba0cf4d",
+      "quality": {
+        "correct": false,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 1958,
+      "reasoning_present": true,
+      "reasoning_tokens": 540,
+      "response_bytes": 150573,
+      "response_sha256": "d379e1a651ad2c75b2c72b67e5b685a7d1276ad0c8b7a84c2a7efd23dc650675",
+      "seconds": 8.561,
+      "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 601,
+        "prompt_tokens": 435,
+        "total_tokens": 1036
+      }
+    },
+    {
+      "cached_tokens": 256,
+      "capture_sha256": "4395e2a67274426627e7ef13afbdb261f550da0ca3d74e0408c89211720794d0",
+      "case": "receipt-fixed",
+      "completed": true,
+      "dispatch_sha256": "b0df197c066b3e697d0fcad29d0ae00db19578a37fa0aa2170d6b8d1381a797c",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "00f542d74877d616bea387a54c3bff734a915e37003ff75a871dc2c71cd4e7b8",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "03b4318b9e2d783293a03a96404169445115458c9f71438d813bb8ea6e818a61",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "outcome": "stop",
+      "output_chars": 74,
+      "profile": "bolt",
+      "prompt_sha256": "967e92df2b7e1321fd9946328b92063540cb0cfe9004aa11c5adf7f7a9389824",
+      "quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "CLEAN"
+      },
+      "reasoning_chars": 1130,
+      "reasoning_present": true,
+      "reasoning_tokens": 314,
+      "response_bytes": 87405,
+      "response_sha256": "5c22bac2f79c601812cde018e26b1e2dc8eaa4802ec4ce90d489d42ba12be798",
+      "seconds": 5.199,
+      "source_sha256": "19ba840c39bec89a03b11fbd866abefda4f674ced2c667ccf12d2338d137a915",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 349,
+        "prompt_tokens": 436,
+        "total_tokens": 785
+      }
+    }
+  ],
+  "source_commit": "ce4c78f964f3997defd9a5c96be03dc7a26f45e7",
+  "strict_accepted": 7,
+  "summary": [
+    {
+      "correct": 2,
+      "input": 811,
+      "model": "lightning",
+      "output": 4933,
+      "reasoning": 4855,
+      "seconds": 41.328
+    },
+    {
+      "correct": 2,
+      "input": 811,
+      "model": "ultra",
+      "output": 1039,
+      "reasoning": 967,
+      "seconds": 23.653
+    },
+    {
+      "correct": 2,
+      "input": 811,
+      "model": "super",
+      "output": 1258,
+      "reasoning": 1192,
+      "seconds": 9.064
+    },
+    {
+      "correct": 1,
+      "input": 871,
+      "model": "bolt",
+      "output": 950,
+      "reasoning": 854,
+      "seconds": 13.76
+    }
+  ]
+}
