@@ -1,0 +1,36 @@
+import unittest
+from nemotron_history import project_history, initial_messages, followup_messages, score_followup
+
+class HistoryTests(unittest.TestCase):
+    def test_prior_visible_answer_preserved_without_reasoning(self):
+        messages = initial_messages()
+        prior = {'role':'assistant','content':'visible answer','reasoning_content':'private trace','reasoning':'other trace'}
+        result = followup_messages(messages, prior)
+        self.assertEqual(result[:-2], messages)
+        self.assertEqual(result[-2], {'role':'assistant','content':'visible answer'})
+        self.assertEqual(prior['reasoning_content'], 'private trace')
+        self.assertEqual(result[-1]['role'], 'user')
+
+    def test_tool_history_outside_this_experiment(self):
+        for message in ({'role':'tool','content':'result'}, {'role':'assistant','content':'answer','tool_calls':[{}]}, {'role':'assistant','content':None}):
+            with self.assertRaises(ValueError):
+                project_history([message])
+
+    def test_followup_semantic_oracle_requires_exact_types(self):
+        self.assertTrue(score_followup('{"true":true,"false":true,"negative":false}'))
+        self.assertFalse(score_followup('{"true":1,"false":true,"negative":false}'))
+        self.assertFalse(score_followup('{"true":true,"false":true,"negative":false,"extra":0}'))
+        self.assertFalse(score_followup('{"true":false,"false":true,"negative":false}'))
+        self.assertFalse(score_followup('{"true":false,"true":true,"false":true,"negative":false}'))
+
+    def test_wire_payload_preserves_visible_history_and_json_mode(self):
+        from history_probe import payload
+        import json
+        prior = {'role':'assistant','content':'visible','reasoning_content':'not sent'}
+        messages = followup_messages(initial_messages(),prior)
+        wire = json.loads(payload(messages))
+        self.assertEqual(wire['messages'],messages)
+        self.assertEqual(wire['response_format'],{'type':'json_object'})
+        self.assertEqual(wire['chat_template_kwargs'],{'enable_thinking':True})
+        self.assertNotIn('tools',wire)
+        self.assertEqual(wire['model'],'nvidia/nemotron-3.5-lightning-30b-a3b')
