@@ -31,7 +31,19 @@ def wire(model,case):
                        'stream':True,'stream_options':{'include_usage':True},'temperature':1,'top_p':.95}).encode()
 
 
-def full_wire(model,case,baseline_wire,*,minimal=False):
+def text_prompt(case):
+    """Render the same pinned numbered evidence as literal multiline text."""
+    from cpu_quality import prompt_for
+    task=prompt_for(case,'numbered')
+    prefix,encoded=task.rstrip('\n').rsplit('\n',1)
+    view=json.loads(encoded)
+    segment=view['segments'][0]
+    metadata=''.join(f'{key}: {view[key]}\n' for key in ('target','completeness','qa_coverage'))
+    metadata+='segments:\n'+''.join(f'{key}: {segment[key]}\n' for key in ('path','source_sha256','start','end'))
+    return prefix+'\n'+metadata+'numbered_text:\n'+segment['numbered_text']
+
+
+def full_wire(model,case,baseline_wire,*,minimal=False,representation="numbered-json",json_mode=True):
     """Only the pinned full receipt-verifier cases; no arbitrary review input."""
     from quality_pair import plan, replay_messages
     from cpu_quality import prompt_for
@@ -39,11 +51,18 @@ def full_wire(model,case,baseline_wire,*,minimal=False):
     if pin is None:
         raise ValueError('unknown pinned full case')
     messages=replay_messages(baseline_wire,pin)
+    if representation not in ('numbered-json','numbered-text') or type(json_mode) is not bool:
+        raise ValueError('invalid presentation control')
+    if not minimal and (representation!='numbered-json' or not json_mode):
+        raise ValueError('presentation controls require isolated task')
     if minimal:
-        messages=[{'role':'user','content':prompt_for(case,'numbered')}]
+        task=text_prompt(case) if representation=='numbered-text' else prompt_for(case,'numbered')
+        messages=[{'role':'user','content':task}]
     body=json.loads(baseline_wire)
     for key in ('model','max_tokens','chat_template_kwargs','reasoning_budget','thinking_token_budget','reasoning_effort'):
         body.pop(key,None)
+    if not json_mode:
+        del body['response_format']
     return json.dumps({**body,**PROFILES[model],'messages':messages}).encode()
 
 
@@ -54,10 +73,10 @@ def estimate(input_tokens,cached_tokens,output_tokens):
     return ((input_tokens-cached_tokens)*.098+cached_tokens*.003+output_tokens*.294)/1000000
 
 
-def exchange(folder, model, case, *, baseline_wire=None, minimal=False):
+def exchange(folder, model, case, *, baseline_wire=None, minimal=False, representation="numbered-json", json_mode=True):
     if baseline_wire is None:
-        if minimal:
-            raise ValueError('minimal arm requires pinned full baseline')
+        if minimal or representation!='numbered-json' or not json_mode:
+            raise ValueError('presentation controls require pinned full baseline')
         payload=wire(model,case)
         case_source,task=source(case),prompt(case)
         evaluate=lambda raw:score(case,raw)
@@ -65,8 +84,9 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False):
         from packet import source as full_source
         from cpu_quality import prompt_for
         from quality_pair import evaluate as full_evaluate
-        payload=full_wire(model,case,baseline_wire,minimal=minimal)
-        case_source,task=full_source(case),prompt_for(case,'numbered')
+        payload=full_wire(model,case,baseline_wire,minimal=minimal,representation=representation,json_mode=json_mode)
+        case_source=full_source(case)
+        task=text_prompt(case) if representation=='numbered-text' else prompt_for(case,'numbered')
         evaluate=lambda raw:full_evaluate(case,raw,True)
     sha=lambda data:hashlib.sha256(data).hexdigest()
     row={'model':PROFILES[model]['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(case_source.encode()),'prompt_sha256':sha(task.encode())}
