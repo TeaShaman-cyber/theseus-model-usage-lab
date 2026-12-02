@@ -44,7 +44,7 @@ def run(binary, *, mock=None, server_factory=None):
     try:
         with tempfile.TemporaryDirectory(prefix='nim-native-fixture-') as tmp:
             root=Path(tmp);root.chmod(0o755)
-            repo=root/'repo';repo.mkdir(mode=0o755)
+            repo=root/'repo';repo.mkdir(mode=0o755);repo.chmod(0o755)  # empty synthetic cwd, independent of private capture umask
             home=root/'home';home.mkdir(mode=0o700)
             subprocess.run(['sudo','-n','chown','nobody',str(home)],check=True)
             try:
