@@ -117,18 +117,20 @@ def replay_messages(wire,pin):
     return messages
 
 
-def replay_case(root,baseline,case, *, thinking_budget=None):
+def replay_case(root,baseline,case, *, thinking_budget=None, unrestricted_reasoning=False):
     from history_probe import exchange,payload
     pin=next(r for r in plan() if r['case']==case)
     old_wire=(baseline/case/'provider-request.json').read_bytes()
     messages=replay_messages(old_wire,pin)
     target=root/case
-    row=exchange(target,messages,output_cap=16000,thinking_budget=thinking_budget,deadlines=NetworkDeadlines(120,300,330))
+    cap=32768 if unrestricted_reasoning else 16000
+    clocks=NetworkDeadlines(120,900,1020) if unrestricted_reasoning else NetworkDeadlines(120,300,330)
+    row=exchange(target,messages,output_cap=cap,thinking_budget=thinking_budget,unrestricted_reasoning=unrestricted_reasoning,deadlines=clocks)
     raw=''
     if row['passed']:
         raw=json.loads((target/'provider-final.json').read_bytes())['final_content']
     wire=(target/'provider-request.json').read_bytes()
-    if wire!=payload(messages,output_cap=16000,thinking_budget=thinking_budget):
+    if wire!=payload(messages,output_cap=cap,thinking_budget=thinking_budget,unrestricted_reasoning=unrestricted_reasoning):
         raise ValueError('expanded wire mismatch')
     result={**pin,'baseline_wire_sha256':digest(old_wire),'wire_sha256':digest(wire),'route':'direct replay of native provider-facing messages','request':row,**evaluate(case,raw,row['passed'])}
     (target/'quality-result.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')

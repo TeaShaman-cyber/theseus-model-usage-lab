@@ -70,3 +70,25 @@ class HistoryTests(unittest.TestCase):
         row['finish']='stop'
         save_stop(row,journal,[],b'wire')
         journal.save.assert_called_once_with(row,[],b'wire')
+
+    def test_hosted_full_generation_policy(self):
+        from history_probe import payload, read_events
+        import json, io
+        from stream_evidence import StreamEvidence
+        from wire_debug import MAX_RESPONSE
+        baseline=json.loads(payload(initial_messages()))
+        full=json.loads(payload(initial_messages(),output_cap=32768,unrestricted_reasoning=True))
+        self.assertEqual(full.pop('reasoning_budget'),-1)
+        self.assertEqual(full.pop('max_tokens'),32768)
+        baseline.pop('max_tokens')
+        self.assertEqual(baseline,full)
+        with self.assertRaises(ValueError):
+            payload(initial_messages(),output_cap=32768,unrestricted_reasoning=True,thinking_budget=12000)
+        # A long valid synthetic SSE stream must not hit the old 2 MiB limit.
+        event={'choices':[{'index':0,'delta':{'reasoning_content':'x'*2000}}]}
+        wire=(('data: '+json.dumps(event)+'\n\n').encode()*1100)+b'data: [DONE]\n\n'
+        self.assertGreater(len(wire),2*1024*1024)
+        self.assertLess(len(wire),MAX_RESPONSE)
+        evidence=StreamEvidence({})
+        self.assertEqual(len(read_events(io.BytesIO(wire),evidence)),1100)
+        self.assertTrue(evidence.done)

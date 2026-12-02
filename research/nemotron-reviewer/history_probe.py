@@ -15,7 +15,7 @@ from network_deadline import NetworkDeadlines, ResponseWindow, DeadlineReader, D
 from response_journal import ResponseJournal
 from stream_evidence import StreamEvidence, read_sse
 from synthetic_receipt_review import score
-from wire_debug import WireDebug
+from wire_debug import WireDebug, MAX_RESPONSE
 
 HOST = 'nvidi-nim.int.exe.xyz'
 PATH = '/v1/chat/completions'
@@ -25,7 +25,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def payload(messages, *, output_cap=NIM_CAP, thinking_budget=None):
+def payload(messages, *, output_cap=NIM_CAP, thinking_budget=None, unrestricted_reasoning=False):
     if type(output_cap) is not int or output_cap <= 0:
         raise ValueError('positive integer output cap required')
     body={'model':NIM_LIGHTNING_MODEL,'messages':project_history(messages),
@@ -33,6 +33,10 @@ def payload(messages, *, output_cap=NIM_CAP, thinking_budget=None):
                        'max_tokens':output_cap,'temperature':1,'top_p':.95,
                        'chat_template_kwargs':{'enable_thinking':True},
                        'response_format':{'type':'json_object'}}
+    if unrestricted_reasoning:
+        if thinking_budget is not None:
+            raise ValueError('conflicting reasoning controls')
+        body['reasoning_budget']=-1
     if thinking_budget is not None:
         if type(thinking_budget) is not int or not 0 < thinking_budget < output_cap:
             raise ValueError('thinking budget must leave final answer space')
@@ -45,9 +49,13 @@ def save_stop(row,journal,events,wire):
         row['capture_sha256']=journal.save(row,events,wire)
 
 
-def exchange(folder, messages, *, output_cap=NIM_CAP, thinking_budget=None, deadlines=None):
+def read_events(response,evidence):
+    return [event for _,event in read_sse(response,evidence,max_stream=MAX_RESPONSE) if event is not None]
+
+
+def exchange(folder, messages, *, output_cap=NIM_CAP, thinking_budget=None, unrestricted_reasoning=False, deadlines=None):
     folder.mkdir(mode=0o700)
-    wire = payload(messages,output_cap=output_cap,thinking_budget=thinking_budget)
+    wire = payload(messages,output_cap=output_cap,thinking_budget=thinking_budget,unrestricted_reasoning=unrestricted_reasoning)
     row = {'model':NIM_LIGHTNING_MODEL,'tools':[],'http':None,'finish':None}
     evidence = StreamEvidence(row)
     start = time.monotonic()
@@ -70,7 +78,7 @@ def exchange(folder, messages, *, output_cap=NIM_CAP, thinking_budget=None, dead
                 if response.status != 200 or 'text/event-stream' not in response.getheader('Content-Type',''):
                     debug.error_body(response)
                     raise ValueError('provider response rejected')
-                events = [event for _,event in read_sse(DeadlineReader(debug.wrap(response),check),evidence) if event is not None]
+                events = read_events(DeadlineReader(debug.wrap(response),check),evidence)
             row['stream_done'] = evidence.done
             save_stop(row,journal,events,wire)
         except (ValueError,TypeError,KeyError,OSError,http.client.HTTPException) as exc:
