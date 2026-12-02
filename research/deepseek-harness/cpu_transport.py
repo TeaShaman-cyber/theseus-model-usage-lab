@@ -1,4 +1,5 @@
 """One actual CPU model stream through the native reviewer relay; no quality oracle."""
+from dataclasses import dataclass, replace
 import hashlib
 import http.client
 import http.server
@@ -46,14 +47,73 @@ class CPUHandler(ComparisonHandler):
         return payload(native)
 
 
+NIM_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b'
+NIM_CAP = 8192
+NIM_LIGHTNING_MODEL = 'nvidia/nemotron-3.5-lightning-30b-a3b'
+
+
+class NIMHandler(CPUHandler):
+    model = NIM_MODEL
+
+    def provider_connection(self):
+        return http.client.HTTPSConnection('nvidi-nim.int.exe.xyz', timeout=45)
+
+    def provider_payload(self, native):
+        body = json.loads(native)
+        if body.get('tools') or not isinstance(body.get('messages'), list):
+            raise ValueError('NIM transport expects no tools')
+        require_context(body['messages'], self.server.budget.profile.prompt)
+        return json.dumps({'model': self.model, 'messages': body['messages'],
+                           'stream': True, 'stream_options': {'include_usage': True},
+                           'max_tokens': NIM_CAP, 'temperature': 1, 'top_p': .95,
+                           'chat_template_kwargs': {'enable_thinking': True}}).encode()
+
+
+class NIMLightningHandler(NIMHandler):
+    model = NIM_LIGHTNING_MODEL
+
+
+@dataclass(frozen=True)
+class TransportProfile:
+    provider: str
+    model: str
+    handler: type
+    prompt: str = PROMPT
+    reasoning: str = 'off'
+    cap: int = 2048
+
+
+def transport_profile(provider, *, case='tea'):
+    profiles = {
+        'local-cpu': TransportProfile('local-cpu', MODEL, CPUHandler),
+        'nvidia-nim': TransportProfile('nvidia-nim', NIM_MODEL, NIMHandler,
+                                      reasoning='low', cap=NIM_CAP),
+        'nvidia-nim-lightning': TransportProfile('nvidia-nim', NIM_LIGHTNING_MODEL,
+                                                NIMLightningHandler, reasoning='low', cap=NIM_CAP),
+    }
+    if provider not in profiles:
+        raise ValueError('unknown transport profile')
+    profile = profiles[provider]
+    if case == 'tea':
+        return profile
+    if profile.provider != 'nvidia-nim':
+        raise ValueError('synthetic review not calibrated for this profile')
+    from synthetic_receipt_review import prompt
+    return replace(profile,prompt=prompt(case))
+
+
 class CPUBudget(Budget):
     arm = 'packet'
     failed = False
 
+    def __init__(self, *, profile=None, **kwargs):
+        self.profile = profile or transport_profile('local-cpu')
+        super().__init__(**kwargs)
+
     def admit(self, body):
-        require_context(body['messages'], PROMPT)
+        require_context(body['messages'], self.profile.prompt)
         row = super().admit(body)
-        row.update(provider='local-cpu', model=MODEL)
+        row.update(provider=self.profile.provider, model=self.profile.model)
         return row
 
 
@@ -76,9 +136,12 @@ def verify_capture(directory, row, raw):
             'wire_bytes': len(wire), 'events': len(events), 'final_chars': len(generated)}
 
 
-def run(binary, *, handler=CPUHandler, capture=None, network_deadlines=None):
+def run(binary, *, handler=None, capture=None, network_deadlines=None, provider='local-cpu', case='tea'):
+    profile = transport_profile(provider,case=case)
+    handler = profile.handler if handler is None else handler
     recorder = Recorder()
-    budget = CPUBudget(plain=True, allowed_paths={}, reasoning='off', observer=recorder)
+    budget = CPUBudget(profile=profile, plain=True, allowed_paths={}, reasoning=profile.reasoning,
+                       output_cap=profile.cap, observer=recorder)
     trace = {}
     with tempfile.TemporaryDirectory(prefix='dsh-cpu-transport-') as d:
         directory = Path(d)
@@ -88,7 +151,7 @@ def run(binary, *, handler=CPUHandler, capture=None, network_deadlines=None):
         server.network_deadlines = network_deadlines
         server.fixture_repo = None
         server.provider_key = 'loopback-only'
-        server.response_journal = ResponseJournal(fd, hashlib.sha256(PROMPT.encode()).hexdigest())
+        server.response_journal = ResponseJournal(fd, hashlib.sha256(profile.prompt.encode()).hexdigest())
         server.wire_debug = WireDebug(fd)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -96,7 +159,8 @@ def run(binary, *, handler=CPUHandler, capture=None, network_deadlines=None):
         start = time.monotonic()
         try:
             raw, reads = agent(binary, server.server_port, '', '', trace,
-                               packet=PROMPT, observer=recorder)
+                               packet=profile.prompt, reasoning=profile.reasoning,
+                               output_cap=profile.cap, observer=recorder)
         except (ValueError, OSError) as exc:
             error = type(exc).__name__
             raw, reads = '', []
@@ -108,7 +172,7 @@ def run(binary, *, handler=CPUHandler, capture=None, network_deadlines=None):
         if capture is not None:
             capture(directory)
         row = budget.requests[0] if len(budget.requests) == 1 else {}
-        result = {'model': MODEL, 'transport_only': True, 'native': trace,
+        result = {'model': profile.model, 'provider': profile.provider, 'transport_only': case == 'tea', 'native': trace,
                   'request_count': len(budget.requests), 'request': row,
                   'seconds': round(time.monotonic()-start, 3), 'error': error}
         if row.get('capture_status') == 'SAVED':

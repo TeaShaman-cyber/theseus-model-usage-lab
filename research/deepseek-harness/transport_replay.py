@@ -9,7 +9,7 @@ import sys
 import threading
 import time
 
-from cpu_transport import CPUHandler, run
+from cpu_transport import run, transport_profile
 
 RESPONSE_FILE = "provider-response.sse"
 
@@ -66,11 +66,11 @@ def capture(directory, target):
     target['saved']=(directory/'provider-final.json').exists()
 
 
-def replay(binary, case, body):
+def replay(binary, case, body, *, provider='local-cpu', network_deadlines=None):
     server=upstream(body,case=='delayed')
     thread=threading.Thread(target=server.serve_forever,daemon=True)
     thread.start()
-    class Handler(CPUHandler):
+    class Handler(transport_profile(provider).handler):
         def provider_connection(self):
             return http.client.HTTPConnection('127.0.0.1',server.server_port,timeout=10)
         def begin_stream(self):
@@ -79,7 +79,8 @@ def replay(binary, case, body):
             super().begin_stream()
     records={}
     try:
-        result=run(binary,handler=Handler,capture=lambda d:capture(d,records))
+        result=run(binary,handler=Handler,capture=lambda d:capture(d,records),
+                   provider=provider,network_deadlines=network_deadlines)
     finally:
         server.shutdown();server.server_close();thread.join(3)
     raw=records.get(RESPONSE_FILE,b'')
