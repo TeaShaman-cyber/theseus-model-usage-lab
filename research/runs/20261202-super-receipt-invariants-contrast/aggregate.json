@@ -1,0 +1,142 @@
+{
+  "appendix_bytes": {
+    "invariants": 617,
+    "source": 1761
+  },
+  "deepseek_branch": "fb4552017db12fb525ae23eaf881e0e466b2d6c9",
+  "independent_readback": "PASS: exact invariant-only prompt additions, source/prompt/request/dispatch/SSE/journal hashes, usage, strict validator and eight numeric controls",
+  "live_calls": 2,
+  "nemotron_tests": 33,
+  "new_paid_calls": 0,
+  "rows": [
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "cc64331d31dcf7786c4c33ed832f29f18c7c1cfb3d7695e2157c77a470632828",
+      "case": "a",
+      "completed": true,
+      "dispatch_sha256": "66030093b62d96200bf6ba7c1f48f5e8a6d091b275ca8e0efe02afd51fe4786d",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "5b19f157678b3970b25e9198bc2b52bf73ea1538d9915625c30828c9b331608f",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "927dd8e11c96127b5f3876ac6209e3d7f2f49baac59baf2a9518588bd9543307",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 1296,
+      "prompt_sha256": "b7581da5d87ea2f15d2dc784305bcf8807af22469a050404d80cf632ca75ba95",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "Valid daily receipts aggregate and certify; repeating row ids across days is acceptable and should not fail certification.",
+              "line": 61,
+              "observed": "rows concatenates every day's rows, so the sorted concatenated row ids contain duplicates and more than 51 entries; the equality to list(range(51)) fails and a valid batch is rejected before certification.",
+              "quote": "    assert sorted(r['row_id'] for _,r in rows)==list(range(51))",
+              "trigger": "A multi-day batch in which each daily receipt contains rows for the same fixed query set, so row ids repeat across days (the normal case for daily trace receipts)."
+            },
+            {
+              "expected": "Each expected path is validated once against its own manifest entry; no entry is silently dropped.",
+              "line": 35,
+              "observed": "The dict comprehension keeps only the last duplicate entry (silent dedup), undercounting len(expected) and causing lines 36-40 to check size/sha256 against the wrong entry, so valid receipts can be rejected or tampered files accepted.",
+              "quote": "        expected={x['path']:x for x in manifests[day]+manifests['labels']+[traces[day]]}",
+              "trigger": "The same file path appears in more than one concatenated manifest source (e.g., a path present in both manifests[day] and manifests['labels'])."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "target_anchor_present": false,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 160430,
+      "reasoning_present": true,
+      "reasoning_tokens": 42704,
+      "response_bytes": 4027338,
+      "response_sha256": "728e0b8f9eb8fcae6bf93e75f80da4862d156b0fc5161c5fab53af95219e7317",
+      "seconds": 443.677,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 43027,
+        "prompt_tokens": 2354,
+        "total_tokens": 45381
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "fdfa57ab8bee1665c676596de8df3a0533111e122f2848b4a9f5efa0b0f12554",
+      "case": "b",
+      "completed": true,
+      "dispatch_sha256": "3ce1fa386cdad25b779dca4657a8ce66f092ccdd0d8650970f72383abdba66c6",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "ffda4044aad1ee17d90d103427cd89f898435043bc745d4264013cf8deadf22c",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 38,
+      "prompt_sha256": "9434cceeaee6115e8dff187ac5e0b0072a9c39c0564a5ef66e6cc0a05cec7743",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "target_anchor_present": false,
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_chars": 230962,
+      "reasoning_present": true,
+      "reasoning_tokens": 62339,
+      "response_bytes": 5753804,
+      "response_sha256": "8731bc2c77dd83cc6048852109a4796ea3d9ad94723280309d1af1ac17dec8a8",
+      "seconds": 602.221,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 62355,
+        "prompt_tokens": 2365,
+        "total_tokens": 64720
+      }
+    }
+  ],
+  "semantic_adjudication": {
+    "a": "Known target missed. Repeated row-ID premise refuted by global enumeration before day filtering in batch.py windows_for. Manifest collision claim not established for pinned scope: all 11 daily combined manifests contain eight distinct paths; broader hypothetical requirement unverified.",
+    "b": "UNKNOWN; no findings; not global clean certification."
+  },
+  "service_invocation": "6dd08fb688e94a699012935ff22a1388",
+  "service_terminal": "inactive/dead exit0",
+  "shared_tests": 154,
+  "source_commit": "a20d2007ff72288b5f75f90f78c47c855ed18cf9",
+  "summary": {
+    "bare": {
+      "input": 4347,
+      "known_positive_detected": true,
+      "output": 55239,
+      "reasoning": 54723,
+      "seconds": 593.792,
+      "strict_accepted": 2
+    },
+    "invariants": {
+      "input": 4719,
+      "known_positive_detected": false,
+      "output": 105382,
+      "reasoning": 105043,
+      "seconds": 1045.898,
+      "strict_accepted": 2
+    },
+    "producer": {
+      "input": 5619,
+      "known_positive_detected": false,
+      "output": 64475,
+      "reasoning": 64249,
+      "seconds": 664.82,
+      "strict_accepted": 1
+    }
+  }
+}
