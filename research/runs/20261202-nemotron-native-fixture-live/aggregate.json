@@ -1,0 +1,103 @@
+{
+  "baseline": "edefa4a1105c096ec2f8be78973537c544ea2853",
+  "billing": "UNKNOWN; advertised free prototype endpoint",
+  "independent_readback": "PASS: raw native ingress, exact projected wire, SSE, dispatch, function identity and result, final integer, SHA256; failed runs have no dispatch directories",
+  "live": {
+    "answer": "22",
+    "errors": [],
+    "live_calls": 2,
+    "native_history_sha256": "f61f6f20608bb52a3118b839198822918bfd9942bb53bd0afbd5b7bbce2caf35",
+    "native_reasoning_present": true,
+    "native_tool_name": "mcp__fixture__fixture_value",
+    "passed": true,
+    "projected_history_sha256": "2d130845a4e24296d26f4bf12ebdd1b9daca16075c9fdaea79a7e6c193d24299",
+    "projected_reasoning_present": false,
+    "requests": 2,
+    "result_correlated": true,
+    "rows": [
+      {
+        "ingress_sha256": "ca4c5fd133f7580ed20954ec1b278051c983b7c1f2b3bcc7a01b9f4a680d77fe",
+        "projected_sha256": "ed75aba4d3fdeac82cb76ee4a88c49f73ab82f103bf141338ea5d9bde70667d7",
+        "turn": 1,
+        "upstream": {
+          "cached_tokens": 0,
+          "call_sha256": "6685cff57074c2e231943817f122e492b1f70079681ecee44034dfa27e189c28",
+          "dispatch_sha256": "de1d233fbca4ec733d9172fae7cb4ea41fc1257298599bc90fe34656f5f89daa",
+          "dispatch_status": "RESERVED",
+          "finish": "tool_calls",
+          "http": 200,
+          "logical_id": "ed75aba4d3fdeac82cb76ee4a88c49f73ab82f103bf141338ea5d9bde70667d7",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "tool_calls",
+          "output_chars": 0,
+          "passed": true,
+          "reasoning_chars": 125,
+          "reasoning_present": true,
+          "reasoning_tokens": 26,
+          "seconds": 0.786,
+          "stream_done": true,
+          "tools": [
+            "mcp__fixture__fixture_value"
+          ],
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 281,
+            "total_tokens": 329
+          }
+        }
+      },
+      {
+        "ingress_sha256": "2ac33facaa6077b2dc35bd18a66980b72455d5ade5e1135121241c5bec3d716b",
+        "projected_sha256": "a744f3b2e2dbac6a04e1265889a645f5b03ea61ecf510f2b837b58f500724ecf",
+        "turn": 2,
+        "upstream": {
+          "cached_tokens": 0,
+          "capture_sha256": "407d3a0cc32c8dcac88b7b2cb93bece8050cee269212607de5ac9e165856bc05",
+          "correct": true,
+          "dispatch_sha256": "9a88304647f713bf741da26fa03586696c8f6e3cfe025532bdd83294bb223976",
+          "dispatch_status": "RESERVED",
+          "finish": "stop",
+          "http": 200,
+          "logical_id": "a744f3b2e2dbac6a04e1265889a645f5b03ea61ecf510f2b837b58f500724ecf",
+          "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "outcome": "stop",
+          "output_chars": 2,
+          "passed": true,
+          "reasoning_chars": 34,
+          "reasoning_present": true,
+          "reasoning_tokens": 16,
+          "seconds": 0.403,
+          "stream_done": true,
+          "tools": [
+            "mcp__fixture__fixture_value"
+          ],
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 321,
+            "total_tokens": 341
+          }
+        }
+      }
+    ]
+  },
+  "live_calls": 2,
+  "pre_dispatch_failures": [
+    {
+      "error": "ValueError",
+      "errors": [
+        "unexpected native fixture envelope"
+      ],
+      "passed": false,
+      "rows": []
+    },
+    {
+      "error": "ValueError",
+      "errors": [
+        "unexpected native fixture envelope"
+      ],
+      "passed": false,
+      "rows": []
+    }
+  ],
+  "source_commit": "50c36640199437b40ba29dd457efb46845088e21"
+}
