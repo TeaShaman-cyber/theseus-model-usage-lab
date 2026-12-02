@@ -1,7 +1,7 @@
 name: Qwen Coder matched CPU calibration
 on:
   push:
-    branches: [research/34-cpu-coder-calibration]
+    branches: [research/34-cpu-schema-calibration]
     paths: ['research/nemotron-reviewer/qwen_coder_calibration.py', '.github/workflows/reviewer-qwen-coder-calibration.yml']
 permissions:
   contents: read
