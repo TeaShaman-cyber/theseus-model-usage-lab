@@ -1,0 +1,7 @@
+# Hosted numerical schema calibration (#34)
+
+24 fixed requests, six previously inspected numerical source variants, two original Nemotron profiles and two instruction arms, one sample per cell. Identical literal-numbered prompts to the completed CPU schema calibration; original arm wire bytes match #32 literal baseline. Typed arm changes only the exact additional instruction already frozen in the CPU calibration. NIM uses JSON output mode and different generation settings; cross-runtime comparison is descriptive, not isolated model effect. No tools, no independent held-out claims. The existing strict gate is unchanged.
+
+Counterbalanced order; two simultaneous requests, one per model; next pair admitted only after both settle. Individual receipts and aggregate checkpoints retained, recovery of individual completed receipts before aggregate save tested. Stop new admissions on provider HTTP refusal or positive reported cost; no retries, no alternate paid route. Controller limit 7200 seconds, chosen after prior 1800-second controller truncation; per-attempt network limits unchanged. Actual provider debit is not established by null catalog pricing or absence of reported cost. Use only the already authorized NIM route, no new provider account or credential transfer.
+
+Frozen manifest SHA-256 2a939f05871856bf050c642059d47b2623206ea44c64c27e5fdc32a757888c39. Raw streams owner-private; only aggregate evidence and terminal disposition to be archived. This is calibration for the prospective real-PR study, not a production reviewer acceptance test.

@@ -91,6 +91,19 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         case_source=numerical_packet(numerical_case)['segments'][0]['text']
         task=numerical_prompt(numerical_case,representation)
         evaluate=lambda raw:assess(raw,case_source,True)
+    elif case.startswith('numerical-schema:'):
+        if (baseline_wire is not None or minimal or not json_mode or producer_evidence
+                or model not in ('super','lightning') or representation!='numbered-text'):
+            raise ValueError('fixed schema calibration settings')
+        from numerical_pairs import packet as numerical_packet
+        from cpu_schema_calibration import task as schema_task
+        from nim_schema_calibration import wire as schema_wire
+        from cpu_quality import assess
+        _,arm,numerical_case=case.split(':')
+        payload=schema_wire(model,numerical_case,arm)
+        case_source=numerical_packet(numerical_case)['segments'][0]['text']
+        task=schema_task(numerical_case,arm)
+        evaluate=lambda raw:assess(raw,case_source,True)
     elif case.startswith('openrca:'):
         if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('fixed comprehension fixture settings')
