@@ -1,0 +1,119 @@
+{
+  "baseline": "667743c2215f807bc9fe27a633ed1b6f6a196f4e",
+  "billing": "UNKNOWN; advertised free prototype endpoint",
+  "independent_readback": "PASS: request/response/journal/dispatch hashes, exact prior answer, native and projected reasoning distinction, synthetic semantic oracle",
+  "live_calls": 2,
+  "results": {
+    "keyless": {
+      "errors": [],
+      "exact_delivery": true,
+      "first_quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "live": false,
+      "passed": true,
+      "rows": [
+        {
+          "final_sha256": "a974e3e1d5c71b12d2d23bdef31e5636149d324d7188523d915837594e21fca1",
+          "ingress_sha256": "abfb6d788ab0820e63349e073355578354b34c6560eba85bed4f7a52a692ce93",
+          "native_reasoning_present": false,
+          "projected_reasoning_present": false,
+          "projected_sha256": "d87170f71fb6e48184592a06e6027813c732b88051e749b1e6322ddb6aff8ced",
+          "turn": 1
+        },
+        {
+          "final_sha256": "1b4310c1d6ce326c265af6546ea0ec3c70c928892ebbcf868867ddc06c30860c",
+          "ingress_sha256": "301f313f96078d26354a299c9cbda99f3a4b32e0c217c230157dba061048b92b",
+          "native_reasoning_present": true,
+          "projected_reasoning_present": false,
+          "projected_sha256": "693f12ede925e54c82c2290bfacfe7277e855fc41ab9d0916677c875d4f688e8",
+          "turn": 2
+        }
+      ],
+      "same_session": true,
+      "second_quality": true
+    },
+    "live": {
+      "errors": [],
+      "exact_delivery": true,
+      "first_quality": {
+        "correct": true,
+        "valid_json": true,
+        "verdict": "BUG"
+      },
+      "live": true,
+      "passed": true,
+      "rows": [
+        {
+          "final_sha256": "1443928b67a9cf0811468a7b6111d6ef72bb9c42356e5c74ef021b6f49f21df1",
+          "ingress_sha256": "194e5341521af82ed03f7c1488c492c4d598433dfaa750f05c35a268cd6a1f03",
+          "native_reasoning_present": false,
+          "projected_reasoning_present": false,
+          "projected_sha256": "c632bbf49bb52866c5e90f192b5f8d0d20714ff5f37df4c5209485f69e76fd3b",
+          "turn": 1,
+          "upstream": {
+            "cached_tokens": 0,
+            "capture_sha256": "347d9bdaa9e4b5db33990ea7dac9c29aa18fd43fad328862a0181c6997e389d7",
+            "dispatch_sha256": "b75fc8f0848ddc12ada6daba1fe67211542bac6d4767050f24e9f87c6baa93f0",
+            "dispatch_status": "RESERVED",
+            "finish": "stop",
+            "http": 200,
+            "logical_id": "c632bbf49bb52866c5e90f192b5f8d0d20714ff5f37df4c5209485f69e76fd3b",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "outcome": "stop",
+            "output_chars": 154,
+            "passed": true,
+            "reasoning_chars": 3916,
+            "reasoning_present": true,
+            "reasoning_tokens": 959,
+            "seconds": 10.217,
+            "stream_done": true,
+            "tools": [],
+            "usage": {
+              "completion_tokens": 1013,
+              "prompt_tokens": 577,
+              "total_tokens": 1590
+            }
+          }
+        },
+        {
+          "final_sha256": "f2a4576baa4fbeaef72a5233841d1df0c2a13ede9e8c3607f55a614a74db565d",
+          "ingress_sha256": "3154790d2ad048b0d36424a5f60b1a8eea27ab8b4a44532824cc51ee9632bd4d",
+          "native_reasoning_present": true,
+          "projected_reasoning_present": false,
+          "projected_sha256": "855011ddf682f3d218f642a817f4622715aeec9071b46842ea6ac35d53856cfb",
+          "turn": 2,
+          "upstream": {
+            "cached_tokens": 0,
+            "capture_sha256": "e5f6bdae3802a3e89df0c9fa350a6af16276f07890b8face24b4c065249b2c5d",
+            "dispatch_sha256": "f0db095e238176ebd5d5ef2baa1816b6dd62c72d61b7ff0485705dfc41e337ac",
+            "dispatch_status": "RESERVED",
+            "finish": "stop",
+            "http": 200,
+            "logical_id": "855011ddf682f3d218f642a817f4622715aeec9071b46842ea6ac35d53856cfb",
+            "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "outcome": "stop",
+            "output_chars": 56,
+            "passed": true,
+            "reasoning_chars": 5890,
+            "reasoning_present": true,
+            "reasoning_tokens": 1580,
+            "seconds": 10.635,
+            "stream_done": true,
+            "tools": [],
+            "usage": {
+              "completion_tokens": 1602,
+              "prompt_tokens": 693,
+              "total_tokens": 2295
+            }
+          }
+        }
+      ],
+      "same_session": true,
+      "second_quality": true
+    }
+  },
+  "source_commit": "1bd7a7c67ddb2b55b23ac747d0a06de022f1f914"
+}
