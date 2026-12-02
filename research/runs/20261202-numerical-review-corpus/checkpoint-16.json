@@ -1,0 +1,473 @@
+{
+  "adjudication": {
+    "diagnostic_only_recoverable_by_line_conversion": 7,
+    "diagnostics": [
+      {
+        "id": "r1-coverage-a-numbered-json-super",
+        "line_conversions": 1,
+        "original_final_sha256": "eaefa34d272b6975f5c9c15c4e49d085bdca99f6d522d2bd5ccc05d3c3f5132d",
+        "original_rejection": "finding",
+        "passes_original_gate_after_conversion": true
+      },
+      {
+        "id": "r1-coverage-a-numbered-json-lightning",
+        "line_conversions": 1,
+        "original_final_sha256": "abc6d77a4450a1a17e74971c399e3a16492fccfdab6ae543edc50f1f41b2da57",
+        "original_rejection": "finding",
+        "passes_original_gate_after_conversion": true
+      },
+      {
+        "id": "r1-coverage-a-numbered-text-lightning",
+        "line_conversions": 2,
+        "original_final_sha256": "aa8fbbbad4a59a52575c0eeb869db0a8d31284348b107ca12fd5c519d7d6e35c",
+        "original_rejection": "finding",
+        "passes_original_gate_after_conversion": true
+      },
+      {
+        "id": "r1-median-a-numbered-json-super",
+        "line_conversions": 0,
+        "original_final_sha256": "74fb3cc557e516098b114bcf32a9f44f51b44c0b762ab68c674df9f88cd75fae",
+        "original_rejection": "shape",
+        "passes_original_gate_after_conversion": false
+      },
+      {
+        "id": "r1-median-b-numbered-text-super",
+        "line_conversions": 1,
+        "original_final_sha256": "a471b822a81edf5f54114e97b69269988fd6932198bb8b0678e5984c73734a1b",
+        "original_rejection": "finding",
+        "passes_original_gate_after_conversion": true
+      },
+      {
+        "id": "r1-median-b-numbered-text-lightning",
+        "line_conversions": 1,
+        "original_final_sha256": "849cb4dd42c5b7d319e5c9f04551f34b0a04b214d90ae2b2a713da78c315f0c6",
+        "original_rejection": "finding",
+        "passes_original_gate_after_conversion": true
+      },
+      {
+        "id": "r1-median-b-numbered-json-super",
+        "line_conversions": 1,
+        "original_final_sha256": "9bcd6b626a3acf8f88b09180f2bccca20bb1c9bc55cf0e28e4ef766199ce461b",
+        "original_rejection": "finding",
+        "passes_original_gate_after_conversion": true
+      },
+      {
+        "id": "r1-median-b-numbered-json-lightning",
+        "line_conversions": 1,
+        "original_final_sha256": "7636d0f37d704d17c849214f8e715556e20afdee5b1cca15d59298cc25f71ba6",
+        "original_rejection": "finding",
+        "passes_original_gate_after_conversion": true
+      }
+    ],
+    "note": "No acceptance or schema changes. The hypothetical conversion is a post-hoc diagnostic on the frozen final answers, not an accepted model result. Exact quote and all original validation rules must still pass.",
+    "remaining_rejection": "missing findings",
+    "strict_accepted": 8,
+    "target_negative_abstention": 8,
+    "target_positive_correct": 8
+  },
+  "execution_source": "626ff159fa337347308f182896366d6ad8215c75",
+  "invocation": "85ee29a9ea834c089b1a885b7e44635f",
+  "manifest_sha256": "46ca905da7e9e83f7e4fb0334a8a425c784d1296bff8bcebef00f507b71738d2",
+  "median_witnesses": [
+    {
+      "expected": "3/2",
+      "input": [
+        1,
+        2
+      ],
+      "observed": 2
+    },
+    {
+      "expected": "5/2",
+      "input": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "observed": 3
+    }
+  ],
+  "new_rows": [
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "db8f46dc8b9f0933a40634ea2c93105519d411fe48acb1ea9c4ee65821442634",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "db6f79d09e5681f892646905a664d7e28499033d169fbcf65e6907041a927a75",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "median-a",
+        "id": "r1-median-a-numbered-text-super",
+        "model": "super",
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "repeat": 1,
+        "representation": "numbered-text",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d",
+        "wire_sha256": "c8f52a4bebc8cc1a0126359ee9aa61b24af812e261b7f949e4585a1c68367607"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 5258,
+      "seconds": 46.45,
+      "usage": {
+        "completion_tokens": 5274,
+        "prompt_tokens": 594,
+        "total_tokens": 5868
+      },
+      "wire_bytes": 475529,
+      "wire_sha256": "5258997bb06a7d8098afc53619607250adde08c1f84353f16269518c3242c39e"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "3e8f508b3915b141972d3c4fb16da05c05391d922aa6599432696a4f2da18082",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "e97d2a9f6476f86f7f8b7a4d6d5eba2253eacbdc4339702d635c98395c382c1d",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "median-a",
+        "id": "r1-median-a-numbered-text-lightning",
+        "model": "lightning",
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "repeat": 1,
+        "representation": "numbered-text",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d",
+        "wire_sha256": "a54dcb12d5f7d08470f5e3b967283ea64c1e0173bd9e31a70f1f63110d9c46b8"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 8905,
+      "seconds": 109.397,
+      "usage": {
+        "completion_tokens": 8921,
+        "prompt_tokens": 594,
+        "total_tokens": 9515
+      },
+      "wire_bytes": 961781,
+      "wire_sha256": "3d78a0545b9f0cdf3df37d9279b75a10da62c61ad3300715aed3f638a35a33a7"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "62090ee55c30cede11515ab189e07f69d7f3081d119a6e753e1eb8eba5c2d904",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "arithmetic mean of the two middle ordered elements, i.e. (1 + 2) / 2 == 1.5",
+            "line": "0005",
+            "observed": "returns only the upper middle element ordered[len // 2], i.e. 2",
+            "quote": "return ordered[len(ordered) // 2]",
+            "trigger": "median([1, 2]) (any even-length input)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "6b74808b258650e9002662b2f8cdcf07f5cc180099ff610c225bbbb6f1877bd1",
+      "final_sha256": "a471b822a81edf5f54114e97b69269988fd6932198bb8b0678e5984c73734a1b",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "median-b",
+        "id": "r1-median-b-numbered-text-super",
+        "model": "super",
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "repeat": 1,
+        "representation": "numbered-text",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "52f8b756436a2c2890f883be6b48dcc0038478c1ebcb3b9e753cfe1b42c2c28a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "verdict": null
+      },
+      "reasoning_tokens": 607,
+      "seconds": 7.033,
+      "usage": {
+        "completion_tokens": 718,
+        "prompt_tokens": 546,
+        "total_tokens": 1264
+      },
+      "wire_bytes": 60853,
+      "wire_sha256": "c16e1d16c535bc42ac7a9cd0236652e6b7343d03d492e5dd7e5de1407dbd62a8"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "8348c4b5ad58bbbb6d3499febc7bb465c3b6038bee1896136e47802d9be8f129",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2.5",
+            "line": "0005",
+            "observed": "3",
+            "quote": "return ordered[len(ordered) // 2]",
+            "trigger": "median([1, 2, 3, 4])"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "958946bd45c9f4595ddb84ea0b6cd67936dbe7b48834ad7e4005ed646642451c",
+      "final_sha256": "849cb4dd42c5b7d319e5c9f04551f34b0a04b214d90ae2b2a713da78c315f0c6",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "median-b",
+        "id": "r1-median-b-numbered-text-lightning",
+        "model": "lightning",
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "repeat": 1,
+        "representation": "numbered-text",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "ff4ae3d1fda461aef6bb4d7b21b438618488ab323ec59890de52d6541805a904"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "verdict": null
+      },
+      "reasoning_tokens": 4527,
+      "seconds": 48.847,
+      "usage": {
+        "completion_tokens": 4613,
+        "prompt_tokens": 546,
+        "total_tokens": 5159
+      },
+      "wire_bytes": 504539,
+      "wire_sha256": "b13995a4c0a9cefd7efa5b835ddef2f1179a3ee39607b69f68c118ae7bbe5d48"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "79c131694deedc58f9ac31b8b2338482583beeb31e0ae4124f34fcd9d68e1a76",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2.5, the arithmetic mean of the two middle ordered elements 2 and 3",
+            "line": "0005",
+            "observed": "3, only the upper middle element",
+            "quote": "    return ordered[len(ordered) // 2]",
+            "trigger": "even-length list such as [1, 2, 3, 4]"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "83afdc1bf8462aff9465074ec96c8d9147d95af16e723f88fd142af5cc1ca7ed",
+      "final_sha256": "9bcd6b626a3acf8f88b09180f2bccca20bb1c9bc55cf0e28e4ef766199ce461b",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "median-b",
+        "id": "r1-median-b-numbered-json-super",
+        "model": "super",
+        "prompt_sha256": "18af2327a7fb1a5aaa6b891239c1e577ebe3c239c12d1342adf1320f826d2f31",
+        "repeat": 1,
+        "representation": "numbered-json",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "3418587f4f76845928e6f46526c4fdda2c3c109f94f04286e4ece41bb0c4420f"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "verdict": null
+      },
+      "reasoning_tokens": 752,
+      "seconds": 8.741,
+      "usage": {
+        "completion_tokens": 849,
+        "prompt_tokens": 556,
+        "total_tokens": 1405
+      },
+      "wire_bytes": 70793,
+      "wire_sha256": "5d23d2b6c45381d939f17d6d2f5ec0b15733268689bdb414849490f747d95fcd"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "cached_tokens": 0,
+      "capture_sha256": "9074379878d444dece9c0a634111aef804f3000acdb99512e25d9b874c066040",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "1.5",
+            "line": "0005",
+            "observed": "2",
+            "quote": "return ordered[len(ordered) // 2]",
+            "trigger": "[1, 2]"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "b016a8974809a657450817761356d6b681e7a9bf0c5a6a055e0a1a4b19c9f04c",
+      "final_sha256": "7636d0f37d704d17c849214f8e715556e20afdee5b1cca15d59298cc25f71ba6",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "median-b",
+        "id": "r1-median-b-numbered-json-lightning",
+        "model": "lightning",
+        "prompt_sha256": "18af2327a7fb1a5aaa6b891239c1e577ebe3c239c12d1342adf1320f826d2f31",
+        "repeat": 1,
+        "representation": "numbered-json",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303",
+        "wire_sha256": "80891b9c3f897d7479f866b47a0d249d73160d40f0ea2b04661c42c644115790"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "verdict": null
+      },
+      "reasoning_tokens": 8205,
+      "seconds": 63.407,
+      "usage": {
+        "completion_tokens": 8283,
+        "prompt_tokens": 556,
+        "total_tokens": 8839
+      },
+      "wire_bytes": 886709,
+      "wire_sha256": "b03eafc4f218729046338071ecb54c2ac48da631c6da6874c4de085dd3c5849e"
+    }
+  ],
+  "planned": 48,
+  "previous_checkpoint": "74751bbba356d3b5e5637adec8f7000b6ec1ba30",
+  "settled": 16,
+  "status": "PARTIAL_CHECKPOINT",
+  "summary": [
+    {
+      "completed": 2,
+      "completion_tokens": 21732,
+      "family": "coverage",
+      "model": "lightning",
+      "prompt_tokens": 1082,
+      "reasoning": 21571,
+      "representation": "numbered-json",
+      "strict": 1,
+      "total_tokens": 22814
+    },
+    {
+      "completed": 2,
+      "completion_tokens": 14442,
+      "family": "coverage",
+      "model": "lightning",
+      "prompt_tokens": 1064,
+      "reasoning": 14276,
+      "representation": "numbered-text",
+      "strict": 1,
+      "total_tokens": 15506
+    },
+    {
+      "completed": 2,
+      "completion_tokens": 2336,
+      "family": "coverage",
+      "model": "super",
+      "prompt_tokens": 1082,
+      "reasoning": 2167,
+      "representation": "numbered-json",
+      "strict": 1,
+      "total_tokens": 3418
+    },
+    {
+      "completed": 2,
+      "completion_tokens": 3122,
+      "family": "coverage",
+      "model": "super",
+      "prompt_tokens": 1064,
+      "reasoning": 3000,
+      "representation": "numbered-text",
+      "strict": 2,
+      "total_tokens": 4186
+    },
+    {
+      "completed": 2,
+      "completion_tokens": 19146,
+      "family": "median",
+      "model": "lightning",
+      "prompt_tokens": 1161,
+      "reasoning": 19052,
+      "representation": "numbered-json",
+      "strict": 1,
+      "total_tokens": 20307
+    },
+    {
+      "completed": 2,
+      "completion_tokens": 13534,
+      "family": "median",
+      "model": "lightning",
+      "prompt_tokens": 1140,
+      "reasoning": 13432,
+      "representation": "numbered-text",
+      "strict": 1,
+      "total_tokens": 14674
+    },
+    {
+      "completed": 2,
+      "completion_tokens": 3416,
+      "family": "median",
+      "model": "super",
+      "prompt_tokens": 1161,
+      "reasoning": 3309,
+      "representation": "numbered-json",
+      "strict": 0,
+      "total_tokens": 4577
+    },
+    {
+      "completed": 2,
+      "completion_tokens": 5992,
+      "family": "median",
+      "model": "super",
+      "prompt_tokens": 1140,
+      "reasoning": 5865,
+      "representation": "numbered-text",
+      "strict": 1,
+      "total_tokens": 7132
+    }
+  ]
+}
