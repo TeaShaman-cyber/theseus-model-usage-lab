@@ -67,19 +67,23 @@ def attempt(root, pin):
 def run(root):
     rows=plan()
     verify_plan(rows)
+    return run_frozen(root, rows, attempt, digest(MANIFEST.read_bytes()))
+
+
+def run_frozen(root, rows, invoke, manifest_sha, *, stop=stop_reason):
     root.mkdir(mode=0o700)
     snapshot={'status':'RUNNING','planned':len(rows),'rows':[],
-              'stop_reason':None,'concurrency':2,'manifest_sha256':digest(MANIFEST.read_bytes())}
+              'stop_reason':None,'concurrency':2,'manifest_sha256':manifest_sha}
     save(root,snapshot)
     order={pin['id']:i for i,pin in enumerate(rows)}
     with ThreadPoolExecutor(max_workers=2) as pool:
         for i in range(0,len(rows),2):
-            futures=[pool.submit(attempt,root,pin) for pin in rows[i:i+2]]
+            futures=[pool.submit(invoke,root,pin) for pin in rows[i:i+2]]
             for future in as_completed(futures):
                 item=future.result()
                 snapshot['rows'].append(item)
                 snapshot['rows'].sort(key=lambda row:order[row['plan']['id']])
-                reason=stop_reason(item['result'])
+                reason=stop(item['result'])
                 if reason and snapshot['stop_reason'] is None:
                     snapshot['stop_reason']=reason
                 save(root,snapshot)
@@ -95,9 +99,12 @@ def run(root):
 
 def readback(root):
     from numerical_readback import verify_row
+    return readback_frozen(root, plan(), digest(MANIFEST.read_bytes()), verify_row)
+
+
+def readback_frozen(root, rows, manifest_sha, verify):
     snapshot=json.loads((root/'result.json').read_text())
-    rows=plan()
-    if snapshot['manifest_sha256'] != digest(MANIFEST.read_bytes()) or snapshot['planned']!=len(rows):
+    if snapshot['manifest_sha256'] != manifest_sha or snapshot['planned']!=len(rows):
         raise ValueError('manifest mismatch')
     known={r['id']:r for r in rows}
     seen=set()
@@ -108,7 +115,7 @@ def readback(root):
         if pin!=known.get(pin['id']) or pin['id'] in seen:
             raise ValueError('invalid receipt identity')
         seen.add(pin['id'])
-        verified.append(verify_row(root,item))
+        verified.append(verify(root,item))
     for pin in rows:
         path=root/pin['id']/'result.json'
         if pin['id'] not in seen and path.is_file():
@@ -118,7 +125,7 @@ def readback(root):
                 if snapshot['status']=='RUNNING':
                     continue
                 raise
-            verified.append(verify_row(root,{'plan':pin,'result':row}))
+            verified.append(verify(root,{'plan':pin,'result':row}))
             recovered.append(pin['id'])
             seen.add(pin['id'])
     if snapshot['status']=='COMPLETE' and len(snapshot['rows'])!=len(rows):

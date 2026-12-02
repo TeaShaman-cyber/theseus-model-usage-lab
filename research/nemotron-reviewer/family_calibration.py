@@ -117,6 +117,16 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         case_source=numerical_packet(numerical_case)['segments'][0]['text']
         task=schema_task(numerical_case,arm)
         evaluate=lambda raw:assess(raw,case_source,True)
+    elif case.startswith('crux-output:'):
+        if (baseline_wire is not None or minimal or not json_mode or producer_evidence
+                or model not in ('super','lightning') or representation!='numbered-text'):
+            raise ValueError('fixed CRUXEval task settings')
+        from cruxeval_nim import wire as crux_wire, source as crux_source, evaluate as crux_evaluate
+        from cruxeval_cpu import prompt as crux_prompt
+        crux_case=case.split(':',1)[1]
+        payload=crux_wire(model,crux_case)
+        case_source,task=crux_source(crux_case),crux_prompt(crux_case)
+        evaluate=lambda raw:crux_evaluate({'case':crux_case},raw)
     elif case.startswith('openrca:'):
         if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('fixed comprehension fixture settings')

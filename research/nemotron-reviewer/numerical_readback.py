@@ -14,7 +14,7 @@ def require(condition, label):
         raise ValueError(label)
 
 
-def verify_row(root, item):
+def verify_row(root, item, *, evaluate=None):
     pin, row = item['plan'], item['result']
     directory = root / pin['id']
     result = {'plan': pin, 'completed': bool(row.get('completed')), 'custody_verified': False,
@@ -50,7 +50,8 @@ def verify_row(root, item):
         require(bool(usage) and all(usage[-1][k] == v for k, v in row['usage'].items()), 'usage mismatch')
         require(usage[-1].get('completion_tokens_details', {}).get('reasoning_tokens') ==
                 row.get('reasoning_tokens'), 'reasoning usage mismatch')
-    quality = assess(final['final_content'], packet(pin['case'])['segments'][0]['text'], True)
+    quality = (evaluate(pin, final['final_content']) if evaluate is not None
+               else assess(final['final_content'], packet(pin['case'])['segments'][0]['text'], True))
     require(quality == row['quality'], 'quality mismatch')
     result.update(quality=quality, usage=row.get('usage'), reasoning_tokens=row.get('reasoning_tokens'),
                   seconds=row.get('seconds'), cached_tokens=row.get('cached_tokens'),

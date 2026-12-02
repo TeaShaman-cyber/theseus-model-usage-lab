@@ -1,0 +1,7 @@
+# Nemotron CRUXEval-O numerical subset (#34)
+
+Exact 17 previously frozen and manually inspected numerical/list tasks from the CPU study (research/runs/20261202-cruxeval-cpu). Same prompt bytes and type-sensitive literal scoring. No third-party code or model-generated code execution, no tools. Gold values never enter model messages. 34 planned requests: Super and Lightning, one sample per task per model. Keep existing documented hosted generation profiles (Super high, cap131072; Lightning thinking enabled, reasoning_budget=-1, cap32768; temperature 1, top_p .95); omit JSON response_format because the requested answer is a Python literal. Compare complete serving profiles, not isolated architecture effects.
+
+Frozen request manifest SHA256 86fe26f87f434f0d4d4b8230a85eb1659eef2817fbd1eba458d718d17bc30bf3. Reuse paired scheduler and independent stream/receipt verification. One request per model, next pair admitted only when both settle, stop new admissions on HTTP/transport failure, no retry. Controller limit 7200 seconds as in previous completed NIM calibration. Preserve all incomplete and unstarted slots. Existing NVIDIA free research route only.
+
+Primary outcomes: completion, valid literal, exact correct value, reported token usage and latency. This selected public numerical subset and custom prompt are not the official full CRUXEval-O evaluation or evidence of complete reviewer quality. Public training exposure possible. Only final-answer and validated summary evidence archived; raw provider streams retained privately.
