@@ -136,6 +136,15 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         payload=quix_wire(model,quix_case)
         case_source,task=quix_source(quix_case),quix_prompt(quix_case)
         evaluate=lambda raw:quix_evaluate({'case':quix_case},raw)
+    elif case.startswith('fresh-math:'):
+        if (baseline_wire is not None or minimal or not json_mode or producer_evidence
+                or model not in ('super','lightning') or representation!='numbered-text'):
+            raise ValueError('fixed educational review settings')
+        from fresh_math_review import wire as fresh_wire, source as fresh_source, prompt as fresh_prompt, evaluate as fresh_evaluate
+        fresh_case=case.split(':',1)[1]
+        payload=fresh_wire(model,fresh_case)
+        case_source,task=fresh_source(fresh_case),fresh_prompt(fresh_case)
+        evaluate=lambda raw:fresh_evaluate({'case':fresh_case},raw)
     elif case.startswith('openrca:'):
         if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('fixed comprehension fixture settings')

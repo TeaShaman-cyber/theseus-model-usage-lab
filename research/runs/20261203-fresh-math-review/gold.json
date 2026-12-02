@@ -1,0 +1,50 @@
+{
+  "alternating_run-a": {
+    "changed_line": 7,
+    "positive": true
+  },
+  "alternating_run-b": {
+    "changed_line": 7,
+    "positive": false
+  },
+  "circular_window-a": {
+    "changed_line": 5,
+    "positive": false
+  },
+  "circular_window-b": {
+    "changed_line": 5,
+    "positive": true
+  },
+  "distance_pairs-a": {
+    "changed_line": 6,
+    "positive": true
+  },
+  "distance_pairs-b": {
+    "changed_line": 6,
+    "positive": false
+  },
+  "divisible_subsets-a": {
+    "changed_line": 5,
+    "positive": false
+  },
+  "divisible_subsets-b": {
+    "changed_line": 5,
+    "positive": true
+  },
+  "polynomial-a": {
+    "changed_line": 3,
+    "positive": true
+  },
+  "polynomial-b": {
+    "changed_line": 3,
+    "positive": false
+  },
+  "weighted_midpoint-a": {
+    "changed_line": 6,
+    "positive": false
+  },
+  "weighted_midpoint-b": {
+    "changed_line": 6,
+    "positive": true
+  }
+}

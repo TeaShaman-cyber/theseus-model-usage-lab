@@ -1,0 +1,74 @@
+[
+  {
+    "code": "def measure(a, w):\n    n = len(a)\n    current = sum(a[:w])\n    best = current\n    for start in range(1, n):\n        current += a[(start + w - 1) % n] - a[start - 1]\n        best = max(best, current)\n    return best\n",
+    "contract": "For a list a of 1..5 integers in -2..2 and 1 <= w <= len(a), return the maximum sum of w consecutive entries on the circular list. Each window uses distinct positions.",
+    "family": "circular_window",
+    "id": "circular_window-a"
+  },
+  {
+    "code": "def measure(a, w):\n    n = len(a)\n    current = sum(a[:w])\n    best = current\n    for start in range(1, n - 1):\n        current += a[(start + w - 1) % n] - a[start - 1]\n        best = max(best, current)\n    return best\n",
+    "contract": "For a list a of 1..5 integers in -2..2 and 1 <= w <= len(a), return the maximum sum of w consecutive entries on the circular list. Each window uses distinct positions.",
+    "family": "circular_window",
+    "id": "circular_window-b"
+  },
+  {
+    "code": "def measure(a, d):\n    b = sorted(a)\n    left = 0\n    count = 0\n    for right in range(len(b)):\n        while b[right] - b[left] >= d:\n            left += 1\n        count += right - left\n    return count\n",
+    "contract": "For a list a of 0..5 integers in -2..2 and integer 1 <= d <= 3, return the number of unordered pairs of distinct positions whose values differ by at most d.",
+    "family": "distance_pairs",
+    "id": "distance_pairs-a"
+  },
+  {
+    "code": "def measure(a, d):\n    b = sorted(a)\n    left = 0\n    count = 0\n    for right in range(len(b)):\n        while b[right] - b[left] > d:\n            left += 1\n        count += right - left\n    return count\n",
+    "contract": "For a list a of 0..5 integers in -2..2 and integer 1 <= d <= 3, return the number of unordered pairs of distinct positions whose values differ by at most d.",
+    "family": "distance_pairs",
+    "id": "distance_pairs-b"
+  },
+  {
+    "code": "def measure(weights):\n    total = sum(weights)\n    cumulative = 0\n    for i, weight in enumerate(weights):\n        cumulative += weight\n        if 2 * cumulative >= total:\n            return i\n",
+    "contract": "For a list weights of 1..5 integers in 1..3, return the smallest zero-based index i for which twice the sum of weights through i is at least the sum of all weights.",
+    "family": "weighted_midpoint",
+    "id": "weighted_midpoint-a"
+  },
+  {
+    "code": "def measure(weights):\n    total = sum(weights)\n    cumulative = 0\n    for i, weight in enumerate(weights):\n        cumulative += weight\n        if 2 * cumulative > total:\n            return i\n",
+    "contract": "For a list weights of 1..5 integers in 1..3, return the smallest zero-based index i for which twice the sum of weights through i is at least the sum of all weights.",
+    "family": "weighted_midpoint",
+    "id": "weighted_midpoint-b"
+  },
+  {
+    "code": "def measure(coefficients, x):\n    result = 0\n    for c in coefficients:\n        result = result * x + c\n    return result\n",
+    "contract": "For a list coefficients of 0..5 integers in -2..2 and integer x in -2..2, return the exact integer sum of coefficients[i] * x**i for all i. The empty sum is zero.",
+    "family": "polynomial",
+    "id": "polynomial-a"
+  },
+  {
+    "code": "def measure(coefficients, x):\n    result = 0\n    for c in reversed(coefficients):\n        result = result * x + c\n    return result\n",
+    "contract": "For a list coefficients of 0..5 integers in -2..2 and integer x in -2..2, return the exact integer sum of coefficients[i] * x**i for all i. The empty sum is zero.",
+    "family": "polynomial",
+    "id": "polynomial-b"
+  },
+  {
+    "code": "def measure(a, k, m):\n    dp = [[0] * m for _ in range(k + 1)]\n    dp[0][0] = 1\n    for value in a:\n        for size in range(k, 0, -1):\n            for residue in range(m):\n                dp[size][(residue + value) % m] += dp[size - 1][residue]\n    return dp[k][0]\n",
+    "contract": "For a list a of 0..5 integers in 0..3, integer 0 <= k <= len(a), and integer 2 <= m <= 4, return the number of k-element subsets of positions whose values sum to a multiple of m. The empty subset counts when k=0.",
+    "family": "divisible_subsets",
+    "id": "divisible_subsets-a"
+  },
+  {
+    "code": "def measure(a, k, m):\n    dp = [[0] * m for _ in range(k + 1)]\n    dp[0][0] = 1\n    for value in a:\n        for size in range(1, k + 1):\n            for residue in range(m):\n                dp[size][(residue + value) % m] += dp[size - 1][residue]\n    return dp[k][0]\n",
+    "contract": "For a list a of 0..5 integers in 0..3, integer 0 <= k <= len(a), and integer 2 <= m <= 4, return the number of k-element subsets of positions whose values sum to a multiple of m. The empty subset counts when k=0.",
+    "family": "divisible_subsets",
+    "id": "divisible_subsets-b"
+  },
+  {
+    "code": "def measure(a):\n    best = length = 0\n    for i, value in enumerate(a):\n        if i and value % 2 != a[i - 1] % 2:\n            length += 1\n        else:\n            length = 0\n        best = max(best, length)\n    return best\n",
+    "contract": "For a list a of 0..5 integers in -2..2, return the maximum length of a contiguous slice with alternating parity of consecutive elements. Return zero for the empty list.",
+    "family": "alternating_run",
+    "id": "alternating_run-a"
+  },
+  {
+    "code": "def measure(a):\n    best = length = 0\n    for i, value in enumerate(a):\n        if i and value % 2 != a[i - 1] % 2:\n            length += 1\n        else:\n            length = 1\n        best = max(best, length)\n    return best\n",
+    "contract": "For a list a of 0..5 integers in -2..2, return the maximum length of a contiguous slice with alternating parity of consecutive elements. Return zero for the empty list.",
+    "family": "alternating_run",
+    "id": "alternating_run-b"
+  }
+]

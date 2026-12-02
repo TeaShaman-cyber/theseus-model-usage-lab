@@ -1,0 +1,144 @@
+[
+  {
+    "case": "circular_window-a",
+    "first_witness": null,
+    "inputs": 18555,
+    "mismatches": 0,
+    "positive": false
+  },
+  {
+    "case": "circular_window-b",
+    "first_witness": {
+      "args": [
+        [
+          -2,
+          -1
+        ],
+        1
+      ],
+      "expected": -1,
+      "observed": -2
+    },
+    "inputs": 18555,
+    "mismatches": 1916,
+    "positive": true
+  },
+  {
+    "case": "distance_pairs-a",
+    "first_witness": {
+      "args": [
+        [
+          -2,
+          -1
+        ],
+        1
+      ],
+      "expected": 1,
+      "observed": 0
+    },
+    "inputs": 11718,
+    "mismatches": 9204,
+    "positive": true
+  },
+  {
+    "case": "distance_pairs-b",
+    "first_witness": null,
+    "inputs": 11718,
+    "mismatches": 0,
+    "positive": false
+  },
+  {
+    "case": "weighted_midpoint-a",
+    "first_witness": null,
+    "inputs": 363,
+    "mismatches": 0,
+    "positive": false
+  },
+  {
+    "case": "weighted_midpoint-b",
+    "first_witness": {
+      "args": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": 0,
+      "observed": 1
+    },
+    "inputs": 363,
+    "mismatches": 90,
+    "positive": true
+  },
+  {
+    "case": "polynomial-a",
+    "first_witness": {
+      "args": [
+        [
+          -2,
+          -1
+        ],
+        -2
+      ],
+      "expected": 0,
+      "observed": 3
+    },
+    "inputs": 19530,
+    "mismatches": 11108,
+    "positive": true
+  },
+  {
+    "case": "polynomial-b",
+    "first_witness": null,
+    "inputs": 19530,
+    "mismatches": 0,
+    "positive": false
+  },
+  {
+    "case": "divisible_subsets-a",
+    "first_witness": null,
+    "inputs": 23211,
+    "mismatches": 0,
+    "positive": false
+  },
+  {
+    "case": "divisible_subsets-b",
+    "first_witness": {
+      "args": [
+        [
+          0,
+          0
+        ],
+        2,
+        2
+      ],
+      "expected": 1,
+      "observed": 3
+    },
+    "inputs": 23211,
+    "mismatches": 14718,
+    "positive": true
+  },
+  {
+    "case": "alternating_run-a",
+    "first_witness": {
+      "args": [
+        [
+          -2
+        ]
+      ],
+      "expected": 1,
+      "observed": 0
+    },
+    "inputs": 3906,
+    "mismatches": 3905,
+    "positive": true
+  },
+  {
+    "case": "alternating_run-b",
+    "first_witness": null,
+    "inputs": 3906,
+    "mismatches": 0,
+    "positive": false
+  }
+]

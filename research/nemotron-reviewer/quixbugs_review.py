@@ -122,7 +122,10 @@ def source(case):
 
 
 def prompt(case):
-    row=fixture(case)
+    return render_row(fixture(case))
+
+
+def render_row(row):
     code=row['code']
     path=row['family']+'.py'
     context={'target':path,'completeness':'UNKNOWN','qa_coverage':'UNKNOWN',
