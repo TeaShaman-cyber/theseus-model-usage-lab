@@ -80,7 +80,18 @@ def estimate(input_tokens,cached_tokens,output_tokens):
 
 def exchange(folder, model, case, *, baseline_wire=None, minimal=False, representation="numbered-json", json_mode=True, producer_evidence=False):
     from producer_context import MEAN_CASES, mean_wire, mean_source, mean_prompt
-    if case.startswith('openrca:'):
+    if case.startswith('numerical:'):
+        if (baseline_wire is not None or minimal or not json_mode or producer_evidence
+                or model not in ('super', 'lightning')):
+            raise ValueError('fixed numerical fixture settings')
+        from numerical_pairs import packet as numerical_packet, prompt as numerical_prompt, wire as numerical_wire
+        from cpu_quality import assess
+        numerical_case=case.split(':',1)[1]
+        payload=numerical_wire(model,numerical_case,representation)
+        case_source=numerical_packet(numerical_case)['segments'][0]['text']
+        task=numerical_prompt(numerical_case,representation)
+        evaluate=lambda raw:assess(raw,case_source,True)
+    elif case.startswith('openrca:'):
         if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('fixed comprehension fixture settings')
         from openrca_comprehension import benchmark_wire, benchmark_source, benchmark_task, benchmark_score
