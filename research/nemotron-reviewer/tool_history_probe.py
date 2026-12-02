@@ -10,11 +10,23 @@ import time
 from history_probe import HOST, PATH, digest
 from cpu_transport import NIM_LIGHTNING_MODEL, NIM_CAP
 from network_deadline import NetworkDeadlines, ResponseWindow, DeadlineReader, DeadlineExpired
-from dispatch_identity import PacketDispatch
+from dispatch_identity import envelope
 from response_journal import ResponseJournal, final_content
 from stream_evidence import StreamEvidence, read_sse
 from wire_debug import WireDebug
 from tool_history import TASK, TOOL, assemble_call, continuation, score
+
+
+def reserve_fixture(debug,connection,wire,row):
+    body=json.loads(wire)
+    if body.get('model')!=NIM_LIGHTNING_MODEL or body.get('tools')!=[TOOL]:
+        raise ValueError('only the fixed arithmetic fixture is admitted')
+    identity=digest(wire)
+    record={'schema':1,'state':'RESERVED','logical_id':identity,
+            **envelope(connection,PATH,wire,advertised_tools=True)}
+    data=(json.dumps(record,sort_keys=True)+'\n').encode()
+    debug.write_record('dispatch-reservation.json',data)
+    row.update(dispatch_status='RESERVED',logical_id=identity,dispatch_sha256=digest(data))
 
 
 def exchange(folder,messages,first):
@@ -31,7 +43,7 @@ def exchange(folder,messages,first):
         conn=http.client.HTTPSConnection(HOST,timeout=45);stack.callback(conn.close)
         debug.start(wire,wire)
         try:
-            PacketDispatch(fd,digest(wire)).reserve(journal,conn,PATH,wire,row)
+            reserve_fixture(debug,conn,wire,row)
             window=ResponseWindow(NetworkDeadlines(120,150,175))
             conn.request('POST',PATH,body=wire,headers={'Content-Type':'application/json','Accept':'text/event-stream'})
             response=window.headers(conn,stack);row['http']=response.status;debug.response_headers(response)

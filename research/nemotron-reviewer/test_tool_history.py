@@ -20,3 +20,28 @@ class ToolHistoryTests(unittest.TestCase):
             continuation({'role':'assistant','tool_calls':[{'id':'other','type':'function','function':{'name':'unknown','arguments':'{}'}}]},False)
     def test_answer(self):
         self.assertTrue(score('22'));self.assertFalse(score('17'));self.assertFalse(score('22.0'))
+
+    def test_fixed_dispatch_reserves_once_and_rejects_other_schema(self):
+        import http.client
+        import json
+        import os
+        import tempfile
+        from pathlib import Path
+        from tool_history_probe import reserve_fixture
+        from tool_history import TOOL
+        from wire_debug import WireDebug
+        from cpu_transport import NIM_LIGHTNING_MODEL
+        conn=http.client.HTTPSConnection('nvidi-nim.int.exe.xyz')
+        with tempfile.TemporaryDirectory() as d:
+            fd=os.open(d,os.O_RDONLY|os.O_DIRECTORY)
+            try:
+                debug=WireDebug(fd); row={}
+                body={'model':NIM_LIGHTNING_MODEL,'messages':[],'tools':[TOOL]}
+                with self.assertRaises(ValueError):
+                    reserve_fixture(debug,conn,json.dumps({**body,'tools':[{}]}).encode(),row)
+                self.assertFalse((Path(d)/'dispatch-reservation.json').exists())
+                wire=json.dumps(body).encode();reserve_fixture(debug,conn,wire,row)
+                self.assertEqual(row['dispatch_status'],'RESERVED')
+                with self.assertRaises(FileExistsError):
+                    reserve_fixture(debug,conn,wire,{})
+            finally: os.close(fd);conn.close()
