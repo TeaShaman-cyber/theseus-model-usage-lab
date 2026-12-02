@@ -35,9 +35,11 @@ class Mock:
         raise ValueError('unexpected extra request')
 
 
-def run(binary):
+def run(binary, *, mock=None, server_factory=None):
     smoke.MODEL=MODEL
-    mock=Mock(); server=smoke.serve(mock)
+    scripted = mock is None
+    mock=Mock() if scripted else mock
+    server=smoke.serve(mock) if server_factory is None else server_factory(mock)
     thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
     try:
         with tempfile.TemporaryDirectory(prefix='nim-native-fixture-') as tmp:
@@ -54,8 +56,9 @@ def run(binary):
                 session,answer=invoke(args,repo,[TASK])
                 assert session and score(answer) and not mock.errors and len(mock.requests)==2
                 raw=mock.requests[1]['messages']; a=project(raw,True);b=mock.projected
-                assert a[-2]['reasoning_content']=='synthetic fixture marker';assert 'reasoning_content' not in b[-2];assert a[-1]==b[-1]
-                return {'passed':True,'live_calls':0,'requests':2,'native_tool_name':NAME,'result_correlated':True,'native_reasoning_present':True,'projected_reasoning_present':False,'answer':answer,'native_history_sha256':digest(json.dumps(raw,sort_keys=True).encode()),'projected_history_sha256':digest(json.dumps(b,sort_keys=True).encode())}
+                assert a[-2].get('reasoning_content');assert 'reasoning_content' not in b[-2];assert a[-1]==b[-1]
+                if scripted: assert a[-2]['reasoning_content']=='synthetic fixture marker'
+                return {'passed':True,'live_calls':0 if scripted else len(mock.rows),'requests':2,'native_tool_name':NAME,'result_correlated':True,'native_reasoning_present':True,'projected_reasoning_present':False,'answer':answer,'native_history_sha256':digest(json.dumps(raw,sort_keys=True).encode()),'projected_history_sha256':digest(json.dumps(b,sort_keys=True).encode())}
             finally: subprocess.run(['sudo','-n','rm','-rf','--',str(home)],check=True)
     finally: server.shutdown();server.server_close();thread.join(3)
 

@@ -6,7 +6,7 @@ TASK = 'Call fixture_value once to retrieve the hidden integer. Add five to its 
 TOOL = {'type':'function','function':{'name':'fixture_value','description':'Return the integer in a fixed arithmetic fixture. Takes no arguments.','parameters':{'type':'object','properties':{},'additionalProperties':False}}}
 
 
-def assemble_call(events):
+def assemble_call(events, *, native=False):
     fields = {'id':'','name':'','arguments':''}
     reasoning = []
     content = []
@@ -27,17 +27,17 @@ def assemble_call(events):
     message = {'role':'assistant','content':''.join(content) or None,'tool_calls':[{'id':fields['id'],'type':'function','function':{'name':fields['name'],'arguments':fields['arguments']}}]}
     if any(reasoning):
         message['reasoning_content'] = ''.join(reasoning)
-    validate_call(message)
+    validate_call(message, native=native)
     return message
 
 
-def validate_call(message):
+def validate_call(message, *, native=False):
     calls = message.get('tool_calls') or []
     if len(calls)!=1 or message.get('role')!='assistant':
         raise ValueError('single assistant call required')
     call=calls[0]
     if (not isinstance(call.get('id'),str) or not call['id'] or call.get('type')!='function'
-            or call.get('function',{}).get('name')!='fixture_value'
+            or call.get('function',{}).get('name')!=('mcp__fixture__fixture_value' if native else 'fixture_value')
             or json.loads(call['function']['arguments'],object_pairs_hook=unique_fields)!={}):
         raise ValueError('unexpected fixed fixture request')
     return call['id']
