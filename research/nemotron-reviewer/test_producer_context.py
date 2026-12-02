@@ -27,3 +27,16 @@ class ProducerContextTests(unittest.TestCase):
             self.assertIn('mean',mean_source(case))
             self.assertNotIn('tools',a)
         with self.assertRaises(ValueError): mean_source('other')
+
+    def test_compact_invariants_change_only_the_context_appendix(self):
+        from producer_context import receipt_invariants
+        for case in ('a','b'):
+            baseline=payload([{'role':'user','content':prompt_for(case,'numbered')}])
+            bare=json.loads(full_wire('super',case,baseline,minimal=True,representation='numbered-text'))
+            compact=json.loads(full_wire('super',case,baseline,minimal=True,representation='numbered-text',producer_evidence='invariants'))
+            self.assertEqual(compact.pop('messages'),[{'role':'user','content':text_prompt(case)+receipt_invariants()}])
+            bare.pop('messages')
+            self.assertEqual(bare,compact)
+        self.assertLess(len(receipt_invariants()),len(receipt_evidence()))
+        with self.assertRaises(ValueError):
+            full_wire('super','a',payload([{'role':'user','content':prompt_for('a','numbered')}]),minimal=True,representation='numbered-text',producer_evidence='unknown')

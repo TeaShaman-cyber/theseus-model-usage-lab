@@ -50,6 +50,25 @@ def receipt_evidence():
     return RECEIPT_EVIDENCE
 
 
+def receipt_invariants():
+    """Manually curated source-derived context, not a proof of completeness."""
+    return """
+Related producer invariants (evidence only; findings remain restricted to target).
+Producer revision 0958a0429c54415173c59344ba7c8eb26d0eff52, research/openrca/:
+- trace_batch.py:84-86: zero valid spans abort receipt production.
+- trace_batch.py:104-106 and batch.py:22-25: eligible counts candidates; total counts gold labels; hit counts their intersection. Candidate count need not be bounded by gold-label count.
+- batch.py:99-102,116-119 and trace_batch.py:91-94: the baseline is metric-only; trace receipts add distinct trace and fused arms. Frozen parity applies to the metric arm, not to all additional arms.
+"""
+
+
+def receipt_appendix(mode):
+    if mode is True:
+        return receipt_evidence()
+    if mode == 'invariants':
+        return receipt_invariants()
+    raise ValueError('unknown receipt evidence representation')
+
+
 def mean_source(case):
     if case=='mean-old': return MEAN_OLD
     if case=='mean-fixed': return MEAN_FIXED

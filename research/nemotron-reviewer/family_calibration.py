@@ -61,8 +61,8 @@ def full_wire(model,case,baseline_wire,*,minimal=False,representation="numbered-
     if producer_evidence:
         if not minimal or representation!='numbered-text' or not json_mode:
             raise ValueError('producer contrast requires literal JSON-output arm')
-        from producer_context import receipt_evidence
-        messages=[{'role':'user','content':task+receipt_evidence()}]
+        from producer_context import receipt_appendix
+        messages=[{'role':'user','content':task+receipt_appendix(producer_evidence)}]
     body=json.loads(baseline_wire)
     for key in ('model','max_tokens','chat_template_kwargs','reasoning_budget','thinking_token_budget','reasoning_effort'):
         body.pop(key,None)
@@ -101,8 +101,8 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         case_source=full_source(case)
         task=text_prompt(case) if representation=='numbered-text' else prompt_for(case,'numbered')
         if producer_evidence:
-            from producer_context import receipt_evidence
-            task+=receipt_evidence()
+            from producer_context import receipt_appendix
+            task+=receipt_appendix(producer_evidence)
         evaluate=lambda raw:full_evaluate(case,raw,True)
     sha=lambda data:hashlib.sha256(data).hexdigest()
     row={'model':PROFILES[model]['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(case_source.encode()),'prompt_sha256':sha(task.encode())}
