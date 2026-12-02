@@ -25,17 +25,19 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def payload(messages):
+def payload(messages, *, output_cap=NIM_CAP):
+    if type(output_cap) is not int or output_cap <= 0:
+        raise ValueError('positive integer output cap required')
     return json.dumps({'model':NIM_LIGHTNING_MODEL,'messages':project_history(messages),
                        'stream':True,'stream_options':{'include_usage':True},
-                       'max_tokens':NIM_CAP,'temperature':1,'top_p':.95,
+                       'max_tokens':output_cap,'temperature':1,'top_p':.95,
                        'chat_template_kwargs':{'enable_thinking':True},
                        'response_format':{'type':'json_object'}}).encode()
 
 
-def exchange(folder, messages):
+def exchange(folder, messages, *, output_cap=NIM_CAP, deadlines=None):
     folder.mkdir(mode=0o700)
-    wire = payload(messages)
+    wire = payload(messages,output_cap=output_cap)
     row = {'model':NIM_LIGHTNING_MODEL,'tools':[],'http':None,'finish':None}
     evidence = StreamEvidence(row)
     start = time.monotonic()
@@ -49,7 +51,7 @@ def exchange(folder, messages):
         debug.start(wire,wire)
         try:
             PacketDispatch(fd,digest(wire)).reserve(journal,conn,PATH,wire,row)
-            window = ResponseWindow(NetworkDeadlines(120,150,175))
+            window = ResponseWindow(deadlines or NetworkDeadlines(120,150,175))
             conn.request('POST',PATH,body=wire,headers={'Content-Type':'application/json','Accept':'text/event-stream'})
             response = window.headers(conn,stack)
             row['http'] = response.status

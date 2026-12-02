@@ -34,3 +34,15 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(wire['chat_template_kwargs'],{'enable_thinking':True})
         self.assertNotIn('tools',wire)
         self.assertEqual(wire['model'],'nvidia/nemotron-3.5-lightning-30b-a3b')
+
+    def test_expanded_total_cap_preserves_all_other_wire_fields(self):
+        import json
+        from history_probe import payload
+        messages=initial_messages()
+        base=json.loads(payload(messages))
+        raised=json.loads(payload(messages,output_cap=16000))
+        self.assertEqual(base.pop('max_tokens'),8192)
+        self.assertEqual(raised.pop('max_tokens'),16000)
+        self.assertEqual(base,raised)
+        for invalid in (True,0,-1,'16000'):
+            with self.assertRaises(ValueError): payload(messages,output_cap=invalid)

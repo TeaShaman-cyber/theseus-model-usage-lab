@@ -20,3 +20,16 @@ class QualityPairTests(unittest.TestCase):
         self.assertIn('math.isfinite',source('a').splitlines()[line-1])
         raw=json.dumps({'verdict':'BUG','findings':[{'line':line,'quote':source('a').splitlines()[line-1].strip(),'trigger':'seconds=true','expected':'reject Boolean','observed':'accept'}]})
         self.assertTrue(evaluate('a',raw,True)['target_anchor_present'])
+
+    def test_expanded_replay_is_pinned_and_preserves_messages(self):
+        from history_probe import payload
+        from cpu_quality import prompt_for
+        from quality_pair import replay_messages
+        pin=plan()[0]
+        messages=[{'role':'user','content':prompt_for('a','numbered')}]
+        wire=payload(messages)
+        self.assertEqual(replay_messages(wire,pin),messages)
+        with self.assertRaises(ValueError):
+            replay_messages(payload([{'role':'user','content':'unrelated'}]),pin)
+        with self.assertRaises(ValueError):
+            replay_messages(payload(messages,output_cap=16000),pin)

@@ -102,6 +102,38 @@ def run(root,binary):
         print(json.dumps(row,sort_keys=True),flush=True)
     return rows
 
+
+def replay_messages(wire,pin):
+    from history_probe import payload
+    from mandatory_context import require_context
+    body=json.loads(wire)
+    messages=body['messages']
+    if body!=json.loads(payload(messages)):
+        raise ValueError('baseline wire controls changed')
+    prompt=prompt_for(pin['case'],'numbered')
+    if digest(prompt.encode())!=pin['prompt_sha256']:
+        raise ValueError('prompt pin mismatch')
+    require_context(messages,prompt)
+    return messages
+
+
+def replay_case(root,baseline,case):
+    from history_probe import exchange,payload
+    pin=next(r for r in plan() if r['case']==case)
+    old_wire=(baseline/case/'provider-request.json').read_bytes()
+    messages=replay_messages(old_wire,pin)
+    target=root/case
+    row=exchange(target,messages,output_cap=16000,deadlines=NetworkDeadlines(120,300,330))
+    raw=''
+    if row['passed']:
+        raw=json.loads((target/'provider-final.json').read_bytes())['final_content']
+    wire=(target/'provider-request.json').read_bytes()
+    if wire!=payload(messages,output_cap=16000):
+        raise ValueError('expanded wire mismatch')
+    result={**pin,'baseline_wire_sha256':digest(old_wire),'wire_sha256':digest(wire),'route':'direct replay of native provider-facing messages','request':row,**evaluate(case,raw,row['passed'])}
+    (target/'quality-result.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+    return result
+
 if __name__=='__main__':
     os.umask(0o077)
     rows=run(Path(sys.argv[1]),sys.argv[2])
