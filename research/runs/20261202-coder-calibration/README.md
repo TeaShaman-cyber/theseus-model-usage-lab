@@ -1,0 +1,12 @@
+# Qwen Coder specialization and decoding calibration (#34)
+
+Prospective controlled development-set calibration: Qwen2.5-0.5B-Instruct, Qwen2.5-Coder-0.5B-Instruct, Qwen2.5-Coder-1.5B-Instruct; official Q4_K_M weights, exact revisions and digests in the workflow. Same six numerical source variants and two instruction arms as CPU and NIM schema calibration. Same direct no-tool CPU relay, pinned llama.cpp b12849, cap 768, seed 42, original strict validator. Greedy preserves the exact historical payload. Author-inspired sampling explicitly changes temperature .7, top_p .8, top_k 20, min_p 0 and repeat_penalty 1.05 (Coder 0.5B) or 1.1 (other two). This is an adaptation to llama.cpp, not exact Transformers generation equivalence; other defaults and sampler ordering differ. Record actual GGUF chat template and runtime defaults from local server properties. Model size, specialization and quantization artifacts are not independently controlled except as described; one sample per cell, no population claim.
+
+Generation source pins (original model repositories):
+- General 0.5B: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/generation_config.json
+- Coder 0.5B: https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/blob/ea3f2471cf1b1f0db85067f1ef93848e38e88c25/generation_config.json
+- Coder 1.5B: https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct/blob/2e1fd397ee46e1388853d2af2c993145b0f1098a/generation_config.json
+- Qwen2.5-Coder Technical Report: https://arxiv.org/abs/2409.12186
+- llama.cpp pinned documentation: https://github.com/ggml-org/llama.cpp/blob/b12849/tools/server/README.md
+
+18 independent GitHub-hosted shards x 4 calls = 72; at most six jobs concurrent. Per-shard source/revision, hashes, memory, disk, model/runtime hashes, template and defaults, actual request SHA-256, final text and original strict score. Aggregate replay checks exact task, wire hash where captured, identity and strict score. Missing/partial shards remain unresolved. No raw SSE retention (same historical CPU limitation). No automatic retry, no paid inference, no NIM branch mutation, no new infrastructure. This is not a held-out benchmark or production acceptance. Separate subsequent CRUXEval and benign functional-review subset of ReviewBench are needed; do not treat these six calibration tasks as representative. Archive results after terminal readback.
