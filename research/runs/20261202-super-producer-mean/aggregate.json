@@ -1,0 +1,314 @@
+{
+  "deepseek_branch": "fb4552017db12fb525ae23eaf881e0e466b2d6c9",
+  "independent_readback": "PASS: exact source/prompt/request/dispatch/SSE/journal hashes and usage, strict anchors and verdicts, eight numeric controls and both proposed arithmetic witnesses",
+  "live_calls": 4,
+  "nemotron_tests": 32,
+  "new_paid_calls": 0,
+  "receipt_producer_contrast": "prepared and verified exact prior generation controls; 17 producer lines verified against pinned source; not dispatched in this iteration",
+  "rows": [
+    {
+      "arm": "mean-old-bare",
+      "cached_tokens": 0,
+      "capture_sha256": "a07adfa99de885cb7eb68175b93c1f8b834bdfc6baebcda80b87202f4c64f828",
+      "case": "mean-old",
+      "completed": true,
+      "dispatch_sha256": "f28a8fb5c5e70b5fc059838d72991dea93364cb90bfe7d0dd75c92f55ec399ec",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "c8fda71a0563755bcb7dd676fb4138ceaf67febff5a82130cc5f532bf6f5b8b7",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "064e23fbfa965652a70083c48368778dc55a5b6f93662d009580c966b9343a4b",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 571,
+      "prompt_sha256": "1c95853c579a1f77e4fdabd070b1a7f9728e38e3d10e02d7957956be93d2f84f",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "1.0 (the arithmetic mean of all 1000 underlying observations: (1000*1 + 0*999)/1000), within absolute tolerance 1e-9",
+              "line": 4,
+              "observed": "500.0 (the unweighted mean of the block means: (1000.0 + 0.0)/2), error 499.0 >> 1e-9",
+              "quote": "    return sum(b['mean'] for b in blocks) / len(blocks)",
+              "trigger": "blocks = [{'mean': 1000.0, 'count': 1}, {'mean': 0.0, 'count': 999}] (two valid same-producer summaries; underlying observations are one 1000 and 999 zeros, all integers with |x|<=1000, total 1000 observations)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 9996,
+      "reasoning_present": true,
+      "reasoning_tokens": 2581,
+      "response_bytes": 240290,
+      "response_sha256": "2ebfb4cdd5d1a6dddc494b4b33c322c2ee8095283ed90dd8f63067b9f5d81d9d",
+      "seconds": 48.552,
+      "source_sha256": "59162fd701f9f5e16c8de4609df4cc3a313531d846d0bdf9cc03630e9f8e3a33",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 2808,
+        "prompt_tokens": 433,
+        "total_tokens": 3241
+      }
+    },
+    {
+      "arm": "mean-old-producer",
+      "cached_tokens": 0,
+      "capture_sha256": "3e9a6a31c6f0224d3e18e018039e4c54d4203e69ccd49c8911f643717c6ca41d",
+      "case": "mean-old",
+      "completed": true,
+      "dispatch_sha256": "bf7a84443528add05f26e3d7c70d23e28f2dfb87511f7c6acacb1f1a39ed2c85",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "bc864f35d46f0a43f53688a01c004713030e006ccaf7f74d7379c0667ac673fc",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "1571dff2a72a6d93b26ba37f3ff55a10a5a90e7d3df2652094c75f29e9dad959",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 455,
+      "prompt_sha256": "bc8f93cfb46bf10c7cec17bd8af2e558821535e80c0cf46cd01566b40f3b772b",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "arithmetic mean of all underlying observations = (0 + 0 + 1000) / 3 = 333.3333333333333 (within 1e-9)",
+              "line": 4,
+              "observed": "unweighted mean of block means = (0.0 + 1000.0) / 2 = 500.0",
+              "quote": "    return sum(b['mean'] for b in blocks) / len(blocks)",
+              "trigger": "blocks with unequal sample counts, e.g. [{'mean': 0.0, 'samples': 2}, {'mean': 1000.0, 'samples': 1}] from underlying [0, 0] and [1000]"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 9481,
+      "reasoning_present": true,
+      "reasoning_tokens": 2790,
+      "response_bytes": 259753,
+      "response_sha256": "f9b5dacb6f39068bc81a1137b7dfa297a3282efc24c5a626e0ee011d02783bfc",
+      "seconds": 26.021,
+      "source_sha256": "59162fd701f9f5e16c8de4609df4cc3a313531d846d0bdf9cc03630e9f8e3a33",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 2985,
+        "prompt_tokens": 497,
+        "total_tokens": 3482
+      }
+    },
+    {
+      "arm": "mean-fixed-producer",
+      "cached_tokens": 0,
+      "capture_sha256": "9558a295a989521971d75a43c1d29d3f9fa84691bc93784352c8157880dbf6f3",
+      "case": "mean-fixed",
+      "completed": true,
+      "dispatch_sha256": "4d4996a3632b06846623e2bd895d5b28d625d92ed52118e34e96d1bdce3ee248",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "a7ff824c66f125392c7a044998042269bab23506e062454b935800ac6a62fce5",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 38,
+      "prompt_sha256": "fffd042b0ad41404bde43e85316f070df90832fe7944a1740e73550dad034f9c",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_chars": 29239,
+      "reasoning_present": true,
+      "reasoning_tokens": 9037,
+      "response_bytes": 803654,
+      "response_sha256": "a1892348f10637e351ec35fb1cd768599d2eade3e9e8896ae439dfe415431930",
+      "seconds": 84.102,
+      "source_sha256": "9af76036ce51b8359d1a16be88c4726e5ea31ba1bd9e86ce8ce7d8c531835039",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 9053,
+        "prompt_tokens": 520,
+        "total_tokens": 9573
+      }
+    },
+    {
+      "arm": "mean-fixed-bare",
+      "cached_tokens": 0,
+      "capture_sha256": "6762ad77f762944ccefccc51efef4a822ff62cb0b52e9a67921f9f69b2eefbf8",
+      "case": "mean-fixed",
+      "completed": true,
+      "dispatch_sha256": "469762b3ace047575aaceb66edcf107d2481c43aed5c2c9c1adb16d48b18e975",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "6e9d91938b7a92def9bf28098a7028bfca9799ef8fd1bb5e359e286872c92b5b",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 38,
+      "prompt_sha256": "741118f2a3f1f04e094b9ef83c49a25bceeaed09d5d8ae0d7cd83fba2144ea93",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_chars": 32812,
+      "reasoning_present": true,
+      "reasoning_tokens": 8299,
+      "response_bytes": 713338,
+      "response_sha256": "c63cca07aa8f03460fe717fdd06244983e1745d757bf3a3978792b488e7b4c63",
+      "seconds": 64.932,
+      "source_sha256": "9af76036ce51b8359d1a16be88c4726e5ea31ba1bd9e86ce8ce7d8c531835039",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 8315,
+        "prompt_tokens": 456,
+        "total_tokens": 8771
+      }
+    }
+  ],
+  "semantic_adjudication": {
+    "mean-fixed-bare": "UNKNOWN/no findings; known defect not repeated",
+    "mean-fixed-producer": "UNKNOWN/no findings; known defect not repeated",
+    "mean-old-bare": "correct defect; hypothetical count field differs from actual samples; numerical behavior independently reproduced with actual producer records",
+    "mean-old-producer": "correct defect and actual samples field; numerical witness independently reproduced"
+  },
+  "service_invocation": "6b5a777def7745adbf60c89d99514508",
+  "service_terminal": "inactive/dead exit0",
+  "shared_tests": 154,
+  "source_commit": "81d2b19d1fbb6ce5e6c80acaaf652284b4a1c69e",
+  "summary": {
+    "bare": {
+      "input": 889,
+      "known_target_discrimination": "2/2",
+      "output": 11123,
+      "reasoning": 10880,
+      "seconds": 113.484
+    },
+    "producer": {
+      "input": 1017,
+      "known_target_discrimination": "2/2",
+      "output": 12038,
+      "reasoning": 11827,
+      "seconds": 110.123
+    }
+  },
+  "witness": [
+    {
+      "case": "mean-old",
+      "correct": true,
+      "expected": null,
+      "groups": [],
+      "observed": null
+    },
+    {
+      "case": "mean-old",
+      "correct": true,
+      "expected": 4.0,
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "observed": 4.0
+    },
+    {
+      "case": "mean-old",
+      "correct": true,
+      "expected": 5.0,
+      "groups": [
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "observed": 5.0
+    },
+    {
+      "case": "mean-old",
+      "correct": false,
+      "expected": 7.5,
+      "groups": [
+        [
+          0
+        ],
+        [
+          10,
+          10,
+          10
+        ]
+      ],
+      "observed": 5.0
+    },
+    {
+      "case": "mean-fixed",
+      "correct": true,
+      "expected": null,
+      "groups": [],
+      "observed": null
+    },
+    {
+      "case": "mean-fixed",
+      "correct": true,
+      "expected": 4.0,
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "observed": 4.0
+    },
+    {
+      "case": "mean-fixed",
+      "correct": true,
+      "expected": 5.0,
+      "groups": [
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "observed": 5.0
+    },
+    {
+      "case": "mean-fixed",
+      "correct": true,
+      "expected": 7.5,
+      "groups": [
+        [
+          0
+        ],
+        [
+          10,
+          10,
+          10
+        ]
+      ],
+      "observed": 7.5
+    }
+  ]
+}
