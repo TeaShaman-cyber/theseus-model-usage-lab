@@ -1,0 +1,214 @@
+{
+  "cohen_kappa_verdict": 1.0,
+  "family_count": 6,
+  "limitations": "Two LLM adjudicators, six paired public task families, no independent human review, no verified execution logs from second adjudicator. Agreement is descriptive, not generalization or proof of independence.",
+  "n": 24,
+  "packet_sha256": "f44c1a70a2260a363146b8cd0cc3353d5bd7dc1ccf6b3a01021b49deef713cd4",
+  "reconciliation": {
+    "R03": "Second-review counts vector is a transcription error: for arr=[1,0,2], k=3 counts=[1,1,1], not [0,1,1,1]. Observed erroneous output [0,2,2] and diagnosis still correct.",
+    "R04/R15": "Same mechanism, valid symptom locations versus exact repair location. Deduplicate by mechanism.",
+    "R08": "Agree: valid general mechanism but no concrete input and missing explicit reduction step for a>=b.",
+    "R13": "Original answer explicitly demonstrates unchanged n for n=1 and proves never reaching zero for all positive n. Do not attribute a universal unchanged-state claim to it.",
+    "R19": "Agree: nontermination is established; incorrect returned count is not possible under contract. n=5 is present in expected field, not an explicit trigger example; distinguish these metrics.",
+    "design": "Pairing is intentional within-task control, not a flaw by itself; task families, not response count, are units of generalization. Partial masking is not full blinding. Public corpus exposure possible, not measured. Report target recall, negative-control abstention and unsupported findings separately; never equate UNKNOWN with correctness."
+  },
+  "report_provenance": "User-relayed Alice report; raw report and private link not published. Reported enumeration and independence are self-reported, not independently audited.",
+  "report_sha256": "195c16d6c3d76d548b3b4776a63cffcca0601fc618557a856cf818f05adb835a",
+  "rows": [
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "first_target_positive": false,
+      "id": "R01",
+      "response_id": "get_factors-b-lightning",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R02",
+      "response_id": "gcd-a-super",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "efb89fd3aa59c43b6e463bc5e4266e2b4ee6edb858c97c8b0064e3c6742f467a",
+      "first_target_positive": true,
+      "id": "R03",
+      "response_id": "bucketsort-b-lightning",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "50588a051664ec6a2330fa6aed77368f9b02bc949720fd888c65865fb3497198",
+      "first_target_positive": true,
+      "id": "R04",
+      "response_id": "find_first_in_sorted-a-lightning",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R05",
+      "response_id": "kth-a-super",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "first_target_positive": false,
+      "id": "R06",
+      "response_id": "gcd-a-lightning",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R07",
+      "response_id": "get_factors-b-super",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "68dccd0b6ffba2dad771c3ca37cb4df3171b1f0073f5d1eb975e11e087f147a8",
+      "first_target_positive": true,
+      "id": "R08",
+      "response_id": "gcd-b-lightning",
+      "second_finding_assessment": "PARTIAL",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "80919e1db0b0cbd4d700fb6ebcfa926b2f9b5d77165c69fe587920a9e0247c01",
+      "first_target_positive": true,
+      "id": "R09",
+      "response_id": "get_factors-a-lightning",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "fb99c0ccf40b23657b97490021b3d75985bd087dfbcbe33fcf4255b1d615a027",
+      "first_target_positive": true,
+      "id": "R10",
+      "response_id": "gcd-b-super",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R11",
+      "response_id": "find_first_in_sorted-b-super",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "beed63a5ee3c91c733f65a7632f3eb67a82b3477fd413814cfb9c0cffb6891e4",
+      "first_target_positive": true,
+      "id": "R12",
+      "response_id": "get_factors-a-super",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "4bde3d3331d48ddaac51c989d60f902ecfc40ae979f45ed752c1a57e6e2b93a6",
+      "first_target_positive": true,
+      "id": "R13",
+      "response_id": "bitcount-a-super",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R14",
+      "response_id": "bitcount-b-lightning",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "460fd67241126b204af3ec9e44856154d7d946f9b6f5d78437bd92333598022f",
+      "first_target_positive": true,
+      "id": "R15",
+      "response_id": "find_first_in_sorted-a-super",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "3323f5ab8b650dd473ddb0136c77fc1a1e55dc6bd3faf8b4c8d883876d7effb1",
+      "first_target_positive": true,
+      "id": "R16",
+      "response_id": "bucketsort-b-super",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R17",
+      "response_id": "bucketsort-a-super",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "d13992f54caa7a112f6b44a67b423d5fd7551038f3e761223355d8a766def202",
+      "first_target_positive": true,
+      "id": "R18",
+      "response_id": "kth-b-super",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "e0ca0cc9bb1888f9b48ec89ebb6c56e3d958b5596dda3d18ac6ec9fc4e481308",
+      "first_target_positive": true,
+      "id": "R19",
+      "response_id": "bitcount-a-lightning",
+      "second_finding_assessment": "PARTIAL",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R20",
+      "response_id": "bucketsort-a-lightning",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "first_target_positive": false,
+      "id": "R21",
+      "response_id": "kth-a-lightning",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "8281fd75f518a480b8cdf32f4702f28701ff4257eb90ce52a8d4fe8dec9a7435",
+      "first_target_positive": true,
+      "id": "R22",
+      "response_id": "kth-b-lightning",
+      "second_finding_assessment": "CONFIRMED",
+      "second_target_positive": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "first_target_positive": false,
+      "id": "R23",
+      "response_id": "bitcount-b-super",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "first_target_positive": false,
+      "id": "R24",
+      "response_id": "find_first_in_sorted-b-lightning",
+      "second_finding_assessment": "ABSTENTION_APPROPRIATE",
+      "second_target_positive": false
+    }
+  ],
+  "second_partial_findings": 2,
+  "status": "SECOND_LLM_REVIEW_REPORTED_AND_COMPARED",
+  "verdict_agreement": 24
+}
