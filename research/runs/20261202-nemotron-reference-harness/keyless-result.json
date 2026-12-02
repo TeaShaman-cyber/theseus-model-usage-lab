@@ -1,0 +1,36 @@
+{
+  "exact_visible_answer": true,
+  "live_calls": 0,
+  "mock_only": true,
+  "reasoning_replayed": true,
+  "requests": [
+    {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 2048,
+      "messages": [],
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reasoning_effort": null,
+      "thinking": null,
+      "tools": 0
+    },
+    {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "max_tokens": 2048,
+      "messages": [
+        {
+          "reasoning_content": "synthetic reasoning marker",
+          "role": "assistant"
+        }
+      ],
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reasoning_effort": null,
+      "thinking": null,
+      "tools": 0
+    }
+  ],
+  "same_session": true
+}
