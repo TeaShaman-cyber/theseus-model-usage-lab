@@ -1,0 +1,490 @@
+# -*- coding: utf-8 -*-
+"""
+Независимая верификация рецензирования Алисы — слепая проверка QuixBugs-ответов,
+проект theseus-model-usage-lab, раунды 1 и 2 (02.12.2026).
+
+Скрипт самодостаточен: содержит СОБСТВЕННЫЕ эталонные реализации всех 12 семейств
+(написаны независимо от корпуса) и воспроизводит каждый вывод из отчётов Алисы.
+Код ответов моделей и корпуса здесь не выполняется — пере-реализован вручную.
+
+Запуск: python verify_alice_review.py   (~30-60 c)
+
+Ограничения перебора (контракты слишком велики для полного перебора):
+  - max_sublist_sum: исчерпывающе len<=4 из -10..10, далее случайная выборка 30000 (len<=20)
+  - bucketsort: случайная выборка 20000 (полный перебор комбинаторно невозможен)
+  - find_first_in_sorted: все отсортированные len<=8 из 0..9, x=-2..11
+  - kth: все списки len<=7 из 0..4
+  - mergesort: все списки len<=6 из -3..3
+  - lis: все перестановки различных len<=8 из 0..9 + 20000 случайных различных len<=20
+  - possible_change: все наборы <=4 номиналов из 1..20, total -20..20 (против DP);
+    3000 случайных наборов 5-6 номиналов
+  - get_factors / gcd / bitcount / to_base / pascal: контракты малы, полный перебор
+"""
+
+import itertools
+import math
+import bisect
+import random
+import sys
+
+sys.setrecursionlimit(100000)
+
+SEP = "=" * 78
+
+# =====================================================================
+# A. ЭТАЛОННЫЕ РЕАЛИЗАЦИИ (собственные, независимо от корпуса)
+# =====================================================================
+
+def ref_get_factors(n):
+    out, d = [], 2
+    while d * d <= n:
+        while n % d == 0:
+            out.append(d); n //= d
+        d += 1
+    if n > 1:
+        out.append(n)
+    return out
+
+def ref_gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+
+def ref_find_first(arr, x):
+    return arr.index(x) if x in arr else -1
+
+def ref_kth(arr, k):
+    return sorted(arr)[k]
+
+def ref_bitcount(n):
+    return bin(n).count("1")
+
+def ref_max_sub(arr):          # пустой срез разрешён: нижняя граница 0
+    best = 0
+    for i in range(len(arr)):
+        s = 0
+        for j in range(i, len(arr)):
+            s += arr[j]
+            best = max(best, s)
+    return best
+
+def ref_to_base(num, b):
+    digs = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    out = ""
+    while num > 0:
+        out = digs[num % b] + out
+        num //= b
+    return out
+
+def ref_lis(a):                # patience + bisect_left (строго возрастающая)
+    tails = []
+    for x in a:
+        p = bisect.bisect_left(tails, x)
+        if p == len(tails):
+            tails.append(x)
+        else:
+            tails[p] = x
+    return len(tails)
+
+def ref_pc(coins, total):      # рекурсивный подсчёт мультимножеств
+    if total == 0:
+        return 1
+    if total < 0 or not coins:
+        return 0
+    return ref_pc(coins, total - coins[0]) + ref_pc(coins[1:], total)
+
+def ref_pascal(n):
+    return [[math.comb(r, c) for c in range(r + 1)] for r in range(n)]
+
+def pc_dp(coins, total):       # независимый DP-контроль для ref_pc
+    if total < 0:
+        return 0
+    dp = [0] * (total + 1)
+    dp[0] = 1
+    for c in coins:
+        for s in range(c, total + 1):
+            dp[s] += dp[s - c]
+    return dp[total]
+
+# =====================================================================
+# B. ВАРИАНТЫ ИЗ ПАКЕТОВ (переписаны вручную по документам)
+# =====================================================================
+
+# --- Раунд 1 ---
+def gf_correct(n):
+    if n == 1: return []
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0: return [i] + gf_correct(n // i)
+    return [n]
+
+def gf_buggy(n):
+    if n == 1: return []
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0: return [i] + gf_buggy(n // i)
+    return []
+
+def gcd_correct(a, b):
+    if b == 0: return a
+    return gcd_correct(b, a % b)
+
+def gcd_buggy(a, b, depth=0):
+    if depth > 2000: return "INF"
+    if b == 0: return a
+    return gcd_buggy(a % b, b, depth + 1)
+
+def bs_buggy(arr, k):
+    counts = [0] * k
+    for x in arr: counts[x] += 1
+    out = []
+    for i, c in enumerate(arr): out.extend([i] * c)   # дефект: enumerate(arr) вместо counts
+    return out
+
+def ffs_correct(arr, x):
+    lo, hi = 0, len(arr)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]): return mid
+        elif x <= arr[mid]: hi = mid
+        else: lo = mid + 1
+    return -1
+
+def ffs_buggy(arr, x):
+    lo, hi = 0, len(arr)
+    steps = 0
+    while lo <= hi:                                    # дефект: <=
+        steps += 1
+        if steps > 300: return "INF(lo=%d,hi=%d)" % (lo, hi)
+        mid = (lo + hi) // 2
+        try:
+            m = arr[mid]
+        except IndexError:
+            return "IndexError(mid=%d)" % mid
+        if x == m and (mid == 0 or x != arr[mid - 1]): return mid
+        elif x <= m: hi = mid
+        else: lo = mid + 1
+    return -1
+
+def kth_correct(arr, k):
+    pivot = arr[0]
+    below = [x for x in arr if x < pivot]
+    above = [x for x in arr if x > pivot]
+    nl, nle = len(below), len(arr) - len(above)
+    if k < nl: return kth_correct(below, k)
+    elif k >= nle: return kth_correct(above, k - nle)
+    else: return pivot
+
+def kth_buggy(arr, k, depth=0):
+    if depth > 300: return "ERR"
+    pivot = arr[0]
+    below = [x for x in arr if x < pivot]
+    above = [x for x in arr if x > pivot]
+    nl, nle = len(below), len(arr) - len(above)
+    if k < nl: return kth_buggy(below, k, depth + 1)
+    elif k >= nle: return kth_buggy(above, k, depth + 1)   # дефект: без поправки k
+    else: return pivot
+
+def bc_xor(n, cap=2000):
+    c = 0
+    while n:
+        n ^= n - 1; c += 1                             # дефект: ^ вместо &
+        if c > cap: return "INF"
+    return c
+
+def bc_and(n):
+    c = 0
+    while n:
+        n &= n - 1; c += 1
+    return c
+
+# --- Раунд 2 ---
+def mss_correct(arr):
+    meh = msf = 0
+    for x in arr:
+        meh = max(0, meh + x)
+        msf = max(msf, meh)
+    return msf
+
+def mss_buggy(arr):
+    meh = msf = 0
+    for x in arr:
+        meh = meh + x                                  # дефект: нет max(0, ...)
+        msf = max(msf, meh)
+    return msf
+
+def tb_correct(num, b):
+    digs = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    out = ""
+    while num > 0:
+        out = digs[num % b] + out                      # prepend: старший разряд первым
+        num //= b
+    return out
+
+def tb_buggy(num, b):
+    digs = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    out = ""
+    while num > 0:
+        out = out + digs[num % b]                      # дефект: append вместо prepend
+        num //= b
+    return out
+
+def ms_correct(arr):
+    if len(arr) <= 1: return arr
+    mid = len(arr) // 2
+    left, right = ms_correct(arr[:mid]), ms_correct(arr[mid:])
+    res, i, j = [], 0, 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]: res.append(left[i]); i += 1
+        else: res.append(right[j]); j += 1
+    res.extend(left[i:] or right[j:])
+    return res
+
+def ms_buggy(arr, depth=0):
+    if depth > 300: raise RuntimeError("depth cap: бесконечная рекурсия")  # предохранитель вместо RecursionError
+    if len(arr) == 0: return arr                       # дефект: == 0 вместо <= 1
+    mid = len(arr) // 2
+    left, right = ms_buggy(arr[:mid], depth + 1), ms_buggy(arr[mid:], depth + 1)
+    res, i, j = [], 0, 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]: res.append(left[i]); i += 1
+        else: res.append(right[j]); j += 1
+    res.extend(left[i:] or right[j:])
+    return res
+
+def lis_correct(arr):
+    ends, longest = {}, 0
+    for i, val in enumerate(arr):
+        pl = [j for j in range(1, longest + 1) if arr[ends[j]] < val]
+        length = max(pl) if pl else 0
+        if length == longest or val < arr[ends[length + 1]]:
+            ends[length + 1] = i
+            longest = max(longest, length + 1)         # корректно: не сбрасывает рекорд
+    return longest
+
+def lis_buggy(arr):
+    ends, longest = {}, 0
+    for i, val in enumerate(arr):
+        pl = [j for j in range(1, longest + 1) if arr[ends[j]] < val]
+        length = max(pl) if pl else 0
+        if length == longest or val < arr[ends[length + 1]]:
+            ends[length + 1] = i
+            longest = length + 1                       # дефект: сбрасывает рекорд
+    return longest
+
+def pc_correct(coins, total, depth=0):
+    if depth > 1000: return "INF"
+    if total == 0: return 1
+    if total < 0 or not coins: return 0                # корректно: пустой список монет
+    return pc_correct(coins, total - coins[0], depth + 1) + \
+           pc_correct(coins[1:], total, depth + 1)
+
+def pc_buggy(coins, total, depth=0):
+    if depth > 1000: return "INF"
+    if total == 0: return 1
+    if total < 0: return 0                             # дефект: нет ветки "not coins"
+    if not coins: raise ValueError("not enough values to unpack (expected at least 1, got 0)")
+    return pc_buggy(coins, total - coins[0], depth + 1) + \
+           pc_buggy(coins[1:], total, depth + 1)
+
+def pascal_correct(n):
+    rows = [[1]]
+    for r in range(1, n):
+        row = []
+        for c in range(0, r + 1):                      # корректно: r+1 элементов
+            upleft = rows[r - 1][c - 1] if c > 0 else 0
+            upright = rows[r - 1][c] if c < r else 0
+            row.append(upleft + upright)
+        rows.append(row)
+    return rows
+
+def pascal_buggy(n):
+    rows = [[1]]
+    for r in range(1, n):
+        row = []
+        for c in range(0, r):                          # дефект: на один элемент меньше
+            upleft = rows[r - 1][c - 1] if c > 0 else 0
+            upright = rows[r - 1][c] if c < r else 0
+            row.append(upleft + upright)
+        rows.append(row)
+    return rows
+
+# =====================================================================
+# C. РАУНД 1
+# =====================================================================
+
+def round1():
+    print(SEP); print("РАУНД 1"); print(SEP)
+
+    print("[R01/R07] get_factors correct, n=1..10000:",
+          sum(1 for n in range(1, 10001) if gf_correct(n) != ref_get_factors(n)), "контрпримеров")
+
+    print("[R02/R06] gcd correct, все пары <=1000:",
+          sum(1 for a in range(1001) for b in range(1001)
+              if (a or b) and gcd_correct(a, b) != ref_gcd(a, b)), "контрпримеров")
+
+    random.seed(7); bad = 0
+    for _ in range(20000):
+        k = random.randint(1, 20); L = random.randint(0, 20)
+        arr = [random.randrange(k) for _ in range(L)]
+        counts = [0] * k
+        for x in arr: counts[x] += 1
+        out = []
+        for i, c in enumerate(counts): out.extend([i] * c)
+        if out != sorted(arr): bad += 1
+    print("[R17/R20] bucketsort correct (20000 случайных):", bad, "контрпримеров")
+
+    bad = []
+    for L in range(0, 9):
+        for arr in itertools.combinations_with_replacement(range(10), L):
+            a = list(arr)
+            for x in range(-2, 12):
+                if ffs_correct(a, x) != ref_find_first(a, x): bad.append((a, x))
+    print("[R11/R24] find_first correct (все отсорт. len<=8, x=-2..11):", len(bad), "контрпримеров", bad[:3])
+
+    bad = []
+    for L in range(1, 8):
+        for arr in itertools.product(range(5), repeat=L):
+            a = list(arr)
+            for k in range(L):
+                if kth_correct(a, k) != ref_kth(a, k): bad.append((a, k))
+    print("[R05/R21] kth correct (len<=7 из 0..4):", len(bad), "контрпримеров", bad[:3])
+
+    print("[R14/R23] bitcount AND, n=0..1000:",
+          sum(1 for n in range(1001) if bc_and(n) != ref_bitcount(n)), "контрпримеров")
+
+    print("--- трассы раунда 1 ---")
+    # R03/R16: counts для arr=[1,0,2], k=3 это [1,1,1] (исправлено после замечания Шута)
+    print("R03: counts[1,0,2]@k=3 =", [1, 1, 1],
+          "| bs_buggy([1,0,2],3) =", bs_buggy([1, 0, 2], 3), "(ответ: [0,2,2])")
+    print("R16: bs_buggy([2,0,1],3) =", bs_buggy([2, 0, 1], 3), "(ответ: [0,0,2])")
+    print("R04: ffs_buggy([],5) =", ffs_buggy([], 5), "(ответ: IndexError)")
+    print("R04: ffs_buggy([5],3) =", ffs_buggy([5], 3), "(ответ: бесконечный цикл)")
+    print("R04: ffs_buggy([5],7) =", ffs_buggy([5], 7), "(ответ: IndexError)")
+    print("R15: ffs_buggy([],0) =", ffs_buggy([], 0), "(ответ: IndexError)")
+    print("R15: ffs_buggy([1,3],2) =", ffs_buggy([1, 3], 2), "(ответ: зацикливание при lo==hi==1)")
+    print("R09: gf_buggy(2) =", gf_buggy(2), "| gf_buggy(6) =", gf_buggy(6), "| gf_buggy(4) =", gf_buggy(4))
+    print("R12: gf_buggy(2) =", gf_buggy(2))
+    print("R08/R10: gcd_buggy(10,5) =", gcd_buggy(10, 5), "(ответы: бесконечная рекурсия)")
+    for n in (1, 2, 5):
+        seq, m = [n], n
+        for _ in range(4):
+            m ^= m - 1; seq.append(m)
+            if m == 1: break
+        print(f"R13/R19: XOR-трасса от {n}: {seq} | bc_xor: {bc_xor(n)}")
+    for name, arr, k in (("R18", [1, 2], 1), ("R22", [1, 3, 2], 2)):
+        try:
+            r = kth_buggy(arr, k)
+        except IndexError as e:
+            r = "IndexError: " + str(e)
+        print(name + ": kth_buggy(" + repr(arr) + "," + str(k) + ") =", r, "(ответ: IndexError)")
+
+    print("--- дефектные варианты раунда 1: подтверждение дефекта ---")
+    bad = sum(1 for n in range(1, 1001) if gf_buggy(n) != ref_get_factors(n))
+    print("gf_buggy: расхождений на n=1..1000:", bad)
+    bad = sum(1 for a in range(101) for b in range(101)
+              if (a or b) and (gcd_buggy(a, b) != ref_gcd(a, b) or gcd_buggy(a, b) == "INF"))
+    print("gcd_buggy: неработающих пар (a,b<=100):", bad, "из", 101 * 101 - 1)
+    print("bc_xor: n>=1 зацикливается:", all(bc_xor(n) == "INF" for n in range(1, 1001)))
+
+# =====================================================================
+# D. РАУНД 2
+# =====================================================================
+
+def round2():
+    print(SEP); print("РАУНД 2"); print(SEP)
+
+    bad = sum(1 for L in range(0, 5)
+              for arr in itertools.product(range(-10, 11), repeat=L)
+              if mss_correct(list(arr)) != ref_max_sub(list(arr)))
+    random.seed(11); bad2 = 0
+    for _ in range(30000):
+        L = random.randint(0, 20)
+        arr = [random.randint(-50, 50) for _ in range(L)]
+        if mss_correct(arr) != ref_max_sub(arr): bad2 += 1
+    print("[S08/S12] mss correct: исчерпывающе len<=4:", bad, "| выборка 30000 len<=20:", bad2, "контрпримеров")
+
+    bad = []
+    for n in range(1, 10001):
+        for b in range(2, 37):
+            if tb_correct(n, b) != ref_to_base(n, b): bad.append((n, b))
+    print("[S07/S18] to_base correct 1..10000 x b=2..36:", len(bad), "контрпримеров")
+
+    bad = 0
+    for L in range(0, 7):
+        for arr in itertools.product(range(-3, 4), repeat=L):
+            if ms_correct(list(arr)) != sorted(arr): bad += 1
+    print("[S03/S15] mergesort correct len<=6:", bad, "контрпримеров")
+
+    bad = []
+    cnt = 0
+    for L in range(1, 9):
+        for perm in itertools.permutations(range(8), L):
+            cnt += 1
+            if lis_correct(list(perm)) != ref_lis(list(perm)): bad.append(list(perm))
+    print(f"[S09] lis correct: все перестановки различных len<=8 ({cnt}):", len(bad), "контрпримеров")
+    random.seed(5); bad = 0
+    for _ in range(20000):
+        L = random.randint(0, 20)
+        a = random.sample(range(-100, 101), L)
+        if lis_correct(a) != ref_lis(a): bad += 1
+    print("[S09] lis correct: 20000 случайных различных len<=20:", bad, "контрпримеров")
+
+    bad = []
+    for L in range(1, 5):
+        for coins in itertools.combinations(range(1, 21), L):
+            for t in range(-20, 21):
+                if pc_correct(list(coins), t) != pc_dp(list(coins), t): bad.append((coins, t))
+    random.seed(3); bad2 = 0
+    for _ in range(3000):
+        coins = random.sample(range(1, 21), random.choice([5, 6]))
+        t = random.randint(-20, 20)
+        if pc_correct(coins, t) != pc_dp(coins, t): bad2 += 1
+    print("[S10/S17] possible_change correct: исчерпывающе <=4 номинала:", len(bad),
+          "| 3000 наборов 5-6 номиналов:", bad2, "контрпримеров")
+
+    bad = [n for n in range(1, 11) if pascal_correct(n) != ref_pascal(n)]
+    print("[S13/S16] pascal correct n=1..10:", len(bad), "контрпримеров")
+
+    print("--- трассы раунда 2 ---")
+    print("S01: mss_buggy([-1,3,-2]) =", mss_buggy([-1, 3, -2]), "(ответ: 2, expected 3)")
+    print("S01: mss_buggy([1,2,-10,3,4]) =", mss_buggy([1, 2, -10, 3, 4]), "(ответ: 3, expected 7)")
+    r = mss_buggy([-2, 1, -3, 4, -1, 2, 1, -5, 4])
+    print("S01: mss_buggy([-2,1,-3,4,-1,2,1,-5,4]) =", r,
+          "(ответ: 3 — НЕСООТВЕТСТВИЕ, expected 6)", "<<< КЛЮЧЕВОЙ ПУНКТ" if r != 3 else "")
+    print("S19: mss_buggy([-2,1]) =", mss_buggy([-2, 1]), "(ответ: 0, expected 1)")
+    print("S02: tb_buggy(10,2) =", tb_buggy(10, 2), "(ответ: 0101)")
+    print("S22: tb_buggy(16,16) =", tb_buggy(16, 16), "(ответ: 01; дефект в line 8, ответ указывает line 9)")
+    for name, args in (("S05", ([2], 2)), ("S20", ([2], 1))):
+        try:
+            r = pc_buggy(*args)
+        except (ValueError, TypeError) as e:
+            r = type(e).__name__ + ": " + str(e)
+        print(name + ": pc_buggy" + str(args) + " =", r, "(ответ: ValueError)")
+    print("S04: lis_buggy([1,5,0,10]) =", lis_buggy([1, 5, 0, 10]),
+          "(ответ: 2, expected 3; lis_correct:", lis_correct([1, 5, 0, 10]), ")")
+    bad = []
+    for L in range(1, 9):
+        for perm in itertools.permutations(range(8), L):
+            if lis_buggy(list(perm)) != ref_lis(list(perm)): bad.append(list(perm))
+    print("S04: lis_buggy: расхождений на перестановках len<=8:", len(bad))
+    print("S06/S14: pascal_buggy(2) =", pascal_buggy(2), "(оба ответа: [[1],[1]])")
+    try:
+        r = pascal_buggy(3)
+        print("S06/S14: pascal_buggy(3) =", r,
+              "(S06 заявляет [[1],[1],[1,2]] — НЕСООТВЕТСТВИЕ; S14 заявляет IndexError) <<<")
+    except IndexError as e:
+        print("S06/S14: pascal_buggy(3) -> IndexError:", e,
+              "(S14 верно; S06 заявляла [[1],[1],[1,2]] — НЕСООТВЕТСТВИЕ) <<<")
+    try:
+        print("S11/S21: ms_buggy([1]) =", ms_buggy([1]),
+              "(S11: бесконечная рекурсия; S21: RecursionError)")
+    except RuntimeError as e:
+        print("S11/S21: ms_buggy([1]) -> RuntimeError:", e,
+              "(без предохранителя — RecursionError; подтверждает S11/S21)")
+
+# =====================================================================
+
+if __name__ == "__main__":
+    round1()
+    round2()
+    print(SEP)
+    print("Готово. Все утверждения отчётов воспроизводимы запуском этого скрипта.")

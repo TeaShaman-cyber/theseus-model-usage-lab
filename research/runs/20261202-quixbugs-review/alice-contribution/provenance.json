@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "alice_verification_stdout.txt": {
+      "archived_bytes": 4388,
+      "archived_sha256": "804b4a0084e7cb06e164e8a6bb3f31f302ec9c9f31d152b2c1618ff255d25290",
+      "original_bytes": 4388,
+      "original_sha256": "804b4a0084e7cb06e164e8a6bb3f31f302ec9c9f31d152b2c1618ff255d25290",
+      "session_links_removed": 0
+    },
+    "round1-report.txt": {
+      "archived_bytes": 17536,
+      "archived_sha256": "a78f0f72699f3f494f89e9f15c3dd2caac91169bcae72a9a1652b27439d190d5",
+      "original_bytes": 17573,
+      "original_sha256": "195c16d6c3d76d548b3b4776a63cffcca0601fc618557a856cf818f05adb835a",
+      "session_links_removed": 1
+    },
+    "round2-report.txt": {
+      "archived_bytes": 18152,
+      "archived_sha256": "6bb1cd70ba0de0f52042c2266f433991d2883d3f40efd3e387710f8c81a80a22",
+      "original_bytes": 18189,
+      "original_sha256": "f5a42efc8d8b74fe8ce2654242971afa5c507274e675f307163591e1719dce12",
+      "session_links_removed": 1
+    },
+    "verify_alice_review.py": {
+      "archived_bytes": 20313,
+      "archived_sha256": "defdd2dc1a9796923ea4d40d8d6a1beed7a8797f95332018051c3a21f8e3cca3",
+      "original_bytes": 20313,
+      "original_sha256": "defdd2dc1a9796923ea4d40d8d6a1beed7a8797f95332018051c3a21f8e3cca3",
+      "session_links_removed": 0
+    }
+  },
+  "contributor": "Alice (owner-controlled Yandex agent)",
+  "custodian": "Theseus project owner and Jester",
+  "original_bundle_readback": "Drive native metadata SHA256 and size match, shared=false; exe.dev Drive download 403, source text bridge reconstructed and verified all four original hashes independently",
+  "original_bundle_sha256": "5793c7222e75bcd7a1ccfa074dc0873b83ff36a4d5c90a26272d548ccb07f1bf",
+  "source": "User-relayed files, exact originals backed up in owner Google Drive Theseus Bridge"
+}
