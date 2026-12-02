@@ -104,6 +104,19 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         case_source=numerical_packet(numerical_case)['segments'][0]['text']
         task=schema_task(numerical_case,arm)
         evaluate=lambda raw:assess(raw,case_source,True)
+    elif case.startswith('glm-schema:'):
+        if (baseline_wire is not None or minimal or not json_mode or producer_evidence
+                or model!='glm-flash' or representation!='numbered-text'):
+            raise ValueError('fixed GLM calibration settings')
+        from numerical_pairs import packet as numerical_packet
+        from cpu_schema_calibration import task as schema_task
+        from glm_schema_calibration import wire as schema_wire
+        from cpu_quality import assess
+        _,arm,numerical_case=case.split(':')
+        payload=schema_wire(numerical_case,arm)
+        case_source=numerical_packet(numerical_case)['segments'][0]['text']
+        task=schema_task(numerical_case,arm)
+        evaluate=lambda raw:assess(raw,case_source,True)
     elif case.startswith('openrca:'):
         if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('fixed comprehension fixture settings')
@@ -136,7 +149,7 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
             task+=receipt_appendix(producer_evidence)
         evaluate=lambda raw:full_evaluate(case,raw,True)
     sha=lambda data:hashlib.sha256(data).hexdigest()
-    row={'model':PROFILES[model]['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(case_source.encode()),'prompt_sha256':sha(task.encode())}
+    row={'model':json.loads(payload)['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(case_source.encode()),'prompt_sha256':sha(task.encode())}
     evidence=StreamEvidence(row);start=time.monotonic()
     folder.mkdir(mode=0o700)
     with ExitStack() as stack:
