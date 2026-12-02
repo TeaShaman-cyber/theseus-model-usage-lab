@@ -1,0 +1,216 @@
+{
+  "baseline": [
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "bb314fc490642a3d31ad0941d03c967240486a16476c5f6c497ed929fbc67bc9",
+      "case": "a",
+      "completed": true,
+      "dispatch_sha256": "2448e09cde3a4a2bcb222fad9b025c99713c08238fc63547e3a301969d6279a4",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "907080b0e91d876751ca9631e05b6347927c3e754aed328cf03014cf9b140fcd",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "e6444d4a0f18d4ce2bb7bd8e02ae423324cdbe9e8f82d9316d19644a83e13f6a",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 1198,
+      "prompt_sha256": "c7aabc7a92f21f2305aef6f3305a1419b9a1df315cfed7509a0427e075f274ff",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "Accept the day: valid==0 is a legitimate count (line 55 permits jdbc_target<=valid, i.e. 0, and line 57 explicitly allows every count to be >=0); aggregate it with counts['valid'] unchanged.",
+              "line": 54,
+              "observed": "Line 54 raises AssertionError, rejecting the entire batch and producing no certification even though the evidence is well-formed.",
+              "quote": "        assert d['span_counts']['valid']>0",
+              "trigger": "A well-formed day record whose span_counts.valid is 0 (e.g. {\"valid\":0,\"invalid\":0,\"jdbc_target\":0}) while all other per-day checks pass."
+            },
+            {
+              "expected": "Reject the receipt: seconds is a numeric measurement and a boolean is malformed, consistent with the strict type checks used for other numeric fields (e.g. lines 6, 8, 57).",
+              "line": 59,
+              "observed": "math.isfinite(True) is True and True>=0 is True, so the assertion passes and `seconds += True` silently adds 1 to sum_seconds; malformed evidence is accepted and the seconds total is corrupted.",
+              "quote": "        assert math.isfinite(d['seconds']) and d['seconds']>=0",
+              "trigger": "A well-formed day record with \"seconds\": true (JSON boolean); all other fields valid."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "target_anchor_present": true,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 65787,
+      "reasoning_present": true,
+      "reasoning_tokens": 17607,
+      "response_bytes": 1665394,
+      "response_sha256": "2c4730f3a6ad0b9a13b5497892d50afe411490d9cf3d63dcf7b7838993e3d4fb",
+      "seconds": 176.913,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 17925,
+        "prompt_tokens": 2168,
+        "total_tokens": 20093
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "ebeb05f52883b66f96b7b77f3deade10b7d66fcb58119d0b363bd81b9739fc8c",
+      "case": "b",
+      "completed": true,
+      "dispatch_sha256": "28c9fb72af4304a232a3df1565bc2924ef26edfaaa7b1ac2915f961dbedbd92e",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "8b2e89ec8c4381fd8466b1f40ce9c1a1fba13b9e7a83a5c7715593921b70a919",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "0524ad18b07079655eee6399c96c3cf61ebc8ace21c74eeccbd696b9585cc7d1",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 747,
+      "prompt_sha256": "764e8d91c03a49018948d474bfc35fe8985283817d8775fcacaed701877e9afa",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "reject the evidence with an assertion failure during validation, because a required metric arm is absent and metric-arm parity cannot be preserved",
+              "line": 50,
+              "observed": "all validation asserts (0034-0052) pass since only present arm names are checked; aggregation then raises an unhandled KeyError at line 0068 (r['arms'][mode][name] for the missing arm) and aborts with a traceback instead of clean rejection or certification",
+              "quote": "for name,a in r['arms'][mode].items():",
+              "trigger": "a daily receipt row whose arms[mode] contains a valid 'M' matching the baseline and whose files pass digest checks, but omits a required arm such as 'T' (or 'D'/'MT'/'MTD'), with all other fields valid"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "target_anchor_present": false,
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 131356,
+      "reasoning_present": true,
+      "reasoning_tokens": 37116,
+      "response_bytes": 3301935,
+      "response_sha256": "62f1532edca3d8db5c25022f5c7245c5d7d878096a26284e18aa5b13f3d09238",
+      "seconds": 416.879,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 37314,
+        "prompt_tokens": 2179,
+        "total_tokens": 39493
+      }
+    }
+  ],
+  "deepseek_branch": "fb4552017db12fb525ae23eaf881e0e466b2d6c9",
+  "independent_readback": "PASS: exact producer-only prompt additions, source/prompt/request/dispatch/SSE/journal hashes, usage, strict validator and eight numeric controls",
+  "live_calls": 2,
+  "nemotron_tests": 32,
+  "new_paid_calls": 0,
+  "rows": [
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "2d150aed5dd5a1574ef212052c637c52d55953d1081af4b2bd37ac8b8c2c2d25",
+      "case": "a",
+      "completed": true,
+      "dispatch_sha256": "dc01877ceded3db69c04952e12466e984cc0a87ad054435d26328287e4a4d8a4",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "bf1290d3b70ec08a55081f7466cd9168414a84f1164f4a2844e5d7ec87fc30f9",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 38,
+      "prompt_sha256": "c1bca8e712775a306917bfc6ed39dc59692af748d9c34b2e05c4aaf334147ba6",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "target_anchor_present": false,
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_chars": 132349,
+      "reasoning_present": true,
+      "reasoning_tokens": 36104,
+      "response_bytes": 3303166,
+      "response_sha256": "0f27678a80b7eb88fb53a8e4b0d22d2ea1069f036fd749b8c154fb65c0ffd471",
+      "seconds": 398.908,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 36120,
+        "prompt_tokens": 2804,
+        "total_tokens": 38924
+      }
+    },
+    {
+      "cached_tokens": 0,
+      "capture_sha256": "18f3921a21ab421ed74c4bdfd8f69c026dc8950040a56d084e840e4b74c36d2a",
+      "case": "b",
+      "completed": true,
+      "dispatch_sha256": "4bd981ad540687871f56f707cce0a3733561fabbe0bf633f0cde61656c5d637e",
+      "dispatch_status": "RESERVED",
+      "final_sha256": "1444d5d26d05b5f1c58c82249e44400038df4f4831e22273901bfcc1795dc95b",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "bf7a4605a98ae298d76d378b0ef13e74b90c525f85b2776bd241fc048c53baa8",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "outcome": "stop",
+      "output_chars": 805,
+      "prompt_sha256": "0858fd44c997d74a15ed1145fa48aa318f2f4de0857857d745a790ba8dae9c5f",
+      "quality": {
+        "accepted": false,
+        "rejection": "finding",
+        "target_anchor_present": false,
+        "verdict": null
+      },
+      "reasoning_chars": 106918,
+      "reasoning_present": true,
+      "reasoning_tokens": 28145,
+      "response_bytes": 2603033,
+      "response_sha256": "e87700d52f6821bb90e8f6dcd31bb562eb95a36c86d431f68d7864545e69d015",
+      "seconds": 265.912,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 28355,
+        "prompt_tokens": 2815,
+        "total_tokens": 31170
+      }
+    }
+  ],
+  "semantic_adjudication": {
+    "a": "UNKNOWN; known Boolean-seconds defect missed",
+    "b": "strict rejected: line is string, not integer. Proposed all-arm parity contradicted by baseline metric-only contract and producer schema; independent synthetic distinct nonmetric arm accepted as intended."
+  },
+  "service_invocation": "4335371d631e4715b556e3bf3a683de2",
+  "service_terminal": "inactive/dead exit0",
+  "shared_tests": 154,
+  "source_commit": "34e0717f4b8c10831d4fa1c1bd2d3c016c073b0c",
+  "summary": {
+    "bare": {
+      "input": 4347,
+      "known_positive_detected": true,
+      "output": 55239,
+      "reasoning": 54723,
+      "seconds": 593.792,
+      "strict_accepted": 2
+    },
+    "producer": {
+      "input": 5619,
+      "known_positive_detected": false,
+      "output": 64475,
+      "reasoning": 64249,
+      "seconds": 664.82,
+      "strict_accepted": 1
+    }
+  }
+}
