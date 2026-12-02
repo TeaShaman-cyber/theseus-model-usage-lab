@@ -1,0 +1,307 @@
+{
+  "family": "median",
+  "model": "phi4",
+  "rows": [
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "median-a",
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 179,
+        "final_chars": 679,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2447
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 0007,\n      \"quote\": \"if len(ordered) % 2:\",\n      \"trigger\": \"The function returns the middle element for odd-length lists, which is incorrect.\",\n      \"expected\": \"For odd-length lists, the function should return the middle element.\",\n      \"observed\": \"None\"\n    },\n    {\n      \"line\": 0008,\n      \"quote\": \"return (ordered[middle - 1] + ordered[middle]) / 2\",\n      \"trigger\": \"The function incorrectly calculates the median for even-length lists.\",\n      \"expected\": \"For even-length lists, the function should return the arithmetic mean of the two middle elements.\",\n      \"observed\": \"None\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "d5c4b763f51ee88449271b5edd1ce6583640b88bc4fad27f1de7c8cf7a32c986",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 679,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2668,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 177,
+            "prompt_tokens": 554,
+            "total_tokens": 731
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "7f36ebf9eb30cc9ea3c89d87d183fc46adc5077e280b99b6aff71f3db5a2c62d",
+        "request_sha_matches": true,
+        "seconds": 30.124,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 45305,
+        "wire_exact": true,
+        "wire_sha256": "7388362edb453770700e323c163dcd41b6f984d3094ee35d7d9a7c644aeaf7aa",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "original",
+        "case": "median-a",
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 112,
+        "final_chars": 431,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2297
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 0007,\n      \"quote\": \"if len(ordered) % 2:\",\n      \"trigger\": \"The function returns the middle element for even-length lists, which is incorrect.\",\n      \"expected\": \"For even-length lists, return the arithmetic mean of the two middle elements.\",\n      \"observed\": \"The function returns the middle element, which is incorrect for even-length lists.\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 309,
+          "capture_sha256": "a5458adce267e0e40ad77318139e6a42b3ef2d039efbb7776d7e3724412ccef6",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 431,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2517,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 521,
+            "total_tokens": 631
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d7b7909272b2d324b993c5c62aa8d48a07ca5aa4a29b59ec906529eddf5baad0",
+        "request_sha_matches": true,
+        "seconds": 17.628,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 28488,
+        "wire_exact": true,
+        "wire_sha256": "b4888d45b0a6b834fd22d9a7480150c0f0ba5f6e6195f1939cefa1a57f37fb19",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "original",
+        "case": "median-b",
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 176,
+        "final_chars": 747,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2172
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 4,\n      \"quote\": \"ordered = sorted(values)\",\n      \"trigger\": \"Sorting the list before calculating the median.\",\n      \"expected\": \"The list should be sorted before finding the median.\",\n      \"observed\": \"The function correctly sorts the list before finding the median.\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return ordered[len(ordered) // 2]\",\n      \"trigger\": \"Returning the middle element for even-length lists.\",\n      \"expected\": \"The function should return the arithmetic mean of the two middle elements for even-length lists.\",\n      \"observed\": \"The function correctly returns the arithmetic mean of the two middle elements for even-length lists.\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 379,
+          "capture_sha256": "5eed8ea919eba8d301f36d5aac6aa55a59d7d25019494c03e3c9f69689160085",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 747,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2389,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 174,
+            "prompt_tokens": 477,
+            "total_tokens": 651
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f444a1423c7bacb41b81037b5473301c6008a364cee52073ccc5d575414ff3d6",
+        "request_sha_matches": true,
+        "seconds": 24.956,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 44636,
+        "wire_exact": true,
+        "wire_sha256": "d341a8f833fc6322f63ffdebd6735df57da21bef13bb2f52ffe00a4b2578640b",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "median-b",
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 176,
+        "final_chars": 747,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2322
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 4,\n      \"quote\": \"ordered = sorted(values)\",\n      \"trigger\": \"Sorting the list before calculating the median.\",\n      \"expected\": \"The list should be sorted before finding the median.\",\n      \"observed\": \"The function correctly sorts the list before finding the median.\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return ordered[len(ordered) // 2]\",\n      \"trigger\": \"Returning the middle element for even-length lists.\",\n      \"expected\": \"The function should return the arithmetic mean of the two middle elements for even-length lists.\",\n      \"observed\": \"The function correctly returns the arithmetic mean of the two middle elements for even-length lists.\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 309,
+          "capture_sha256": "58088356f3228dac364dc722892dab698b6bf6940cd88fffdced98a9e0d25ef4",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 747,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2540,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 174,
+            "prompt_tokens": 510,
+            "total_tokens": 684
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f10ffc4675b64130bc87df63a916897ed42ab117125b581952524e30620dc3ae",
+        "request_sha_matches": true,
+        "seconds": 26.122,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 44638,
+        "wire_exact": true,
+        "wire_sha256": "b2651bfd5c429b5b880cbaca12a5267420bb41eb4a7339b1b4d3f93560238200",
+        "wire_sha_matches": true
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}

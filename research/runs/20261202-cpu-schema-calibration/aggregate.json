@@ -1,0 +1,1829 @@
+{
+  "missing_shards": [],
+  "planned": 24,
+  "recorded": 24,
+  "rows": [
+    {
+      "family": "allocation",
+      "model": "phi4",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-a",
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 5,
+        "final_chars": 8,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2165
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "UNKNOWN\n",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "ebd315f1cb5c4804f668c7f639d3210460c1e108990bdf6ee890f6085a78f7f4",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 8,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2380,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 473,
+            "total_tokens": 476
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d122a50c5fa0fe69522190fa328247cf75aa0302b3c72def4e645a1c51d9a24a",
+        "request_sha_matches": true,
+        "seconds": 5.033,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1580,
+        "wire_exact": true,
+        "wire_sha256": "13cb0b74e546bbede0c68980c7118c83f56e47742109a1f7badb4ea1081e56b9",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "allocation",
+      "model": "phi4",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-a",
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 23,
+        "final_chars": 56,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2315
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}\n```",
+        "request": {
+          "cached_tokens": 320,
+          "capture_sha256": "cb569091739d3a64059527368163e0e4727ed1024019225c508190d8b0078a14",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 56,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2531,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 506,
+            "total_tokens": 527
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "8071ca311a174b180cecd64f384ca59393a96113f79fcc7f892094f5b3d69dd8",
+        "request_sha_matches": true,
+        "seconds": 4.78,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 6090,
+        "wire_exact": true,
+        "wire_sha256": "8da4a4f3dfff7c6941fa0ff1c58fe63c73b0f4ccdcac836a5eff6a08b60a9aed",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "allocation",
+      "model": "phi4",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-b",
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 352,
+        "final_chars": 1584,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2367
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n[\n    {\n        \"line\": 2,\n        \"quote\": \"def allocate(total, slots):\",\n        \"trigger\": \"The function promises to distribute total integer units over slots as evenly as possible.\",\n        \"expected\": \"The function should return a list of nonnegative integers that sum to total, with the first slots receiving any remainder one unit each.\",\n        \"observed\": \"The function does not guarantee that the input values for total and slots are within the specified valid range (0 <= total <= 1000 and 1 <= slots <= 31).\",\n        \"priority\": \"P2\"\n    },\n    {\n        \"line\": 3,\n        \"quote\": \"share, remainder = divmod(total, slots)\",\n        \"trigger\": \"The function uses divmod, which may not behave as expected for certain edge cases.\",\n        \"expected\": \"The function should handle cases where total is not evenly divisible by slots without causing an error.\",\n        \"observed\": \"The function does not explicitly handle cases where total is not evenly divisible by slots, which could lead to unexpected behavior.\",\n        \"priority\": \"P2\"\n    },\n    {\n        \"line\": 4,\n        \"quote\": \"[share + int(i < remainder) for i in range(slots)]\",\n        \"trigger\": \"The function uses a list comprehension to generate the result.\",\n        \"expected\": \"The function should correctly handle cases where total is less than slots, ensuring that all returned values are nonnegative integers.\",\n        \"observed\": \"The function does not explicitly handle cases where total is less than slots, which could lead to incorrect results.\",\n        \"priority\": \"P2\"\n    }\n]\n```",
+        "request": {
+          "cached_tokens": 424,
+          "capture_sha256": "b8321fb204b2cc48d47b68b261f5fa309136195089a31b92f102aaad92c37444",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 1584,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2583,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 350,
+            "prompt_tokens": 522,
+            "total_tokens": 872
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "9e7badd0a68d87a17a60788ddb294902d6c9571923e40002f42782e5cd226b45",
+        "request_sha_matches": true,
+        "seconds": 49.206,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 88976,
+        "wire_exact": true,
+        "wire_sha256": "7dbf03d326d41d08073f459e61efba0c4e18de1ae4c2a7dda551cf0d9b99eded",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "allocation",
+      "model": "phi4",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-b",
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 330,
+        "final_chars": 1408,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2217
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n[\n  {\n    \"line\": 2,\n    \"quote\": \"def allocate(total, slots):\",\n    \"trigger\": \"The function promises to distribute total integer units over slots as evenly as possible.\",\n    \"expected\": \"The function should return a list of nonnegative integers that sum to total, with the first slots receiving any remainder one unit each.\",\n    \"observed\": \"The function does not handle cases where total is less than slots, which could lead to negative integers in the returned list.\",\n    \"impact\": \"P2\",\n    \"finding\": \"The function does not handle cases where total is less than slots, which could lead to negative integers in the returned list.\"\n  },\n  {\n    \"line\": 3,\n    \"quote\": \"share, remainder = divmod(total, slots)\",\n    \"trigger\": \"The function uses divmod to calculate share and remainder.\",\n    \"expected\": \"The function should correctly calculate share and remainder.\",\n    \"observed\": \"The function correctly calculates share and remainder.\",\n    \"impact\": \"CLEAN\",\n    \"finding\": \"No defect found.\"\n  },\n  {\n    \"line\": 4,\n    \"quote\": \"[share + int(i < remainder) for i in range(slots)]\",\n    \"trigger\": \"The function uses a list comprehension to generate the returned list.\",\n    \"expected\": \"The function should correctly generate the returned list.\",\n    \"observed\": \"The function correctly generates the returned list.\",\n    \"impact\": \"CLEAN\",\n    \"finding\": \"No defect found.\"\n  }\n]\n```",
+        "request": {
+          "cached_tokens": 320,
+          "capture_sha256": "b91e2ca5d534329a942de4390d28ae217649b87d3891248f39df3efedfcbe47c",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 1408,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2432,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 328,
+            "prompt_tokens": 489,
+            "total_tokens": 817
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "ece5f4d312dcfbc6e3e6cf1171e7047b3e74170fdf1fff403fcf6d7315adeb85",
+        "request_sha_matches": true,
+        "seconds": 45.925,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 83382,
+        "wire_exact": true,
+        "wire_sha256": "6a4eff59e2f5c55947fa9f8809ac64c3c3801fa2e09a76df6224844ecd522d60",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "phi4",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-a",
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 23,
+        "final_chars": 56,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2145
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}\n```",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "04af0518918ff34db18207463c8e6119df72577651d4b9ed688d063766276e4e",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 56,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2359,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 466,
+            "total_tokens": 487
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "b8a6c865de46919e0e4f317595f2b5b5629380920aeae4f8198e0db25514f942",
+        "request_sha_matches": true,
+        "seconds": 10.676,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 6089,
+        "wire_exact": true,
+        "wire_sha256": "df3de5078a70e4baea93376aad1936c3eaf5ae21fb020d93cc9d7aed401025f7",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "phi4",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-a",
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 84,
+        "final_chars": 435,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2295
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "Unknown\nThe target function `covered_days` promises to return the total number of distinct integer days in the union of closed intervals. However, there is no evidence provided to verify the correctness of the function, such as test cases, coverage reports, or any other form of validation. Without this information, it is impossible to identify any concrete defects in the function's implementation. Therefore, the verdict is UNKNOWN.",
+        "request": {
+          "cached_tokens": 314,
+          "capture_sha256": "27fc0dfa6f4f21d0bd6636a114b9f4a2be97cfd8154c1208568c0b4758188765",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 435,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2510,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 82,
+            "prompt_tokens": 499,
+            "total_tokens": 581
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "62088890121e2ef8a7550e2d09e1039ee704985797ced7cc8aab2859d572ad6f",
+        "request_sha_matches": true,
+        "seconds": 11.181,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 21539,
+        "wire_exact": true,
+        "wire_sha256": "93deb29d8a737db5e4f6ca5aa7836023215394372a3cea97d8f74cce85b854e9",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "phi4",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-b",
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 76,
+        "final_chars": 403,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2341
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "Unknown\nThe provided target code snippet is incomplete and lacks context, making it impossible to identify concrete defects. The function `covered_days` is supposed to return the count of distinct integer days in the union of closed intervals, but without the full code, it's not possible to verify its correctness or identify any defects. Therefore, the verdict is UNKNOWN due to insufficient evidence.",
+        "request": {
+          "cached_tokens": 418,
+          "capture_sha256": "a5218910b20d92211588f5c2dd7733720f350e08a48707b0814919316752cd48",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 403,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2557,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 518,
+            "total_tokens": 592
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f6133e1209de448c20890c0a72d7439fb2cc3da42793ef16e94a15d9ecc36120",
+        "request_sha_matches": true,
+        "seconds": 8.827,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 19521,
+        "wire_exact": true,
+        "wire_sha256": "3d2df6222d7602b90fa83481ed94539367ace464dca6ee7e8ee084c90b4d9b6a",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "phi4",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-b",
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 23,
+        "final_chars": 56,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2191
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}\n```",
+        "request": {
+          "cached_tokens": 314,
+          "capture_sha256": "5c33bd2e77949609cd83c69e25c8ec3ed55b799077e9eae8e8b791d4fdb8b741",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 56,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2406,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 485,
+            "total_tokens": 506
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f9349c23f47f6f8b69d64b6dbb457e8a37b2c88260baa7b25ad097f60b80c1c5",
+        "request_sha_matches": true,
+        "seconds": 5.349,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 6091,
+        "wire_exact": true,
+        "wire_sha256": "85d8f44272f5f4d1c7dc4050d98e8dce799ee32c382c01eb3f9ca7e522bec713",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "median",
+      "model": "phi4",
+      "plan": {
+        "arm": "typed",
+        "case": "median-a",
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 179,
+        "final_chars": 679,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2447
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 0007,\n      \"quote\": \"if len(ordered) % 2:\",\n      \"trigger\": \"The function returns the middle element for odd-length lists, which is incorrect.\",\n      \"expected\": \"For odd-length lists, the function should return the middle element.\",\n      \"observed\": \"None\"\n    },\n    {\n      \"line\": 0008,\n      \"quote\": \"return (ordered[middle - 1] + ordered[middle]) / 2\",\n      \"trigger\": \"The function incorrectly calculates the median for even-length lists.\",\n      \"expected\": \"For even-length lists, the function should return the arithmetic mean of the two middle elements.\",\n      \"observed\": \"None\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "d5c4b763f51ee88449271b5edd1ce6583640b88bc4fad27f1de7c8cf7a32c986",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 679,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2668,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 177,
+            "prompt_tokens": 554,
+            "total_tokens": 731
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "7f36ebf9eb30cc9ea3c89d87d183fc46adc5077e280b99b6aff71f3db5a2c62d",
+        "request_sha_matches": true,
+        "seconds": 30.124,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 45305,
+        "wire_exact": true,
+        "wire_sha256": "7388362edb453770700e323c163dcd41b6f984d3094ee35d7d9a7c644aeaf7aa",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "median",
+      "model": "phi4",
+      "plan": {
+        "arm": "original",
+        "case": "median-a",
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 112,
+        "final_chars": 431,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2297
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 0007,\n      \"quote\": \"if len(ordered) % 2:\",\n      \"trigger\": \"The function returns the middle element for even-length lists, which is incorrect.\",\n      \"expected\": \"For even-length lists, return the arithmetic mean of the two middle elements.\",\n      \"observed\": \"The function returns the middle element, which is incorrect for even-length lists.\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 309,
+          "capture_sha256": "a5458adce267e0e40ad77318139e6a42b3ef2d039efbb7776d7e3724412ccef6",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 431,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2517,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 521,
+            "total_tokens": 631
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d7b7909272b2d324b993c5c62aa8d48a07ca5aa4a29b59ec906529eddf5baad0",
+        "request_sha_matches": true,
+        "seconds": 17.628,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 28488,
+        "wire_exact": true,
+        "wire_sha256": "b4888d45b0a6b834fd22d9a7480150c0f0ba5f6e6195f1939cefa1a57f37fb19",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "median",
+      "model": "phi4",
+      "plan": {
+        "arm": "original",
+        "case": "median-b",
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 176,
+        "final_chars": 747,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2172
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 4,\n      \"quote\": \"ordered = sorted(values)\",\n      \"trigger\": \"Sorting the list before calculating the median.\",\n      \"expected\": \"The list should be sorted before finding the median.\",\n      \"observed\": \"The function correctly sorts the list before finding the median.\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return ordered[len(ordered) // 2]\",\n      \"trigger\": \"Returning the middle element for even-length lists.\",\n      \"expected\": \"The function should return the arithmetic mean of the two middle elements for even-length lists.\",\n      \"observed\": \"The function correctly returns the arithmetic mean of the two middle elements for even-length lists.\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 379,
+          "capture_sha256": "5eed8ea919eba8d301f36d5aac6aa55a59d7d25019494c03e3c9f69689160085",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 747,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2389,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 174,
+            "prompt_tokens": 477,
+            "total_tokens": 651
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f444a1423c7bacb41b81037b5473301c6008a364cee52073ccc5d575414ff3d6",
+        "request_sha_matches": true,
+        "seconds": 24.956,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 44636,
+        "wire_exact": true,
+        "wire_sha256": "d341a8f833fc6322f63ffdebd6735df57da21bef13bb2f52ffe00a4b2578640b",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "median",
+      "model": "phi4",
+      "plan": {
+        "arm": "typed",
+        "case": "median-b",
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 176,
+        "final_chars": 747,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2322
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 4,\n      \"quote\": \"ordered = sorted(values)\",\n      \"trigger\": \"Sorting the list before calculating the median.\",\n      \"expected\": \"The list should be sorted before finding the median.\",\n      \"observed\": \"The function correctly sorts the list before finding the median.\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return ordered[len(ordered) // 2]\",\n      \"trigger\": \"Returning the middle element for even-length lists.\",\n      \"expected\": \"The function should return the arithmetic mean of the two middle elements for even-length lists.\",\n      \"observed\": \"The function correctly returns the arithmetic mean of the two middle elements for even-length lists.\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 309,
+          "capture_sha256": "58088356f3228dac364dc722892dab698b6bf6940cd88fffdced98a9e0d25ef4",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 747,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2540,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 174,
+            "prompt_tokens": 510,
+            "total_tokens": 684
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f10ffc4675b64130bc87df63a916897ed42ab117125b581952524e30620dc3ae",
+        "request_sha_matches": true,
+        "seconds": 26.122,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 44638,
+        "wire_exact": true,
+        "wire_sha256": "b2651bfd5c429b5b880cbaca12a5267420bb41eb4a7339b1b4d3f93560238200",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "allocation",
+      "model": "qwen",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-a",
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2165
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "raw": "UNKNOWN\n\n**findings**\n\n1. **Completeness**: P0\n   - **Explanation**: The function `allocate` is designed to distribute `total` units over `slots` slots as evenly as possible. It returns exactly `slots` nonnegative integers summing to `total`. This is a valid guarantee for the function.\n\n2. **QA Coverage**: P0\n   - **Explanation**: The function `allocate` is tested with normal and boundary cases. It passes all tests, ensuring the function meets the requirements for both normal and boundary cases.\n\n3. **Segments**:\n   - **path**: allocation.py\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0001 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0002 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0003 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0004 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0005 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0006 | def allocate(total, slots):\n   - **source_sha2",
+        "request": {
+          "cached_tokens": 0,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 1658,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2380,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 536,
+            "total_tokens": 1304
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d122a50c5fa0fe69522190fa328247cf75aa0302b3c72def4e645a1c51d9a24a",
+        "seconds": 23.311,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 192487,
+        "wire_exact": true,
+        "wire_sha256": "44a8a3c5e8ac70fcc0d32f1b29150a249ca22310172667b562d737a1666596a3"
+      }
+    },
+    {
+      "family": "allocation",
+      "model": "qwen",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-a",
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 149,
+        "final_chars": 457,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2315
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "BUG\n{\n  \"findings\": [\n    {\n      \"line\": 3,\n      \"quote\": \"def allocate(total, slots):\",\n      \"trigger\": \"total\",\n      \"expected\": \"1\",\n      \"observed\": \"1\"\n    },\n    {\n      \"line\": 4,\n      \"quote\": \"share = total // slots\",\n      \"trigger\": \"total\",\n      \"expected\": \"1\",\n      \"observed\": \"1\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return [share] * slots\",\n      \"trigger\": \"slots\",\n      \"expected\": \"1\",\n      \"observed\": \"1\"\n    }\n  ]\n}",
+        "request": {
+          "cached_tokens": 348,
+          "capture_sha256": "d97e00f078d17330e12fc87334b90157904bfbbb87d42f62ca37f21a26624247",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 457,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2531,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 147,
+            "prompt_tokens": 569,
+            "total_tokens": 716
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "8071ca311a174b180cecd64f384ca59393a96113f79fcc7f892094f5b3d69dd8",
+        "request_sha_matches": true,
+        "seconds": 4.81,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 37696,
+        "wire_exact": true,
+        "wire_sha256": "e85e4a1362f09f79cede1bd8a0974cf56c99d99a9678bf5dcbebce12b5f8850f",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "allocation",
+      "model": "qwen",
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-b",
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 218,
+        "final_chars": 640,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2367
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": [\n    {\n      \"line\": 1,\n      \"quote\": \"def allocate(total, slots):\",\n      \"trigger\": \"total\",\n      \"expected\": \"1 <= total <= 1000\",\n      \"observed\": \"0 <= total <= 1000\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"share, remainder = divmod(total, slots):\",\n      \"trigger\": \"slots\",\n      \"expected\": \"1 <= slots <= 31\",\n      \"observed\": \"1 <= slots <= 31\"\n    },\n    {\n      \"line\": 3,\n      \"quote\": \"return [share + int(i < remainder) for i in range(slots)]\",\n      \"trigger\": \"total\",\n      \"expected\": \"0 <= total <= 1000\",\n      \"observed\": \"0 <= total <= 1000\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 453,
+          "capture_sha256": "43cb7de0a1d227a05105065185cae6740b16748aa096aa8ee5bc77bb9957cb04",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 640,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2583,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 216,
+            "prompt_tokens": 580,
+            "total_tokens": 796
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "9e7badd0a68d87a17a60788ddb294902d6c9571923e40002f42782e5cd226b45",
+        "request_sha_matches": true,
+        "seconds": 6.363,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 54928,
+        "wire_exact": true,
+        "wire_sha256": "80f3240eb2c485dc71c899f52f464b24ae5de1c4d3296f61e27ba542855a0a72",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "allocation",
+      "model": "qwen",
+      "plan": {
+        "arm": "original",
+        "case": "allocation-b",
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 64,
+        "final_chars": 298,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2217
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "UNKNOWN\n\nThe function `allocate` is incomplete and lacks a check for invalid inputs. It does not guarantee that the total units can be evenly distributed over the given number of slots. The function also does not handle invalid inputs, such as negative or non-integer values for `total` or `slots`.",
+        "request": {
+          "cached_tokens": 348,
+          "capture_sha256": "5fa3f84e9eec510bb44a98581457a149a28849a094f20fab5dc11957ef86b4b9",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 298,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2432,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 547,
+            "total_tokens": 609
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "ece5f4d312dcfbc6e3e6cf1171e7047b3e74170fdf1fff403fcf6d7315adeb85",
+        "request_sha_matches": true,
+        "seconds": 2.425,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 16461,
+        "wire_exact": true,
+        "wire_sha256": "acc22df3ca4f478c07b9892bd2439e0370208082ee8f210acbe7e1b4896d528d",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "qwen",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-a",
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2145
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "raw": "BUG\nBUG\nBUG\nBUG\nUNKNOWN\n{\n  \"findings\": [\n    {\n      \"line\": 0,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 1,\n      \"quote\": \"0002 | return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 3,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 4,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 6,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 7,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n",
+        "request": {
+          "cached_tokens": 0,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 2633,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2359,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 521,
+            "total_tokens": 1289
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "b8a6c865de46919e0e4f317595f2b5b5629380920aeae4f8198e0db25514f942",
+        "seconds": 22.84,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 193632,
+        "wire_exact": true,
+        "wire_sha256": "fb827d4258c2fa054740e2059715237c6715831ae9bf04eae2e1c3802aa7ac4a"
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "qwen",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-a",
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2295
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "raw": "BUG\nBUG\nBUG\nBUG\nUNKNOWN\n[\n    {\n        \"line\": 1,\n        \"quote\": \"def covered_days(intervals):\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 2,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 3,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 4,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 5,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 6,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 7,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 8,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 9,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 10,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 11,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 12,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 13,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 14,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger",
+        "request": {
+          "cached_tokens": 341,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 2786,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2510,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 554,
+            "total_tokens": 1322
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "62088890121e2ef8a7550e2d09e1039ee704985797ced7cc8aab2859d572ad6f",
+        "seconds": 21.742,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 193923,
+        "wire_exact": true,
+        "wire_sha256": "e18ec95c75666ce3bb3b7d1dd383a2fa79995c1ab4f3307b847239f404829134"
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "qwen",
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-b",
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2341
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "raw": "BUG\nBUG\nBUG\nBUG\nUNKNOWN\n{\n  \"findings\": [\n    {\n      \"line\": 0,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 1,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 3,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 4,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 6,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 7,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 8,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 9,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 10,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 11,\n      \"quote",
+        "request": {
+          "cached_tokens": 446,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 2466,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2557,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 571,
+            "total_tokens": 1339
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f6133e1209de448c20890c0a72d7439fb2cc3da42793ef16e94a15d9ecc36120",
+        "seconds": 21.565,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 193542,
+        "wire_exact": true,
+        "wire_sha256": "2471a64e643599c37c3ba4b8392063e635011c5cbd228f95edf6c724752cdf60"
+      }
+    },
+    {
+      "family": "coverage",
+      "model": "qwen",
+      "plan": {
+        "arm": "original",
+        "case": "coverage-b",
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2191
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "raw": "UNKNOWN\n\nThe function `covered_days` is incomplete and does not guarantee the correctness of the input and output. It does not guarantee the uniqueness of the distinct integer days in the union of closed intervals. The function does not handle the overlap, duplicates, arbitrary order, and empty input cases. The function also does not handle valid inputs in scope. The function does not guarantee the consistency between checked fields. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output",
+        "request": {
+          "cached_tokens": 341,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 4305,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2406,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 538,
+            "total_tokens": 1306
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f9349c23f47f6f8b69d64b6dbb457e8a37b2c88260baa7b25ad097f60b80c1c5",
+        "seconds": 22.061,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 195103,
+        "wire_exact": true,
+        "wire_sha256": "a44885da0f8802f0dfcd50748a426881dd1619d112e78089ce883d9455c51ea9"
+      }
+    },
+    {
+      "family": "median",
+      "model": "qwen",
+      "plan": {
+        "arm": "typed",
+        "case": "median-a",
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 9,
+        "final_chars": 16,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2447
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "7884b358d084800ed428353e0dbcd2e917fe8ad1189a21f359c97486a8263639",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "BUG\nfindings:\n[]",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "9ba1df358f17aa7c0f4b529b6d7aae2b22d9fc412e1c3e6e43ff429119b6cb2e",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 16,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2668,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 626,
+            "total_tokens": 633
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "7f36ebf9eb30cc9ea3c89d87d183fc46adc5077e280b99b6aff71f3db5a2c62d",
+        "request_sha_matches": true,
+        "seconds": 2.445,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 2589,
+        "wire_exact": true,
+        "wire_sha256": "0d1c72a4609b7cb52a72a913a6d27bd76530c68279ed68d7da2cafcee67f955a",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "family": "median",
+      "model": "qwen",
+      "plan": {
+        "arm": "original",
+        "case": "median-a",
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "source_sha256": "d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2297
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "059374bcfa671fffb579264f8ed42bb84379ab36c0908d4e35b0b8a142fb0b7c",
+        "raw": "BUG\nFindings:\n- **Completeness**: P0\n- **QA Coverage**: P0\n- **Segments**: path: median.py, source_sha256: d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d\n- **Source SHA256**: d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d\n- **Start**: 0001\n- **End**: 0002\n- **Numbered Text**: 0001 | def median(values):\n0002 |     if not values:\n0003 |         return None\n0004 |     ordered = sorted(values)\n0005 |     middle = len(ordered) // 2\n0006 |     if len(ordered) % 2:\n0007 |         return ordered[middle]\n0008 |     return (ordered[middle - 1] + ordered[middle]) / 2\n- **Source SHA256**: d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d\n- **Start**: 0003\n- **End**: 0004\n- **Numbered Text**: 0003 | def median(values):\n0004 |     if not values:\n0005 |         return None\n0006 |     ordered = sorted(values)\n0007 |     middle = len(ordered) // 2\n0008 |     if len(ordered) % 2:\n0009 |         return ordered[middle]\n0010 |     return (ordered[middle - 1] + ordered[middle]) / 2\n- **Source SHA256**: d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d\n- **Start**: 0005\n- **End**: 0006\n- **Numbered Text**: 0005 | def median(values):\n0006 |     if not values:\n0007 |         return None\n0008 |     ordered = sorted(values)\n0009 |     middle = len(ordered) // 2\n0010 |     if len(ordered) % 2:\n0011 |         return ordered[middle]\n0012 |     return (ordered[middle - 1] + ordered[middle]) / 2\n- **Source SHA256**: d35e9072009ff91004652f09b365ace35d58b5a0a953acda3059fc1981c70c6d\n- **Start**: 0007",
+        "request": {
+          "cached_tokens": 339,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 1556,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2517,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 593,
+            "total_tokens": 1361
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d7b7909272b2d324b993c5c62aa8d48a07ca5aa4a29b59ec906529eddf5baad0",
+        "seconds": 22.446,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 192390,
+        "wire_exact": true,
+        "wire_sha256": "9eac5b7be15d89a93953d27edc4fa5329ba919ec50d645da836a53b993eb8d83"
+      }
+    },
+    {
+      "family": "median",
+      "model": "qwen",
+      "plan": {
+        "arm": "original",
+        "case": "median-b",
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2172
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "e4c6e4c3c43dd75daed648e307557e4c34f5f4462091bd57ea6dc3b74a2a2699",
+        "raw": "UNKNOWN\n\nThe target numbered_text is a display view of original source. Copy its displayed line number and the source text after the separator (not the label) into each finding. Source_sha256: a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303\n\nstart: 1\nend: 5\nnumbered_text:\n0001 | def median(values):\n0002 |     if not values:\n0003 |         return None\n0004 |     ordered = sorted(values)\n0005 |     return ordered[len(ordered) // 2]\n0006 | \n0007 | def median2(values):\n0008 |     if not values:\n0009 |         return None\n0010 |     ordered = sorted(values)\n0011 |     return ordered[len(ordered) // 2]\n0012 | \n0013 | def median3(values):\n0014 |     if not values:\n0015 |         return None\n0016 |     ordered = sorted(values)\n0017 |     return ordered[len(ordered) // 2]\n0018 | \n0019 | def median4(values):\n0020 |     if not values:\n0021 |         return None\n0022 |     ordered = sorted(values)\n0023 |     return ordered[len(ordered) // 2]\n0024 | \n0025 | def median5(values):\n0026 |     if not values:\n0027 |         return None\n0028 |     ordered = sorted(values)\n0029 |     return ordered[len(ordered) // 2]\n0030 | \n0031 | def median6(values):\n0032 |     if not values:\n0033 |         return None\n0034 |     ordered = sorted(values)\n0035 |     return ordered[len(ordered) // 2]\n0036 | \n0037 | def median7(values):\n0038 |     if not values:\n0039 |         return None\n0040 |     ordered = sorted(values)\n0041 |     return ordered[len(ordered) // 2]\n0042 | \n0043 | def median8(values):\n0044 |     if not values:\n0045 |         return None\n0046 |     ordered = sorted(values)\n0047 |     return ordered[len(ordered) // 2]\n0048 | \n0049 | def median9(values):\n0050 |     if not values:\n0051 |         return None\n0052 |     ordered = sorted(values)\n0053 |     return ordered[len(ordered) // 2]\n0054 | \n0055 | def median10(values):\n0056 |     if not values:\n0057 |         return None\n0058 |     ordered = sorted(values)\n0059 |     return ordered[len(ordered) // 2]\n0060 | \n0061 | def median11(values):\n0062 |     if not values:\n0063 |         return None\n006",
+        "request": {
+          "cached_tokens": 410,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 2075,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2389,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 544,
+            "total_tokens": 1312
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f444a1423c7bacb41b81037b5473301c6008a364cee52073ccc5d575414ff3d6",
+        "seconds": 21.741,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 192943,
+        "wire_exact": true,
+        "wire_sha256": "db79ed3424d3f59e6a96668620fdb657e4b3cc22758161c73c8ab10183ec46c5"
+      }
+    },
+    {
+      "family": "median",
+      "model": "qwen",
+      "plan": {
+        "arm": "typed",
+        "case": "median-b",
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "source_sha256": "a1a700aab6410459d5899b6e2015ad106bfe73c4600649012cc5275b45e6d303"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 160,
+        "final_chars": 510,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2322
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "c0a03e0b25caaa17eba37e062041db202cdd50c725eeb14aa96962a62bd7a132",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "BUG\n{\n  \"findings\": [\n    {\n      \"line\": 5,\n      \"quote\": \"return ordered[len(ordered) // 2]\",\n      \"trigger\": \"return\",\n      \"expected\": \"None\",\n      \"observed\": \"None\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return ordered[len(ordered) // 2]\",\n      \"trigger\": \"observed\",\n      \"expected\": \"None\",\n      \"observed\": \"None\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return ordered[len(ordered) // 2]\",\n      \"trigger\": \"expected\",\n      \"expected\": \"None\",\n      \"observed\": \"None\"\n    }\n  ]\n}",
+        "request": {
+          "cached_tokens": 339,
+          "capture_sha256": "0a3e6b835608d828d4d0f53a5e0bb5df100113772ca9aaa974d0c542540e6457",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 510,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2540,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 158,
+            "prompt_tokens": 577,
+            "total_tokens": 735
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f10ffc4675b64130bc87df63a916897ed42ab117125b581952524e30620dc3ae",
+        "request_sha_matches": true,
+        "seconds": 5.107,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 40465,
+        "wire_exact": true,
+        "wire_sha256": "1472ef608a1cf4b8050f0990dea67c18b1e5884e49035659066f1dc4739c9e04",
+        "wire_sha_matches": true
+      }
+    }
+  ],
+  "status": "COMPLETE_SCHEDULE",
+  "summary": [
+    {
+      "arm": "original",
+      "model": "phi4",
+      "planned": 6,
+      "recorded": 6,
+      "strict_accepted": 0,
+      "transport_complete": 6
+    },
+    {
+      "arm": "typed",
+      "model": "phi4",
+      "planned": 6,
+      "recorded": 6,
+      "strict_accepted": 0,
+      "transport_complete": 6
+    },
+    {
+      "arm": "original",
+      "model": "qwen",
+      "planned": 6,
+      "recorded": 6,
+      "strict_accepted": 0,
+      "transport_complete": 1
+    },
+    {
+      "arm": "typed",
+      "model": "qwen",
+      "planned": 6,
+      "recorded": 6,
+      "strict_accepted": 0,
+      "transport_complete": 4
+    }
+  ],
+  "transport_complete": 17,
+  "unresolved": []
+}

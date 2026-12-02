@@ -1,0 +1,222 @@
+{
+  "fence_diagnostics": [
+    {
+      "after_single_fence_removal": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "arm": "typed",
+      "case": "allocation-a",
+      "model": "phi4",
+      "original_raw_sha256": "eeaeeff4459dcb60446dada134944c258879fdb4b812afdb92539db94d56a83e",
+      "target_positive": true
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": false,
+        "rejection": "shape",
+        "verdict": null
+      },
+      "arm": "typed",
+      "case": "allocation-b",
+      "model": "phi4",
+      "original_raw_sha256": "5b53ba8bcfd5e15228fb4c37ba0c0a9ebd19028e14f26c1a72c9ef1417ef4c2f",
+      "target_positive": false
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": false,
+        "rejection": "shape",
+        "verdict": null
+      },
+      "arm": "original",
+      "case": "allocation-b",
+      "model": "phi4",
+      "original_raw_sha256": "e8a4c81b266c97bea06dcea5c1d857be153f35bd2c70e9cc82c36df57e9b9589",
+      "target_positive": false
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "arm": "original",
+      "case": "coverage-a",
+      "model": "phi4",
+      "original_raw_sha256": "eeaeeff4459dcb60446dada134944c258879fdb4b812afdb92539db94d56a83e",
+      "target_positive": true
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "arm": "original",
+      "case": "coverage-b",
+      "model": "phi4",
+      "original_raw_sha256": "eeaeeff4459dcb60446dada134944c258879fdb4b812afdb92539db94d56a83e",
+      "target_positive": false
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "arm": "typed",
+      "case": "median-a",
+      "model": "phi4",
+      "original_raw_sha256": "92ddae7d14495961755fc076a247c02f7d58d77c25b6970b9a7a47824287f785",
+      "target_positive": false
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "arm": "original",
+      "case": "median-a",
+      "model": "phi4",
+      "original_raw_sha256": "9f68530e7f21fbac464ed71d9e3a7add3de09cd7bc45ea337fa3ddc1b9afe6a8",
+      "target_positive": false
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "The list should be sorted before finding the median.",
+              "line": 4,
+              "observed": "The function correctly sorts the list before finding the median.",
+              "quote": "ordered = sorted(values)",
+              "trigger": "Sorting the list before calculating the median."
+            },
+            {
+              "expected": "The function should return the arithmetic mean of the two middle elements for even-length lists.",
+              "line": 5,
+              "observed": "The function correctly returns the arithmetic mean of the two middle elements for even-length lists.",
+              "quote": "return ordered[len(ordered) // 2]",
+              "trigger": "Returning the middle element for even-length lists."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "arm": "original",
+      "case": "median-b",
+      "model": "phi4",
+      "original_raw_sha256": "d0e7f86751aa34147077b490fe01093554d80f8ce9e83d6c5beb1d4ddc990480",
+      "target_positive": true
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "The list should be sorted before finding the median.",
+              "line": 4,
+              "observed": "The function correctly sorts the list before finding the median.",
+              "quote": "ordered = sorted(values)",
+              "trigger": "Sorting the list before calculating the median."
+            },
+            {
+              "expected": "The function should return the arithmetic mean of the two middle elements for even-length lists.",
+              "line": 5,
+              "observed": "The function correctly returns the arithmetic mean of the two middle elements for even-length lists.",
+              "quote": "return ordered[len(ordered) // 2]",
+              "trigger": "Returning the middle element for even-length lists."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "arm": "typed",
+      "case": "median-b",
+      "model": "phi4",
+      "original_raw_sha256": "d0e7f86751aa34147077b490fe01093554d80f8ce9e83d6c5beb1d4ddc990480",
+      "target_positive": true
+    },
+    {
+      "after_single_fence_removal": {
+        "accepted": false,
+        "rejection": "verdict",
+        "verdict": null
+      },
+      "arm": "typed",
+      "case": "allocation-b",
+      "model": "qwen",
+      "original_raw_sha256": "bb401f7839097f84c25ab8864f692cc30739466f79d23d3e774a87d978fe617a",
+      "target_positive": false
+    }
+  ],
+  "note": "No original score changed. One exact outer JSON fence may be removed, then original strict validator replayed. Structural acceptance does not imply semantic correctness. Two Phi median-b answers pass only after unwrapping but their observed claims contradict actual behavior; sorting is not a defect. Two positive controls instead abstain. No verified actionable defect established among the completed CPU outputs on manual reading. No full independent adjudication or inference about population performance.",
+  "status": "DIAGNOSTIC_ONLY",
+  "totals": [
+    {
+      "arm": "original",
+      "length_termination": 0,
+      "model": "phi4",
+      "seconds": 109.567,
+      "usage": {
+        "completion_tokens": 657,
+        "prompt_tokens": 2911,
+        "total_tokens": 3568
+      }
+    },
+    {
+      "arm": "typed",
+      "length_termination": 0,
+      "model": "phi4",
+      "seconds": 130.24,
+      "usage": {
+        "completion_tokens": 878,
+        "prompt_tokens": 3109,
+        "total_tokens": 3987
+      }
+    },
+    {
+      "arm": "original",
+      "length_termination": 5,
+      "model": "qwen",
+      "seconds": 114.824,
+      "usage": {
+        "completion_tokens": 3902,
+        "prompt_tokens": 3279,
+        "total_tokens": 7181
+      }
+    },
+    {
+      "arm": "typed",
+      "length_termination": 2,
+      "model": "qwen",
+      "seconds": 62.032,
+      "usage": {
+        "completion_tokens": 2064,
+        "prompt_tokens": 3477,
+        "total_tokens": 5541
+      }
+    }
+  ]
+}

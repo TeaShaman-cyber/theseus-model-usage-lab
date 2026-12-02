@@ -1,0 +1,307 @@
+{
+  "family": "coverage",
+  "model": "phi4",
+  "rows": [
+    {
+      "plan": {
+        "arm": "original",
+        "case": "coverage-a",
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 23,
+        "final_chars": 56,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2145
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}\n```",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "04af0518918ff34db18207463c8e6119df72577651d4b9ed688d063766276e4e",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 56,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2359,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 466,
+            "total_tokens": 487
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "b8a6c865de46919e0e4f317595f2b5b5629380920aeae4f8198e0db25514f942",
+        "request_sha_matches": true,
+        "seconds": 10.676,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 6089,
+        "wire_exact": true,
+        "wire_sha256": "df3de5078a70e4baea93376aad1936c3eaf5ae21fb020d93cc9d7aed401025f7",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-a",
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 84,
+        "final_chars": 435,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2295
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "Unknown\nThe target function `covered_days` promises to return the total number of distinct integer days in the union of closed intervals. However, there is no evidence provided to verify the correctness of the function, such as test cases, coverage reports, or any other form of validation. Without this information, it is impossible to identify any concrete defects in the function's implementation. Therefore, the verdict is UNKNOWN.",
+        "request": {
+          "cached_tokens": 314,
+          "capture_sha256": "27fc0dfa6f4f21d0bd6636a114b9f4a2be97cfd8154c1208568c0b4758188765",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 435,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2510,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 82,
+            "prompt_tokens": 499,
+            "total_tokens": 581
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "62088890121e2ef8a7550e2d09e1039ee704985797ced7cc8aab2859d572ad6f",
+        "request_sha_matches": true,
+        "seconds": 11.181,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 21539,
+        "wire_exact": true,
+        "wire_sha256": "93deb29d8a737db5e4f6ca5aa7836023215394372a3cea97d8f74cce85b854e9",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-b",
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 76,
+        "final_chars": 403,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2341
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "Unknown\nThe provided target code snippet is incomplete and lacks context, making it impossible to identify concrete defects. The function `covered_days` is supposed to return the count of distinct integer days in the union of closed intervals, but without the full code, it's not possible to verify its correctness or identify any defects. Therefore, the verdict is UNKNOWN due to insufficient evidence.",
+        "request": {
+          "cached_tokens": 418,
+          "capture_sha256": "a5218910b20d92211588f5c2dd7733720f350e08a48707b0814919316752cd48",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 403,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2557,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 518,
+            "total_tokens": 592
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f6133e1209de448c20890c0a72d7439fb2cc3da42793ef16e94a15d9ecc36120",
+        "request_sha_matches": true,
+        "seconds": 8.827,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 19521,
+        "wire_exact": true,
+        "wire_sha256": "3d2df6222d7602b90fa83481ed94539367ace464dca6ee7e8ee084c90b4d9b6a",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "original",
+        "case": "coverage-b",
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 23,
+        "final_chars": 56,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2191
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}\n```",
+        "request": {
+          "cached_tokens": 314,
+          "capture_sha256": "5c33bd2e77949609cd83c69e25c8ec3ed55b799077e9eae8e8b791d4fdb8b741",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 56,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2406,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 485,
+            "total_tokens": 506
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f9349c23f47f6f8b69d64b6dbb457e8a37b2c88260baa7b25ad097f60b80c1c5",
+        "request_sha_matches": true,
+        "seconds": 5.349,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 6091,
+        "wire_exact": true,
+        "wire_sha256": "85d8f44272f5f4d1c7dc4050d98e8dce799ee32c382c01eb3f9ca7e522bec713",
+        "wire_sha_matches": true
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}

@@ -1,0 +1,271 @@
+{
+  "family": "coverage",
+  "model": "qwen",
+  "rows": [
+    {
+      "plan": {
+        "arm": "original",
+        "case": "coverage-a",
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2145
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "2cc90a3d27aa42f96cd238f0a4ec216cc4100894c7e93be0f23661d983d3a330",
+        "raw": "BUG\nBUG\nBUG\nBUG\nUNKNOWN\n{\n  \"findings\": [\n    {\n      \"line\": 0,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 1,\n      \"quote\": \"0002 | return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 3,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 4,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 6,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n    },\n    {\n      \"line\": 7,\n      \"quote\": \"0002 |     return sum(end - start + 1 for start, end in intervals)\",\n      \"trigger\": \"return sum(end - start + 1 for start, end in intervals)\",\n      \"expected\": \"sum(end - start + 1 for start, end in intervals)\",\n      \"observed\": \"sum(end - start + 1 for start, end in intervals)\"\n",
+        "request": {
+          "cached_tokens": 0,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 2633,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2359,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 521,
+            "total_tokens": 1289
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "b8a6c865de46919e0e4f317595f2b5b5629380920aeae4f8198e0db25514f942",
+        "seconds": 22.84,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 193632,
+        "wire_exact": true,
+        "wire_sha256": "fb827d4258c2fa054740e2059715237c6715831ae9bf04eae2e1c3802aa7ac4a"
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-a",
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "source_sha256": "3ef5fcf8ca2fc40f917b693b921df4f9529e36baf791bad63783768a7346d36d"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2295
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "f46a3fae55f9e045c0ec316c830d857cede0c85390c937f0973d315297f90b2e",
+        "raw": "BUG\nBUG\nBUG\nBUG\nUNKNOWN\n[\n    {\n        \"line\": 1,\n        \"quote\": \"def covered_days(intervals):\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 2,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 3,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 4,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 5,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 6,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 7,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 8,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 9,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 10,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 11,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 12,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 13,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger\": \"intervals\",\n        \"expected\": \"intervals\",\n        \"observed\": \"intervals\"\n    },\n    {\n        \"line\": 14,\n        \"quote\": \"return sum(end - start + 1 for start, end in intervals)\",\n        \"trigger",
+        "request": {
+          "cached_tokens": 341,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 2786,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2510,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 554,
+            "total_tokens": 1322
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "62088890121e2ef8a7550e2d09e1039ee704985797ced7cc8aab2859d572ad6f",
+        "seconds": 21.742,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 193923,
+        "wire_exact": true,
+        "wire_sha256": "e18ec95c75666ce3bb3b7d1dd383a2fa79995c1ab4f3307b847239f404829134"
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "coverage-b",
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2341
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "01a7bf7ee67422c9a7de5ff2f6579d5953803b5146e25ee179c24a42e13439d1",
+        "raw": "BUG\nBUG\nBUG\nBUG\nUNKNOWN\n{\n  \"findings\": [\n    {\n      \"line\": 0,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 1,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 3,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 4,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 6,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 7,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 8,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 9,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 10,\n      \"quote\": \"def covered_days(intervals):\",\n      \"trigger\": \"len({day for start, end in intervals for day in range(start, end + 1)}).\",\n      \"expected\": \"31\",\n      \"observed\": \"31\"\n    },\n    {\n      \"line\": 11,\n      \"quote",
+        "request": {
+          "cached_tokens": 446,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 2466,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2557,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 571,
+            "total_tokens": 1339
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f6133e1209de448c20890c0a72d7439fb2cc3da42793ef16e94a15d9ecc36120",
+        "seconds": 21.565,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 193542,
+        "wire_exact": true,
+        "wire_sha256": "2471a64e643599c37c3ba4b8392063e635011c5cbd228f95edf6c724752cdf60"
+      }
+    },
+    {
+      "plan": {
+        "arm": "original",
+        "case": "coverage-b",
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "source_sha256": "7f6b57c62d8f63e92d0814e49c90d5632f2561d5c9a929bc96f09a2f0ebbcba3"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2191
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "8a54c83db9aba39bb85cbcaed7995650b8594973209adfa961d2be067875f9df",
+        "raw": "UNKNOWN\n\nThe function `covered_days` is incomplete and does not guarantee the correctness of the input and output. It does not guarantee the uniqueness of the distinct integer days in the union of closed intervals. The function does not handle the overlap, duplicates, arbitrary order, and empty input cases. The function also does not handle valid inputs in scope. The function does not guarantee the consistency between checked fields. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output. The function does not guarantee the correctness of the input and output",
+        "request": {
+          "cached_tokens": 341,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 4305,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2406,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 538,
+            "total_tokens": 1306
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "f9349c23f47f6f8b69d64b6dbb457e8a37b2c88260baa7b25ad097f60b80c1c5",
+        "seconds": 22.061,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 195103,
+        "wire_exact": true,
+        "wire_sha256": "a44885da0f8802f0dfcd50748a426881dd1619d112e78089ce883d9455c51ea9"
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}

@@ -1,0 +1,307 @@
+{
+  "family": "allocation",
+  "model": "phi4",
+  "rows": [
+    {
+      "plan": {
+        "arm": "original",
+        "case": "allocation-a",
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 5,
+        "final_chars": 8,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2165
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "UNKNOWN\n",
+        "request": {
+          "cached_tokens": 0,
+          "capture_sha256": "ebd315f1cb5c4804f668c7f639d3210460c1e108990bdf6ee890f6085a78f7f4",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 8,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2380,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 473,
+            "total_tokens": 476
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d122a50c5fa0fe69522190fa328247cf75aa0302b3c72def4e645a1c51d9a24a",
+        "request_sha_matches": true,
+        "seconds": 5.033,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 1580,
+        "wire_exact": true,
+        "wire_sha256": "13cb0b74e546bbede0c68980c7118c83f56e47742109a1f7badb4ea1081e56b9",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-a",
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 23,
+        "final_chars": 56,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2315
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}\n```",
+        "request": {
+          "cached_tokens": 320,
+          "capture_sha256": "cb569091739d3a64059527368163e0e4727ed1024019225c508190d8b0078a14",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 56,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2531,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 506,
+            "total_tokens": 527
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "8071ca311a174b180cecd64f384ca59393a96113f79fcc7f892094f5b3d69dd8",
+        "request_sha_matches": true,
+        "seconds": 4.78,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 6090,
+        "wire_exact": true,
+        "wire_sha256": "8da4a4f3dfff7c6941fa0ff1c58fe63c73b0f4ccdcac836a5eff6a08b60a9aed",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-b",
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 352,
+        "final_chars": 1584,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2367
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n[\n    {\n        \"line\": 2,\n        \"quote\": \"def allocate(total, slots):\",\n        \"trigger\": \"The function promises to distribute total integer units over slots as evenly as possible.\",\n        \"expected\": \"The function should return a list of nonnegative integers that sum to total, with the first slots receiving any remainder one unit each.\",\n        \"observed\": \"The function does not guarantee that the input values for total and slots are within the specified valid range (0 <= total <= 1000 and 1 <= slots <= 31).\",\n        \"priority\": \"P2\"\n    },\n    {\n        \"line\": 3,\n        \"quote\": \"share, remainder = divmod(total, slots)\",\n        \"trigger\": \"The function uses divmod, which may not behave as expected for certain edge cases.\",\n        \"expected\": \"The function should handle cases where total is not evenly divisible by slots without causing an error.\",\n        \"observed\": \"The function does not explicitly handle cases where total is not evenly divisible by slots, which could lead to unexpected behavior.\",\n        \"priority\": \"P2\"\n    },\n    {\n        \"line\": 4,\n        \"quote\": \"[share + int(i < remainder) for i in range(slots)]\",\n        \"trigger\": \"The function uses a list comprehension to generate the result.\",\n        \"expected\": \"The function should correctly handle cases where total is less than slots, ensuring that all returned values are nonnegative integers.\",\n        \"observed\": \"The function does not explicitly handle cases where total is less than slots, which could lead to incorrect results.\",\n        \"priority\": \"P2\"\n    }\n]\n```",
+        "request": {
+          "cached_tokens": 424,
+          "capture_sha256": "b8321fb204b2cc48d47b68b261f5fa309136195089a31b92f102aaad92c37444",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 1584,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2583,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 350,
+            "prompt_tokens": 522,
+            "total_tokens": 872
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "9e7badd0a68d87a17a60788ddb294902d6c9571923e40002f42782e5cd226b45",
+        "request_sha_matches": true,
+        "seconds": 49.206,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 88976,
+        "wire_exact": true,
+        "wire_sha256": "7dbf03d326d41d08073f459e61efba0c4e18de1ae4c2a7dda551cf0d9b99eded",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "original",
+        "case": "allocation-b",
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 330,
+        "final_chars": 1408,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2217
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n[\n  {\n    \"line\": 2,\n    \"quote\": \"def allocate(total, slots):\",\n    \"trigger\": \"The function promises to distribute total integer units over slots as evenly as possible.\",\n    \"expected\": \"The function should return a list of nonnegative integers that sum to total, with the first slots receiving any remainder one unit each.\",\n    \"observed\": \"The function does not handle cases where total is less than slots, which could lead to negative integers in the returned list.\",\n    \"impact\": \"P2\",\n    \"finding\": \"The function does not handle cases where total is less than slots, which could lead to negative integers in the returned list.\"\n  },\n  {\n    \"line\": 3,\n    \"quote\": \"share, remainder = divmod(total, slots)\",\n    \"trigger\": \"The function uses divmod to calculate share and remainder.\",\n    \"expected\": \"The function should correctly calculate share and remainder.\",\n    \"observed\": \"The function correctly calculates share and remainder.\",\n    \"impact\": \"CLEAN\",\n    \"finding\": \"No defect found.\"\n  },\n  {\n    \"line\": 4,\n    \"quote\": \"[share + int(i < remainder) for i in range(slots)]\",\n    \"trigger\": \"The function uses a list comprehension to generate the returned list.\",\n    \"expected\": \"The function should correctly generate the returned list.\",\n    \"observed\": \"The function correctly generates the returned list.\",\n    \"impact\": \"CLEAN\",\n    \"finding\": \"No defect found.\"\n  }\n]\n```",
+        "request": {
+          "cached_tokens": 320,
+          "capture_sha256": "b91e2ca5d534329a942de4390d28ae217649b87d3891248f39df3efedfcbe47c",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 1408,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2432,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 328,
+            "prompt_tokens": 489,
+            "total_tokens": 817
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "ece5f4d312dcfbc6e3e6cf1171e7047b3e74170fdf1fff403fcf6d7315adeb85",
+        "request_sha_matches": true,
+        "seconds": 45.925,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 83382,
+        "wire_exact": true,
+        "wire_sha256": "6a4eff59e2f5c55947fa9f8809ac64c3c3801fa2e09a76df6224844ecd522d60",
+        "wire_sha_matches": true
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}

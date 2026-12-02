@@ -1,0 +1,298 @@
+{
+  "family": "allocation",
+  "model": "qwen",
+  "rows": [
+    {
+      "plan": {
+        "arm": "original",
+        "case": "allocation-a",
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "incomplete",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "message_chars": [
+          2165
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "0957f319169bf61fb16f282233937357e95fa933ffd524a8743c38ad2e5b0304",
+        "raw": "UNKNOWN\n\n**findings**\n\n1. **Completeness**: P0\n   - **Explanation**: The function `allocate` is designed to distribute `total` units over `slots` slots as evenly as possible. It returns exactly `slots` nonnegative integers summing to `total`. This is a valid guarantee for the function.\n\n2. **QA Coverage**: P0\n   - **Explanation**: The function `allocate` is tested with normal and boundary cases. It passes all tests, ensuring the function meets the requirements for both normal and boundary cases.\n\n3. **Segments**:\n   - **path**: allocation.py\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0001 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0002 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0003 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0004 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0005 | def allocate(total, slots):\n   - **source_sha256**: 42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2\n   - **start**: 1\n   - **end**: 3\n   - **numbered_text**: 0006 | def allocate(total, slots):\n   - **source_sha2",
+        "request": {
+          "cached_tokens": 0,
+          "capture_status": "NOT_SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "length",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "budget_exhausted",
+          "output_chars": 1658,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2380,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 768,
+            "prompt_tokens": 536,
+            "total_tokens": 1304
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "d122a50c5fa0fe69522190fa328247cf75aa0302b3c72def4e645a1c51d9a24a",
+        "seconds": 23.311,
+        "trace": {},
+        "transport_complete": false,
+        "wire_bytes": 192487,
+        "wire_exact": true,
+        "wire_sha256": "44a8a3c5e8ac70fcc0d32f1b29150a249ca22310172667b562d737a1666596a3"
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-a",
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "source_sha256": "42bbc9683d2e31f0d28868b1660095d8565173444f1da99ce5208032632c59d2"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 149,
+        "final_chars": 457,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2315
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "14caa6a93d3f35712f007dce604d873d7ef11e18769a5454f9197737f2a818d4",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "BUG\n{\n  \"findings\": [\n    {\n      \"line\": 3,\n      \"quote\": \"def allocate(total, slots):\",\n      \"trigger\": \"total\",\n      \"expected\": \"1\",\n      \"observed\": \"1\"\n    },\n    {\n      \"line\": 4,\n      \"quote\": \"share = total // slots\",\n      \"trigger\": \"total\",\n      \"expected\": \"1\",\n      \"observed\": \"1\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"return [share] * slots\",\n      \"trigger\": \"slots\",\n      \"expected\": \"1\",\n      \"observed\": \"1\"\n    }\n  ]\n}",
+        "request": {
+          "cached_tokens": 348,
+          "capture_sha256": "d97e00f078d17330e12fc87334b90157904bfbbb87d42f62ca37f21a26624247",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 457,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2531,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 147,
+            "prompt_tokens": 569,
+            "total_tokens": 716
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "8071ca311a174b180cecd64f384ca59393a96113f79fcc7f892094f5b3d69dd8",
+        "request_sha_matches": true,
+        "seconds": 4.81,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 37696,
+        "wire_exact": true,
+        "wire_sha256": "e85e4a1362f09f79cede1bd8a0974cf56c99d99a9678bf5dcbebce12b5f8850f",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "typed",
+        "case": "allocation-b",
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 218,
+        "final_chars": 640,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2367
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "60bd70de9ea41fccac9f7df8308e2d7746edfe05a8f07daddcd631061306861c",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "```json\n{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": [\n    {\n      \"line\": 1,\n      \"quote\": \"def allocate(total, slots):\",\n      \"trigger\": \"total\",\n      \"expected\": \"1 <= total <= 1000\",\n      \"observed\": \"0 <= total <= 1000\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"share, remainder = divmod(total, slots):\",\n      \"trigger\": \"slots\",\n      \"expected\": \"1 <= slots <= 31\",\n      \"observed\": \"1 <= slots <= 31\"\n    },\n    {\n      \"line\": 3,\n      \"quote\": \"return [share + int(i < remainder) for i in range(slots)]\",\n      \"trigger\": \"total\",\n      \"expected\": \"0 <= total <= 1000\",\n      \"observed\": \"0 <= total <= 1000\"\n    }\n  ]\n}\n```",
+        "request": {
+          "cached_tokens": 453,
+          "capture_sha256": "43cb7de0a1d227a05105065185cae6740b16748aa096aa8ee5bc77bb9957cb04",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 640,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2583,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 216,
+            "prompt_tokens": 580,
+            "total_tokens": 796
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "9e7badd0a68d87a17a60788ddb294902d6c9571923e40002f42782e5cd226b45",
+        "request_sha_matches": true,
+        "seconds": 6.363,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 54928,
+        "wire_exact": true,
+        "wire_sha256": "80f3240eb2c485dc71c899f52f464b24ae5de1c4d3296f61e27ba542855a0a72",
+        "wire_sha_matches": true
+      }
+    },
+    {
+      "plan": {
+        "arm": "original",
+        "case": "allocation-b",
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "source_sha256": "77082b4bef8357f4770adb33169e6a7d854a116d9a2e728700ad8863e9d7ad1a"
+      },
+      "quality": {
+        "accepted": false,
+        "rejection": "JSONDecodeError",
+        "verdict": null
+      },
+      "result": {
+        "arm": "direct",
+        "controls": {
+          "max_tokens": 768,
+          "model": "local-review-cpu",
+          "seed": 42,
+          "stream": true,
+          "temperature": 0
+        },
+        "error": null,
+        "events": 64,
+        "final_chars": 298,
+        "final_sha_matches": true,
+        "journal_sha_matches": true,
+        "message_chars": [
+          2217
+        ],
+        "message_roles": [
+          "user"
+        ],
+        "prompt_sha256": "375319415507e7402420f604179ea1d33d6c342b340dde92db392c1a090bc1af",
+        "provider_to_journal_exact": true,
+        "provider_to_native_exact": true,
+        "raw": "UNKNOWN\n\nThe function `allocate` is incomplete and lacks a check for invalid inputs. It does not guarantee that the total units can be evenly distributed over the given number of slots. The function also does not handle invalid inputs, such as negative or non-integer values for `total` or `slots`.",
+        "request": {
+          "cached_tokens": 348,
+          "capture_sha256": "5fa3f84e9eec510bb44a98581457a149a28849a094f20fab5dc11957ef86b4b9",
+          "capture_status": "SAVED",
+          "downstream_delivery": "WRITTEN",
+          "finish": "stop",
+          "http": 200,
+          "max_tokens": 2048,
+          "model": "local-review-cpu",
+          "outcome": "stop",
+          "output_chars": 298,
+          "provider": "local-cpu",
+          "reasoning_chars": 0,
+          "reasoning_effort": null,
+          "request_bytes": 2432,
+          "stream_done": true,
+          "thinking": {
+            "type": "disabled"
+          },
+          "tools": [],
+          "usage": {
+            "completion_tokens": 62,
+            "prompt_tokens": 547,
+            "total_tokens": 609
+          },
+          "wire_capture_status": "SAVED"
+        },
+        "request_count": 1,
+        "request_sha256": "ece5f4d312dcfbc6e3e6cf1171e7047b3e74170fdf1fff403fcf6d7315adeb85",
+        "request_sha_matches": true,
+        "seconds": 2.425,
+        "trace": {},
+        "transport_complete": true,
+        "wire_bytes": 16461,
+        "wire_exact": true,
+        "wire_sha256": "acc22df3ca4f478c07b9892bd2439e0370208082ee8f210acbe7e1b4896d528d",
+        "wire_sha_matches": true
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}
