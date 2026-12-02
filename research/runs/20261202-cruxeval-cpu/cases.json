@@ -1,0 +1,87 @@
+[
+  {
+    "code": "def f(ls, n):\n    answer = 0\n    for i in ls:\n        if i[0] == n:\n            answer = i\n    return answer",
+    "id": "sample_238",
+    "input": "[[1, 9, 4], [83, 0, 5], [9, 6, 100]], 1"
+  },
+  {
+    "code": "def f(array, num):\n    reverse = False\n    if num < 0:\n        reverse = True\n        num *= -1\n    array = array[::-1] * num\n    l = len(array)\n    \n    if reverse:\n        array = array[::-1]\n    return array",
+    "id": "sample_356",
+    "input": "[1, 2], 1"
+  },
+  {
+    "code": "def f(nums):\n    nums[:] = nums[::-1]\n    return nums",
+    "id": "sample_611",
+    "input": "[-6, -2, 1, -3, 0, 1]"
+  },
+  {
+    "code": "def f(nums):\n    if nums[::-1] == nums:\n        return True\n    return False",
+    "id": "sample_758",
+    "input": "[0, 3, 6, 2]"
+  },
+  {
+    "code": "def f(list, start, end):\n    count = 0\n    for i in range(start, end):\n        for j in range(i, end):\n            if list[i] != list[j]:\n                count += 1\n    return count",
+    "id": "sample_793",
+    "input": "[1, 2, 4, 3, 2, 1], 0, 3"
+  },
+  {
+    "code": "def f(lst):\n    lst[1:4] = lst[1:4][::-1]\n    return lst",
+    "id": "sample_174",
+    "input": "[1, 2, 3]"
+  },
+  {
+    "code": "def f(nums, target):\n    count = 0\n    for n1 in nums:\n        for n2 in nums:\n            count += (n1+n2==target)\n    return count",
+    "id": "sample_274",
+    "input": "[1, 2, 3], 4"
+  },
+  {
+    "code": "def f(array, index):\n    if index < 0:\n        index = len(array) + index\n    return array[index]",
+    "id": "sample_475",
+    "input": "[1], 0"
+  },
+  {
+    "code": "def f(nums):\n    return nums[len(nums)//2]",
+    "id": "sample_352",
+    "input": "[-1, -3, -5, -7, 0]"
+  },
+  {
+    "code": "def f(array, target):\n    count, i = 0, 1\n    for j in range(1, len(array)):\n        if ((array[j] > array[j-1]) and (array[j] <= target)): count += i\n        elif array[j] <= array[j-1]: i = 1\n        else: i += 1\n    return count",
+    "id": "sample_223",
+    "input": "[1, 2, -1, 4], 2"
+  },
+  {
+    "code": "def f(nums, idx, added):\n    nums[idx:idx] = (added,)\n    return nums",
+    "id": "sample_498",
+    "input": "[2, 2, 2, 3, 3], 2, 3"
+  },
+  {
+    "code": "def f(nums, start, k):\n    nums[start:start+k] = nums[start:start + k][::-1]\n    return nums",
+    "id": "sample_260",
+    "input": "[1, 2, 3, 4, 5, 6], 4, 2"
+  },
+  {
+    "code": "def f(nums):\n    count = len(nums)\n    for i in range(0, count // 2):\n        nums[i], nums[count-i-1] = nums[count-i-1], nums[i]\n    return nums",
+    "id": "sample_775",
+    "input": "[2, 6, 1, 3, 1]"
+  },
+  {
+    "code": "def f(nums):\n    count = 1\n    for i in range(count, len(nums) - 1, 2):\n        nums[i] = max(nums[i], nums[count-1])\n        count += 1\n    return nums",
+    "id": "sample_300",
+    "input": "[1, 2, 3]"
+  },
+  {
+    "code": "def f(nums, p):\n    prev_p = p - 1\n    if prev_p < 0: prev_p = len(nums) - 1\n    return nums[prev_p]",
+    "id": "sample_741",
+    "input": "[6, 8, 2, 5, 3, 1, 9, 7], 6"
+  },
+  {
+    "code": "def f(array, n):\n    return array[n:]",
+    "id": "sample_178",
+    "input": "[0, 0, 1, 2, 2, 2, 2], 4"
+  },
+  {
+    "code": "def f(nums):\n    middle = len(nums)//2\n    return nums[middle:] + nums[0:middle]",
+    "id": "sample_147",
+    "input": "[1, 1, 1]"
+  }
+]

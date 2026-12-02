@@ -1,0 +1,28 @@
+{
+  "dataset_revision": "b96af0450242eb4da433032b90998f25588a5d0f",
+  "dataset_sha256": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96",
+  "files": {
+    "cases.json": "371976d1f9dfad98c37c050af26419e22d558ba5eb280f99934dc835103e2651",
+    "gold.json": "c625520ffa76f91a8ee4bfb42291aab6ffc03036d3b2d45ae9efba6b647d83f2"
+  },
+  "ids": [
+    "sample_238",
+    "sample_356",
+    "sample_611",
+    "sample_758",
+    "sample_793",
+    "sample_174",
+    "sample_274",
+    "sample_475",
+    "sample_352",
+    "sample_223",
+    "sample_498",
+    "sample_260",
+    "sample_775",
+    "sample_300",
+    "sample_741",
+    "sample_178",
+    "sample_147"
+  ],
+  "upstream_count": 800
+}

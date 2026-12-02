@@ -1,0 +1,11 @@
+# CRUXEval-O numerical CPU subset (#34)
+
+This diagnostic separates prediction of actual program output from open-ended review and JSON finding contracts. It does not replace independent review-task evaluation.
+
+Source: Alex Gu et al., *CRUXEval: A Benchmark for Code Reasoning, Understanding and Execution*, ICML 2024, https://proceedings.mlr.press/v235/gu24c.html. Dataset https://huggingface.co/datasets/cruxeval-org/cruxeval/tree/b96af0450242eb4da433032b90998f25588a5d0f, exact 800-row test.jsonl SHA256 8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96. MIT source license retained. Upstream code repository revision 190faf16d175b5847b0af05d937872b1fb395942.
+
+Selection made before inference: all 17 cases eligible under the numerical/list-only AST filter in cruxeval_cpu.py, bounded literal inputs and outputs, no imports, attributes or external effects, sorted by SHA256 of fixed prefix and task id. All 17 manually inspected as benign numerical/list computations; upstream gold is retained, no dataset code executed. Selection favors small simple tasks and is not representative of the full 800-case benchmark. Inputs and gold physically separate; only the code and input enter the prompt. No model tools. No model-generated code execution. Public training contamination is possible.
+
+Three existing Qwen CPU models, 17 tasks each, same pinned official Q4_K_M weights, llama.cpp b12849, prior author profiles, seed42 and cap768. Three hosted jobs, one per model, finite sequential slots, no retry. Custom prompt requests one Python literal rather than upstream answer-tag assertion; strict bounded literal parse and type-sensitive comparison with official gold. Record completion, literal validity, exact correctness, usage and time. Not an official CRUXEval score, not a held-out test of review ability, no ranking claim. Existing transport and independent receipt replay reused; no raw SSE archive in CPU relay.
+
+Freeze: `PYTHONPATH=research/deepseek-harness:research/nemotron-reviewer python3 -B research/nemotron-reviewer/cruxeval_cpu.py freeze /path/to/pinned/test.jsonl` in a fresh copy without the three existing fixture files. Manifest and separate input/gold files verified before each plan. Retain all attempts including failures.
