@@ -1,0 +1,124 @@
+name: Reviewer CPU schema calibration
+on:
+  push:
+    branches: [research/34-cpu-schema-calibration]
+    paths: ['research/nemotron-reviewer/cpu_schema_calibration.py', '.github/workflows/reviewer-cpu-schema-calibration.yml']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[run-cpu-schema]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        model: [phi4, qwen]
+        family: [coverage, median, allocation]
+        include:
+          - model: phi4
+            repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF
+            revision: 7ff82c2aaa4dde30121698a973765f39be5288c0
+            file: microsoft_Phi-4-mini-instruct-Q4_K_M.gguf
+            size: 2491874688
+            sha: 01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2
+          - model: qwen
+            repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF
+            revision: 9217f5db79a29953eb74d5343926648285ec7e67
+            file: qwen2.5-0.5b-instruct-q4_k_m.gguf
+            size: 491400032
+            sha: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+    env:
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: research/deepseek-harness:research/nemotron-reviewer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify fixed experiment schedule
+        run: python3 -B -m unittest discover -s research/nemotron-reviewer -p test_cpu_schema_calibration.py
+      - name: Pinned public CPU model and runtime
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/reviewer-cpu"
+          mkdir -p "$root/runtime" "$root/receipt"
+          free -b > "$root/receipt/memory.txt"
+          df -B1 "$root" > "$root/receipt/disk.txt"
+          python3 -B - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          assert next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))>=8*1024**2
+          PY
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 180 -o "$root/runtime/runtime.tar.gz" https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 600 -o "$root/runtime/weights.gguf" https://huggingface.co/${{ matrix.repo }}/resolve/${{ matrix.revision }}/${{ matrix.file }}
+          cd "$root/runtime"
+          test "$(stat -c %s weights.gguf)" = ${{ matrix.size }}
+          printf '%s  %s\n' be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 runtime.tar.gz ${{ matrix.sha }} weights.gguf > "$root/receipt/model-runtime.sha256"
+          sha256sum -c "$root/receipt/model-runtime.sha256"
+          tar -xzf runtime.tar.gz --no-same-owner --no-same-permissions
+      - name: Matched local CPU review calls
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/reviewer-cpu"
+          server=$(find "$root/runtime" -type f -name llama-server -print)
+          test -x "$server"
+          cd "$(dirname "$server")"
+          "$server" -m "$root/runtime/weights.gguf" --host 127.0.0.1 --port 18080 --alias local-review-cpu -ngl 0 -t 4 -c 8192 -np 1 --no-context-shift --cache-ram 0 > "$root/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in $(seq 1 120); do
+            kill -0 "$pid"
+            if curl --noproxy '*' --fail --silent --max-time 1 http://127.0.0.1:18080/health >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          cd "$GITHUB_WORKSPACE"
+          git rev-parse HEAD > "$root/receipt/source-revision.txt"
+          python3 -B research/nemotron-reviewer/cpu_schema_calibration.py run ${{ matrix.model }} ${{ matrix.family }} "$root/receipt/schema-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cpu-schema-${{ matrix.model }}-${{ matrix.family }}
+          path: ${{ runner.temp }}/reviewer-cpu/receipt
+          retention-days: 7
+          if-no-files-found: error
+
+  aggregate:
+    if: always() && github.run_attempt == 1 && contains(github.event.head_commit.message, '[run-cpu-schema]')
+    needs: cpu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: research/deepseek-harness:research/nemotron-reviewer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: cpu-schema-*
+          path: ${{ runner.temp }}/schema-shards
+      - name: Verify shard identities and replay all scores
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/schema-shards"
+          mkdir -p "$RUNNER_TEMP/schema-aggregate"
+          for model in phi4 qwen; do
+            for family in coverage median allocation; do
+              if test -f "$root/cpu-schema-$model-$family/schema-receipt.json"; then
+                test "$(cat "$root/cpu-schema-$model-$family/source-revision.txt")" = "$GITHUB_SHA"
+              fi
+            done
+          done
+          python3 -B research/nemotron-reviewer/cpu_schema_calibration.py combine "$root" "$RUNNER_TEMP/schema-aggregate/aggregate.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: schema-aggregate
+          path: ${{ runner.temp }}/schema-aggregate
+          retention-days: 7
+          if-no-files-found: warn
