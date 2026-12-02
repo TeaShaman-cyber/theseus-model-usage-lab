@@ -25,19 +25,29 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def payload(messages, *, output_cap=NIM_CAP):
+def payload(messages, *, output_cap=NIM_CAP, thinking_budget=None):
     if type(output_cap) is not int or output_cap <= 0:
         raise ValueError('positive integer output cap required')
-    return json.dumps({'model':NIM_LIGHTNING_MODEL,'messages':project_history(messages),
+    body={'model':NIM_LIGHTNING_MODEL,'messages':project_history(messages),
                        'stream':True,'stream_options':{'include_usage':True},
                        'max_tokens':output_cap,'temperature':1,'top_p':.95,
                        'chat_template_kwargs':{'enable_thinking':True},
-                       'response_format':{'type':'json_object'}}).encode()
+                       'response_format':{'type':'json_object'}}
+    if thinking_budget is not None:
+        if type(thinking_budget) is not int or not 0 < thinking_budget < output_cap:
+            raise ValueError('thinking budget must leave final answer space')
+        body['thinking_token_budget']=thinking_budget
+    return json.dumps(body).encode()
 
 
-def exchange(folder, messages, *, output_cap=NIM_CAP, deadlines=None):
+def save_stop(row,journal,events,wire):
+    if row.get('stream_done') is True and row.get('finish')=='stop':
+        row['capture_sha256']=journal.save(row,events,wire)
+
+
+def exchange(folder, messages, *, output_cap=NIM_CAP, thinking_budget=None, deadlines=None):
     folder.mkdir(mode=0o700)
-    wire = payload(messages,output_cap=output_cap)
+    wire = payload(messages,output_cap=output_cap,thinking_budget=thinking_budget)
     row = {'model':NIM_LIGHTNING_MODEL,'tools':[],'http':None,'finish':None}
     evidence = StreamEvidence(row)
     start = time.monotonic()
@@ -62,7 +72,7 @@ def exchange(folder, messages, *, output_cap=NIM_CAP, deadlines=None):
                     raise ValueError('provider response rejected')
                 events = [event for _,event in read_sse(DeadlineReader(debug.wrap(response),check),evidence) if event is not None]
             row['stream_done'] = evidence.done
-            row['capture_sha256'] = journal.save(row,events,wire)
+            save_stop(row,journal,events,wire)
         except (ValueError,TypeError,KeyError,OSError,http.client.HTTPException) as exc:
             row['transport_error'] = True
             row['transport_error_class'] = type(exc).__name__

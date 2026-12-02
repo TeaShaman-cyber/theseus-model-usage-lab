@@ -46,3 +46,27 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(base,raised)
         for invalid in (True,0,-1,'16000'):
             with self.assertRaises(ValueError): payload(messages,output_cap=invalid)
+
+    def test_explicit_thinking_budget_reserves_answer_space(self):
+        import json
+        from history_probe import payload
+        messages=initial_messages()
+        base=json.loads(payload(messages,output_cap=16000))
+        split=json.loads(payload(messages,output_cap=16000,thinking_budget=12000))
+        self.assertEqual(split.pop('thinking_token_budget'),12000)
+        self.assertEqual(base,split)
+        for invalid in (True,0,16000,16001):
+            with self.assertRaises(ValueError):
+                payload(messages,output_cap=16000,thinking_budget=invalid)
+
+    def test_length_terminal_is_not_failed_journal_write(self):
+        from unittest.mock import Mock
+        from history_probe import save_stop
+        journal=Mock()
+        row={'finish':'length','stream_done':True}
+        save_stop(row,journal,[],b'wire')
+        journal.save.assert_not_called()
+        self.assertNotIn('capture_sha256',row)
+        row['finish']='stop'
+        save_stop(row,journal,[],b'wire')
+        journal.save.assert_called_once_with(row,[],b'wire')
