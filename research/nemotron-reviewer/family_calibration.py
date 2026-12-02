@@ -1,0 +1,83 @@
+"""Fixed synthetic arithmetic/typing calibration across documented NIM profiles.
+No external tools, arbitrary source ingestion, or paid model calls.
+"""
+from contextlib import ExitStack
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+from synthetic_receipt_review import CASES, prompt, source, score
+from history_probe import HOST, PATH, read_events, save_stop
+from network_deadline import NetworkDeadlines, ResponseWindow, DeadlineReader, DeadlineExpired
+from stream_evidence import StreamEvidence
+from wire_debug import WireDebug
+from response_journal import ResponseJournal
+from dispatch_identity import PacketDispatch
+
+PROFILES = {
+    'lightning': {'model':'nvidia/nemotron-3.5-lightning-30b-a3b','max_tokens':32768,'chat_template_kwargs':{'enable_thinking':True},'reasoning_budget':-1},
+    'ultra': {'model':'nvidia/nemotron-3-ultra-550b-a55b','max_tokens':32768,'chat_template_kwargs':{'enable_thinking':True}},
+    'super': {'model':'nvidia/nemotron-3.5-super-vl-120b-a12b','max_tokens':131072,'reasoning_effort':'high'},
+    'bolt': {'model':'nvidia/nemotron-3.5-bolt-e4b','max_tokens':65536,'chat_template_kwargs':{'enable_thinking':True},'skip_special_tokens':False},
+}
+
+
+def wire(model,case):
+    return json.dumps({**PROFILES[model], 'messages':[{'role':'user','content':prompt(case)}],
+                       'stream':True,'stream_options':{'include_usage':True},'temperature':1,'top_p':.95}).encode()
+
+
+def estimate(input_tokens,cached_tokens,output_tokens):
+    """Published promotional rate sensitivity, not an actual debit."""
+    if not all(type(v) is int and v>=0 for v in (input_tokens,cached_tokens,output_tokens)) or cached_tokens>input_tokens:
+        raise ValueError('invalid usage')
+    return ((input_tokens-cached_tokens)*.098+cached_tokens*.003+output_tokens*.294)/1000000
+
+
+def exchange(folder, model, case):
+    payload=wire(model,case)
+    sha=lambda data:hashlib.sha256(data).hexdigest()
+    row={'model':PROFILES[model]['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(source(case).encode()),'prompt_sha256':sha(prompt(case).encode())}
+    evidence=StreamEvidence(row);start=time.monotonic()
+    folder.mkdir(mode=0o700)
+    with ExitStack() as stack:
+        fd=os.open(folder,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);stack.callback(os.close,fd)
+        debug=WireDebug(fd);journal=ResponseJournal(fd,sha(payload));conn=http.client.HTTPSConnection(HOST,timeout=120);stack.callback(conn.close)
+        debug.start(payload,payload)
+        try:
+            PacketDispatch(fd,sha(payload)).reserve(journal,conn,PATH,payload,row)
+            window=ResponseWindow(NetworkDeadlines(120,3600,3720))
+            conn.request('POST',PATH,body=payload,headers={'Content-Type':'application/json','Accept':'text/event-stream'})
+            response=window.headers(conn,stack);row['http']=response.status;debug.response_headers(response)
+            with window.body() as check:
+                if response.status!=200 or 'text/event-stream' not in response.getheader('Content-Type',''):
+                    debug.error_body(response);raise ValueError('provider response rejected')
+                events=read_events(DeadlineReader(debug.wrap(response),check),evidence)
+            row['stream_done']=evidence.done
+            save_stop(row,journal,events,payload)
+        except (ValueError,TypeError,KeyError,OSError,http.client.HTTPException) as exc:
+            row.update(transport_error=True,transport_error_class=type(exc).__name__)
+            if isinstance(exc,DeadlineExpired): row['network_timeout_kind']=exc.kind
+        finally:
+            row.update(stream_done=evidence.done,outcome=evidence.outcome(),seconds=round(time.monotonic()-start,3));debug.finish(row)
+    row['completed']=bool(row.get('capture_sha256') and row['outcome']=='stop' and not row.get('transport_error'))
+    row['quality']=score(case,json.loads((folder/'provider-final.json').read_bytes())['final_content']) if row['completed'] else None
+    (folder/'result.json').write_text(json.dumps(row,sort_keys=True,indent=2)+'\n')
+    return row
+
+
+def run(root,model):
+    root.mkdir(mode=0o700);rows=[]
+    for case in CASES:
+        row=exchange(root/case,model,case);rows.append(row)
+        (root/'result.json').write_text(json.dumps({'rows':rows},sort_keys=True,indent=2)+'\n')
+        print(json.dumps(row,sort_keys=True),flush=True)
+        if row['http']!=200: break
+    return rows
+
+if __name__=='__main__':
+    os.umask(0o077);run(Path(sys.argv[1]),sys.argv[2])
