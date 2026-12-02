@@ -1,0 +1,316 @@
+{
+  "bitcount-a": {
+    "changed_line": 4,
+    "positive": true,
+    "witness": {
+      "args": [
+        1
+      ],
+      "expected": "1",
+      "observed": "does not terminate: n stays 1"
+    }
+  },
+  "bitcount-b": {
+    "changed_line": 4,
+    "positive": false,
+    "witness": {
+      "args": [
+        1
+      ],
+      "expected": "1",
+      "observed": "1"
+    }
+  },
+  "bucketsort-a": {
+    "changed_line": 7,
+    "positive": false,
+    "witness": {
+      "args": [
+        [
+          2,
+          0
+        ],
+        3
+      ],
+      "expected": "[0, 2]",
+      "observed": "[0, 2]"
+    }
+  },
+  "bucketsort-b": {
+    "changed_line": 7,
+    "positive": true,
+    "witness": {
+      "args": [
+        [
+          2,
+          0
+        ],
+        3
+      ],
+      "expected": "[0, 2]",
+      "observed": "[0, 0]"
+    }
+  },
+  "find_first_in_sorted-a": {
+    "changed_line": 5,
+    "positive": true,
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        2
+      ],
+      "expected": "-1",
+      "observed": "IndexError at arr[1]"
+    }
+  },
+  "find_first_in_sorted-b": {
+    "changed_line": 5,
+    "positive": false,
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        2
+      ],
+      "expected": "-1",
+      "observed": "-1"
+    }
+  },
+  "gcd-a": {
+    "changed_line": 5,
+    "positive": false,
+    "witness": {
+      "args": [
+        13,
+        13
+      ],
+      "expected": "13",
+      "observed": "13"
+    }
+  },
+  "gcd-b": {
+    "changed_line": 5,
+    "positive": true,
+    "witness": {
+      "args": [
+        13,
+        13
+      ],
+      "expected": "13",
+      "observed": "recurses repeatedly with (0, 13)"
+    }
+  },
+  "get_factors-a": {
+    "changed_line": 9,
+    "positive": true,
+    "witness": {
+      "args": [
+        101
+      ],
+      "expected": "[101]",
+      "observed": "[]"
+    }
+  },
+  "get_factors-b": {
+    "changed_line": 9,
+    "positive": false,
+    "witness": {
+      "args": [
+        101
+      ],
+      "expected": "[101]",
+      "observed": "[101]"
+    }
+  },
+  "kth-a": {
+    "changed_line": 12,
+    "positive": false,
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        1
+      ],
+      "expected": "2",
+      "observed": "2"
+    }
+  },
+  "kth-b": {
+    "changed_line": 12,
+    "positive": true,
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        1
+      ],
+      "expected": "2",
+      "observed": "recurses to kth([], 1), then IndexError"
+    }
+  },
+  "lis-a": {
+    "changed_line": 13,
+    "positive": true,
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "expected": "2",
+      "observed": "1"
+    }
+  },
+  "lis-b": {
+    "changed_line": 13,
+    "positive": false,
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "expected": "2",
+      "observed": "2"
+    }
+  },
+  "max_sublist_sum-a": {
+    "changed_line": 6,
+    "positive": false,
+    "witness": {
+      "args": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "expected": "2",
+      "observed": "2"
+    }
+  },
+  "max_sublist_sum-b": {
+    "changed_line": 6,
+    "positive": true,
+    "witness": {
+      "args": [
+        [
+          -1,
+          2
+        ]
+      ],
+      "expected": "2",
+      "observed": "1"
+    }
+  },
+  "mergesort-a": {
+    "changed_line": 16,
+    "positive": true,
+    "witness": {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": "[1]",
+      "observed": "recurses on the unchanged singleton"
+    }
+  },
+  "mergesort-b": {
+    "changed_line": 16,
+    "positive": false,
+    "witness": {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "expected": "[1]",
+      "observed": "[1]"
+    }
+  },
+  "pascal-a": {
+    "changed_line": 5,
+    "positive": false,
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": "[[1], [1, 1]]",
+      "observed": "[[1], [1, 1]]"
+    }
+  },
+  "pascal-b": {
+    "changed_line": 5,
+    "positive": true,
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": "[[1], [1, 1]]",
+      "observed": "[[1], [1]]"
+    }
+  },
+  "possible_change-a": {
+    "changed_line": 4,
+    "positive": true,
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        1
+      ],
+      "expected": "1",
+      "observed": "ValueError unpacking empty coins in recursive branch"
+    }
+  },
+  "possible_change-b": {
+    "changed_line": 4,
+    "positive": false,
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        1
+      ],
+      "expected": "1",
+      "observed": "1"
+    }
+  },
+  "to_base-a": {
+    "changed_line": 8,
+    "positive": false,
+    "witness": {
+      "args": [
+        31,
+        16
+      ],
+      "expected": "1F",
+      "observed": "1F"
+    }
+  },
+  "to_base-b": {
+    "changed_line": 8,
+    "positive": true,
+    "witness": {
+      "args": [
+        31,
+        16
+      ],
+      "expected": "1F",
+      "observed": "F1"
+    }
+  }
+}

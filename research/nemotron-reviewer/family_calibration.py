@@ -127,6 +127,15 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         payload=crux_wire(model,crux_case)
         case_source,task=crux_source(crux_case),crux_prompt(crux_case)
         evaluate=lambda raw:crux_evaluate({'case':crux_case},raw)
+    elif case.startswith('quix-review:'):
+        if (baseline_wire is not None or minimal or not json_mode or producer_evidence
+                or model not in ('super','lightning') or representation!='numbered-text'):
+            raise ValueError('fixed educational review settings')
+        from quixbugs_review import wire as quix_wire, source as quix_source, prompt as quix_prompt, evaluate as quix_evaluate
+        quix_case=case.split(':',1)[1]
+        payload=quix_wire(model,quix_case)
+        case_source,task=quix_source(quix_case),quix_prompt(quix_case)
+        evaluate=lambda raw:quix_evaluate({'case':quix_case},raw)
     elif case.startswith('openrca:'):
         if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('fixed comprehension fixture settings')
