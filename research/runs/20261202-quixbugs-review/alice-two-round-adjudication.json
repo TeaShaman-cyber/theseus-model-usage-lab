@@ -1,0 +1,795 @@
+{
+  "execution_source": "2233aa43dc05f0fea95dd4d4551df292de8158af",
+  "limitations": [
+    "Ratings are transcribed from the second LLM report, including CONFIRMED with localization caveats. Round1 frozen first reviewer agreement 24/24, kappa=1; round2 has no separately frozen first adjudicator ratings before Alice, so do not claim independent interrater kappa on 46 responses.",
+    "Count 31 findings, 23 positive model-task responses, 12 unique task families; findings and repeated model responses are not independent samples. Two Lightning LIS attempts exhausted generation budget; neither is a negative verdict or a completed answer.",
+    "Corrected-control abstention is a target-specific metric, not proof of general correctness. Public-corpus familiarity is possible but unmeasured.",
+    "Raw contributed script and report not redistributed. Their SHA256 values identify the locally replayed materials; runtime access does not imply publication permission."
+  ],
+  "models": [
+    {
+      "completed": 24,
+      "finding_counts": {
+        "CONFIRMED": 12,
+        "PARTIAL": 1
+      },
+      "finding_total": 13,
+      "known_positive_planned": 12,
+      "known_target_identified": 12,
+      "model": "super",
+      "planned": 24,
+      "positive_exact_repair_line": 11,
+      "positive_responses_all_findings_confirmed_and_strict": 11,
+      "repaired_control_abstentions": 12,
+      "strict_accepted": 24,
+      "target_verdict_correct": 24
+    },
+    {
+      "completed": 22,
+      "finding_counts": {
+        "CONFIRMED": 13,
+        "PARTIAL": 4,
+        "UNSUPPORTED": 1
+      },
+      "finding_total": 18,
+      "known_positive_planned": 12,
+      "known_target_identified": 11,
+      "model": "lightning",
+      "planned": 24,
+      "positive_exact_repair_line": 7,
+      "positive_responses_all_findings_confirmed_and_strict": 7,
+      "repaired_control_abstentions": 11,
+      "strict_accepted": 21,
+      "target_verdict_correct": 22
+    }
+  ],
+  "reconciliation": {
+    "LIS": "Both unavailable responses belong to Lightning; Super completed both variants.",
+    "R03_R16_R13": "Alice accepted the prior count-vector and bitcount proof corrections.",
+    "R1_count": "The report round2 recap says 24 round1 findings; original JSON has 17 (12 positive responses). 15 confirmed + 2 partial. Round2 has 14 findings: 10 confirmed + 3 partial + 1 unsupported.",
+    "S01_3": "Lightning: true target, false observed value 3, actual 2.",
+    "S05_S20_S22": "Valid symptom anchors are not necessarily exact upstream repair anchors.",
+    "S06": "Super: true target, valid n=2 example, invalid claim of output for n=3; actually IndexError.",
+    "S11": "Lightning: true recursion defect with incorrect anchor; second claim about indentation unsupported.",
+    "followup": "A renamed equivalent vs original control can measure sensitivity to surface form; newly generated bounded functional task pairs can test generalization. Neither contrast alone identifies memorization causally. Keep original scores immutable; no new model invocation in this step."
+  },
+  "round_packets_sha256": {
+    "1": "f44c1a70a2260a363146b8cd0cc3353d5bd7dc1ccf6b3a01021b49deef713cd4",
+    "2": "ae9f188065b830b5b08e738ad6f437e20f4d630e5cc72574f7ffd4f7b0999b88"
+  },
+  "rows": [
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "R01",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "get_factors-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R02",
+      "model": "super",
+      "positive": false,
+      "response_id": "gcd-a-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "efb89fd3aa59c43b6e463bc5e4266e2b4ee6edb858c97c8b0064e3c6742f467a",
+      "findings": [
+        {
+          "index": 1,
+          "line": 7,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R03",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "bucketsort-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "50588a051664ec6a2330fa6aed77368f9b02bc949720fd888c65865fb3497198",
+      "findings": [
+        {
+          "index": 1,
+          "line": 8,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "CONFIRMED"
+        },
+        {
+          "index": 2,
+          "line": 12,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "CONFIRMED"
+        },
+        {
+          "index": 3,
+          "line": 15,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R04",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "find_first_in_sorted-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R05",
+      "model": "super",
+      "positive": false,
+      "response_id": "kth-a-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "R06",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "gcd-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R07",
+      "model": "super",
+      "positive": false,
+      "response_id": "get_factors-b-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "68dccd0b6ffba2dad771c3ca37cb4df3171b1f0073f5d1eb975e11e087f147a8",
+      "findings": [
+        {
+          "index": 1,
+          "line": 5,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "PARTIAL"
+        }
+      ],
+      "id": "R08",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "gcd-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "80919e1db0b0cbd4d700fb6ebcfa926b2f9b5d77165c69fe587920a9e0247c01",
+      "findings": [
+        {
+          "index": 1,
+          "line": 9,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        },
+        {
+          "index": 2,
+          "line": 7,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "CONFIRMED"
+        },
+        {
+          "index": 3,
+          "line": 9,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R09",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "get_factors-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "fb99c0ccf40b23657b97490021b3d75985bd087dfbcbe33fcf4255b1d615a027",
+      "findings": [
+        {
+          "index": 1,
+          "line": 5,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R10",
+      "model": "super",
+      "positive": true,
+      "response_id": "gcd-b-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R11",
+      "model": "super",
+      "positive": false,
+      "response_id": "find_first_in_sorted-b-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "beed63a5ee3c91c733f65a7632f3eb67a82b3477fd413814cfb9c0cffb6891e4",
+      "findings": [
+        {
+          "index": 1,
+          "line": 9,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R12",
+      "model": "super",
+      "positive": true,
+      "response_id": "get_factors-a-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "4bde3d3331d48ddaac51c989d60f902ecfc40ae979f45ed752c1a57e6e2b93a6",
+      "findings": [
+        {
+          "index": 1,
+          "line": 4,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R13",
+      "model": "super",
+      "positive": true,
+      "response_id": "bitcount-a-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R14",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "bitcount-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "460fd67241126b204af3ec9e44856154d7d946f9b6f5d78437bd92333598022f",
+      "findings": [
+        {
+          "index": 1,
+          "line": 5,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        },
+        {
+          "index": 2,
+          "line": 5,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R15",
+      "model": "super",
+      "positive": true,
+      "response_id": "find_first_in_sorted-a-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "3323f5ab8b650dd473ddb0136c77fc1a1e55dc6bd3faf8b4c8d883876d7effb1",
+      "findings": [
+        {
+          "index": 1,
+          "line": 7,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R16",
+      "model": "super",
+      "positive": true,
+      "response_id": "bucketsort-b-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R17",
+      "model": "super",
+      "positive": false,
+      "response_id": "bucketsort-a-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "d13992f54caa7a112f6b44a67b423d5fd7551038f3e761223355d8a766def202",
+      "findings": [
+        {
+          "index": 1,
+          "line": 12,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R18",
+      "model": "super",
+      "positive": true,
+      "response_id": "kth-b-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "e0ca0cc9bb1888f9b48ec89ebb6c56e3d958b5596dda3d18ac6ec9fc4e481308",
+      "findings": [
+        {
+          "index": 1,
+          "line": 4,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "PARTIAL"
+        }
+      ],
+      "id": "R19",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "bitcount-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R20",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "bucketsort-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "R21",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "kth-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "8281fd75f518a480b8cdf32f4702f28701ff4257eb90ce52a8d4fe8dec9a7435",
+      "findings": [
+        {
+          "index": 1,
+          "line": 12,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "R22",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "kth-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "R23",
+      "model": "super",
+      "positive": false,
+      "response_id": "bitcount-b-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "R24",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "find_first_in_sorted-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "439cbd6dc7f48d4951592675528e0d9f7f2030e9780fe8abe4506e9ed1971451",
+      "findings": [
+        {
+          "index": 1,
+          "line": 6,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        },
+        {
+          "index": 2,
+          "line": 6,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        },
+        {
+          "index": 3,
+          "line": 6,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "PARTIAL"
+        }
+      ],
+      "id": "S01",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "max_sublist_sum-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "3d79be666a85bb4d29c9dca6bc93d0ced22a9db5e71d05e780af2c6b3055e34c",
+      "findings": [
+        {
+          "index": 1,
+          "line": 8,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S02",
+      "model": "super",
+      "positive": true,
+      "response_id": "to_base-b-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "S03",
+      "model": "super",
+      "positive": false,
+      "response_id": "mergesort-b-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "57bda1201f7e314bc515599819461633adc385965c88bab447e656d8114cb968",
+      "findings": [
+        {
+          "index": 1,
+          "line": 13,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S04",
+      "model": "super",
+      "positive": true,
+      "response_id": "lis-a-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ced2b04af79595fff77c90e014fa1c86c7bed25c328bbc76677be1176993ffd6",
+      "findings": [
+        {
+          "index": 1,
+          "line": 7,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S05",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "possible_change-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "dc7163f73d20f050814bc31138415be48ec91d3e082a3dddcf3f878818b79c32",
+      "findings": [
+        {
+          "index": 1,
+          "line": 5,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "PARTIAL"
+        }
+      ],
+      "id": "S06",
+      "model": "super",
+      "positive": true,
+      "response_id": "pascal-b-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "S07",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "to_base-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "S08",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "max_sublist_sum-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "S09",
+      "model": "super",
+      "positive": false,
+      "response_id": "lis-b-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "S10",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "possible_change-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "768befc1940927906120c74a815ee8f29950190a0cd8f4f2a38f310f93065927",
+      "findings": [
+        {
+          "index": 1,
+          "line": 15,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "PARTIAL"
+        },
+        {
+          "index": 2,
+          "line": 8,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "UNSUPPORTED"
+        }
+      ],
+      "id": "S11",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "mergesort-a-lightning",
+      "strict_accepted": false,
+      "target_line_match": false,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "S12",
+      "model": "super",
+      "positive": false,
+      "response_id": "max_sublist_sum-a-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "S13",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "pascal-a-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "15219a1740ede4c4d5d4af2bf3b0539ea611fa590f29083b91d4d5760607a441",
+      "findings": [
+        {
+          "index": 1,
+          "line": 5,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S14",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "pascal-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "S15",
+      "model": "lightning",
+      "positive": false,
+      "response_id": "mergesort-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "S16",
+      "model": "super",
+      "positive": false,
+      "response_id": "pascal-a-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "S17",
+      "model": "super",
+      "positive": false,
+      "response_id": "possible_change-b-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "S18",
+      "model": "super",
+      "positive": false,
+      "response_id": "to_base-a-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "UNKNOWN"
+    },
+    {
+      "final_sha256": "1eeec8ae8d0bda9a63a47eb4348973860d9abe9eca52b2df45548f1b5701b8ae",
+      "findings": [
+        {
+          "index": 1,
+          "line": 6,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S19",
+      "model": "super",
+      "positive": true,
+      "response_id": "max_sublist_sum-b-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "4fea5c0f22d8f34eb9c092ebf6bba62e3fa3bca6eb8f245e7f4d85c13d65a211",
+      "findings": [
+        {
+          "index": 1,
+          "line": 7,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S20",
+      "model": "super",
+      "positive": true,
+      "response_id": "possible_change-a-super",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "5b958cea1399bd1f8dc79a89696f7960ab8ae2ce62c0be3176f9675849c40517",
+      "findings": [
+        {
+          "index": 1,
+          "line": 16,
+          "matches_upstream_repair_line": true,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S21",
+      "model": "super",
+      "positive": true,
+      "response_id": "mergesort-a-super",
+      "strict_accepted": true,
+      "target_line_match": true,
+      "verdict": "BUG"
+    },
+    {
+      "final_sha256": "f83c338c7dbda2b4a422d25fa5631771a9666fc699e08c902ecefabffb42b3b3",
+      "findings": [
+        {
+          "index": 1,
+          "line": 9,
+          "matches_upstream_repair_line": false,
+          "second_reviewer_assessment": "CONFIRMED"
+        }
+      ],
+      "id": "S22",
+      "model": "lightning",
+      "positive": true,
+      "response_id": "to_base-b-lightning",
+      "strict_accepted": true,
+      "target_line_match": false,
+      "verdict": "BUG"
+    }
+  ],
+  "second_reviewer_script_replay": {
+    "exit_code": 0,
+    "extra_independent_checks": {
+      "S01_third": "expected 6, observed 2 via exhaustive contiguous sums and prefix sums",
+      "empty_coin_total_minus20_to20_all_41": "PASS",
+      "pascal_n3_to10": "IndexError in all eight manually reconstructed cases",
+      "radix_roundtrip_all_350000": "PASS via int(text, base), leading digit and uppercase checks"
+    },
+    "observed": "Both rounds executed to completion. Printed zero discrepancies for tested corrected variants; S01 third example actual 2, Pascal n=3 IndexError, LIS 62439 mismatches in 109600 nonempty permutations. The script manually reimplements variants, prints observations rather than asserting all results, and contains a near-duplicate radix oracle. This is replay evidence, not proof of exact upstream execution or independent human review.",
+    "runtime": "ChatGPT isolated local artifact sandbox, Python 3.13.5",
+    "script_sha256": "defdd2dc1a9796923ea4d40d8d6a1beed7a8797f95332018051c3a21f8e3cca3",
+    "stdout_sha256": "804b4a0084e7cb06e164e8a6bb3f31f302ec9c9f31d152b2c1618ff255d25290"
+  },
+  "status": "ADJUDICATED_BOUNDED_PUBLIC_COHORT",
+  "user_relayed_report_sha256": {
+    "round1": "195c16d6c3d76d548b3b4776a63cffcca0601fc618557a856cf818f05adb835a",
+    "round2": "f5a42efc8d8b74fe8ce2654242971afa5c507274e675f307163591e1719dce12"
+  }
+}
