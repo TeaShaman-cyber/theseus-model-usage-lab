@@ -43,7 +43,7 @@ def text_prompt(case):
     return prefix+'\n'+metadata+'numbered_text:\n'+segment['numbered_text']
 
 
-def full_wire(model,case,baseline_wire,*,minimal=False,representation="numbered-json",json_mode=True):
+def full_wire(model,case,baseline_wire,*,minimal=False,representation="numbered-json",json_mode=True,producer_evidence=False):
     """Only the pinned full receipt-verifier cases; no arbitrary review input."""
     from quality_pair import plan, replay_messages
     from cpu_quality import prompt_for
@@ -58,6 +58,11 @@ def full_wire(model,case,baseline_wire,*,minimal=False,representation="numbered-
     if minimal:
         task=text_prompt(case) if representation=='numbered-text' else prompt_for(case,'numbered')
         messages=[{'role':'user','content':task}]
+    if producer_evidence:
+        if not minimal or representation!='numbered-text' or not json_mode:
+            raise ValueError('producer contrast requires literal JSON-output arm')
+        from producer_context import receipt_evidence
+        messages=[{'role':'user','content':task+receipt_evidence()}]
     body=json.loads(baseline_wire)
     for key in ('model','max_tokens','chat_template_kwargs','reasoning_budget','thinking_token_budget','reasoning_effort'):
         body.pop(key,None)
@@ -73,9 +78,17 @@ def estimate(input_tokens,cached_tokens,output_tokens):
     return ((input_tokens-cached_tokens)*.098+cached_tokens*.003+output_tokens*.294)/1000000
 
 
-def exchange(folder, model, case, *, baseline_wire=None, minimal=False, representation="numbered-json", json_mode=True):
-    if baseline_wire is None:
-        if minimal or representation!='numbered-json' or not json_mode:
+def exchange(folder, model, case, *, baseline_wire=None, minimal=False, representation="numbered-json", json_mode=True, producer_evidence=False):
+    from producer_context import MEAN_CASES, mean_wire, mean_source, mean_prompt
+    if case in MEAN_CASES:
+        if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode:
+            raise ValueError('fixed mean fixture settings')
+        from cpu_quality import assess
+        payload=mean_wire(model,case,producer_evidence)
+        case_source,task=mean_source(case),mean_prompt(case,producer_evidence)
+        evaluate=lambda raw:assess(raw,case_source,True)
+    elif baseline_wire is None:
+        if minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('presentation controls require pinned full baseline')
         payload=wire(model,case)
         case_source,task=source(case),prompt(case)
@@ -84,9 +97,12 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         from packet import source as full_source
         from cpu_quality import prompt_for
         from quality_pair import evaluate as full_evaluate
-        payload=full_wire(model,case,baseline_wire,minimal=minimal,representation=representation,json_mode=json_mode)
+        payload=full_wire(model,case,baseline_wire,minimal=minimal,representation=representation,json_mode=json_mode,producer_evidence=producer_evidence)
         case_source=full_source(case)
         task=text_prompt(case) if representation=='numbered-text' else prompt_for(case,'numbered')
+        if producer_evidence:
+            from producer_context import receipt_evidence
+            task+=receipt_evidence()
         evaluate=lambda raw:full_evaluate(case,raw,True)
     sha=lambda data:hashlib.sha256(data).hexdigest()
     row={'model':PROFILES[model]['model'],'case':case,'tools':[],'http':None,'finish':None,'source_sha256':sha(case_source.encode()),'prompt_sha256':sha(task.encode())}
