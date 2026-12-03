@@ -1,0 +1,23 @@
+{
+  "changed_ast_nodes": [
+    "round5"
+  ],
+  "disposition": "Mathematical series closed. Retain prior scores and reports. Ordinary code-review goal; proposed next evaluation on bounded non-security functional behavior of owned software, existing tests and clean controls, same context first then separate context acquisition. No new model runs, production changes, or manuscript publication.",
+  "domain_size": 1024,
+  "evaluation_transfer": "Keep numerical/behavioral evidence, scope, exact anchor, attribution, novelty and repair validity distinct. Passing project tests establishes tested behavior only, not full correctness. Do not infer a candidate repair was proposed merely from a line anchor. No knowledge of model training familiarity.",
+  "original_sha256": "b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5",
+  "remaining_terminology_correction": "Conditional unit is an alternative repair, not restoration of frozen line3 (which is sum without +1). Both individual inverse mutations fail globally. Do not equate any alternative repair with inverse mutation.",
+  "repair_error_counts": {
+    "alternative_line3": 0,
+    "original_AB": 1,
+    "restore_both": 0,
+    "restore_line2": 1024,
+    "restore_line3": 1023
+  },
+  "report_identity": "Owner-relayed report transcribed in Markdown; blank-line spacing normalized. Original claims retained.",
+  "report_sha256": "951455952db6a9ad77ad4226137d648b7b7c22767b2cfeaa45d6a05ea3ae0e4a",
+  "source_bytes": 46513,
+  "source_sha256": "2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc",
+  "unchanged_top_level_functions": 83,
+  "verification_scope": "Inspected unchanged arithmetic definitions only plus independently written conditional repair and closed form; earlier sections and full script not executed."
+}
