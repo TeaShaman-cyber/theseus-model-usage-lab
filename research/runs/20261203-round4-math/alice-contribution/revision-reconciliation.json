@@ -1,0 +1,20 @@
+{
+  "causal_metrics": "For observed failing inputs of round4 the two selected interventions coincide on this additive +/-1 design; round5 separately records output change, local correctness restoration, global correctness, and sufficient joint restoration. A change under a chosen intervention is evidence of dependence, not general proof of unique causation.",
+  "changed_top_level_functions": [
+    "round4"
+  ],
+  "contributor": "Alice, project owner Yandex agent",
+  "crossed_remainders_error_counts": {
+    "A4_cross1": 440,
+    "A4_cross12": 0,
+    "A4_cross2": 440
+  },
+  "domain": 1024,
+  "original_script_sha256": "361062ce019f975173d351e3d87f88564fe7c5ed2b1b5d4f0ba5eac8dc8fdf41",
+  "review_corrections": "Accepted all five previously recorded corrections. U12 exact predicate; U05 per-term effects; U11/U14 are incomplete symbolic predicates, not concrete examples. Independent calls do not show learning.",
+  "revised_script_bytes": 39515,
+  "revised_script_sha256": "7a5467f1d80a001bd91d62444de750d6c2a47c47f39ed0ccba303cc2065ceee5",
+  "source_diff": "round4 print argument order corrected; added three nested pure arithmetic functions and counts; other top-level ASTs unchanged",
+  "unequal_magnitude_overlap": 452,
+  "verification": "Selected new hash-pinned arithmetic definitions verified against direct-search oracle. Unequal magnitude claims verified by independently authored arithmetic formula. No full module execution."
+}
