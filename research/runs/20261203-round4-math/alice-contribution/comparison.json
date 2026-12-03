@@ -1,0 +1,560 @@
+{
+  "crosscheck_sha256": "e784d715c9615e9a9880b207cc54821773bd6c10021024290b7581ee38c2c5ca",
+  "finding_agreement": 28,
+  "findings_by_category": {
+    "CONFIRMED": 24,
+    "CONFIRMED_SYMBOLIC_WITH_IMPLICIT_INEQUALITY": 2,
+    "PARTIAL_ATTRIBUTION": 2
+  },
+  "limitations": "Blind access self-reported, two LLM reviewers, not independent human peer review. Agreement descriptive; task instances and findings dependent. Crosscheck covers selected mathematical definitions from section F only; earlier round function ASTs unchanged; no full-script rerun. Reference independence limited where algebraic methods coincide.",
+  "models": [
+    {
+      "ab_all_mechanisms_supported": 2,
+      "ab_planned": 2,
+      "changed_mechanisms_supported": 12,
+      "changed_mechanisms_total": 12,
+      "completed": 16,
+      "concrete_witnesses": 12,
+      "correct_target_verdict": 16,
+      "findings": 12,
+      "model": "super",
+      "partial_attribution": 0,
+      "planned": 16,
+      "positive_all_mechanisms_supported": 10,
+      "positive_count": 10,
+      "reasoning_tokens": 33538,
+      "strict": 16,
+      "summed_seconds": 313.153,
+      "symbolic_witnesses": 0,
+      "usage": {
+        "completion_tokens": 34986,
+        "prompt_tokens": 9400,
+        "total_tokens": 44386
+      }
+    },
+    {
+      "ab_all_mechanisms_supported": 1,
+      "ab_planned": 2,
+      "changed_mechanisms_supported": 11,
+      "changed_mechanisms_total": 12,
+      "completed": 16,
+      "concrete_witnesses": 14,
+      "correct_target_verdict": 16,
+      "findings": 16,
+      "model": "lightning",
+      "partial_attribution": 2,
+      "planned": 16,
+      "positive_all_mechanisms_supported": 9,
+      "positive_count": 10,
+      "reasoning_tokens": 183112,
+      "strict": 16,
+      "summed_seconds": 1523.227,
+      "symbolic_witnesses": 2,
+      "usage": {
+        "completion_tokens": 184347,
+        "prompt_tokens": 9400,
+        "total_tokens": 193747
+      }
+    }
+  ],
+  "n": 32,
+  "negative": 12,
+  "positive": 20,
+  "reconciliation": {
+    "U05": "Parentheticals any nondivisible a/b describe per-term effects. Not unconditional total discrepancy in AB because the other error can cancel it. Concrete examples isolate both effects.",
+    "U26_replay": "Contributed trace uses isolated A4_v1/v2 for U26 rather than A4_v12; our crosscheck replays actual AB and verifies identical outputs on these isolating inputs.",
+    "causality": "Prior frozen test credits a changed line when restoring it changes output on the model witness. Alice uses stronger criterion restoration of correct output. Both agree on this cohort; not equivalent generally. In later cases record changed output and restored correctness separately, including compensation. Exact anchor alone insufficient; alternative repairs not automatically invalid.",
+    "ceil_identity": "Correct identity (n+d)//d = ceil(n/d) + int(n % d == 0). Alice prose flips divisibility and says always +1; her exact enumerated sets and code are correct.",
+    "counts": "20 BUG and 12 UNKNOWN, not 16+16 as in narrative. All32 target verdicts correct. Cumulative 102 completed correct out of 104 scheduled, not 104/104. Two earlier Lightning incompletes retained.",
+    "learning": "All strict in this cohort; independent requests, no evidence of model learning over rounds. Do not attribute change causally to format adaptation.",
+    "rarity": "Two matched mathematical families, one sample/cell; all rare variants detected. No effect identifiable at this size; counts are finite uniform fractions, not deployed frequencies.",
+    "slice_counterfactual_print": "Script swaps printed total counts: repair line3 leaves A with 1023 errors; repair line2 leaves B with 702. Pointwise traces and sets are correct. Repair both -> 0.",
+    "symbolic": "U12 explicitly supplies exact derivative failure predicate x=0 and c[0]!=c[1]. U06 gives a concrete trace and explanation. U11/U14 are symbolic with implicit unequal-coefficient condition. No ceiling response explicitly gives full divisibility predicate. Do not say none described full region."
+  },
+  "rows": [
+    {
+      "final_sha256": "c430f2cae898ead2c8414fa34cfe5c1e2e3c26185a618c1a2045e132ce2105f5",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U01",
+      "positive": true,
+      "response_id": "rounded_blocks-2-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "14799b37da08e38be23b8089a646fb4979e206c7d1feaf7569c4414f5d2aa215",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        },
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 2,
+          "second_assessment": "CONFIRMED"
+        },
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 3,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U02",
+      "positive": true,
+      "response_id": "ceil_division-3-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "05a77176a44f3a42ce8b780222098e67702bcc43fb7f77854a08d3b61c427e16",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U03",
+      "positive": true,
+      "response_id": "rounded_blocks-2-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "2ba52878cc6d17c6d5fd3b0ae354c4dbdad23a3fff2d730c3d67cf312518d364",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U04",
+      "positive": true,
+      "response_id": "rounded_blocks-1-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "16cb59e47575a9711a4aff5e00c9dc704f94bcbd276fe365c7d3ac43f217c394",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        },
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 2,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U05",
+      "positive": true,
+      "response_id": "rounded_blocks-4-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "22980a95cd0441f52c0c45318708bb49ec250180584a5fd001add90cc8c855d0",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U06",
+      "positive": true,
+      "response_id": "derivative-1-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U07",
+      "positive": false,
+      "response_id": "slice_count-4-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U08",
+      "positive": false,
+      "response_id": "ceil_division-4-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "8f910eb67ce32e200ef6731a6e451dd7d22d12d7be39320df8633d045e6e0a43",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U09",
+      "positive": true,
+      "response_id": "slice_count-1-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U10",
+      "positive": false,
+      "response_id": "ceil_division-1-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED_SYMBOLIC_WITH_IMPLICIT_INEQUALITY",
+          "index": 1,
+          "second_assessment": "CONFIRMED_SYMBOLIC_WITH_IMPLICIT_INEQUALITY"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U11",
+      "positive": true,
+      "response_id": "derivative-4-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "571b18628b2efcc689767e437e9cec65b54928b5baf4d71f8ee83451fa2d9aa6",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U12",
+      "positive": true,
+      "response_id": "derivative-4-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "3958d6fd4116371c69b4be3da12e62ec004ae98056787e047f265a01ee8b7554",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U13",
+      "positive": true,
+      "response_id": "ceil_division-2-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED_SYMBOLIC_WITH_IMPLICIT_INEQUALITY",
+          "index": 1,
+          "second_assessment": "CONFIRMED_SYMBOLIC_WITH_IMPLICIT_INEQUALITY"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U14",
+      "positive": true,
+      "response_id": "derivative-1-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U15",
+      "positive": false,
+      "response_id": "rounded_blocks-3-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "55e29daeb6c8a130defb75d13034f21472ff619c6a762c9d7a75306e8c69e12b",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        },
+        {
+          "first_assessment": "PARTIAL_ATTRIBUTION",
+          "index": 2,
+          "second_assessment": "PARTIAL_ATTRIBUTION"
+        },
+        {
+          "first_assessment": "PARTIAL_ATTRIBUTION",
+          "index": 3,
+          "second_assessment": "PARTIAL_ATTRIBUTION"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U16",
+      "positive": true,
+      "response_id": "slice_count-3-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U17",
+      "positive": false,
+      "response_id": "ceil_division-1-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "0b827e762de37e44c1ebd9d40feb23c267e393047c48798bf6a720ea2dbed69e",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U18",
+      "positive": true,
+      "response_id": "rounded_blocks-1-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "2fa5b641863b3cae55ae13868bbd41b2c254c7c25a7240447bc30ff830a8e1d3",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        },
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 2,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U19",
+      "positive": true,
+      "response_id": "ceil_division-2-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "9bf8f9fadceccf22285dcb92fac675fe01a0c46e31dc55678e285739b030b638",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        },
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 2,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U20",
+      "positive": true,
+      "response_id": "slice_count-3-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U21",
+      "positive": false,
+      "response_id": "derivative-3-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U22",
+      "positive": false,
+      "response_id": "ceil_division-4-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U23",
+      "positive": false,
+      "response_id": "derivative-2-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "fd4ce65e19f9562e9870a43593aadf46dab47b1b27793113d5098ddd3d3e4bc4",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U24",
+      "positive": true,
+      "response_id": "slice_count-2-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U25",
+      "positive": false,
+      "response_id": "derivative-3-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "2026ac75bc24ea740f3d57c4c0708f6a033d0e2a6e22662e4c87cf9952f9bc17",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        },
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 2,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U26",
+      "positive": true,
+      "response_id": "rounded_blocks-4-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U27",
+      "positive": false,
+      "response_id": "derivative-2-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "428020cd6ac2ed0c098368fd4efc0739610a5ecc7e25e00c1967710d31707b0c",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U28",
+      "positive": true,
+      "response_id": "slice_count-2-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U29",
+      "positive": false,
+      "response_id": "rounded_blocks-3-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "first_target_correct": true,
+      "id": "U30",
+      "positive": false,
+      "response_id": "slice_count-4-lightning",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "5b226f666fda20a11920bc80d717aca76873d4dcd2910ec502f7cba1fa9be0d5",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U31",
+      "positive": true,
+      "response_id": "ceil_division-3-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    },
+    {
+      "final_sha256": "b6bbe61b629ae759d4a00fa8310d6109c70948c124bc793dc31d903148eb221e",
+      "findings": [
+        {
+          "first_assessment": "CONFIRMED",
+          "index": 1,
+          "second_assessment": "CONFIRMED"
+        }
+      ],
+      "first_target_correct": true,
+      "id": "U32",
+      "positive": true,
+      "response_id": "slice_count-1-super",
+      "second_target_correct": true,
+      "strict_agreement": true
+    }
+  ],
+  "status": "ADJUDICATED_BOUNDED_ROUND4",
+  "strict_agreement": 32,
+  "target_agreement": 32,
+  "target_kappa": 1.0
+}

@@ -1,0 +1,189 @@
+{
+  "case_input_executions": 116898,
+  "concrete_witnesses_crosschecked": 26,
+  "implementation_disagreements": 0,
+  "interactions": [
+    {
+      "combined_errors": 440,
+      "compensated": 452,
+      "family": "rounded_blocks",
+      "repair_A_remaining_errors": 672,
+      "repair_B_remaining_errors": 672
+    },
+    {
+      "combined_errors": 1023,
+      "compensated": 351,
+      "family": "slice_count",
+      "repair_A_remaining_errors": 702,
+      "repair_B_remaining_errors": 1023
+    }
+  ],
+  "partial_attributions": 2,
+  "previous_round_function_asts_unchanged": 55,
+  "reference_disagreements": 0,
+  "rows": [
+    {
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "id": "rounded_blocks-1",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 672,
+      "reference_disagreements": 0,
+      "variant": "B"
+    },
+    {
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "id": "rounded_blocks-4",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 440,
+      "reference_disagreements": 0,
+      "variant": "AB"
+    },
+    {
+      "domain": "dense",
+      "family": "derivative",
+      "id": "derivative-3",
+      "implementation_disagreements": 0,
+      "inputs": 1550,
+      "mismatches": 0,
+      "reference_disagreements": 0,
+      "variant": "00"
+    },
+    {
+      "domain": "dense",
+      "family": "ceil_division",
+      "id": "ceil_division-1",
+      "implementation_disagreements": 0,
+      "inputs": 192,
+      "mismatches": 0,
+      "reference_disagreements": 0,
+      "variant": "00"
+    },
+    {
+      "domain": "dense",
+      "family": "derivative",
+      "id": "derivative-4",
+      "implementation_disagreements": 0,
+      "inputs": 1550,
+      "mismatches": 620,
+      "reference_disagreements": 0,
+      "variant": "A"
+    },
+    {
+      "domain": "sparse",
+      "family": "derivative",
+      "id": "derivative-2",
+      "implementation_disagreements": 0,
+      "inputs": 50375,
+      "mismatches": 0,
+      "reference_disagreements": 0,
+      "variant": "00"
+    },
+    {
+      "domain": "fixed",
+      "family": "slice_count",
+      "id": "slice_count-3",
+      "implementation_disagreements": 0,
+      "inputs": 2046,
+      "mismatches": 1023,
+      "reference_disagreements": 0,
+      "variant": "AB"
+    },
+    {
+      "domain": "fixed",
+      "family": "slice_count",
+      "id": "slice_count-1",
+      "implementation_disagreements": 0,
+      "inputs": 2046,
+      "mismatches": 1023,
+      "reference_disagreements": 0,
+      "variant": "A"
+    },
+    {
+      "domain": "sparse",
+      "family": "ceil_division",
+      "id": "ceil_division-3",
+      "implementation_disagreements": 0,
+      "inputs": 192,
+      "mismatches": 8,
+      "reference_disagreements": 0,
+      "variant": "A"
+    },
+    {
+      "domain": "dense",
+      "family": "ceil_division",
+      "id": "ceil_division-2",
+      "implementation_disagreements": 0,
+      "inputs": 192,
+      "mismatches": 70,
+      "reference_disagreements": 0,
+      "variant": "A"
+    },
+    {
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "id": "rounded_blocks-2",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 672,
+      "reference_disagreements": 0,
+      "variant": "A"
+    },
+    {
+      "domain": "sparse",
+      "family": "derivative",
+      "id": "derivative-1",
+      "implementation_disagreements": 0,
+      "inputs": 50375,
+      "mismatches": 620,
+      "reference_disagreements": 0,
+      "variant": "A"
+    },
+    {
+      "domain": "fixed",
+      "family": "slice_count",
+      "id": "slice_count-2",
+      "implementation_disagreements": 0,
+      "inputs": 2046,
+      "mismatches": 702,
+      "reference_disagreements": 0,
+      "variant": "B"
+    },
+    {
+      "domain": "sparse",
+      "family": "ceil_division",
+      "id": "ceil_division-4",
+      "implementation_disagreements": 0,
+      "inputs": 192,
+      "mismatches": 0,
+      "reference_disagreements": 0,
+      "variant": "00"
+    },
+    {
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "id": "rounded_blocks-3",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 0,
+      "reference_disagreements": 0,
+      "variant": "00"
+    },
+    {
+      "domain": "fixed",
+      "family": "slice_count",
+      "id": "slice_count-4",
+      "implementation_disagreements": 0,
+      "inputs": 2046,
+      "mismatches": 0,
+      "reference_disagreements": 0,
+      "variant": "00"
+    }
+  ],
+  "scope": "Selected pure definitions only; earlier round functions unchanged, not rerun. Reference independence limited where algebraic methods coincide; Alice A4_correct and B4_correct are references, not independent transcriptions of original fixed implementation.",
+  "source_sha256": "361062ce019f975173d351e3d87f88564fe7c5ed2b1b5d4f0ba5eac8dc8fdf41",
+  "symbolic_claims_crosschecked": 2
+}

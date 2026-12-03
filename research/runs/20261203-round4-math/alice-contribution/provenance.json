@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "round4-report.txt": {
+      "archived_bytes": 17118,
+      "archived_sha256": "93d863242dd07b1fb4531ffc9f4c89ececad4def87dfb5a7638e1cde3ec91bfc",
+      "original_bytes": 17183,
+      "original_sha256": "29098013b140e721c9a905cc040c30279d1189ff8ae2ddad8178890bab0e3108",
+      "session_url_removed": true
+    },
+    "verify_alice_review.py": {
+      "archived_bytes": 37883,
+      "archived_sha256": "361062ce019f975173d351e3d87f88564fe7c5ed2b1b5d4f0ba5eac8dc8fdf41",
+      "original_bytes": 37883,
+      "original_sha256": "361062ce019f975173d351e3d87f88564fe7c5ed2b1b5d4f0ba5eac8dc8fdf41",
+      "session_url_removed": false
+    }
+  },
+  "contributor": "Alice, owner-controlled Yandex research agent",
+  "source": "User uploaded files, byte hashes independently checked in source runtime and after transfer"
+}
