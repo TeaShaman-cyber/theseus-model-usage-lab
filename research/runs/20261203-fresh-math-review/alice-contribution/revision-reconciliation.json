@@ -1,0 +1,35 @@
+{
+  "final_separate_metrics": {
+    "completed_target_verdicts": 24,
+    "exact_repair_line_positive": 9,
+    "mathematical_witness_in_domain": 11,
+    "positive_responses": 12,
+    "strict_shape": 23
+  },
+  "next_design": "Measure rarity separately from interaction; uniform finite-domain error fraction not empirical deployment probability. Track full two-mutation factorial and separate valid witness/anchor/shape and mechanism completeness. No new inference yet.",
+  "original_script_sha256": "7ee576b03f01bed1950327ce1b1ccadf69b946369f69f1746f5751a46ba71a9f",
+  "polynomial_inputs": 19530,
+  "remaining_text_corrections": [
+    "Exact repair anchors 9/12, not 11/12: T07,T11,T19.",
+    "Instruction explicitly required exact five keys within findings.",
+    "Cumulative completed 70/70 across both models combined, not each; planned72, Super36/36, Lightning34/36.",
+    "New script changes trace print statements, not header."
+  ],
+  "report_transcription_sha256": "e0de17f1b07d7e9b1bfaffb4fb4e7033482e2e0b5f85d0963b6862496641ddac",
+  "revised_witness": {
+    "args": [
+      [
+        0,
+        2
+      ],
+      2
+    ],
+    "credited_to_model": false,
+    "observed": 0,
+    "oracle": 1
+  },
+  "script_bytes": 29975,
+  "script_sha256": "3c5b3c3422e44625f3ca08c0080faeb379b49e24a13811af11de48ead7f1841b",
+  "second_reviewer_revision": "T20 PARTIAL due to invalid input; T11/T19 PARTIAL on localization dimension; T07 already non-root. Preserve original ratings.",
+  "source_comparison": "Only round3 print statements changed; all mathematical function ASTs identical. Previous 154566 exhaustive crosscheck remains applicable to unchanged functions. No full-script rerun."
+}
