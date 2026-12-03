@@ -1,0 +1,15 @@
+{
+  "contributor": "Alice (owner-controlled Yandex research agent)",
+  "prior_first_adjudication_commit": "080ce35b8497d0ed97688866eeddf00563f7beed",
+  "replay": "compare_round3.py, only hash-pinned inspected numerical functions from section E; per-input crosscheck, no execution of model answer text or upstream code",
+  "report": {
+    "identity": "manual Markdown transcription of user-relayed report, scientific text retained including mistakes; table spacing normalized, temporary session download link omitted; not claimed byte-identical to chat",
+    "sha256": "58e319ca585fdd5c907cd64a50be63ee923b583f774a174533f59d7a05f35e5a"
+  },
+  "review_packet_sha256": "ac75779b4a5fe7944180c1b3fe7f7972465ce49b862a742c945e8a30d7cc9826",
+  "script": {
+    "bytes": 29517,
+    "identity": "exact user-uploaded file verify_alice_review (1).py, source bytes verified against local sandbox hash",
+    "sha256": "7ee576b03f01bed1950327ce1b1ccadf69b946369f69f1746f5751a46ba71a9f"
+  }
+}

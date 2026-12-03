@@ -1,0 +1,93 @@
+{
+  "case_input_executions": 154566,
+  "implementation_disagreements": 0,
+  "oracle_disagreements": 0,
+  "rows": [
+    {
+      "case": "circular_window-a",
+      "implementation_disagreements": 0,
+      "inputs": 18555,
+      "mismatches": 0,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "circular_window-b",
+      "implementation_disagreements": 0,
+      "inputs": 18555,
+      "mismatches": 1916,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "distance_pairs-a",
+      "implementation_disagreements": 0,
+      "inputs": 11718,
+      "mismatches": 9204,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "distance_pairs-b",
+      "implementation_disagreements": 0,
+      "inputs": 11718,
+      "mismatches": 0,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "weighted_midpoint-a",
+      "implementation_disagreements": 0,
+      "inputs": 363,
+      "mismatches": 0,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "weighted_midpoint-b",
+      "implementation_disagreements": 0,
+      "inputs": 363,
+      "mismatches": 90,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "polynomial-a",
+      "implementation_disagreements": 0,
+      "inputs": 19530,
+      "mismatches": 11108,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "polynomial-b",
+      "implementation_disagreements": 0,
+      "inputs": 19530,
+      "mismatches": 0,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "divisible_subsets-a",
+      "implementation_disagreements": 0,
+      "inputs": 23211,
+      "mismatches": 0,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "divisible_subsets-b",
+      "implementation_disagreements": 0,
+      "inputs": 23211,
+      "mismatches": 14718,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "alternating_run-a",
+      "implementation_disagreements": 0,
+      "inputs": 3906,
+      "mismatches": 3905,
+      "oracle_disagreements": 0
+    },
+    {
+      "case": "alternating_run-b",
+      "implementation_disagreements": 0,
+      "inputs": 3906,
+      "mismatches": 0,
+      "oracle_disagreements": 0
+    }
+  ],
+  "scope": "Only section E selected pure functions. Earlier rounds not rerun. No model response code executed.",
+  "source_sha256": "7ee576b03f01bed1950327ce1b1ccadf69b946369f69f1746f5751a46ba71a9f"
+}
