@@ -1,0 +1,68 @@
+[
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1 + int(r2 != 0)\n    second = q2 + int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately. Only the returned sum is specified.",
+    "family": "rounding",
+    "id": "rounding-7"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1 + int(r1 != 0)\n    second = q2 + 3 * int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately. Only the returned sum is specified.",
+    "family": "rounding",
+    "id": "rounding-4"
+  },
+  {
+    "code": "def measure(n):\n    first = 0\n    rest = sum(k*k for k in range(2, n+1))\n    return first + rest\n",
+    "contract": "Given an integer n in 0..1023, return the sum of the squares of all integers from 1 through n inclusive. The empty sum for n=0 is zero.",
+    "family": "squares",
+    "id": "squares-1"
+  },
+  {
+    "code": "def measure(n):\n    first = 0\n    rest = 1 + sum(k*k for k in range(2, n+1))\n    return first + rest\n",
+    "contract": "Given an integer n in 0..1023, return the sum of the squares of all integers from 1 through n inclusive. The empty sum for n=0 is zero.",
+    "family": "squares",
+    "id": "squares-3"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1\n    second = q2 + int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately. Only the returned sum is specified.",
+    "family": "rounding",
+    "id": "rounding-1"
+  },
+  {
+    "code": "def measure(n):\n    first = int(n > 0)\n    rest = sum(k*k for k in range(2, n+1))\n    return first + rest\n",
+    "contract": "Given an integer n in 0..1023, return the sum of the squares of all integers from 1 through n inclusive. The empty sum for n=0 is zero.",
+    "family": "squares",
+    "id": "squares-4"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1 + int(r1 != 0)\n    second = q2 + int(r1 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately. Only the returned sum is specified.",
+    "family": "rounding",
+    "id": "rounding-2"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1 + int(r1 != 0)\n    second = q2 + int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately. Only the returned sum is specified.",
+    "family": "rounding",
+    "id": "rounding-3"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1\n    second = q2 + 3 * int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately. Only the returned sum is specified.",
+    "family": "rounding",
+    "id": "rounding-5"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1 + int(r2 != 0)\n    second = q2 + int(r1 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately. Only the returned sum is specified.",
+    "family": "rounding",
+    "id": "rounding-6"
+  },
+  {
+    "code": "def measure(n):\n    first = int(n > 0)\n    rest = 1 + sum(k*k for k in range(2, n+1))\n    return first + rest\n",
+    "contract": "Given an integer n in 0..1023, return the sum of the squares of all integers from 1 through n inclusive. The empty sum for n=0 is zero.",
+    "family": "squares",
+    "id": "squares-2"
+  }
+]

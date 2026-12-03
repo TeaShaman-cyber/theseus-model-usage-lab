@@ -154,6 +154,15 @@ def exchange(folder, model, case, *, baseline_wire=None, minimal=False, represen
         payload=round4_wire(model,round4_case)
         case_source,task=round4_source(round4_case),round4_prompt(round4_case)
         evaluate=lambda raw:round4_evaluate({'case':round4_case},raw)
+    elif case.startswith('round5-math:'):
+        if (baseline_wire is not None or minimal or not json_mode or producer_evidence
+                or model not in ('super','lightning') or representation!='numbered-text'):
+            raise ValueError('fixed educational review settings')
+        from round5_math import wire as round5_wire, source as round5_source, prompt as round5_prompt, evaluate as round5_evaluate
+        round5_case=case.split(':',1)[1]
+        payload=round5_wire(model,round5_case)
+        case_source,task=round5_source(round5_case),round5_prompt(round5_case)
+        evaluate=lambda raw:round5_evaluate({'case':round5_case},raw)
     elif case.startswith('openrca:'):
         if baseline_wire is not None or minimal or representation!='numbered-json' or not json_mode or producer_evidence:
             raise ValueError('fixed comprehension fixture settings')

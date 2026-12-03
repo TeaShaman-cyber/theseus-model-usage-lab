@@ -1,0 +1,100 @@
+{
+  "rounding-1": {
+    "changed_lines": [
+      4
+    ],
+    "domain": "fixed",
+    "family": "rounding",
+    "positive": true,
+    "variant": "U1"
+  },
+  "rounding-2": {
+    "changed_lines": [
+      5
+    ],
+    "domain": "fixed",
+    "family": "rounding",
+    "positive": true,
+    "variant": "C2"
+  },
+  "rounding-3": {
+    "changed_lines": [],
+    "domain": "fixed",
+    "family": "rounding",
+    "positive": false,
+    "variant": "00"
+  },
+  "rounding-4": {
+    "changed_lines": [
+      5
+    ],
+    "domain": "fixed",
+    "family": "rounding",
+    "positive": true,
+    "variant": "U2"
+  },
+  "rounding-5": {
+    "changed_lines": [
+      4,
+      5
+    ],
+    "domain": "fixed",
+    "family": "rounding",
+    "positive": true,
+    "variant": "U12"
+  },
+  "rounding-6": {
+    "changed_lines": [
+      4,
+      5
+    ],
+    "domain": "fixed",
+    "family": "rounding",
+    "positive": false,
+    "variant": "C12"
+  },
+  "rounding-7": {
+    "changed_lines": [
+      4
+    ],
+    "domain": "fixed",
+    "family": "rounding",
+    "positive": true,
+    "variant": "C1"
+  },
+  "squares-1": {
+    "changed_lines": [
+      2
+    ],
+    "domain": "fixed",
+    "family": "squares",
+    "positive": true,
+    "variant": "A"
+  },
+  "squares-2": {
+    "changed_lines": [
+      3
+    ],
+    "domain": "fixed",
+    "family": "squares",
+    "positive": true,
+    "variant": "B"
+  },
+  "squares-3": {
+    "changed_lines": [
+      2,
+      3
+    ],
+    "domain": "fixed",
+    "family": "squares",
+    "positive": true,
+    "variant": "AB"
+  },
+  "squares-4": {
+    "changed_lines": [],
+    "domain": "fixed",
+    "family": "squares",
+    "positive": false,
+    "variant": "00"
+  }
+}

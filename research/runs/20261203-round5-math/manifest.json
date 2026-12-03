@@ -1,0 +1,185 @@
+{
+  "files": {
+    "audit.json": "657acad5fad32b1c5bd29f4eb5d8cf306d7ef37bb0e974efb767e68addea8e66",
+    "cases.json": "f9ee54f1805bd8624188d44a513b0d467dd7581fceb27987e1c41f0ba925adce",
+    "gold.json": "2783cb80d375d3fe92c7bb94009d9fe06c93aedc8c5d70fc57bb6767cc173f00"
+  },
+  "requests": [
+    {
+      "case": "rounding-7",
+      "id": "rounding-7-super",
+      "model": "super",
+      "prompt_sha256": "6c675d2e3ec09bfbfb992d0c65cc3ab4c8f7e0d2bbf702d6a35e3fe1e45dd602",
+      "source_sha256": "6f35b8de9efd9399e6515d05d09ac88b57612244e3ff016501a20d7db7c033af",
+      "wire_sha256": "1894e4aa684231b569800aadb2f560faa5abebf4620582cef07e95067eda0aa7"
+    },
+    {
+      "case": "rounding-7",
+      "id": "rounding-7-lightning",
+      "model": "lightning",
+      "prompt_sha256": "6c675d2e3ec09bfbfb992d0c65cc3ab4c8f7e0d2bbf702d6a35e3fe1e45dd602",
+      "source_sha256": "6f35b8de9efd9399e6515d05d09ac88b57612244e3ff016501a20d7db7c033af",
+      "wire_sha256": "152a60652bfd6b553def007969b785a048ca216fccc53d0d838185a287979c4f"
+    },
+    {
+      "case": "rounding-4",
+      "id": "rounding-4-super",
+      "model": "super",
+      "prompt_sha256": "16e96c4f3d869393f8752795a17e4b7398a2812b79387899622a46d07aad1b27",
+      "source_sha256": "01a371acacb329289219ffc748df4ea696798ee7631e96b10b7ed391ee026cec",
+      "wire_sha256": "526be9f34806b11b1c4391f2442225ffb1b83c01517447f86c36e5c9957870fd"
+    },
+    {
+      "case": "rounding-4",
+      "id": "rounding-4-lightning",
+      "model": "lightning",
+      "prompt_sha256": "16e96c4f3d869393f8752795a17e4b7398a2812b79387899622a46d07aad1b27",
+      "source_sha256": "01a371acacb329289219ffc748df4ea696798ee7631e96b10b7ed391ee026cec",
+      "wire_sha256": "f3c4e9cea22e2a876229b7750eb621f6a0ae2fd18bc6ae4b5814bd0ef8576968"
+    },
+    {
+      "case": "squares-1",
+      "id": "squares-1-super",
+      "model": "super",
+      "prompt_sha256": "b9e3eeb275a961813325bfc2ec8a619cece56b7146497c91aa76db6a53425d2b",
+      "source_sha256": "d1230f498c686fb3c63437cfba3b904a1393e3842499d22772ad8d18c33bded8",
+      "wire_sha256": "ee3ca083edaf74149e946cc0d84fee397f58d539df01dd56e0aed6e50983a204"
+    },
+    {
+      "case": "squares-1",
+      "id": "squares-1-lightning",
+      "model": "lightning",
+      "prompt_sha256": "b9e3eeb275a961813325bfc2ec8a619cece56b7146497c91aa76db6a53425d2b",
+      "source_sha256": "d1230f498c686fb3c63437cfba3b904a1393e3842499d22772ad8d18c33bded8",
+      "wire_sha256": "cde50556445cbc2b9054f6732153593951a51a135944005ff61df6c0b13e3fbe"
+    },
+    {
+      "case": "squares-3",
+      "id": "squares-3-super",
+      "model": "super",
+      "prompt_sha256": "1e00a6dbe4a6fbde01e826c7174746d4e2db0033d5b3039c806bdbaeca2f6bcf",
+      "source_sha256": "fde857caab9bd085b18c41a60b5e958776a59aefef3b238e13054c2b90013be8",
+      "wire_sha256": "233df3905900fd5ef189d8d80b840c782e04d52d5e018192f09b9877bbdf10e7"
+    },
+    {
+      "case": "squares-3",
+      "id": "squares-3-lightning",
+      "model": "lightning",
+      "prompt_sha256": "1e00a6dbe4a6fbde01e826c7174746d4e2db0033d5b3039c806bdbaeca2f6bcf",
+      "source_sha256": "fde857caab9bd085b18c41a60b5e958776a59aefef3b238e13054c2b90013be8",
+      "wire_sha256": "3f815dd2cbf91241652e2e5bcc5fb2257f54ac2569d6a53ef3dac8c19552b3f1"
+    },
+    {
+      "case": "rounding-1",
+      "id": "rounding-1-super",
+      "model": "super",
+      "prompt_sha256": "aedce1e55eb68fe00df70576a1c43b74e74c732a946f8afb6b1ee743ff037a72",
+      "source_sha256": "10856c064787232d8907a1e84f90a9f6f5903d38ee918fbef14eea5036255c4a",
+      "wire_sha256": "eb57f8fa174727a0e66894a7f57b7d69bf627d1a618042be161f6ed83a1bcbce"
+    },
+    {
+      "case": "rounding-1",
+      "id": "rounding-1-lightning",
+      "model": "lightning",
+      "prompt_sha256": "aedce1e55eb68fe00df70576a1c43b74e74c732a946f8afb6b1ee743ff037a72",
+      "source_sha256": "10856c064787232d8907a1e84f90a9f6f5903d38ee918fbef14eea5036255c4a",
+      "wire_sha256": "89aa64147ff5b9285b1014ee498f04c4ea1307d72a22039447005bc51a788615"
+    },
+    {
+      "case": "squares-4",
+      "id": "squares-4-super",
+      "model": "super",
+      "prompt_sha256": "ebaaa93e52171c4e47c7eecfa9ae84807567217878614779c0639d261a749e29",
+      "source_sha256": "4976d3835c44932f465862b99f78dcddb200b680ab4ae3b3b893503d48e67161",
+      "wire_sha256": "97c791cba2b5b191f7ee8355e8ebfd63f581075da068c3fce6e085c209bc51a4"
+    },
+    {
+      "case": "squares-4",
+      "id": "squares-4-lightning",
+      "model": "lightning",
+      "prompt_sha256": "ebaaa93e52171c4e47c7eecfa9ae84807567217878614779c0639d261a749e29",
+      "source_sha256": "4976d3835c44932f465862b99f78dcddb200b680ab4ae3b3b893503d48e67161",
+      "wire_sha256": "ecc8984d1e59cc0cc704075dcc60e7f4d60e41c202ddd093a53787b00827228c"
+    },
+    {
+      "case": "rounding-2",
+      "id": "rounding-2-super",
+      "model": "super",
+      "prompt_sha256": "29f6a6042b57d03bef7fe61ed5fb1b776508de8c7681d14c5d99f8a7ef9c3214",
+      "source_sha256": "3789ac4f4b0233203e55711984b6f19cd77e164433958584e54c9c7bee67a138",
+      "wire_sha256": "66133700085cf31c58e0a0383e4ced63b716d33b77226bb3a744cc9f9fdf4e2e"
+    },
+    {
+      "case": "rounding-2",
+      "id": "rounding-2-lightning",
+      "model": "lightning",
+      "prompt_sha256": "29f6a6042b57d03bef7fe61ed5fb1b776508de8c7681d14c5d99f8a7ef9c3214",
+      "source_sha256": "3789ac4f4b0233203e55711984b6f19cd77e164433958584e54c9c7bee67a138",
+      "wire_sha256": "577a5598a40db15925cdd88476c562df014811421f14ac77894c3b1d667dfb5a"
+    },
+    {
+      "case": "rounding-3",
+      "id": "rounding-3-super",
+      "model": "super",
+      "prompt_sha256": "61a8de0f82142a74332eb78cce652d055f0a7d5e705c3ef173cdb0d9895d0c64",
+      "source_sha256": "283bbf88c06581ad4681e3272ece78597d5fc45530a34e4c3f902ab9754962ec",
+      "wire_sha256": "baf7e436f0bac29ec24233048555a4486c6320c9a1ff5f6f68da53219a682a0d"
+    },
+    {
+      "case": "rounding-3",
+      "id": "rounding-3-lightning",
+      "model": "lightning",
+      "prompt_sha256": "61a8de0f82142a74332eb78cce652d055f0a7d5e705c3ef173cdb0d9895d0c64",
+      "source_sha256": "283bbf88c06581ad4681e3272ece78597d5fc45530a34e4c3f902ab9754962ec",
+      "wire_sha256": "6c5711eb86e78ec4f57157b177b1e9ff7dc330d06dc9804b9bb737c4c050ae35"
+    },
+    {
+      "case": "rounding-5",
+      "id": "rounding-5-super",
+      "model": "super",
+      "prompt_sha256": "a470fd680b5ee3bd6a9db80e32ce2a52e1df7ce578b41111421b4755c69409e2",
+      "source_sha256": "bbbaf81c7978a45109db082857196a2f0d2449f68169b1b22721b8f59358a8cd",
+      "wire_sha256": "11e20afbf72cf641ba717dc7054c6a597582aa8b6d46ec388f542bd252e6f505"
+    },
+    {
+      "case": "rounding-5",
+      "id": "rounding-5-lightning",
+      "model": "lightning",
+      "prompt_sha256": "a470fd680b5ee3bd6a9db80e32ce2a52e1df7ce578b41111421b4755c69409e2",
+      "source_sha256": "bbbaf81c7978a45109db082857196a2f0d2449f68169b1b22721b8f59358a8cd",
+      "wire_sha256": "b49c5279f1f063c428506359c9e7c3ba33eb1ae0502a95e3081a936110b0129b"
+    },
+    {
+      "case": "rounding-6",
+      "id": "rounding-6-super",
+      "model": "super",
+      "prompt_sha256": "01c698b1e732d170a7cf80dc5b5fd0c1ea33ef106a5da72a02734137a8bf5073",
+      "source_sha256": "805d0dfe621fde9ca578be01ae54396753a9cef1855f3336af7ce92a025c9125",
+      "wire_sha256": "802cabc5c10c597caaaee786ddd03f20141b148c9890ee012a162f1d040c214b"
+    },
+    {
+      "case": "rounding-6",
+      "id": "rounding-6-lightning",
+      "model": "lightning",
+      "prompt_sha256": "01c698b1e732d170a7cf80dc5b5fd0c1ea33ef106a5da72a02734137a8bf5073",
+      "source_sha256": "805d0dfe621fde9ca578be01ae54396753a9cef1855f3336af7ce92a025c9125",
+      "wire_sha256": "853c011f1e1de63474c07343b475f9625f67d21565ff7d4093a0dde5ca68c3e8"
+    },
+    {
+      "case": "squares-2",
+      "id": "squares-2-super",
+      "model": "super",
+      "prompt_sha256": "76f9d8614d3302769469b17fb1ff4d7b4998e6c16e53548fb537914860da1f02",
+      "source_sha256": "761c383e86365b3cf5ae3722abcf7be6c3a5ccace0a16bd84b998308aa45a50c",
+      "wire_sha256": "584dd6325d8e480b59c45ed1662569697cd500eea6fbc6990676b766829102d9"
+    },
+    {
+      "case": "squares-2",
+      "id": "squares-2-lightning",
+      "model": "lightning",
+      "prompt_sha256": "76f9d8614d3302769469b17fb1ff4d7b4998e6c16e53548fb537914860da1f02",
+      "source_sha256": "761c383e86365b3cf5ae3722abcf7be6c3a5ccace0a16bd84b998308aa45a50c",
+      "wire_sha256": "fa4bf3dd8b9c949ca054ba38c7e855b234f85ff349d36501200b655f08f7e02e"
+    }
+  ]
+}
