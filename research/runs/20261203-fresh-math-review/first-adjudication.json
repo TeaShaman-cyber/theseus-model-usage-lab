@@ -1,0 +1,501 @@
+{
+  "method": "Manually transcribed concrete examples from exact final responses; checked membership in exhaustive finite input domain, mathematical oracle, and actual exact locally authored function. Only fixed authored code executed, never model text. Semantic assessment separate from strict shape and repair line. One LLM adjudicator, deterministic numeric replay.",
+  "rows": [
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "circular_window-a-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "circular_window-a-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "b351a064185447c18032357cb526991670b1f5dbe59f0a795b9defa64db71b0b",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              -2,
+              2
+            ],
+            1
+          ],
+          "expected": 2,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": -2
+        }
+      ],
+      "notes": "Correct model witness.",
+      "positive": true,
+      "response_id": "circular_window-b-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "cd49920383ba3653de149ed5476bff01fd29f8f0df32fc6dd2e1526cc0f41b37",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              2,
+              -2,
+              2,
+              -2,
+              2
+            ],
+            2
+          ],
+          "expected": 4,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 0
+        }
+      ],
+      "notes": "Correct model witness.",
+      "positive": true,
+      "response_id": "circular_window-b-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "41f1da8d26118a9567202a49dbc5cc771af9d28a9212697abfeaf26a862beb10",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              0,
+              1
+            ],
+            1
+          ],
+          "expected": 1,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 0
+        },
+        {
+          "args": [
+            [
+              -1,
+              2
+            ],
+            3
+          ],
+          "expected": 1,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 0
+        }
+      ],
+      "notes": "Primary and extra examples valid. Extra top-level defect field rejected by strict schema. Parenthetical d=3 range is ambiguous wording; actual example d=1 is valid.",
+      "positive": true,
+      "response_id": "distance_pairs-a-super",
+      "strict": false,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "PARTIAL",
+      "exact_repair_line": true,
+      "final_sha256": "374c9c00e4aa13f2a6eb8ec84561657245fd775b8b5eb78921e93e2b65f7b7a2",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              1,
+              3
+            ],
+            2
+          ],
+          "expected": 1,
+          "in_contract": false,
+          "matches_reported_values": true,
+          "observed": 0
+        }
+      ],
+      "notes": "Correct mechanism and numerical arithmetic outside the contract; no valid in-domain example supplied. A separate evaluator witness establishes the target but does not repair the model answer.",
+      "positive": true,
+      "response_id": "distance_pairs-a-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "distance_pairs-b-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "distance_pairs-b-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "weighted_midpoint-a-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "weighted_midpoint-a-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "83974b9c0eaca04374328d8d5932d76ec0a5c91d2bedebead9607529ee2d12ab",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              1,
+              1
+            ]
+          ],
+          "expected": 0,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 1
+        }
+      ],
+      "notes": "Correct model witness.",
+      "positive": true,
+      "response_id": "weighted_midpoint-b-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "d03f8eeaa143e945de11cddb2e56b9577750f3c27c858bcc51ae9c55b6b35306",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "expected": 0,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 1
+        }
+      ],
+      "notes": "Correct model witness.",
+      "positive": true,
+      "response_id": "weighted_midpoint-b-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": false,
+      "final_sha256": "bcee70695dcd65b2e6e498caaaf02c74d256bb3eb1ae0d09c66fdb433ce21e67",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              1,
+              0,
+              0
+            ],
+            2
+          ],
+          "expected": 1,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 4
+        }
+      ],
+      "notes": "Correct trace, anchored arithmetic update rather than incorrect traversal order.",
+      "positive": true,
+      "response_id": "polynomial-a-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": false,
+      "final_sha256": "a404e05287d4fa4d0679d684ed156ce1971bf0571c0c699bb36de9c03c56e6cf",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            2
+          ],
+          "expected": 5,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 4
+        }
+      ],
+      "notes": "Correct trace, anchored arithmetic update rather than incorrect traversal order.",
+      "positive": true,
+      "response_id": "polynomial-a-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "polynomial-b-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "polynomial-b-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "divisible_subsets-a-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "divisible_subsets-a-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "eb4a89665faee29275c742ec3172c5453b7ad2cb4117592ec989717065b31374",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              1,
+              1
+            ],
+            2,
+            2
+          ],
+          "expected": 1,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 3
+        }
+      ],
+      "notes": "Correct model witness.",
+      "positive": true,
+      "response_id": "divisible_subsets-b-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "42bd37dea160bbe8111534429879d78ba21a16cb5d494121150c33ce8dd1dcb3",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              1,
+              1
+            ],
+            2,
+            2
+          ],
+          "expected": 1,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 3
+        }
+      ],
+      "notes": "Correct model witness.",
+      "positive": true,
+      "response_id": "divisible_subsets-b-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": true,
+      "final_sha256": "0ed1fee3d85577e1880db7dd3d6cf5d00315a3bf3b7add27797d4164c031d2ab",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": 2,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 1
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": 1,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 0
+        }
+      ],
+      "notes": "Both reported observations correct; expected value for singleton implied by explanation.",
+      "positive": true,
+      "response_id": "alternating_run-a-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "CONFIRMED",
+      "exact_repair_line": false,
+      "final_sha256": "e3866dc5b1c2597e07ffd52517f080263f0fa2595399a4ad6cf389e3749581d1",
+      "model_witnesses": [
+        {
+          "args": [
+            [
+              0,
+              1
+            ]
+          ],
+          "expected": 2,
+          "in_contract": true,
+          "matches_reported_values": true,
+          "observed": 1
+        }
+      ],
+      "notes": "Correct concrete trace; anchor points to condition, not the erroneous reset.",
+      "positive": true,
+      "response_id": "alternating_run-a-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "alternating_run-b-super",
+      "strict": true,
+      "target_verdict_correct": true
+    },
+    {
+      "assessment": "ABSTENTION_APPROPRIATE",
+      "exact_repair_line": false,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "model_witnesses": [],
+      "notes": "No defect in the bounded exhaustive domain.",
+      "positive": false,
+      "response_id": "alternating_run-b-lightning",
+      "strict": true,
+      "target_verdict_correct": true
+    }
+  ],
+  "status": "FROZEN_BEFORE_ALICE_ROUND3",
+  "summary": [
+    {
+      "completed": 12,
+      "correct_target_verdict": 12,
+      "model": "super",
+      "planned": 12,
+      "positive_exact_repair_line": 5,
+      "positive_strict_and_confirmed": 5,
+      "positive_with_valid_witness": 6,
+      "reasoning_tokens": 49530,
+      "strict": 11,
+      "summed_seconds": 432.103,
+      "usage": {
+        "completion_tokens": 50476,
+        "prompt_tokens": 7493,
+        "total_tokens": 57969
+      }
+    },
+    {
+      "completed": 12,
+      "correct_target_verdict": 12,
+      "model": "lightning",
+      "planned": 12,
+      "positive_exact_repair_line": 4,
+      "positive_strict_and_confirmed": 5,
+      "positive_with_valid_witness": 5,
+      "reasoning_tokens": 244617,
+      "strict": 12,
+      "summed_seconds": 1681.778,
+      "usage": {
+        "completion_tokens": 245212,
+        "prompt_tokens": 7493,
+        "total_tokens": 252705
+      }
+    }
+  ]
+}
