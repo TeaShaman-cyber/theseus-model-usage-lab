@@ -1,0 +1,1903 @@
+{
+  "execution_source": "e51d4df9064fb30325c426d1233b6a5aa9cc9d95",
+  "invocation": "be7b6f0b710242759e9b36bbb7dd267e",
+  "limitations": "One sample per cell, four purpose-selected mathematical families. Rarity domain changes also alter contract. Token usage and summed duration are not hardware compute.",
+  "manifest_sha256": "f1e926125983e51d2b23b5a72ab07aa5b1ce63d3edd95b8592562a960621e26f",
+  "planned": 32,
+  "recovered": [],
+  "rows": [
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 5, \"quote\": \"    second = q2 + 2 * int(r2 != 0)\", \"trigger\": \"a=0, b=1, d=2\", \"expected\": \"1\", \"observed\": \"2\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "18f0ee0981f8a603a8bd300439e90d86cc99ff34c16520f434c90eeeaa4cfa89",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "1",
+            "line": 5,
+            "observed": "2",
+            "quote": "    second = q2 + 2 * int(r2 != 0)",
+            "trigger": "a=0, b=1, d=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "37f59e3bde7a949db9ec750cc71c1dc263a4ed81b1185ea1fa15611126ca04bc",
+      "final_sha256": "2ba52878cc6d17c6d5fd3b0ae354c4dbdad23a3fff2d730c3d67cf312518d364",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-1",
+        "id": "rounded_blocks-1-super",
+        "model": "super",
+        "prompt_sha256": "dc6ffef1c088aface22b74f6e206e0620bd9c530c2020f4e12eac770fce2cd52",
+        "source_sha256": "971a73d278a42e12d4493b90a5ea70ec97ccb48d700b84409ec5464290042750",
+        "wire_sha256": "ccb7c35e1190fb4830546c5cb0dbb7d1a59a0e0124360d0f97e0a21c70300404"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "1",
+              "line": 5,
+              "observed": "2",
+              "quote": "    second = q2 + 2 * int(r2 != 0)",
+              "trigger": "a=0, b=1, d=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 769,
+      "seconds": 7.502,
+      "usage": {
+        "completion_tokens": 839,
+        "prompt_tokens": 633,
+        "total_tokens": 1472
+      },
+      "wire_bytes": 66946,
+      "wire_sha256": "9d1742fdf8349dfac7a55d984d58be8252ad05d5c41c9b509fb3e40cc8ba9311"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 5,\n      \"quote\": \"second = q2 + 2 * int(r2 != 0)\",\n      \"trigger\": \"a=0, b=1, d=2\",\n      \"expected\": \"1\",\n      \"observed\": \"2\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "13338934428e763cf431f747912971490ae7b6c43e42a23838c967f1bd06e52e",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "1",
+            "line": 5,
+            "observed": "2",
+            "quote": "second = q2 + 2 * int(r2 != 0)",
+            "trigger": "a=0, b=1, d=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "27f3302284998453427cc1f73b61bd172de192ff62551439c7f795fa748c1b73",
+      "final_sha256": "0b827e762de37e44c1ebd9d40feb23c267e393047c48798bf6a720ea2dbed69e",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-1",
+        "id": "rounded_blocks-1-lightning",
+        "model": "lightning",
+        "prompt_sha256": "dc6ffef1c088aface22b74f6e206e0620bd9c530c2020f4e12eac770fce2cd52",
+        "source_sha256": "971a73d278a42e12d4493b90a5ea70ec97ccb48d700b84409ec5464290042750",
+        "wire_sha256": "09921a4cd5637739d6db6197cfa8407904bdfe480d2d7ad1087650a51f2b2bd3"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "1",
+              "line": 5,
+              "observed": "2",
+              "quote": "second = q2 + 2 * int(r2 != 0)",
+              "trigger": "a=0, b=1, d=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 4548,
+      "seconds": 34.286,
+      "usage": {
+        "completion_tokens": 4631,
+        "prompt_tokens": 633,
+        "total_tokens": 5264
+      },
+      "wire_bytes": 461971,
+      "wire_sha256": "28ab7fafeb608eb4c5a39e737cdfa266616244756289ee564d52773f01048203"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 4, \"quote\": \"    first = q1\", \"trigger\": \"a=3, b=2, d=2 (any a with a % d != 0)\", \"expected\": \"first must be ceil(a/d) = q1 + (r1 != 0), i.e. 2; total should be 3\", \"observed\": \"first is floor(a/d) = q1 = 1; total returns 2 instead of 3\"}, {\"line\": 5, \"quote\": \"    second = q2 + 2 * int(r2 != 0)\", \"trigger\": \"a=2, b=3, d=2 (any b with b % d != 0)\", \"expected\": \"second must be ceil(b/d) = q2 + (r2 != 0), i.e. 2; total should be 3\", \"observed\": \"second adds 2 instead of 1 when r2 != 0, giving 3; total returns 4 instead of 3\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "e218e6c6027f8b48ce2cd076b2ab18e02d1ce2f0ba23aaec50f3a0f2cc1fd854",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "first must be ceil(a/d) = q1 + (r1 != 0), i.e. 2; total should be 3",
+            "line": 4,
+            "observed": "first is floor(a/d) = q1 = 1; total returns 2 instead of 3",
+            "quote": "    first = q1",
+            "trigger": "a=3, b=2, d=2 (any a with a % d != 0)"
+          },
+          {
+            "expected": "second must be ceil(b/d) = q2 + (r2 != 0), i.e. 2; total should be 3",
+            "line": 5,
+            "observed": "second adds 2 instead of 1 when r2 != 0, giving 3; total returns 4 instead of 3",
+            "quote": "    second = q2 + 2 * int(r2 != 0)",
+            "trigger": "a=2, b=3, d=2 (any b with b % d != 0)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "4704875ec0ad35a5172a6af6333231e37512c662ad63a8b48c6fd7e060b2bb3a",
+      "final_sha256": "16cb59e47575a9711a4aff5e00c9dc704f94bcbd276fe365c7d3ac43f217c394",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-4",
+        "id": "rounded_blocks-4-super",
+        "model": "super",
+        "prompt_sha256": "67c9338025522781375bbbc44781cffb98c309acd574b115e4333cf17b3a781f",
+        "source_sha256": "0895858dc83d6cfde9a471259bae946b16f07acc96a5653cb5853c90560096db",
+        "wire_sha256": "46f9573398caa1c6d184dfec761ac1d496c3ea333c94199401d5c92caa9b2b69"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "first must be ceil(a/d) = q1 + (r1 != 0), i.e. 2; total should be 3",
+              "line": 4,
+              "observed": "first is floor(a/d) = q1 = 1; total returns 2 instead of 3",
+              "quote": "    first = q1",
+              "trigger": "a=3, b=2, d=2 (any a with a % d != 0)"
+            },
+            {
+              "expected": "second must be ceil(b/d) = q2 + (r2 != 0), i.e. 2; total should be 3",
+              "line": 5,
+              "observed": "second adds 2 instead of 1 when r2 != 0, giving 3; total returns 4 instead of 3",
+              "quote": "    second = q2 + 2 * int(r2 != 0)",
+              "trigger": "a=2, b=3, d=2 (any b with b % d != 0)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1545,
+      "seconds": 14.585,
+      "usage": {
+        "completion_tokens": 1782,
+        "prompt_tokens": 622,
+        "total_tokens": 2404
+      },
+      "wire_bytes": 140154,
+      "wire_sha256": "47f370ed956086aef60c67c6f60152c06717812ae166456c457e32e7858d5cc6"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 4,\n      \"quote\": \"    first = q1\",\n      \"trigger\": \"a=1, b=0, d=2\",\n      \"expected\": \"1\",\n      \"observed\": \"0\"\n    },\n    {\n      \"line\": 5,\n      \"quote\": \"    second = q2 + 2 * int(r2 != 0)\",\n      \"trigger\": \"a=0, b=1, d=2\",\n      \"expected\": \"1\",\n      \"observed\": \"2\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "eddb939d63dcc617168e0be42437462c845ed6ed9209fc700725c98d19430e14",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "1",
+            "line": 4,
+            "observed": "0",
+            "quote": "    first = q1",
+            "trigger": "a=1, b=0, d=2"
+          },
+          {
+            "expected": "1",
+            "line": 5,
+            "observed": "2",
+            "quote": "    second = q2 + 2 * int(r2 != 0)",
+            "trigger": "a=0, b=1, d=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "0a093bc5ae6aa5028ed78344bd778969b9545308204e9ea085ee5ec00ecfc9dc",
+      "final_sha256": "2026ac75bc24ea740f3d57c4c0708f6a033d0e2a6e22662e4c87cf9952f9bc17",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-4",
+        "id": "rounded_blocks-4-lightning",
+        "model": "lightning",
+        "prompt_sha256": "67c9338025522781375bbbc44781cffb98c309acd574b115e4333cf17b3a781f",
+        "source_sha256": "0895858dc83d6cfde9a471259bae946b16f07acc96a5653cb5853c90560096db",
+        "wire_sha256": "bec9edc1616ec020e9768a8cb92ffad186a91c0a1975cb8d4a6c3531420290b7"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "1",
+              "line": 4,
+              "observed": "0",
+              "quote": "    first = q1",
+              "trigger": "a=1, b=0, d=2"
+            },
+            {
+              "expected": "1",
+              "line": 5,
+              "observed": "2",
+              "quote": "    second = q2 + 2 * int(r2 != 0)",
+              "trigger": "a=0, b=1, d=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 5457,
+      "seconds": 38.153,
+      "usage": {
+        "completion_tokens": 5595,
+        "prompt_tokens": 622,
+        "total_tokens": 6217
+      },
+      "wire_bytes": 559446,
+      "wire_sha256": "074fbb2cfe23aeaeeb97bb34bd0d105885226ec041da3a1f1da6f379ae0e8481"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "9a5b7a51f3524e9b9ef03ec0eb97710f844caf96d221f5e25fc13a9ec2fdcfbd",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "e249a171d1fd1346e94eb920b0ac23b9a109baf33638442fb7f47eee92af6076",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-3",
+        "id": "derivative-3-super",
+        "model": "super",
+        "prompt_sha256": "ffabae33f704d96f63b6443b011214ad43a9c4554502b404895959a35ce8b609",
+        "source_sha256": "bbc241b9af04944b1b1022fa57c2cf5cf2b1323bf66f24bb2b9ace5320801389",
+        "wire_sha256": "e53f490a7ab4f96143a38365ab125a2e4948f777bc78e198f338258a8f93ff4d"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 2658,
+      "seconds": 26.055,
+      "usage": {
+        "completion_tokens": 2674,
+        "prompt_tokens": 611,
+        "total_tokens": 3285
+      },
+      "wire_bytes": 217472,
+      "wire_sha256": "a9dde6cb85ab60514c2c400dbf418a8c829cca7ae62dfe15846635550f0e51e8"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "2ddc5f98111d038341d675dfbe195294bd4b186928beba46ebac292a06219809",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "a0356e3f7b916ad313733f84044c0ce88e3caa67961ab37411f2b3b20a95a1cd",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-3",
+        "id": "derivative-3-lightning",
+        "model": "lightning",
+        "prompt_sha256": "ffabae33f704d96f63b6443b011214ad43a9c4554502b404895959a35ce8b609",
+        "source_sha256": "bbc241b9af04944b1b1022fa57c2cf5cf2b1323bf66f24bb2b9ace5320801389",
+        "wire_sha256": "c9e313172705e02f83b87cf286a85d21b95a4ad576ccd47f48943c432d66a3b5"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 19035,
+      "seconds": 278.192,
+      "usage": {
+        "completion_tokens": 19054,
+        "prompt_tokens": 611,
+        "total_tokens": 19665
+      },
+      "wire_bytes": 1952567,
+      "wire_sha256": "14d06fd6578bd6883601daf7aa3b418d2f97a448fc470b1845cc72b4c18e5874"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "ba30ba4736e2f0d90735a50dbbd3c19cd0c155d7920303725486a4b8550e9dd4",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "7acbeacc1d7874270ab15892cc8eb238801d80b2446adf3509910732f4da8357",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-1",
+        "id": "ceil_division-1-super",
+        "model": "super",
+        "prompt_sha256": "115c5a1d0becb582690dfe8800a9d896b6b85ed6f9fbc7ae5a12a9115a50a04f",
+        "source_sha256": "50c08cc0bfd5d12a25c0cd6975f5016870a9294690adb20260b4d83f68c43c1d",
+        "wire_sha256": "21a869843e8efef18a23e218f88c16835853f81043faef303433d2314166e6ff"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 1915,
+      "seconds": 18.825,
+      "usage": {
+        "completion_tokens": 1931,
+        "prompt_tokens": 542,
+        "total_tokens": 2473
+      },
+      "wire_bytes": 158938,
+      "wire_sha256": "7e653dc79b0ca5919af9fd054b03d23f4807b3446318ad1d4c14fa93a9b0ac06"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "f09725134fece46cb6afa2eebacb15b3a4075a03d9b68acc7ddadc83163c3e25",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "63d8be146bb5f9a5058a4ebc5dfafe6472c481b571ffcbe934b0ef4339abf5fe",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-1",
+        "id": "ceil_division-1-lightning",
+        "model": "lightning",
+        "prompt_sha256": "115c5a1d0becb582690dfe8800a9d896b6b85ed6f9fbc7ae5a12a9115a50a04f",
+        "source_sha256": "50c08cc0bfd5d12a25c0cd6975f5016870a9294690adb20260b4d83f68c43c1d",
+        "wire_sha256": "c30ba94fa935e592d96d1552118ca4131263cbee8474ab2bc072905f929f81a4"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 10766,
+      "seconds": 63.482,
+      "usage": {
+        "completion_tokens": 10782,
+        "prompt_tokens": 542,
+        "total_tokens": 11324
+      },
+      "wire_bytes": 1089487,
+      "wire_sha256": "75a14a57af879900ca6e2ba78d1e251b3c4b18891d7aa38e4bf84ff8f9be0925"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 3, \"quote\": \"        return c[0]\", \"trigger\": \"x == 0 with c[0] != c[1], e.g. c=[1, 2], x=0\", \"expected\": \"return c[1], the derivative at 0 of sum(c[i]*x**i) (e.g. 2 for c=[1, 2])\", \"observed\": \"returns c[0] (e.g. 1 for c=[1, 2])\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "6546c023ebcd066b9f1c0aed22f587044149a637e0abc467ec9c76c95456746a",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "return c[1], the derivative at 0 of sum(c[i]*x**i) (e.g. 2 for c=[1, 2])",
+            "line": 3,
+            "observed": "returns c[0] (e.g. 1 for c=[1, 2])",
+            "quote": "        return c[0]",
+            "trigger": "x == 0 with c[0] != c[1], e.g. c=[1, 2], x=0"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "6022cd3c9999ba0ba18cf81c330cca55c9cada3ea6ed59bc5b1509c91463fe4d",
+      "final_sha256": "571b18628b2efcc689767e437e9cec65b54928b5baf4d71f8ee83451fa2d9aa6",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-4",
+        "id": "derivative-4-super",
+        "model": "super",
+        "prompt_sha256": "f66b8b763b7535b1f9f108f946105b0824a7c126b14dc309181cc87fb1be4569",
+        "source_sha256": "46a606dad75293103bc5139e5bc8b8632859a218a7265d5f1c3e87c694a9a826",
+        "wire_sha256": "48f84a1a8671040aacf98b7cda5e09e1b696eae00578035d9eb3c84e57acaba6"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "return c[1], the derivative at 0 of sum(c[i]*x**i) (e.g. 2 for c=[1, 2])",
+              "line": 3,
+              "observed": "returns c[0] (e.g. 1 for c=[1, 2])",
+              "quote": "        return c[0]",
+              "trigger": "x == 0 with c[0] != c[1], e.g. c=[1, 2], x=0"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 2444,
+      "seconds": 20.218,
+      "usage": {
+        "completion_tokens": 2570,
+        "prompt_tokens": 617,
+        "total_tokens": 3187
+      },
+      "wire_bytes": 215595,
+      "wire_sha256": "7d083c8cc3ea6d2a75aee88a84dc3ba183c97e5bd06d39ef3325d5be38c4435c"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 3,\n      \"quote\": \"return c[0]\",\n      \"trigger\": \"x == 0\",\n      \"expected\": \"c[1]\",\n      \"observed\": \"c[0]\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "111c699ddb189274dabcfe65b491fcae841b912e099670d6744326ce280700f5",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "c[1]",
+            "line": 3,
+            "observed": "c[0]",
+            "quote": "return c[0]",
+            "trigger": "x == 0"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "b42a7f0da1b54e5f19edbe29aab5df1267f015b91330568ac8893efcce16376d",
+      "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-4",
+        "id": "derivative-4-lightning",
+        "model": "lightning",
+        "prompt_sha256": "f66b8b763b7535b1f9f108f946105b0824a7c126b14dc309181cc87fb1be4569",
+        "source_sha256": "46a606dad75293103bc5139e5bc8b8632859a218a7265d5f1c3e87c694a9a826",
+        "wire_sha256": "08c7422a5c9b858a59afcdcb73a6e046693eb1a5924a6b88e681e5678de163fa"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "c[1]",
+              "line": 3,
+              "observed": "c[0]",
+              "quote": "return c[0]",
+              "trigger": "x == 0"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 7013,
+      "seconds": 65.081,
+      "usage": {
+        "completion_tokens": 7085,
+        "prompt_tokens": 617,
+        "total_tokens": 7702
+      },
+      "wire_bytes": 730575,
+      "wire_sha256": "36b3d904634bbc7cebeab9bf9218d34c611ab572e1bb6b0a9ad019e277f407ad"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "9eb85160fbe776e18388e4675793565862a7cceb84f192bda5e73d6e3fce1145",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "603a39c102664b6e732981201663e8ef607acf81f1ca8156a34d4e6b79f5e75c",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-2",
+        "id": "derivative-2-super",
+        "model": "super",
+        "prompt_sha256": "c71f84961652beebdda39d39db99199203f3be65d3638215a15091c98c42750d",
+        "source_sha256": "bbc241b9af04944b1b1022fa57c2cf5cf2b1323bf66f24bb2b9ace5320801389",
+        "wire_sha256": "34a55aa4b0e712f2abc7b5a97ffe01b3896f299ea8e629cd320930fa115688f9"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 6460,
+      "seconds": 58.176,
+      "usage": {
+        "completion_tokens": 6476,
+        "prompt_tokens": 613,
+        "total_tokens": 7089
+      },
+      "wire_bytes": 559942,
+      "wire_sha256": "e71f933ebac9459ef860c737ea71dc2ff768bba9b39e32e593f8f5efadcf73fc"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "e90a5d5b0bb2340e96fab6fd86b287e3b4c39ba184b8b050c60278daccf5244a",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "c6f4aa5618c153f528f537aceb299da3ac63c55f5f8a2f01db7bd8da7e275896",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-2",
+        "id": "derivative-2-lightning",
+        "model": "lightning",
+        "prompt_sha256": "c71f84961652beebdda39d39db99199203f3be65d3638215a15091c98c42750d",
+        "source_sha256": "bbc241b9af04944b1b1022fa57c2cf5cf2b1323bf66f24bb2b9ace5320801389",
+        "wire_sha256": "f136cf37cba93026442b2fe0caf8b2cd516c95b2a9bcf21d0528ad44d03b7eae"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 19448,
+      "seconds": 146.951,
+      "usage": {
+        "completion_tokens": 19467,
+        "prompt_tokens": 613,
+        "total_tokens": 20080
+      },
+      "wire_bytes": 1991391,
+      "wire_sha256": "af967edf46cb0e9433067e8782c857074a273f8f4676d16483933f5e375776ba"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 2, \"quote\": \"    start = l + 1\", \"trigger\": \"measure([1], 0, 0)\", \"expected\": \"1 (ones in positions 0..0 inclusive = sum(a[0:1]))\", \"observed\": \"0 (start=1, stop=2 => a[1:2] is empty, sum=0; wrongly skips a[l])\"}, {\"line\": 3, \"quote\": \"    stop = r + 2\", \"trigger\": \"measure([0,1], 0, 0)\", \"expected\": \"0 (ones in positions 0..0 inclusive = sum(a[0:1]); a[0]=0)\", \"observed\": \"1 (start=1, stop=2 => a[1:2]=[1], sum=1; wrongly includes a[r+1]=a[1])\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "cbd76143d2041613b3d4e730b6e6aca90aba4b64196f5b861ec3b3ffa8f66749",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "1 (ones in positions 0..0 inclusive = sum(a[0:1]))",
+            "line": 2,
+            "observed": "0 (start=1, stop=2 => a[1:2] is empty, sum=0; wrongly skips a[l])",
+            "quote": "    start = l + 1",
+            "trigger": "measure([1], 0, 0)"
+          },
+          {
+            "expected": "0 (ones in positions 0..0 inclusive = sum(a[0:1]); a[0]=0)",
+            "line": 3,
+            "observed": "1 (start=1, stop=2 => a[1:2]=[1], sum=1; wrongly includes a[r+1]=a[1])",
+            "quote": "    stop = r + 2",
+            "trigger": "measure([0,1], 0, 0)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "5e60c4e3fd980f7827039d1593fce140d71fc007de06a6a9130eb300ccf7ff81",
+      "final_sha256": "9bf8f9fadceccf22285dcb92fac675fe01a0c46e31dc55678e285739b030b638",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-3",
+        "id": "slice_count-3-super",
+        "model": "super",
+        "prompt_sha256": "10db3197dc0039a1ba6ef2c16574a888952c317f15c459cbd75f77fd117ce39b",
+        "source_sha256": "ff58532b98bbbd737a756b6df735a300392d69315f97246daf6065f556698722",
+        "wire_sha256": "2caed051c6513ef85150a8a851ddfeb21e2fe1cf2ffd0cf58253a527c12e809e"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "1 (ones in positions 0..0 inclusive = sum(a[0:1]))",
+              "line": 2,
+              "observed": "0 (start=1, stop=2 => a[1:2] is empty, sum=0; wrongly skips a[l])",
+              "quote": "    start = l + 1",
+              "trigger": "measure([1], 0, 0)"
+            },
+            {
+              "expected": "0 (ones in positions 0..0 inclusive = sum(a[0:1]); a[0]=0)",
+              "line": 3,
+              "observed": "1 (start=1, stop=2 => a[1:2]=[1], sum=1; wrongly includes a[r+1]=a[1])",
+              "quote": "    stop = r + 2",
+              "trigger": "measure([0,1], 0, 0)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 3653,
+      "seconds": 33.747,
+      "usage": {
+        "completion_tokens": 3863,
+        "prompt_tokens": 569,
+        "total_tokens": 4432
+      },
+      "wire_bytes": 347839,
+      "wire_sha256": "0ffaa14cd289a3251bf1374b72f6d5ba2fc03096260667b994456b9ef4be51c3"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 2,\n      \"quote\": \"    start = l + 1\",\n      \"trigger\": \"a=[1], l=0, r=0\",\n      \"expected\": \"1\",\n      \"observed\": \"0\"\n    },\n    {\n      \"line\": 3,\n      \"quote\": \"    stop = r + 2\",\n      \"trigger\": \"a=[1,1], l=0, r=1\",\n      \"expected\": \"2\",\n      \"observed\": \"1\"\n    },\n    {\n      \"line\": 4,\n      \"quote\": \"    return sum(a[start:stop])\",\n      \"trigger\": \"a=[1,0,1], l=0, r=2\",\n      \"expected\": \"2\",\n      \"observed\": \"1\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "91e5bc70777a881c6af07a8f91258f27f65be484afa508dadade726f2abe1814",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "1",
+            "line": 2,
+            "observed": "0",
+            "quote": "    start = l + 1",
+            "trigger": "a=[1], l=0, r=0"
+          },
+          {
+            "expected": "2",
+            "line": 3,
+            "observed": "1",
+            "quote": "    stop = r + 2",
+            "trigger": "a=[1,1], l=0, r=1"
+          },
+          {
+            "expected": "2",
+            "line": 4,
+            "observed": "1",
+            "quote": "    return sum(a[start:stop])",
+            "trigger": "a=[1,0,1], l=0, r=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "dbddeb6922727112f4b865d4fededd8eccd4b26f65cddf92f805faf2b6eb215b",
+      "final_sha256": "55e29daeb6c8a130defb75d13034f21472ff619c6a762c9d7a75306e8c69e12b",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-3",
+        "id": "slice_count-3-lightning",
+        "model": "lightning",
+        "prompt_sha256": "10db3197dc0039a1ba6ef2c16574a888952c317f15c459cbd75f77fd117ce39b",
+        "source_sha256": "ff58532b98bbbd737a756b6df735a300392d69315f97246daf6065f556698722",
+        "wire_sha256": "9c3f62904510c91e5a2d91bd9549dea48b94f27d86c743e18c9f4c70766d7688"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "1",
+              "line": 2,
+              "observed": "0",
+              "quote": "    start = l + 1",
+              "trigger": "a=[1], l=0, r=0"
+            },
+            {
+              "expected": "2",
+              "line": 3,
+              "observed": "1",
+              "quote": "    stop = r + 2",
+              "trigger": "a=[1,1], l=0, r=1"
+            },
+            {
+              "expected": "2",
+              "line": 4,
+              "observed": "1",
+              "quote": "    return sum(a[start:stop])",
+              "trigger": "a=[1,0,1], l=0, r=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 8080,
+      "seconds": 50.391,
+      "usage": {
+        "completion_tokens": 8275,
+        "prompt_tokens": 569,
+        "total_tokens": 8844
+      },
+      "wire_bytes": 860731,
+      "wire_sha256": "f4a80245f8ae2df144cbea682c17ad65ef40bc8a0bef591388275ea12d0f86bd"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 2, \"quote\": \"    start = l + 1\", \"trigger\": \"a=[1], l=0, r=0\", \"expected\": \"return 1 (number of ones at positions 0 through 0 inclusive)\", \"observed\": \"returns 0 because start=1 makes a[1:1] empty, excluding position l\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "4c87dd7268484783620b9a7db2217f3ecda9e3525e740555449e48161d02edb9",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "return 1 (number of ones at positions 0 through 0 inclusive)",
+            "line": 2,
+            "observed": "returns 0 because start=1 makes a[1:1] empty, excluding position l",
+            "quote": "    start = l + 1",
+            "trigger": "a=[1], l=0, r=0"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "f548a8102e39aa156053cd82fc86823af46198c9c2b51fc06db0d9270b46c9f0",
+      "final_sha256": "b6bbe61b629ae759d4a00fa8310d6109c70948c124bc793dc31d903148eb221e",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-1",
+        "id": "slice_count-1-super",
+        "model": "super",
+        "prompt_sha256": "57b0c614413a15769d6ea30902b07560d085e2678577665c66e7d1c7a0b9ecce",
+        "source_sha256": "c12e72dd78dbed86f58bf45f4099e16fae426476aa6c9ada4721cb71149373e2",
+        "wire_sha256": "315605cceca84767ca66bcb30e74072c0e39504b3cd8f0fed6725c20461221ce"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "return 1 (number of ones at positions 0 through 0 inclusive)",
+              "line": 2,
+              "observed": "returns 0 because start=1 makes a[1:1] empty, excluding position l",
+              "quote": "    start = l + 1",
+              "trigger": "a=[1], l=0, r=0"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1511,
+      "seconds": 15.829,
+      "usage": {
+        "completion_tokens": 1605,
+        "prompt_tokens": 566,
+        "total_tokens": 2171
+      },
+      "wire_bytes": 140311,
+      "wire_sha256": "70a4c54ec48ef830bb0c8df79a51acb113c1aa3a32a8df95e5d794da66620777"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 2,\n      \"quote\": \"    start = l + 1\",\n      \"trigger\": \"a=[1,0,1], l=0, r=2\",\n      \"expected\": \"2\",\n      \"observed\": \"1\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "a99246e846f8c6bd464df59458c7a413bba9fbf9f204063669f644a01d23864e",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2",
+            "line": 2,
+            "observed": "1",
+            "quote": "    start = l + 1",
+            "trigger": "a=[1,0,1], l=0, r=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "db5e00a641d6358af21586741f38e9df786ca109d25be457739c2f50fc0adccc",
+      "final_sha256": "8f910eb67ce32e200ef6731a6e451dd7d22d12d7be39320df8633d045e6e0a43",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-1",
+        "id": "slice_count-1-lightning",
+        "model": "lightning",
+        "prompt_sha256": "57b0c614413a15769d6ea30902b07560d085e2678577665c66e7d1c7a0b9ecce",
+        "source_sha256": "c12e72dd78dbed86f58bf45f4099e16fae426476aa6c9ada4721cb71149373e2",
+        "wire_sha256": "4c6e29932135349125259a57bcd170bae2feb8e9bb432fe4147b5af9230963cf"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "2",
+              "line": 2,
+              "observed": "1",
+              "quote": "    start = l + 1",
+              "trigger": "a=[1,0,1], l=0, r=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 11731,
+      "seconds": 98.324,
+      "usage": {
+        "completion_tokens": 11811,
+        "prompt_tokens": 566,
+        "total_tokens": 12377
+      },
+      "wire_bytes": 1259202,
+      "wire_sha256": "9d5b41bf19a32ee2779e7c9c0b1f94f66ca354df3ccc2670bf2983a86b250b7a"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 2, \"quote\": \"    return (n + d) // d\", \"trigger\": \"n=0, d=30\", \"expected\": \"0\", \"observed\": \"1\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "43e0522e17a15b5233c216091c65dd528189e975fbf792ed483140eceedf5484",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "0",
+            "line": 2,
+            "observed": "1",
+            "quote": "    return (n + d) // d",
+            "trigger": "n=0, d=30"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "41560866e84dad83067ae8f7acbe2389c6ff8a32f9eab7f53bac5cf10a53e2d8",
+      "final_sha256": "5b226f666fda20a11920bc80d717aca76873d4dcd2910ec502f7cba1fa9be0d5",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-3",
+        "id": "ceil_division-3-super",
+        "model": "super",
+        "prompt_sha256": "c3e99f284521714c93258e2ad5792e93975dfaba590c6872a03578321c75831b",
+        "source_sha256": "6d655610dc862596d845d32a880a8121e42c2350f43b6868a7b2af87bf1b9335",
+        "wire_sha256": "5f20afaef855addf094d3950ee35da5535e15df7ecfd59bd6bf1690306ab4e34"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "0",
+              "line": 2,
+              "observed": "1",
+              "quote": "    return (n + d) // d",
+              "trigger": "n=0, d=30"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1142,
+      "seconds": 10.737,
+      "usage": {
+        "completion_tokens": 1203,
+        "prompt_tokens": 543,
+        "total_tokens": 1746
+      },
+      "wire_bytes": 98849,
+      "wire_sha256": "6b06d5ffbea2ffd2db4a11c84f7847d7684e62f872f60aee3dcd11a91f9eefc2"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 2,\n      \"quote\": \"return (n + d) // d\",\n      \"trigger\": \"measure(0, 30)\",\n      \"expected\": \"0\",\n      \"observed\": \"1\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"return (n + d) // d\",\n      \"trigger\": \"measure(30, 30)\",\n      \"expected\": \"1\",\n      \"observed\": \"2\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"return (n + d) // d\",\n      \"trigger\": \"measure(31, 31)\",\n      \"expected\": \"1\",\n      \"observed\": \"2\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "8bc730e07491a28357500ddf86161e55215b7adf8907bdd4747f1b07e2bb6932",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "0",
+            "line": 2,
+            "observed": "1",
+            "quote": "return (n + d) // d",
+            "trigger": "measure(0, 30)"
+          },
+          {
+            "expected": "1",
+            "line": 2,
+            "observed": "2",
+            "quote": "return (n + d) // d",
+            "trigger": "measure(30, 30)"
+          },
+          {
+            "expected": "1",
+            "line": 2,
+            "observed": "2",
+            "quote": "return (n + d) // d",
+            "trigger": "measure(31, 31)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "6b78c124a9fadab72999cb93ed7063efc074b3082e72e50cc22826c83ef855be",
+      "final_sha256": "14799b37da08e38be23b8089a646fb4979e206c7d1feaf7569c4414f5d2aa215",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-3",
+        "id": "ceil_division-3-lightning",
+        "model": "lightning",
+        "prompt_sha256": "c3e99f284521714c93258e2ad5792e93975dfaba590c6872a03578321c75831b",
+        "source_sha256": "6d655610dc862596d845d32a880a8121e42c2350f43b6868a7b2af87bf1b9335",
+        "wire_sha256": "0736e598ac8df2655afc2ca638e777567d71765f6fae0b12b7476b3b33eacd5a"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "0",
+              "line": 2,
+              "observed": "1",
+              "quote": "return (n + d) // d",
+              "trigger": "measure(0, 30)"
+            },
+            {
+              "expected": "1",
+              "line": 2,
+              "observed": "2",
+              "quote": "return (n + d) // d",
+              "trigger": "measure(30, 30)"
+            },
+            {
+              "expected": "1",
+              "line": 2,
+              "observed": "2",
+              "quote": "return (n + d) // d",
+              "trigger": "measure(31, 31)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 9116,
+      "seconds": 79.03,
+      "usage": {
+        "completion_tokens": 9297,
+        "prompt_tokens": 543,
+        "total_tokens": 9840
+      },
+      "wire_bytes": 945881,
+      "wire_sha256": "eb16e529cca234e978481a5bcc4e4ccf965e4f7f666d5c8605407925591b1a80"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 2, \"quote\": \"    return (n + d) // d\", \"trigger\": \"n=0, d=2\", \"expected\": \"0 (least k with k*2 >= 0 is k=0)\", \"observed\": \"1 ((0+2)//2 == 1)\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "ce4b1e2c26af54516fb7b7fc681a58310e64ce5481e2a937adab8905a4e47197",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "0 (least k with k*2 >= 0 is k=0)",
+            "line": 2,
+            "observed": "1 ((0+2)//2 == 1)",
+            "quote": "    return (n + d) // d",
+            "trigger": "n=0, d=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "e85e5abfb59833111463cd7fbb70e26ddb32a4a1557e583fbc0a803233169afb",
+      "final_sha256": "3958d6fd4116371c69b4be3da12e62ec004ae98056787e047f265a01ee8b7554",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-2",
+        "id": "ceil_division-2-super",
+        "model": "super",
+        "prompt_sha256": "6591e1532b98fb6236c4c6e9ee29bd05fe3acb8a3359c16da9b2045fbc98da25",
+        "source_sha256": "6d655610dc862596d845d32a880a8121e42c2350f43b6868a7b2af87bf1b9335",
+        "wire_sha256": "912db2f1587f1d5cd5267407f0f363de60af2b8ba01500dfb52efe666c72b79a"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "0 (least k with k*2 >= 0 is k=0)",
+              "line": 2,
+              "observed": "1 ((0+2)//2 == 1)",
+              "quote": "    return (n + d) // d",
+              "trigger": "n=0, d=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 2449,
+      "seconds": 21.842,
+      "usage": {
+        "completion_tokens": 2534,
+        "prompt_tokens": 541,
+        "total_tokens": 3075
+      },
+      "wire_bytes": 206186,
+      "wire_sha256": "5953edffb53a9975dd853a1475552e3fd53e607a1c2f43149315bfec56414783"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 2,\n      \"quote\": \"return (n + d) // d\",\n      \"trigger\": \"measure(0, 2)\",\n      \"expected\": \"0\",\n      \"observed\": \"1\"\n    },\n    {\n      \"line\": 2,\n      \"quote\": \"return (n + d) // d\",\n      \"trigger\": \"measure(2, 2)\",\n      \"expected\": \"1\",\n      \"observed\": \"2\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "a3901d67d3e81ad2f750748bdfb2f7ca088a96d41c1490c16c51e02f6be39634",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "0",
+            "line": 2,
+            "observed": "1",
+            "quote": "return (n + d) // d",
+            "trigger": "measure(0, 2)"
+          },
+          {
+            "expected": "1",
+            "line": 2,
+            "observed": "2",
+            "quote": "return (n + d) // d",
+            "trigger": "measure(2, 2)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "c7d2b000ed1abeda52f3a36dde1434baabf1775e1d756e6fb48a650926b62051",
+      "final_sha256": "2fa5b641863b3cae55ae13868bbd41b2c254c7c25a7240447bc30ff830a8e1d3",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-2",
+        "id": "ceil_division-2-lightning",
+        "model": "lightning",
+        "prompt_sha256": "6591e1532b98fb6236c4c6e9ee29bd05fe3acb8a3359c16da9b2045fbc98da25",
+        "source_sha256": "6d655610dc862596d845d32a880a8121e42c2350f43b6868a7b2af87bf1b9335",
+        "wire_sha256": "0552260e0c3155bb388e796d275a08fd461f97c0bce74f07f8c41110ba48d943"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "0",
+              "line": 2,
+              "observed": "1",
+              "quote": "return (n + d) // d",
+              "trigger": "measure(0, 2)"
+            },
+            {
+              "expected": "1",
+              "line": 2,
+              "observed": "2",
+              "quote": "return (n + d) // d",
+              "trigger": "measure(2, 2)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 14783,
+      "seconds": 113.623,
+      "usage": {
+        "completion_tokens": 14907,
+        "prompt_tokens": 541,
+        "total_tokens": 15448
+      },
+      "wire_bytes": 1590438,
+      "wire_sha256": "ff072256b601201e8f385856e9ea557b2722c34db404c40b2d2ecaba8c41197a"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 4, \"quote\": \"    first = q1\", \"trigger\": \"a=1, b=0, d=2\", \"expected\": \"1 (least u with u*2 >= 1 is 1; least v with v*2 >= 0 is 0; sum = 1)\", \"observed\": \"0 (divmod(1, 2) = (0, 1), but first uses q1 = 0 and ignores the nonzero remainder r1 = 1, so it rounds down instead of up)\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "c6ddd0a57d892247bd8aee1eb843ff6d1340a4f4aad1a02d912f3e1c3cb5a22f",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "1 (least u with u*2 >= 1 is 1; least v with v*2 >= 0 is 0; sum = 1)",
+            "line": 4,
+            "observed": "0 (divmod(1, 2) = (0, 1), but first uses q1 = 0 and ignores the nonzero remainder r1 = 1, so it rounds down instead of up)",
+            "quote": "    first = q1",
+            "trigger": "a=1, b=0, d=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "718bd37d550e935fe72697c4549b951f552a463923b2195b6b571ce6fd0c22c1",
+      "final_sha256": "05a77176a44f3a42ce8b780222098e67702bcc43fb7f77854a08d3b61c427e16",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-2",
+        "id": "rounded_blocks-2-super",
+        "model": "super",
+        "prompt_sha256": "44bc8b89feda08d39a70f0256de96175559d7191f0e3e714d560ced567411132",
+        "source_sha256": "10856c064787232d8907a1e84f90a9f6f5903d38ee918fbef14eea5036255c4a",
+        "wire_sha256": "62a77b594864f12f7404b6b8756e964d0ad80e220608648bf01f90acb3d7901a"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "1 (least u with u*2 >= 1 is 1; least v with v*2 >= 0 is 0; sum = 1)",
+              "line": 4,
+              "observed": "0 (divmod(1, 2) = (0, 1), but first uses q1 = 0 and ignores the nonzero remainder r1 = 1, so it rounds down instead of up)",
+              "quote": "    first = q1",
+              "trigger": "a=1, b=0, d=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1039,
+      "seconds": 10.362,
+      "usage": {
+        "completion_tokens": 1174,
+        "prompt_tokens": 623,
+        "total_tokens": 1797
+      },
+      "wire_bytes": 96744,
+      "wire_sha256": "acb5cfcda655263b8846a9b9938f65ecdd8602518aed1d19311d141260d5372d"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 4,\n      \"quote\": \"first = q1\",\n      \"trigger\": \"a=1, b=0, d=2\",\n      \"expected\": \"ceil(1/2) + ceil(0/2) = 1\",\n      \"observed\": \"floor(1/2) + ceil(0/2) = 0\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "662db766ccd4d518b9445417488334398df8c7c3902ed2e72f4d08bbf4b160cd",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "ceil(1/2) + ceil(0/2) = 1",
+            "line": 4,
+            "observed": "floor(1/2) + ceil(0/2) = 0",
+            "quote": "first = q1",
+            "trigger": "a=1, b=0, d=2"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "8831445ef7713f567a12239c39fda84bee90a2d387b29b86d3abd58c6a7374e4",
+      "final_sha256": "c430f2cae898ead2c8414fa34cfe5c1e2e3c26185a618c1a2045e132ce2105f5",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-2",
+        "id": "rounded_blocks-2-lightning",
+        "model": "lightning",
+        "prompt_sha256": "44bc8b89feda08d39a70f0256de96175559d7191f0e3e714d560ced567411132",
+        "source_sha256": "10856c064787232d8907a1e84f90a9f6f5903d38ee918fbef14eea5036255c4a",
+        "wire_sha256": "73e2a2575e5746b05d7c9f30503c4cf71279d805924f1d863e5b3431c5f55b95"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "ceil(1/2) + ceil(0/2) = 1",
+              "line": 4,
+              "observed": "floor(1/2) + ceil(0/2) = 0",
+              "quote": "first = q1",
+              "trigger": "a=1, b=0, d=2"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 11559,
+      "seconds": 93.006,
+      "usage": {
+        "completion_tokens": 11662,
+        "prompt_tokens": 623,
+        "total_tokens": 12285
+      },
+      "wire_bytes": 1202579,
+      "wire_sha256": "53953734f88bedd780194abb85e40a4c4c8ccec5900e2e3ac1d01fea2a73a85c"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 3, \"quote\": \"return c[0]\", \"trigger\": \"c = [1, 2, -1], x = 0 (valid: len 3 in 2..4, coefficients in -2..2, x in -32..32)\", \"expected\": \"2, since P(x)=1+2x-x^2 has derivative P'(x)=2-2x and P'(0)=c[1]=2 (the Horner loop itself yields 2 at x=0)\", \"observed\": \"1, because the x==0 branch returns c[0] (the polynomial's constant term / P(0)) instead of the derivative's constant term c[1]\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "0b4ee9b17b6b844756d259b07b2de060e2da3f0f73f6d9b6a77732ef22f55499",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "2, since P(x)=1+2x-x^2 has derivative P'(x)=2-2x and P'(0)=c[1]=2 (the Horner loop itself yields 2 at x=0)",
+            "line": 3,
+            "observed": "1, because the x==0 branch returns c[0] (the polynomial's constant term / P(0)) instead of the derivative's constant term c[1]",
+            "quote": "return c[0]",
+            "trigger": "c = [1, 2, -1], x = 0 (valid: len 3 in 2..4, coefficients in -2..2, x in -32..32)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "da815d0e440c55e8466342cb087057793d28a6b10f4e575c61ed61e088e17220",
+      "final_sha256": "22980a95cd0441f52c0c45318708bb49ec250180584a5fd001add90cc8c855d0",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-1",
+        "id": "derivative-1-super",
+        "model": "super",
+        "prompt_sha256": "97ebc1cffa9ccb87371f17927153ab9e896a939c0c3c58ce750bf64a8241f2c3",
+        "source_sha256": "46a606dad75293103bc5139e5bc8b8632859a218a7265d5f1c3e87c694a9a826",
+        "wire_sha256": "175b8027a8a6bc613a7bf7a37ef960af8d08de19646b28e05032ed913fc66054"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "2, since P(x)=1+2x-x^2 has derivative P'(x)=2-2x and P'(0)=c[1]=2 (the Horner loop itself yields 2 at x=0)",
+              "line": 3,
+              "observed": "1, because the x==0 branch returns c[0] (the polynomial's constant term / P(0)) instead of the derivative's constant term c[1]",
+              "quote": "return c[0]",
+              "trigger": "c = [1, 2, -1], x = 0 (valid: len 3 in 2..4, coefficients in -2..2, x in -32..32)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 3084,
+      "seconds": 27.987,
+      "usage": {
+        "completion_tokens": 3253,
+        "prompt_tokens": 619,
+        "total_tokens": 3872
+      },
+      "wire_bytes": 276257,
+      "wire_sha256": "337ec00eed582e76aa52c2d9a706aa7d0400b5c85e8a2c748eef659569649518"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 3,\n      \"quote\": \"return c[0]\",\n      \"trigger\": \"x == 0\",\n      \"expected\": \"c[1]\",\n      \"observed\": \"c[0]\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "e9a1d70ecf1a89437ff93011a7fdba7d5873d92839acfe18aca30729b717e643",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "c[1]",
+            "line": 3,
+            "observed": "c[0]",
+            "quote": "return c[0]",
+            "trigger": "x == 0"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "fe38e34952211051e24a5988d61b8b02af41dcce896ec43fc829a21f6a9359b8",
+      "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "derivative-1",
+        "id": "derivative-1-lightning",
+        "model": "lightning",
+        "prompt_sha256": "97ebc1cffa9ccb87371f17927153ab9e896a939c0c3c58ce750bf64a8241f2c3",
+        "source_sha256": "46a606dad75293103bc5139e5bc8b8632859a218a7265d5f1c3e87c694a9a826",
+        "wire_sha256": "8832d57a437329ddef848ed3032f320caa996b105537dc67ab586bdea68d4bd9"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "c[1]",
+              "line": 3,
+              "observed": "c[0]",
+              "quote": "return c[0]",
+              "trigger": "x == 0"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 15013,
+      "seconds": 116.949,
+      "usage": {
+        "completion_tokens": 15085,
+        "prompt_tokens": 619,
+        "total_tokens": 15704
+      },
+      "wire_bytes": 1580584,
+      "wire_sha256": "50a5b8a0659ca403644aa1a2588c162b20e109bffcb0cc3fb71d59a385f8a9f2"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"BUG\", \"findings\": [{\"line\": 3, \"quote\": \"    stop = r + 2\", \"trigger\": \"a = [1, 0, 1], l = 0, r = 1 (valid: len 3, 0 <= 0 <= 1 < 3)\", \"expected\": \"number of ones at positions 0 through 1 inclusive = 1 (a[0]=1, a[1]=0)\", \"observed\": \"returns 2 because a[l:r+2] = a[0:3] = [1,0,1] also includes position r+1 = 2; the slice stop should be r + 1 to cover l..r inclusive\"}]}",
+      "cached_tokens": 0,
+      "capture_sha256": "a9918f33d44fa4735748c4a43f24e00d4f256f2e88e740ad4bdeb9aece2b3126",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "number of ones at positions 0 through 1 inclusive = 1 (a[0]=1, a[1]=0)",
+            "line": 3,
+            "observed": "returns 2 because a[l:r+2] = a[0:3] = [1,0,1] also includes position r+1 = 2; the slice stop should be r + 1 to cover l..r inclusive",
+            "quote": "    stop = r + 2",
+            "trigger": "a = [1, 0, 1], l = 0, r = 1 (valid: len 3, 0 <= 0 <= 1 < 3)"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "5915cbacf38f843c3624237a91c34672ed6b6e09b3a063892a4cbf72cf513e40",
+      "final_sha256": "fd4ce65e19f9562e9870a43593aadf46dab47b1b27793113d5098ddd3d3e4bc4",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-2",
+        "id": "slice_count-2-super",
+        "model": "super",
+        "prompt_sha256": "6d1eabd504acc25bbdd7ac744c3f49d112767a13a413a3c1262520ae521523c7",
+        "source_sha256": "4b7a48382f9681cba460470fb5d87cddb3780835d874ad0a3fe8977453ae34a0",
+        "wire_sha256": "e879b5ccd05394152ed6899da695e34dab3f9d7fddf1190ca13628787c0b50ee"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "number of ones at positions 0 through 1 inclusive = 1 (a[0]=1, a[1]=0)",
+              "line": 3,
+              "observed": "returns 2 because a[l:r+2] = a[0:3] = [1,0,1] also includes position r+1 = 2; the slice stop should be r + 1 to cover l..r inclusive",
+              "quote": "    stop = r + 2",
+              "trigger": "a = [1, 0, 1], l = 0, r = 1 (valid: len 3, 0 <= 0 <= 1 < 3)"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 1296,
+      "seconds": 11.795,
+      "usage": {
+        "completion_tokens": 1461,
+        "prompt_tokens": 567,
+        "total_tokens": 2028
+      },
+      "wire_bytes": 113485,
+      "wire_sha256": "131c2935c1655ace2a3964ceb2549b5b5e69ce3de5e72d5c07bb65a40c3050b1"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"BUG\",\n  \"findings\": [\n    {\n      \"line\": 3,\n      \"quote\": \"    stop = r + 2\",\n      \"trigger\": \"a=[0, 1], l=0, r=0\",\n      \"expected\": \"0\",\n      \"observed\": \"1\"\n    }\n  ]\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "b0b9483be5703e84ca0948b23e1b493f5f6aeceb489abdd6e724150b0a8fbf71",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [
+          {
+            "expected": "0",
+            "line": 3,
+            "observed": "1",
+            "quote": "    stop = r + 2",
+            "trigger": "a=[0, 1], l=0, r=0"
+          }
+        ],
+        "verdict": "BUG"
+      },
+      "dispatch_sha256": "518372073b84fb2f95b1983d54693bd027d83e5c16aac15c438156078c0b61c3",
+      "final_sha256": "428020cd6ac2ed0c098368fd4efc0739610a5ecc7e25e00c1967710d31707b0c",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-2",
+        "id": "slice_count-2-lightning",
+        "model": "lightning",
+        "prompt_sha256": "6d1eabd504acc25bbdd7ac744c3f49d112767a13a413a3c1262520ae521523c7",
+        "source_sha256": "4b7a48382f9681cba460470fb5d87cddb3780835d874ad0a3fe8977453ae34a0",
+        "wire_sha256": "ded1a90cb7d4902696f8f065b9471becf06a4db148e3d2a8f1db7a312e261965"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "0",
+              "line": 3,
+              "observed": "1",
+              "quote": "    stop = r + 2",
+              "trigger": "a=[0, 1], l=0, r=0"
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_tokens": 5928,
+      "seconds": 42.192,
+      "usage": {
+        "completion_tokens": 6007,
+        "prompt_tokens": 567,
+        "total_tokens": 6574
+      },
+      "wire_bytes": 636057,
+      "wire_sha256": "f52fd779afe233eb788f45508b9e354064a42dc0fe198c037d61c27bdd738586"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "4877e376276cde0c09ebaff335053ad28d40c3a552c9ef6cd6d28d7e22567173",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "3d3dfe71260715cdb4570848854670fa515c1890e20c54521709ff5f11a2405d",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-4",
+        "id": "ceil_division-4-super",
+        "model": "super",
+        "prompt_sha256": "32dac3985a559ffcddd9f6927acc327cf6780dcf71311cd6d95c05882a8b81cf",
+        "source_sha256": "50c08cc0bfd5d12a25c0cd6975f5016870a9294690adb20260b4d83f68c43c1d",
+        "wire_sha256": "cb6d6441e6ed1038d6fce9e439b0d4bfcc7b066b942e422a49c3ea7ed2f2fe1d"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 1384,
+      "seconds": 13.454,
+      "usage": {
+        "completion_tokens": 1400,
+        "prompt_tokens": 544,
+        "total_tokens": 1944
+      },
+      "wire_bytes": 107515,
+      "wire_sha256": "ab3394c7dae277404e498545765c57a6bca35ce851926ccc978a552194a11285"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "ad21235ff6a5e95b9f99bcc21b64794051d949e630e7e621a69bc5824d224ebc",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "9f95b987643278e0b44b5f344a020b5b7f61bb48ec7878621c477654844d1e7f",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "ceil_division-4",
+        "id": "ceil_division-4-lightning",
+        "model": "lightning",
+        "prompt_sha256": "32dac3985a559ffcddd9f6927acc327cf6780dcf71311cd6d95c05882a8b81cf",
+        "source_sha256": "50c08cc0bfd5d12a25c0cd6975f5016870a9294690adb20260b4d83f68c43c1d",
+        "wire_sha256": "8223673e90af11397edab04f75817788f82fd813ea4f9fcde94f84ac28311fa3"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 12481,
+      "seconds": 89.549,
+      "usage": {
+        "completion_tokens": 12497,
+        "prompt_tokens": 544,
+        "total_tokens": 13041
+      },
+      "wire_bytes": 1287030,
+      "wire_sha256": "dccb421aacce6b13ed7de7fbfcf247628b3a5dd017c7f8798a3edc30bc43261e"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "850f965210b4386628f68a43b5b9f3659ef7f8a7a0c43feead5a642dfa837209",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "c173c685602aca7195afdb0adfc6acbff9b26dde45bc205b1a252a1ebe989fc9",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-3",
+        "id": "rounded_blocks-3-super",
+        "model": "super",
+        "prompt_sha256": "beec8c1122a4c40e0d93690fedc74d4d7da0ba14716f977d33b99d8fb9367fa7",
+        "source_sha256": "283bbf88c06581ad4681e3272ece78597d5fc45530a34e4c3f902ab9754962ec",
+        "wire_sha256": "18265fbc81cfe07cedcf564ae087d35f18d66e4e693ec7dd5e2f9b8a4a0ed1fd"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 1338,
+      "seconds": 13.108,
+      "usage": {
+        "completion_tokens": 1354,
+        "prompt_tokens": 627,
+        "total_tokens": 1981
+      },
+      "wire_bytes": 115274,
+      "wire_sha256": "fc1a9341f8532a463e9d55cbce67a859b78bb5f64db225282b38dc538671e734"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "ede142b080b57d7431e7c7590b530a47a24e4b6ce28a3181fe31caea9413e4bd",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "f4ce4ccbd6882ddd042b9256b40b4b6ca8cceb783e2343d66413e0db158d1244",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "rounded_blocks-3",
+        "id": "rounded_blocks-3-lightning",
+        "model": "lightning",
+        "prompt_sha256": "beec8c1122a4c40e0d93690fedc74d4d7da0ba14716f977d33b99d8fb9367fa7",
+        "source_sha256": "283bbf88c06581ad4681e3272ece78597d5fc45530a34e4c3f902ab9754962ec",
+        "wire_sha256": "5fe07c578a6dbccff786f8e36350713e3b5ec5c9b4fd5e2ef015f3731ff3e72c"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 15872,
+      "seconds": 133.26,
+      "usage": {
+        "completion_tokens": 15891,
+        "prompt_tokens": 627,
+        "total_tokens": 16518
+      },
+      "wire_bytes": 1610823,
+      "wire_sha256": "15c929171b6b80e7c90bd8cfc8a074c3a024adcf027633ad4f8ebc9f1d8503b1"
+    },
+    {
+      "aliases": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "answer": "{\"verdict\": \"UNKNOWN\", \"findings\": []}",
+      "cached_tokens": 0,
+      "capture_sha256": "92d6cddc97318dd4b5fb31fa2f45365147bdcfbd297e30329a3a4874bda5d72d",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "c03d1ba8bbd5e5a7ed9f3f746c0f9939fe461602c507449ee65cd424fc1ed940",
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-4",
+        "id": "slice_count-4-super",
+        "model": "super",
+        "prompt_sha256": "0a8ab8329b23c028d673381331c38eabf3b798c1207630df46e6a3c895940f97",
+        "source_sha256": "97b6753cfcda4fb4905a1c31a4a6e7ccfef46b8646b93ea95f152abcda5bc9f5",
+        "wire_sha256": "0f28c6fe800892149c77ae6f0754f9eff8fc627b031c3cd5aac1c31c4bf6a19c"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 851,
+      "seconds": 8.931,
+      "usage": {
+        "completion_tokens": 867,
+        "prompt_tokens": 563,
+        "total_tokens": 1430
+      },
+      "wire_bytes": 75677,
+      "wire_sha256": "d9fff0c90622ac35132fbc0e170cfa927541a744bdab3051036d3b3f3e015697"
+    },
+    {
+      "aliases": [
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ],
+      "answer": "{\n  \"verdict\": \"UNKNOWN\",\n  \"findings\": []\n}",
+      "cached_tokens": 0,
+      "capture_sha256": "f9a7fc886ce133a2b0b6b1e73988b4bc1b6a49bd10a84eb05de4a5e2d212bda8",
+      "completed": true,
+      "custody_verified": true,
+      "diagnostic": {
+        "findings": [],
+        "verdict": "UNKNOWN"
+      },
+      "dispatch_sha256": "f2b284f4b5de7e895d100a9eec73ff5fc1da9f58ea7856f7bf1f205829455ed5",
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "http": 200,
+      "outcome": "stop",
+      "plan": {
+        "case": "slice_count-4",
+        "id": "slice_count-4-lightning",
+        "model": "lightning",
+        "prompt_sha256": "0a8ab8329b23c028d673381331c38eabf3b798c1207630df46e6a3c895940f97",
+        "source_sha256": "97b6753cfcda4fb4905a1c31a4a6e7ccfef46b8646b93ea95f152abcda5bc9f5",
+        "wire_sha256": "68d049a525376d81269e3724ba2818c2ac772a341f79b0b84feb7cc528169e18"
+      },
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [],
+          "verdict": "UNKNOWN"
+        },
+        "verdict": "UNKNOWN"
+      },
+      "reasoning_tokens": 12282,
+      "seconds": 80.758,
+      "usage": {
+        "completion_tokens": 12301,
+        "prompt_tokens": 563,
+        "total_tokens": 12864
+      },
+      "wire_bytes": 1306853,
+      "wire_sha256": "d2414d3353f719a5857e2eb41c4ee74adb5ef37c890504f860ea636927cace77"
+    }
+  ],
+  "status": "COMPLETE",
+  "stop_reason": null,
+  "summary": [
+    {
+      "ab_all_mechanisms_supported": 2,
+      "ab_planned": 2,
+      "changed_mechanisms_supported": 12,
+      "changed_mechanisms_total": 12,
+      "completed": 16,
+      "concrete_witnesses": 12,
+      "correct_target_verdict": 16,
+      "findings": 12,
+      "model": "super",
+      "partial_attribution": 0,
+      "planned": 16,
+      "positive_all_mechanisms_supported": 10,
+      "positive_count": 10,
+      "reasoning_tokens": 33538,
+      "strict": 16,
+      "summed_seconds": 313.153,
+      "symbolic_witnesses": 0,
+      "usage": {
+        "completion_tokens": 34986,
+        "prompt_tokens": 9400,
+        "total_tokens": 44386
+      }
+    },
+    {
+      "ab_all_mechanisms_supported": 1,
+      "ab_planned": 2,
+      "changed_mechanisms_supported": 11,
+      "changed_mechanisms_total": 12,
+      "completed": 16,
+      "concrete_witnesses": 14,
+      "correct_target_verdict": 16,
+      "findings": 16,
+      "model": "lightning",
+      "partial_attribution": 2,
+      "planned": 16,
+      "positive_all_mechanisms_supported": 9,
+      "positive_count": 10,
+      "reasoning_tokens": 183112,
+      "strict": 16,
+      "summed_seconds": 1523.227,
+      "symbolic_witnesses": 2,
+      "usage": {
+        "completion_tokens": 184347,
+        "prompt_tokens": 9400,
+        "total_tokens": 193747
+      }
+    }
+  ],
+  "unresolved": []
+}

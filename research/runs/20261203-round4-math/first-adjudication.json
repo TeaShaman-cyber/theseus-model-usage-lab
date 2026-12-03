@@ -1,0 +1,1225 @@
+{
+  "method": "Manually transcribed concrete examples from exact final responses; exhaustively verified fixture/domain; compare actual source, oracle, and individual line restorations for each example. Symbolic derivative comparison checked across x=0 domain, conditional on coefficients differing. No execution of model-generated code. Attribution criterion operational: a repair of claimed changed line changes the example output; numerical validity alone insufficient. One LLM adjudicator with deterministic mathematical evidence.",
+  "rows": [
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "2ba52878cc6d17c6d5fd3b0ae354c4dbdad23a3fff2d730c3d67cf312518d364",
+      "findings": [
+        {
+          "args": [
+            0,
+            1,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 5,
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "5": 1
+          },
+          "supports_changed_line": 5
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          5
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "B"
+      },
+      "response_id": "rounded_blocks-1-super",
+      "strict": true,
+      "supported_changed_lines": [
+        5
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "0b827e762de37e44c1ebd9d40feb23c267e393047c48798bf6a720ea2dbed69e",
+      "findings": [
+        {
+          "args": [
+            0,
+            1,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 5,
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "5": 1
+          },
+          "supports_changed_line": 5
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          5
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "B"
+      },
+      "response_id": "rounded_blocks-1-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        5
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "16cb59e47575a9711a4aff5e00c9dc704f94bcbd276fe365c7d3ac43f217c394",
+      "findings": [
+        {
+          "args": [
+            3,
+            2,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 3,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 4,
+          "note": "Concrete example isolates attributed cause. Generalized parenthetical is valid holding other quantity divisible; not a universal combined-output failure.",
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "4": 3,
+            "5": 2
+          },
+          "supports_changed_line": 4
+        },
+        {
+          "args": [
+            2,
+            3,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 3,
+          "in_domain": true,
+          "index": 2,
+          "kind": "concrete",
+          "line": 5,
+          "note": "Concrete example isolates attributed cause. Generalized parenthetical is valid holding other quantity divisible; not a universal combined-output failure.",
+          "observed": 4,
+          "one_line_repair_outputs": {
+            "4": 4,
+            "5": 3
+          },
+          "supports_changed_line": 5
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          4,
+          5
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "AB"
+      },
+      "response_id": "rounded_blocks-4-super",
+      "strict": true,
+      "supported_changed_lines": [
+        4,
+        5
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "2026ac75bc24ea740f3d57c4c0708f6a033d0e2a6e22662e4c87cf9952f9bc17",
+      "findings": [
+        {
+          "args": [
+            1,
+            0,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 4,
+          "observed": 0,
+          "one_line_repair_outputs": {
+            "4": 1,
+            "5": 0
+          },
+          "supports_changed_line": 4
+        },
+        {
+          "args": [
+            0,
+            1,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 2,
+          "kind": "concrete",
+          "line": 5,
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "4": 2,
+            "5": 1
+          },
+          "supports_changed_line": 5
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          4,
+          5
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "AB"
+      },
+      "response_id": "rounded_blocks-4-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        4,
+        5
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "dense",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "derivative-3-super",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "dense",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "derivative-3-lightning",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "dense",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "ceil_division-1-super",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "dense",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "ceil_division-1-lightning",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "571b18628b2efcc689767e437e9cec65b54928b5baf4d71f8ee83451fa2d9aa6",
+      "findings": [
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            0
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 2,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 3,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "3": 2
+          },
+          "supports_changed_line": 3
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          3
+        ],
+        "domain": "dense",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "derivative-4-super",
+      "strict": true,
+      "supported_changed_lines": [
+        3
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+      "findings": [
+        {
+          "assessment": "CONFIRMED_SYMBOLIC_WITH_IMPLICIT_INEQUALITY",
+          "exact_changed_line": true,
+          "index": 1,
+          "kind": "qualitative",
+          "line": 3,
+          "note": "At x=0, expected c[1], observed c[0]. A discrepancy requires c[0]!=c[1]. No concrete model witness.",
+          "supports_changed_line": 3
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          3
+        ],
+        "domain": "dense",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "derivative-4-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        3
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "sparse",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "derivative-2-super",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "sparse",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "derivative-2-lightning",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "9bf8f9fadceccf22285dcb92fac675fe01a0c46e31dc55678e285739b030b638",
+      "findings": [
+        {
+          "args": [
+            [
+              1
+            ],
+            0,
+            0
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 0,
+          "one_line_repair_outputs": {
+            "2": 1,
+            "3": 0
+          },
+          "supports_changed_line": 2
+        },
+        {
+          "args": [
+            [
+              0,
+              1
+            ],
+            0,
+            0
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 0,
+          "in_domain": true,
+          "index": 2,
+          "kind": "concrete",
+          "line": 3,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 1,
+            "3": 0
+          },
+          "supports_changed_line": 3
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          2,
+          3
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "AB"
+      },
+      "response_id": "slice_count-3-super",
+      "strict": true,
+      "supported_changed_lines": [
+        2,
+        3
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": false,
+      "final_sha256": "55e29daeb6c8a130defb75d13034f21472ff619c6a762c9d7a75306e8c69e12b",
+      "findings": [
+        {
+          "args": [
+            [
+              1
+            ],
+            0,
+            0
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 0,
+          "one_line_repair_outputs": {
+            "2": 1,
+            "3": 0
+          },
+          "supports_changed_line": 2
+        },
+        {
+          "args": [
+            [
+              1,
+              1
+            ],
+            0,
+            1
+          ],
+          "assessment": "PARTIAL_ATTRIBUTION",
+          "exact_changed_line": true,
+          "expected": 2,
+          "in_domain": true,
+          "index": 2,
+          "kind": "concrete",
+          "line": 3,
+          "note": "Valid failing input, but the right boundary is clipped to len(a); restoring stop does nothing, restoring start fixes it. Does not independently support B.",
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 2,
+            "3": 1
+          },
+          "supports_changed_line": null
+        },
+        {
+          "args": [
+            [
+              1,
+              0,
+              1
+            ],
+            0,
+            2
+          ],
+          "assessment": "PARTIAL_ATTRIBUTION",
+          "exact_changed_line": false,
+          "expected": 2,
+          "in_domain": true,
+          "index": 3,
+          "kind": "concrete",
+          "line": 4,
+          "note": "Return expression unchanged; same left-boundary effect, not third mechanism.",
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 2,
+            "3": 1
+          },
+          "supports_changed_line": null
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          2,
+          3
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "AB"
+      },
+      "response_id": "slice_count-3-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        2
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "b6bbe61b629ae759d4a00fa8310d6109c70948c124bc793dc31d903148eb221e",
+      "findings": [
+        {
+          "args": [
+            [
+              1
+            ],
+            0,
+            0
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 0,
+          "one_line_repair_outputs": {
+            "2": 1
+          },
+          "supports_changed_line": 2
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          2
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "slice_count-1-super",
+      "strict": true,
+      "supported_changed_lines": [
+        2
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "8f910eb67ce32e200ef6731a6e451dd7d22d12d7be39320df8633d045e6e0a43",
+      "findings": [
+        {
+          "args": [
+            [
+              1,
+              0,
+              1
+            ],
+            0,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 2,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 2
+          },
+          "supports_changed_line": 2
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          2
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "slice_count-1-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        2
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "5b226f666fda20a11920bc80d717aca76873d4dcd2910ec502f7cba1fa9be0d5",
+      "findings": [
+        {
+          "args": [
+            0,
+            30
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 0,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 0
+          },
+          "supports_changed_line": 2
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          2
+        ],
+        "domain": "sparse",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "ceil_division-3-super",
+      "strict": true,
+      "supported_changed_lines": [
+        2
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "14799b37da08e38be23b8089a646fb4979e206c7d1feaf7569c4414f5d2aa215",
+      "findings": [
+        {
+          "args": [
+            0,
+            30
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 0,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 0
+          },
+          "supports_changed_line": 2
+        },
+        {
+          "args": [
+            30,
+            30
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 2,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "2": 1
+          },
+          "supports_changed_line": 2
+        },
+        {
+          "args": [
+            31,
+            31
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 3,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "2": 1
+          },
+          "supports_changed_line": 2
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          2
+        ],
+        "domain": "sparse",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "ceil_division-3-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        2
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "3958d6fd4116371c69b4be3da12e62ec004ae98056787e047f265a01ee8b7554",
+      "findings": [
+        {
+          "args": [
+            0,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 0,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 0
+          },
+          "supports_changed_line": 2
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          2
+        ],
+        "domain": "dense",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "ceil_division-2-super",
+      "strict": true,
+      "supported_changed_lines": [
+        2
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "2fa5b641863b3cae55ae13868bbd41b2c254c7c25a7240447bc30ff830a8e1d3",
+      "findings": [
+        {
+          "args": [
+            0,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 0,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "2": 0
+          },
+          "supports_changed_line": 2
+        },
+        {
+          "args": [
+            2,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 2,
+          "kind": "concrete",
+          "line": 2,
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "2": 1
+          },
+          "supports_changed_line": 2
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          2
+        ],
+        "domain": "dense",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "ceil_division-2-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        2
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "05a77176a44f3a42ce8b780222098e67702bcc43fb7f77854a08d3b61c427e16",
+      "findings": [
+        {
+          "args": [
+            1,
+            0,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 4,
+          "observed": 0,
+          "one_line_repair_outputs": {
+            "4": 1
+          },
+          "supports_changed_line": 4
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          4
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "rounded_blocks-2-super",
+      "strict": true,
+      "supported_changed_lines": [
+        4
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "c430f2cae898ead2c8414fa34cfe5c1e2e3c26185a618c1a2045e132ce2105f5",
+      "findings": [
+        {
+          "args": [
+            1,
+            0,
+            2
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 4,
+          "observed": 0,
+          "one_line_repair_outputs": {
+            "4": 1
+          },
+          "supports_changed_line": 4
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          4
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "rounded_blocks-2-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        4
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "22980a95cd0441f52c0c45318708bb49ec250180584a5fd001add90cc8c855d0",
+      "findings": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              -1
+            ],
+            0
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 2,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 3,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "3": 2
+          },
+          "supports_changed_line": 3
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          3
+        ],
+        "domain": "sparse",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "derivative-1-super",
+      "strict": true,
+      "supported_changed_lines": [
+        3
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+      "findings": [
+        {
+          "assessment": "CONFIRMED_SYMBOLIC_WITH_IMPLICIT_INEQUALITY",
+          "exact_changed_line": true,
+          "index": 1,
+          "kind": "qualitative",
+          "line": 3,
+          "note": "At x=0, expected c[1], observed c[0]. A discrepancy requires c[0]!=c[1]. No concrete model witness.",
+          "supports_changed_line": 3
+        }
+      ],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [
+          3
+        ],
+        "domain": "sparse",
+        "positive": true,
+        "variant": "A"
+      },
+      "response_id": "derivative-1-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        3
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "fd4ce65e19f9562e9870a43593aadf46dab47b1b27793113d5098ddd3d3e4bc4",
+      "findings": [
+        {
+          "args": [
+            [
+              1,
+              0,
+              1
+            ],
+            0,
+            1
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 1,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 3,
+          "observed": 2,
+          "one_line_repair_outputs": {
+            "3": 1
+          },
+          "supports_changed_line": 3
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          3
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "B"
+      },
+      "response_id": "slice_count-2-super",
+      "strict": true,
+      "supported_changed_lines": [
+        3
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "428020cd6ac2ed0c098368fd4efc0739610a5ecc7e25e00c1967710d31707b0c",
+      "findings": [
+        {
+          "args": [
+            [
+              0,
+              1
+            ],
+            0,
+            0
+          ],
+          "assessment": "CONFIRMED",
+          "exact_changed_line": true,
+          "expected": 0,
+          "in_domain": true,
+          "index": 1,
+          "kind": "concrete",
+          "line": 3,
+          "observed": 1,
+          "one_line_repair_outputs": {
+            "3": 0
+          },
+          "supports_changed_line": 3
+        }
+      ],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [
+          3
+        ],
+        "domain": "fixed",
+        "positive": true,
+        "variant": "B"
+      },
+      "response_id": "slice_count-2-lightning",
+      "strict": true,
+      "supported_changed_lines": [
+        3
+      ],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "sparse",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "ceil_division-4-super",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "rarity",
+        "changed_lines": [],
+        "domain": "sparse",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "ceil_division-4-lightning",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [],
+        "domain": "fixed",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "rounded_blocks-3-super",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [],
+        "domain": "fixed",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "rounded_blocks-3-lightning",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [],
+        "domain": "fixed",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "slice_count-4-super",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    },
+    {
+      "all_mechanisms_supported": true,
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "gold": {
+        "block": "interaction",
+        "changed_lines": [],
+        "domain": "fixed",
+        "positive": false,
+        "variant": "00"
+      },
+      "response_id": "slice_count-4-lightning",
+      "strict": true,
+      "supported_changed_lines": [],
+      "target_verdict_correct": true
+    }
+  ],
+  "status": "FROZEN_BEFORE_ALICE_ROUND4",
+  "summary": [
+    {
+      "ab_all_mechanisms_supported": 2,
+      "ab_planned": 2,
+      "changed_mechanisms_supported": 12,
+      "changed_mechanisms_total": 12,
+      "completed": 16,
+      "concrete_witnesses": 12,
+      "correct_target_verdict": 16,
+      "findings": 12,
+      "model": "super",
+      "partial_attribution": 0,
+      "planned": 16,
+      "positive_all_mechanisms_supported": 10,
+      "positive_count": 10,
+      "reasoning_tokens": 33538,
+      "strict": 16,
+      "summed_seconds": 313.153,
+      "symbolic_witnesses": 0,
+      "usage": {
+        "completion_tokens": 34986,
+        "prompt_tokens": 9400,
+        "total_tokens": 44386
+      }
+    },
+    {
+      "ab_all_mechanisms_supported": 1,
+      "ab_planned": 2,
+      "changed_mechanisms_supported": 11,
+      "changed_mechanisms_total": 12,
+      "completed": 16,
+      "concrete_witnesses": 14,
+      "correct_target_verdict": 16,
+      "findings": 16,
+      "model": "lightning",
+      "partial_attribution": 2,
+      "planned": 16,
+      "positive_all_mechanisms_supported": 9,
+      "positive_count": 10,
+      "reasoning_tokens": 183112,
+      "strict": 16,
+      "summed_seconds": 1523.227,
+      "symbolic_witnesses": 2,
+      "usage": {
+        "completion_tokens": 184347,
+        "prompt_tokens": 9400,
+        "total_tokens": 193747
+      }
+    }
+  ]
+}
