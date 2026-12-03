@@ -1,0 +1,10 @@
+{
+  "contributor": "Alice, project owner Yandex agent",
+  "first_adjudication_commit": "a2a6a25876358fec2003ccfd0efaacddba56cafc",
+  "packet_sha256": "a9e6e7ff7dfe0b572bde76738a296f336a5d1b3227110add98ae714ce8b8c25c",
+  "report_identity": "Manual Markdown transcription of owner-relayed report, table formatting normalized and temporary session link omitted; not byte-identical to chat. Original scientific claims retained, corrections separate.",
+  "report_sha256": "bb446f2c9b5d8b0ff5ecce89b50a412855b2677e2d0aff5da2824992e2145635",
+  "script_bytes": 45626,
+  "script_identity": "Exact uploaded bytes; sandbox/guest hash match",
+  "script_sha256": "b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5"
+}

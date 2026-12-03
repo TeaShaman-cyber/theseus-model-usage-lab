@@ -1,0 +1,426 @@
+{
+  "cohorts": [
+    {
+      "archive": "20261202-quixbugs-review",
+      "completed": 46,
+      "findings": 31,
+      "scheduled": 48
+    },
+    {
+      "archive": "20261203-fresh-math-review",
+      "completed": 24,
+      "findings": 12,
+      "scheduled": 24
+    },
+    {
+      "archive": "20261203-round4-math",
+      "completed": 32,
+      "findings": 28,
+      "scheduled": 32
+    },
+    {
+      "archive": "20261203-round5-math",
+      "completed": 22,
+      "findings": 20,
+      "scheduled": 22
+    }
+  ],
+  "concrete_numerical_witness_agreement": 20,
+  "limitations": "Two LLM adjudicators, not independent human review. Blind access self-reported. Exact changed-line metric is a narrow causal diagnostic; alternative repairs may be valid. Round5 selected arithmetic functions replayed, no full uploaded module execution, earlier function ASTs unchanged.",
+  "models": [
+    {
+      "active_mechanisms_supported": 8,
+      "active_mechanisms_total": 9,
+      "completed": 11,
+      "concrete_witnesses_valid": 9,
+      "correct_target_verdict": 11,
+      "findings": 9,
+      "model": "super",
+      "negative_count": 3,
+      "partial_attribution": 1,
+      "planned": 11,
+      "positive_all_active_mechanisms_supported": 7,
+      "positive_count": 8,
+      "reasoning_tokens": 16682,
+      "strict": 11,
+      "summed_seconds": 146.759,
+      "usage": {
+        "completion_tokens": 17673,
+        "prompt_tokens": 6701,
+        "total_tokens": 24374
+      }
+    },
+    {
+      "active_mechanisms_supported": 8,
+      "active_mechanisms_total": 9,
+      "completed": 11,
+      "concrete_witnesses_valid": 11,
+      "correct_target_verdict": 11,
+      "findings": 11,
+      "model": "lightning",
+      "negative_count": 3,
+      "partial_attribution": 2,
+      "planned": 11,
+      "positive_all_active_mechanisms_supported": 7,
+      "positive_count": 8,
+      "reasoning_tokens": 129590,
+      "strict": 11,
+      "summed_seconds": 1232.385,
+      "usage": {
+        "completion_tokens": 130450,
+        "prompt_tokens": 6701,
+        "total_tokens": 137151
+      }
+    }
+  ],
+  "raw_finding_labels_agree": 16,
+  "reconciliation": {
+    "V03_V04": "Alice generalizes from three selected restorations/edits to all single-line repairs. Counterexample verified exhaustively: replace unconditional +1 in line3 with int(n>0), keeping first=0; zero failures. Restoring either frozen changed line alone does worsen global correctness. Models did not propose a patch, so do not ascribe this failure to them.",
+    "V10_V16": "Line3 is unchanged relative to actual frozen baseline; restoring line2 gives original function. Alternative edit range(1,n+1) at line3 also yields zero errors. Valid report on symptom/repair site, but not exact changed-line localization. Preserve original metric; Alice used alternative-repair criterion.",
+    "V12": "f2 has valid numeric witness but points to unchanged correct line2. Replacing it by zero is an alternative intervention, not restoring a mutation; fixes n>=1 but leaves n=0 wrong. f3 is a valid additional witness at changed line3, duplicate of f1 mechanism. Deduplicate credit separately from accuracy; one actual injected cause, two input regimes. Alice marks f2 confirmed with caveat and f3 partial; different dimensions. Do not equate reported findings with distinct bugs.",
+    "V16": "All positive n fail by missing one, but numerical 1/0 applies to n=1 only; avoid universalizing these concrete values. V09 provides exact nondivisibility condition.",
+    "V18_V19": "These are ordinary frozen baseline controls (00), not a second double-mutant control in the actual experiment. Alice independently demonstrates an alternative algebraic decomposition relative to direct sum, with single changes each failing1023; valid mathematical observation, not an additional prospectively designed factorial.",
+    "next": "Owner clarified the goal is a sustainable general code reviewer complementing existing QA, not a mathematical specialist. Stop expansion of the math cohort at round5; retain as calibrated diagnostic. Next priority is comparison on benign non-security functional review workloads from owned code, and separate evaluation of repository context acquisition, without new paid calls, automatic acceptance, or publication in this turn. No new required output field; evaluate scope predicates and repair verification prospectively when practical.",
+    "totals": "126 scheduled, 124 completed correct target verdicts; 91 raw findings (31+12+28+20), not80. Two incomplete Lightning attempts retained. No claim that every possible semantic defect has been caught.",
+    "unequal": "Both systems used separate isolating examples. Alice independently checked both-active overlap; our crosscheck verifies all452 such tuples. Do not give models credit for Alice-provided examples."
+  },
+  "rows": [
+    {
+      "final_sha256": "860666dfbb2c2e36ea3fca977664bb06f1911986ebe73a85243fd4e40c0f5181",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V01",
+      "positive": true,
+      "response_id": "rounding-4-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "0af3083b668da88b201ce4898116f94c8b129bf7f246fc7ac0f21161cacececa",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V02",
+      "positive": true,
+      "response_id": "rounding-7-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "34a73b60339e4f00bff8509813d5c12784f2af930d4143648c06e160603bf782",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V03",
+      "positive": true,
+      "response_id": "squares-3-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "68ebdee1ca7c6813caa09e1f71a1331d0cfc3e8ff46d0da58d9cbd6e9c9ed9ef",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V04",
+      "positive": true,
+      "response_id": "squares-3-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "V05",
+      "positive": false,
+      "response_id": "rounding-6-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "ff38bc66fa8236f91152c2bf644dd2e128b0b7d8b979bfd5a349a93fc56ea432",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V06",
+      "positive": true,
+      "response_id": "rounding-7-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "7abc8d4125dbb4d06005cc26903e649ab5ec3880df7c3f0c0faab8bd95d8dd6d",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        },
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 2
+        }
+      ],
+      "id": "V07",
+      "positive": true,
+      "response_id": "rounding-5-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "da1ed851e490c2f96d4ab1b4dfb0286b5e37ef00b57df363701c8b4f0388a91a",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        },
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 2
+        }
+      ],
+      "id": "V08",
+      "positive": true,
+      "response_id": "rounding-5-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "4fc2a34016e930be8f79aae9987a3e45fa2315735a0714c568193791df7d3a80",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V09",
+      "positive": true,
+      "response_id": "rounding-1-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "9cb38edd55c0df9d28f5ed72fb76c5b82a69bd37878711ba550c283b27dfed26",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "PARTIAL_ATTRIBUTION",
+          "index": 1
+        }
+      ],
+      "id": "V10",
+      "positive": true,
+      "response_id": "squares-1-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "V11",
+      "positive": false,
+      "response_id": "rounding-6-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "1eada32cc5c0850d2700eff905795ad1a0b1c11dc6a594616cf94d9dd8c76181",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        },
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "PARTIAL_ATTRIBUTION",
+          "index": 2
+        },
+        {
+          "alice": "PARTIAL",
+          "duplicate_same_changed_mechanism": true,
+          "first": "CONFIRMED",
+          "index": 3
+        }
+      ],
+      "id": "V12",
+      "positive": true,
+      "response_id": "squares-2-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "V13",
+      "positive": false,
+      "response_id": "rounding-3-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "0ccd6e52b09b11b559512bdf4c0d65fa578dbd52b57ab2b2d20042be3c8ff35e",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V14",
+      "positive": true,
+      "response_id": "rounding-2-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "V15",
+      "positive": false,
+      "response_id": "rounding-3-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "e81085c4b111d03717dada9ed59d39462df6fa614e336acc0c297b486e8330e4",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "PARTIAL_ATTRIBUTION",
+          "index": 1
+        }
+      ],
+      "id": "V16",
+      "positive": true,
+      "response_id": "squares-1-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "7b69eceb964b7b03b51891526e74d2bafea5ce75619ea2c5056c23358a36f9c8",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V17",
+      "positive": true,
+      "response_id": "rounding-2-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+      "findings": [],
+      "id": "V18",
+      "positive": false,
+      "response_id": "squares-4-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+      "findings": [],
+      "id": "V19",
+      "positive": false,
+      "response_id": "squares-4-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "7c01b7c80d6658ae7f1d584ca8d169fbd313fdc6862287be660642e483bb1e52",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V20",
+      "positive": true,
+      "response_id": "rounding-1-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "2ab498925e88950c444547bc9ad9139a8690e3552b206780e50f41b328c00261",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V21",
+      "positive": true,
+      "response_id": "rounding-4-lightning",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    },
+    {
+      "final_sha256": "0508c3c06af9810d507e924724743e90ebe9b5f07ffb3e3d2dbd4016b8ddf26e",
+      "findings": [
+        {
+          "alice": "CONFIRMED",
+          "duplicate_same_changed_mechanism": false,
+          "first": "CONFIRMED",
+          "index": 1
+        }
+      ],
+      "id": "V22",
+      "positive": true,
+      "response_id": "squares-2-super",
+      "strict_agrees": true,
+      "verdict_agrees": true
+    }
+  ],
+  "status": "ADJUDICATED_BOUNDED_ROUND5",
+  "strict_agreement": 22,
+  "target_agreement": 22
+}

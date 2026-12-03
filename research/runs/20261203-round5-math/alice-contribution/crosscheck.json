@@ -1,0 +1,125 @@
+{
+  "alternative_repairs": {
+    "AB_conditional_constant_line3": {
+      "mismatches": 0,
+      "source": "def measure(n):\n    first = 0\n    rest = int(n > 0) + sum(k*k for k in range(2, n+1))\n    return first + rest\n"
+    },
+    "A_range_from_one_line3": {
+      "mismatches": 0,
+      "source": "def measure(n):\n    first = 0\n    rest = sum(k*k for k in range(1, n+1))\n    return first + rest\n"
+    },
+    "B_replace_correct_first_with_zero_line2": {
+      "mismatches": 1,
+      "source": "def measure(n):\n    first = 0\n    rest = 1 + sum(k*k for k in range(2, n+1))\n    return first + rest\n"
+    }
+  },
+  "case_input_executions": 11264,
+  "concrete_witnesses_crosschecked": 20,
+  "implementation_disagreements": 0,
+  "oracle_disagreements": 0,
+  "prior_functions_unchanged": 71,
+  "rows": [
+    {
+      "family": "rounding",
+      "id": "rounding-7",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 440,
+      "oracle_disagreements": 0,
+      "variant": "C1"
+    },
+    {
+      "family": "rounding",
+      "id": "rounding-4",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 672,
+      "oracle_disagreements": 0,
+      "variant": "U2"
+    },
+    {
+      "family": "squares",
+      "id": "squares-1",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 1023,
+      "oracle_disagreements": 0,
+      "variant": "A"
+    },
+    {
+      "family": "squares",
+      "id": "squares-3",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 1,
+      "oracle_disagreements": 0,
+      "variant": "AB"
+    },
+    {
+      "family": "rounding",
+      "id": "rounding-1",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 672,
+      "oracle_disagreements": 0,
+      "variant": "U1"
+    },
+    {
+      "family": "squares",
+      "id": "squares-4",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 0,
+      "oracle_disagreements": 0,
+      "variant": "00"
+    },
+    {
+      "family": "rounding",
+      "id": "rounding-2",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 440,
+      "oracle_disagreements": 0,
+      "variant": "C2"
+    },
+    {
+      "family": "rounding",
+      "id": "rounding-3",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 0,
+      "oracle_disagreements": 0,
+      "variant": "00"
+    },
+    {
+      "family": "rounding",
+      "id": "rounding-5",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 892,
+      "oracle_disagreements": 0,
+      "variant": "U12"
+    },
+    {
+      "family": "rounding",
+      "id": "rounding-6",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 0,
+      "oracle_disagreements": 0,
+      "variant": "C12"
+    },
+    {
+      "family": "squares",
+      "id": "squares-2",
+      "implementation_disagreements": 0,
+      "inputs": 1024,
+      "mismatches": 1024,
+      "oracle_disagreements": 0,
+      "variant": "B"
+    }
+  ],
+  "scope": "Inspected pure round5 functions only; no full module run, earlier functions compared by AST. Some oracles share arithmetic structure; not independent human peer review.",
+  "source_sha256": "b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5",
+  "unequal_overlap": 452
+}
