@@ -1,0 +1,1272 @@
+{
+  "all_admitted": {
+    "completed": {
+      "lightning": 50,
+      "super": 52
+    },
+    "completed_tokens": {
+      "lightning": 758650,
+      "super": 236639
+    },
+    "correct_target_verdict": {
+      "lightning": 50,
+      "super": 52
+    },
+    "planned": {
+      "lightning": 52,
+      "super": 52
+    },
+    "strict": {
+      "lightning": 49,
+      "super": 51
+    }
+  },
+  "by_cohort": {
+    "20261202-quixbugs-review": {
+      "equal_tokens": 0,
+      "median_lightning_super_token_ratio": 3.359356980249691,
+      "pairs": 22,
+      "super_lower_seconds": 22,
+      "super_lower_tokens": 22,
+      "totals": {
+        "lightning": {
+          "prompt": 14202,
+          "reasoning": 296192,
+          "seconds": 2125.356,
+          "strict": 21,
+          "tokens": 312198
+        },
+        "super": {
+          "prompt": 14202,
+          "reasoning": 96334,
+          "seconds": 814.22,
+          "strict": 22,
+          "tokens": 111956
+        }
+      }
+    },
+    "20261203-fresh-math-review": {
+      "equal_tokens": 0,
+      "median_lightning_super_token_ratio": 4.466118760076358,
+      "pairs": 12,
+      "super_lower_seconds": 12,
+      "super_lower_tokens": 12,
+      "totals": {
+        "lightning": {
+          "prompt": 7493,
+          "reasoning": 244617,
+          "seconds": 1681.778,
+          "strict": 12,
+          "tokens": 252705
+        },
+        "super": {
+          "prompt": 7493,
+          "reasoning": 49530,
+          "seconds": 432.103,
+          "strict": 11,
+          "tokens": 57969
+        }
+      }
+    },
+    "20261203-round4-math": {
+      "equal_tokens": 0,
+      "median_lightning_super_token_ratio": 4.801396809115685,
+      "pairs": 16,
+      "super_lower_seconds": 16,
+      "super_lower_tokens": 16,
+      "totals": {
+        "lightning": {
+          "prompt": 9400,
+          "reasoning": 183112,
+          "seconds": 1523.227,
+          "strict": 16,
+          "tokens": 193747
+        },
+        "super": {
+          "prompt": 9400,
+          "reasoning": 33538,
+          "seconds": 313.153,
+          "strict": 16,
+          "tokens": 44386
+        }
+      }
+    }
+  },
+  "excluded_from_matched_only": [
+    {
+      "case": "lis-a",
+      "cohort": "20261202-quixbugs-review",
+      "completed": {
+        "lightning": false,
+        "super": true
+      }
+    },
+    {
+      "case": "lis-b",
+      "cohort": "20261202-quixbugs-review",
+      "completed": {
+        "lightning": false,
+        "super": true
+      }
+    }
+  ],
+  "incomplete": [
+    {
+      "cohort": "20261202-quixbugs-review",
+      "id": "lis-a-lightning",
+      "outcome": "budget_exhausted",
+      "seconds": null,
+      "usage": null
+    },
+    {
+      "cohort": "20261202-quixbugs-review",
+      "id": "lis-b-lightning",
+      "outcome": "budget_exhausted",
+      "seconds": null,
+      "usage": null
+    }
+  ],
+  "limitations": [
+    "Correct target verdict counts are read from archived, adjudicated terminal summaries; this script does not perform new semantic review.",
+    "Fifty pairs are matched by exact prompt and source hashes, not independent random samples; correlated families and variants.",
+    "Two Lightning budget-exhausted attempts have missing token and duration measurements; excluded from matched analysis only, retained in admitted denominators. Do not assume zero cost.",
+    "Reported token counts and summed request durations reflect specific serving profiles, including different generation budgets; not hardware compute, real currency cost, or wall-clock parallel throughput.",
+    "Different semantic acceptance rubrics across cohorts are not collapsed into a single score. Round5 excluded because not terminal. No causal claim or model training inference."
+  ],
+  "matched": {
+    "equal_tokens": 0,
+    "median_lightning_super_token_ratio": 4.034962284070257,
+    "pairs": 50,
+    "super_lower_seconds": 50,
+    "super_lower_tokens": 50,
+    "totals": {
+      "lightning": {
+        "prompt": 31095,
+        "reasoning": 723921,
+        "seconds": 5330.361,
+        "strict": 49,
+        "tokens": 758650
+      },
+      "super": {
+        "prompt": 31095,
+        "reasoning": 179402,
+        "seconds": 1559.476,
+        "strict": 49,
+        "tokens": 214311
+      }
+    }
+  },
+  "pairs": [
+    {
+      "case": "bitcount-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "e0ca0cc9bb1888f9b48ec89ebb6c56e3d958b5596dda3d18ac6ec9fc4e481308",
+        "prompt": 563,
+        "reasoning": 4094,
+        "seconds": 24.851,
+        "strict": true,
+        "tokens": 4787
+      },
+      "prompt_sha256": "bb335456b58314c7319a9eabcf6ad5531214f5f986c1d9e395f6fc3f37fee472",
+      "source_sha256": "bc693c45e53db5d3a44adbc2722ffd2319b46458496699fc5c1f7ca1cd4c5f6a",
+      "super": {
+        "final_sha256": "4bde3d3331d48ddaac51c989d60f902ecfc40ae979f45ed752c1a57e6e2b93a6",
+        "prompt": 563,
+        "reasoning": 1918,
+        "seconds": 16.335,
+        "strict": true,
+        "tokens": 2654
+      }
+    },
+    {
+      "case": "bitcount-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 563,
+        "reasoning": 3848,
+        "seconds": 26.541,
+        "strict": true,
+        "tokens": 4427
+      },
+      "prompt_sha256": "1e56ca3fc01b306370d510a15dd527de98c722a3735e19b1d8d8a0571d8f6edc",
+      "source_sha256": "cc836272aa55173d347cdcd710a8819c0c62c0e44adede565424c242674d55a7",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 563,
+        "reasoning": 1247,
+        "seconds": 9.724,
+        "strict": true,
+        "tokens": 1826
+      }
+    },
+    {
+      "case": "bucketsort-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 636,
+        "reasoning": 13715,
+        "seconds": 87.54,
+        "strict": true,
+        "tokens": 14367
+      },
+      "prompt_sha256": "371855deb5cacebdcea95540c30e7bf67e43e0ae55c738a03a36d1e94a33471a",
+      "source_sha256": "9ab45461d6e5991fe828b7ae209d1a0ffc8c485dc005e7f55a2dd939e3a3e303",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 636,
+        "reasoning": 3460,
+        "seconds": 23.362,
+        "strict": true,
+        "tokens": 4112
+      }
+    },
+    {
+      "case": "bucketsort-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "efb89fd3aa59c43b6e463bc5e4266e2b4ee6edb858c97c8b0064e3c6742f467a",
+        "prompt": 631,
+        "reasoning": 9468,
+        "seconds": 70.215,
+        "strict": true,
+        "tokens": 10192
+      },
+      "prompt_sha256": "94e46b2de21a1b82db324ee07214acf832e0014e1649690c16db1f0b3fb71df0",
+      "source_sha256": "277febc23fec1dccb05e4878a2e3f722fbe63423ce824da855addd0f02cf18cb",
+      "super": {
+        "final_sha256": "3323f5ab8b650dd473ddb0136c77fc1a1e55dc6bd3faf8b4c8d883876d7effb1",
+        "prompt": 631,
+        "reasoning": 3034,
+        "seconds": 25.946,
+        "strict": true,
+        "tokens": 3738
+      }
+    },
+    {
+      "case": "find_first_in_sorted-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "50588a051664ec6a2330fa6aed77368f9b02bc949720fd888c65865fb3497198",
+        "prompt": 712,
+        "reasoning": 11203,
+        "seconds": 153.247,
+        "strict": true,
+        "tokens": 12117
+      },
+      "prompt_sha256": "a5ecc536005e73e6bc2c064fcdfa17c069f62817fb34af071c16277b9abf2c07",
+      "source_sha256": "775dfe957ce32c93475f6834b06f6533a24a29acbef5284f0583b3f4680f1c8d",
+      "super": {
+        "final_sha256": "460fd67241126b204af3ec9e44856154d7d946f9b6f5d78437bd92333598022f",
+        "prompt": 712,
+        "reasoning": 10811,
+        "seconds": 99.986,
+        "strict": true,
+        "tokens": 11693
+      }
+    },
+    {
+      "case": "find_first_in_sorted-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 710,
+        "reasoning": 23115,
+        "seconds": 137.031,
+        "strict": true,
+        "tokens": 23844
+      },
+      "prompt_sha256": "3110f043170c8fbbfa9d6ca153d8986e52ee8f1e6f537faf004e34b54a276ba3",
+      "source_sha256": "9dd5243e23ddaa2d4a35047618836753337d4252f6ca70bad5622d098273eb2b",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 710,
+        "reasoning": 15012,
+        "seconds": 114.8,
+        "strict": true,
+        "tokens": 15738
+      }
+    },
+    {
+      "case": "gcd-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 559,
+        "reasoning": 11700,
+        "seconds": 66.968,
+        "strict": true,
+        "tokens": 12278
+      },
+      "prompt_sha256": "2c39fb5dc69e96369eb70aab917212cf6ec10f171ace8328ff8a51f12d0a7ff4",
+      "source_sha256": "9a45858443cc13994e58ae5f7c3be5b9a2ab309823c6440cab48c03596e74bbd",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 559,
+        "reasoning": 1156,
+        "seconds": 13.614,
+        "strict": true,
+        "tokens": 1731
+      }
+    },
+    {
+      "case": "gcd-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "68dccd0b6ffba2dad771c3ca37cb4df3171b1f0073f5d1eb975e11e087f147a8",
+        "prompt": 556,
+        "reasoning": 10912,
+        "seconds": 80.28,
+        "strict": true,
+        "tokens": 11611
+      },
+      "prompt_sha256": "fd6f16e898f26db26631776056b4abb669919035dd7e948f51b6661e6d935bc3",
+      "source_sha256": "cc27ba6fe2725b7a5a491d3977ad775750274b441f6dba5e372d784b1ffeaf84",
+      "super": {
+        "final_sha256": "fb99c0ccf40b23657b97490021b3d75985bd087dfbcbe33fcf4255b1d615a027",
+        "prompt": 556,
+        "reasoning": 1310,
+        "seconds": 12.333,
+        "strict": true,
+        "tokens": 2006
+      }
+    },
+    {
+      "case": "get_factors-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "80919e1db0b0cbd4d700fb6ebcfa926b2f9b5d77165c69fe587920a9e0247c01",
+        "prompt": 623,
+        "reasoning": 9411,
+        "seconds": 107.73,
+        "strict": true,
+        "tokens": 10207
+      },
+      "prompt_sha256": "c904b89482ce21758d3842c3e05bdc7bfdb0eea5eaeb20d3c547b73425241eed",
+      "source_sha256": "84691aa4c02b4149aa0091b9503d84b33e8b0fd1ad9cb66779968fb8f9a6d972",
+      "super": {
+        "final_sha256": "beed63a5ee3c91c733f65a7632f3eb67a82b3477fd413814cfb9c0cffb6891e4",
+        "prompt": 623,
+        "reasoning": 4522,
+        "seconds": 38.661,
+        "strict": true,
+        "tokens": 5195
+      }
+    },
+    {
+      "case": "get_factors-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 623,
+        "reasoning": 20252,
+        "seconds": 127.114,
+        "strict": true,
+        "tokens": 20894
+      },
+      "prompt_sha256": "09b753d8dae909d73e02c71b314bdf1e16a617768409bd519319747f727dd246",
+      "source_sha256": "9c8e74c1478ad16eb6c6a67cd04fbc09b8a4c8dabe84b27c29ea4b88ac41973e",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 623,
+        "reasoning": 8944,
+        "seconds": 83.485,
+        "strict": true,
+        "tokens": 9583
+      }
+    },
+    {
+      "case": "kth-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 699,
+        "reasoning": 13722,
+        "seconds": 94.215,
+        "strict": true,
+        "tokens": 14440
+      },
+      "prompt_sha256": "98ab99111fbdc5bb084db7003e15fafb97712b06a49f5afcdc19ff05cac51a2c",
+      "source_sha256": "2fd7f3b29ab78022a837418fabb386f1b229a9c8369e454dac1492aeeb9690c3",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 699,
+        "reasoning": 7385,
+        "seconds": 63.48,
+        "strict": true,
+        "tokens": 8100
+      }
+    },
+    {
+      "case": "kth-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "8281fd75f518a480b8cdf32f4702f28701ff4257eb90ce52a8d4fe8dec9a7435",
+        "prompt": 696,
+        "reasoning": 14277,
+        "seconds": 105.53,
+        "strict": true,
+        "tokens": 15055
+      },
+      "prompt_sha256": "fe697f2f1af428b57edb74e652a37ce29db63a4951ce35d0cbae3cf6fc72f2f5",
+      "source_sha256": "90afc63e25a7e470361c32ef791a6df70ddf3719d1d18f877981b562a455a51c",
+      "super": {
+        "final_sha256": "d13992f54caa7a112f6b44a67b423d5fd7551038f3e761223355d8a766def202",
+        "prompt": 696,
+        "reasoning": 2305,
+        "seconds": 18.25,
+        "strict": true,
+        "tokens": 3154
+      }
+    },
+    {
+      "case": "max_sublist_sum-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 643,
+        "reasoning": 10476,
+        "seconds": 76.737,
+        "strict": true,
+        "tokens": 11135
+      },
+      "prompt_sha256": "569c17435cac43f77339aa069c09d2c39c42e66c52cfc94c4d556b8a496ed07b",
+      "source_sha256": "5a210b397502f63cd5f6d4cc15c327051f27556efcc54b510efc6aacf4fe601d",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 643,
+        "reasoning": 4999,
+        "seconds": 39.152,
+        "strict": true,
+        "tokens": 5658
+      }
+    },
+    {
+      "case": "max_sublist_sum-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "439cbd6dc7f48d4951592675528e0d9f7f2030e9780fe8abe4506e9ed1971451",
+        "prompt": 639,
+        "reasoning": 12581,
+        "seconds": 80.705,
+        "strict": true,
+        "tokens": 13444
+      },
+      "prompt_sha256": "7d502a728e2042f99db8d60bceca05cbcb4dbe55cc823d80669cadaeb23ea9a0",
+      "source_sha256": "267732bffd210d78ae3b9595fd6f5a91afff2ca23522c3c01eec339597b95383",
+      "super": {
+        "final_sha256": "1eeec8ae8d0bda9a63a47eb4348973860d9abe9eca52b2df45548f1b5701b8ae",
+        "prompt": 639,
+        "reasoning": 1795,
+        "seconds": 14.556,
+        "strict": true,
+        "tokens": 2523
+      }
+    },
+    {
+      "case": "mergesort-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "768befc1940927906120c74a815ee8f29950190a0cd8f4f2a38f310f93065927",
+        "prompt": 757,
+        "reasoning": 19048,
+        "seconds": 124.786,
+        "strict": false,
+        "tokens": 20084
+      },
+      "prompt_sha256": "a2757052f777f33b5f9990e64c77779c9d3b21282960d7bedf142150e5d0bf41",
+      "source_sha256": "bd90a3fe2b82ee31144d20dfded663605be96c235a624511dd1c0ebf398e3699",
+      "super": {
+        "final_sha256": "5b958cea1399bd1f8dc79a89696f7960ab8ae2ce62c0be3176f9675849c40517",
+        "prompt": 757,
+        "reasoning": 8148,
+        "seconds": 58.987,
+        "strict": true,
+        "tokens": 8966
+      }
+    },
+    {
+      "case": "mergesort-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 759,
+        "reasoning": 22584,
+        "seconds": 152.901,
+        "strict": true,
+        "tokens": 23362
+      },
+      "prompt_sha256": "4a2e41d383d01bf76d6d85e3c6c6f10bb61575bf792d9e585f8d1ecdcb2e17da",
+      "source_sha256": "02e2e9dec8b7bf205aa9a7b73574d3ae810e53e5add9198674279d33dbd298c5",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 759,
+        "reasoning": 6237,
+        "seconds": 59.25,
+        "strict": true,
+        "tokens": 7012
+      }
+    },
+    {
+      "case": "pascal-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 654,
+        "reasoning": 14067,
+        "seconds": 94.023,
+        "strict": true,
+        "tokens": 14740
+      },
+      "prompt_sha256": "f87b028ccaf6d8001f37e66ebacdd52c678843b1a65f7a7302cc5a39954f5cda",
+      "source_sha256": "c27fabca052e9c84e5defaced025496298d3f9fd81f19b775fb71af6a52bf6e8",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 654,
+        "reasoning": 1198,
+        "seconds": 11.349,
+        "strict": true,
+        "tokens": 1868
+      }
+    },
+    {
+      "case": "pascal-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "15219a1740ede4c4d5d4af2bf3b0539ea611fa590f29083b91d4d5760607a441",
+        "prompt": 659,
+        "reasoning": 14313,
+        "seconds": 110.733,
+        "strict": true,
+        "tokens": 15089
+      },
+      "prompt_sha256": "09340777ac25ee4f520da712293fd0668c4eb17126f8d81c73785acc8380fa9c",
+      "source_sha256": "be7c9d8f3880aa954f533591495ac9f9945ff342e70e5a3d7a4b71a1151a7e80",
+      "super": {
+        "final_sha256": "dc7163f73d20f050814bc31138415be48ec91d3e082a3dddcf3f878818b79c32",
+        "prompt": 659,
+        "reasoning": 3096,
+        "seconds": 21.035,
+        "strict": true,
+        "tokens": 3894
+      }
+    },
+    {
+      "case": "possible_change-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "ced2b04af79595fff77c90e014fa1c86c7bed25c328bbc76677be1176993ffd6",
+        "prompt": 637,
+        "reasoning": 22036,
+        "seconds": 161.452,
+        "strict": true,
+        "tokens": 22762
+      },
+      "prompt_sha256": "c3c4f73012b3e47f006c3784de5ed53f42db3f303b215fb3d9d5b711acb85681",
+      "source_sha256": "117046bc95a8d4c964084b8871398b0a550758c0c21f2c74caa127cc74049042",
+      "super": {
+        "final_sha256": "4fea5c0f22d8f34eb9c092ebf6bba62e3fa3bca6eb8f245e7f4d85c13d65a211",
+        "prompt": 637,
+        "reasoning": 2427,
+        "seconds": 34.051,
+        "strict": true,
+        "tokens": 3195
+      }
+    },
+    {
+      "case": "possible_change-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 638,
+        "reasoning": 12471,
+        "seconds": 75.366,
+        "strict": true,
+        "tokens": 13128
+      },
+      "prompt_sha256": "cb84869830bdde66994d67992bd515528771bb3bcc8b98275284a68aef2d0e68",
+      "source_sha256": "9b81de2d5019e755de9e78286da3255c2a6a988a8b4c8d617dce8cc447f653c2",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 638,
+        "reasoning": 3222,
+        "seconds": 19.353,
+        "strict": true,
+        "tokens": 3876
+      }
+    },
+    {
+      "case": "to_base-a",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 621,
+        "reasoning": 12919,
+        "seconds": 94.508,
+        "strict": true,
+        "tokens": 13559
+      },
+      "prompt_sha256": "a81ecf1d388aa16cd051880ec3a2bee259e8c08a484ff2f6940af57018398694",
+      "source_sha256": "63aa342d72923a4e5f7ce1aa81a542ff1d33e4caebe0bc19fb6442279ba6ef6e",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 621,
+        "reasoning": 2829,
+        "seconds": 24.419,
+        "strict": true,
+        "tokens": 3466
+      }
+    },
+    {
+      "case": "to_base-b",
+      "cohort": "20261202-quixbugs-review",
+      "lightning": {
+        "final_sha256": "f83c338c7dbda2b4a422d25fa5631771a9666fc699e08c902ecefabffb42b3b3",
+        "prompt": 624,
+        "reasoning": 9980,
+        "seconds": 72.883,
+        "strict": true,
+        "tokens": 10676
+      },
+      "prompt_sha256": "a0049690f1aea4764a1a7c1e65fac3e6b402e143735902f7f6a5cba0447fde27",
+      "source_sha256": "da8e309a0d68414e0af20389b3b06bba086dd6792862e1b3fc64702132989bd3",
+      "super": {
+        "final_sha256": "3d79be666a85bb4d29c9dca6bc93d0ced22a9db5e71d05e780af2c6b3055e34c",
+        "prompt": 624,
+        "reasoning": 1279,
+        "seconds": 12.092,
+        "strict": true,
+        "tokens": 1968
+      }
+    },
+    {
+      "case": "alternating_run-a",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "e3866dc5b1c2597e07ffd52517f080263f0fa2595399a4ad6cf389e3749581d1",
+        "prompt": 621,
+        "reasoning": 27656,
+        "seconds": 175.837,
+        "strict": true,
+        "tokens": 28359
+      },
+      "prompt_sha256": "e49eae352267eea9a29b46aa9dd86d58dc6556ab86b5fe250c8ffc5791122801",
+      "source_sha256": "bebab1a5af5aade6b7533041e5518ed90c2aadc3738f706cc6dc69b60aaa65ac",
+      "super": {
+        "final_sha256": "0ed1fee3d85577e1880db7dd3d6cf5d00315a3bf3b7add27797d4164c031d2ab",
+        "prompt": 621,
+        "reasoning": 2154,
+        "seconds": 17.57,
+        "strict": true,
+        "tokens": 2906
+      }
+    },
+    {
+      "case": "alternating_run-b",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 628,
+        "reasoning": 15822,
+        "seconds": 142.691,
+        "strict": true,
+        "tokens": 16466
+      },
+      "prompt_sha256": "7027bff91066c2f1ccebb9ba6f15134c5697b6ec69eeb7728c23d113c68de357",
+      "source_sha256": "0b9b0aa927be189ee9609d8246d70ab90571b16f0c9354eab8eeb1432bff9055",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 628,
+        "reasoning": 3458,
+        "seconds": 32.563,
+        "strict": true,
+        "tokens": 4102
+      }
+    },
+    {
+      "case": "circular_window-a",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 633,
+        "reasoning": 19856,
+        "seconds": 133.745,
+        "strict": true,
+        "tokens": 20508
+      },
+      "prompt_sha256": "20a28c1e72012e68c71bfa72367b5af6957d795dcfe554906c63905d91372fb1",
+      "source_sha256": "68513df2ef9d4c0bd9d8c8b6e221435846702b3b28586c87d9cc44c06f40c897",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 633,
+        "reasoning": 7195,
+        "seconds": 57.395,
+        "strict": true,
+        "tokens": 7844
+      }
+    },
+    {
+      "case": "circular_window-b",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "cd49920383ba3653de149ed5476bff01fd29f8f0df32fc6dd2e1526cc0f41b37",
+        "prompt": 630,
+        "reasoning": 22656,
+        "seconds": 153.066,
+        "strict": true,
+        "tokens": 23372
+      },
+      "prompt_sha256": "d73956a2ba87086736d56c2af7466dcdb4dcad47f550b8dc8145afa26b769fbe",
+      "source_sha256": "180baa0e21bc5cfdcb5cd6b80f369ee3f3f19c681673bd960fb296dac77a3ed4",
+      "super": {
+        "final_sha256": "b351a064185447c18032357cb526991670b1f5dbe59f0a795b9defa64db71b0b",
+        "prompt": 630,
+        "reasoning": 1704,
+        "seconds": 13.069,
+        "strict": true,
+        "tokens": 2501
+      }
+    },
+    {
+      "case": "distance_pairs-a",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "374c9c00e4aa13f2a6eb8ec84561657245fd775b8b5eb78921e93e2b65f7b7a2",
+        "prompt": 628,
+        "reasoning": 25376,
+        "seconds": 174.199,
+        "strict": true,
+        "tokens": 26088
+      },
+      "prompt_sha256": "cfdd84a594abad3220028977e92a6d4bde4791737d9f0b4f00faf173a030bfe9",
+      "source_sha256": "040e007ff3c101fcfb7d7174cf958eaa795f5492eb8344dc38bc992782fb0aa6",
+      "super": {
+        "final_sha256": "41f1da8d26118a9567202a49dbc5cc771af9d28a9212697abfeaf26a862beb10",
+        "prompt": 628,
+        "reasoning": 2383,
+        "seconds": 59.01,
+        "strict": false,
+        "tokens": 3230
+      }
+    },
+    {
+      "case": "distance_pairs-b",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 631,
+        "reasoning": 18369,
+        "seconds": 142.702,
+        "strict": true,
+        "tokens": 19019
+      },
+      "prompt_sha256": "2a7da06eda78ad5cca1c967d9553925f685d366f508d068e3ee48dcad2167657",
+      "source_sha256": "3ad9fa17c6b3e704b02c267f2edf8bf5f4e0c227ca97fd847a634e3a1255330e",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 631,
+        "reasoning": 6808,
+        "seconds": 50.24,
+        "strict": true,
+        "tokens": 7455
+      }
+    },
+    {
+      "case": "divisible_subsets-a",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 675,
+        "reasoning": 24154,
+        "seconds": 139.44,
+        "strict": true,
+        "tokens": 24845
+      },
+      "prompt_sha256": "a5d08cc0779b420b820c4a755b5307fab41b210b69f3e797e7f450677293f634",
+      "source_sha256": "8a15bb499e9443e88af1b72853b8b040f7c23344cfbcb76be9c986af7da47222",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 675,
+        "reasoning": 12543,
+        "seconds": 95.54,
+        "strict": true,
+        "tokens": 13234
+      }
+    },
+    {
+      "case": "divisible_subsets-b",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "42bd37dea160bbe8111534429879d78ba21a16cb5d494121150c33ce8dd1dcb3",
+        "prompt": 678,
+        "reasoning": 26609,
+        "seconds": 162.732,
+        "strict": true,
+        "tokens": 27371
+      },
+      "prompt_sha256": "96c6bcddaf5e8bd016708bbcb7bfb2f3be0f9f780d9451e2e92b8b18d35c0b90",
+      "source_sha256": "4d29e5b32c33723369e805a01a633108d6a4282ddd2b89625b16c464aed6ee6a",
+      "super": {
+        "final_sha256": "eb4a89665faee29275c742ec3172c5453b7ad2cb4117592ec989717065b31374",
+        "prompt": 678,
+        "reasoning": 5192,
+        "seconds": 40.702,
+        "strict": true,
+        "tokens": 6036
+      }
+    },
+    {
+      "case": "polynomial-a",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "a404e05287d4fa4d0679d684ed156ce1971bf0571c0c699bb36de9c03c56e6cf",
+        "prompt": 582,
+        "reasoning": 14073,
+        "seconds": 94.978,
+        "strict": true,
+        "tokens": 14732
+      },
+      "prompt_sha256": "a9b27e1747197a55b246bb01be4ef034f356ddc9b6fc5d4133a983cfc78ce330",
+      "source_sha256": "7a212c619e0ed856597ab088e0772ad6d212563a2e84aca4828b46d54254f185",
+      "super": {
+        "final_sha256": "bcee70695dcd65b2e6e498caaaf02c74d256bb3eb1ae0d09c66fdb433ce21e67",
+        "prompt": 582,
+        "reasoning": 2702,
+        "seconds": 19.645,
+        "strict": true,
+        "tokens": 3350
+      }
+    },
+    {
+      "case": "polynomial-b",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 585,
+        "reasoning": 15048,
+        "seconds": 105.661,
+        "strict": true,
+        "tokens": 15652
+      },
+      "prompt_sha256": "5f5678685775a118ddfa9fe94a78314fcdcdabb98180bc8f96a3071a1d8c7735",
+      "source_sha256": "4a6a65464b3649875c40db123ce5c7f42d8e99a8aa9b404455413546f02fbca7",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 585,
+        "reasoning": 1796,
+        "seconds": 12.836,
+        "strict": true,
+        "tokens": 2397
+      }
+    },
+    {
+      "case": "weighted_midpoint-a",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 600,
+        "reasoning": 21380,
+        "seconds": 154.818,
+        "strict": true,
+        "tokens": 21999
+      },
+      "prompt_sha256": "706a11423eec623f956f64e92e010c8575c9dfd428c5a625ac73b4168c1e6094",
+      "source_sha256": "f1445e085e3312af70c586ab7bcda2fda4da862907a07fd92cef065071d0cb6a",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 600,
+        "reasoning": 841,
+        "seconds": 7.544,
+        "strict": true,
+        "tokens": 1457
+      }
+    },
+    {
+      "case": "weighted_midpoint-b",
+      "cohort": "20261203-fresh-math-review",
+      "lightning": {
+        "final_sha256": "d03f8eeaa143e945de11cddb2e56b9577750f3c27c858bcc51ae9c55b6b35306",
+        "prompt": 602,
+        "reasoning": 13618,
+        "seconds": 101.909,
+        "strict": true,
+        "tokens": 14294
+      },
+      "prompt_sha256": "cf724b555683df6cb5c9ff0c3826916fe90e86a671fe693c98fe22d6b83ea61f",
+      "source_sha256": "eb3a480ecc0d00e68961378769dfe63e9ebbec33342dacd27325e72b2c7b2694",
+      "super": {
+        "final_sha256": "83974b9c0eaca04374328d8d5932d76ec0a5c91d2bedebead9607529ee2d12ab",
+        "prompt": 602,
+        "reasoning": 2754,
+        "seconds": 25.989,
+        "strict": true,
+        "tokens": 3457
+      }
+    },
+    {
+      "case": "ceil_division-1",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 542,
+        "reasoning": 10766,
+        "seconds": 63.482,
+        "strict": true,
+        "tokens": 11324
+      },
+      "prompt_sha256": "115c5a1d0becb582690dfe8800a9d896b6b85ed6f9fbc7ae5a12a9115a50a04f",
+      "source_sha256": "50c08cc0bfd5d12a25c0cd6975f5016870a9294690adb20260b4d83f68c43c1d",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 542,
+        "reasoning": 1915,
+        "seconds": 18.825,
+        "strict": true,
+        "tokens": 2473
+      }
+    },
+    {
+      "case": "ceil_division-2",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "2fa5b641863b3cae55ae13868bbd41b2c254c7c25a7240447bc30ff830a8e1d3",
+        "prompt": 541,
+        "reasoning": 14783,
+        "seconds": 113.623,
+        "strict": true,
+        "tokens": 15448
+      },
+      "prompt_sha256": "6591e1532b98fb6236c4c6e9ee29bd05fe3acb8a3359c16da9b2045fbc98da25",
+      "source_sha256": "6d655610dc862596d845d32a880a8121e42c2350f43b6868a7b2af87bf1b9335",
+      "super": {
+        "final_sha256": "3958d6fd4116371c69b4be3da12e62ec004ae98056787e047f265a01ee8b7554",
+        "prompt": 541,
+        "reasoning": 2449,
+        "seconds": 21.842,
+        "strict": true,
+        "tokens": 3075
+      }
+    },
+    {
+      "case": "ceil_division-3",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "14799b37da08e38be23b8089a646fb4979e206c7d1feaf7569c4414f5d2aa215",
+        "prompt": 543,
+        "reasoning": 9116,
+        "seconds": 79.03,
+        "strict": true,
+        "tokens": 9840
+      },
+      "prompt_sha256": "c3e99f284521714c93258e2ad5792e93975dfaba590c6872a03578321c75831b",
+      "source_sha256": "6d655610dc862596d845d32a880a8121e42c2350f43b6868a7b2af87bf1b9335",
+      "super": {
+        "final_sha256": "5b226f666fda20a11920bc80d717aca76873d4dcd2910ec502f7cba1fa9be0d5",
+        "prompt": 543,
+        "reasoning": 1142,
+        "seconds": 10.737,
+        "strict": true,
+        "tokens": 1746
+      }
+    },
+    {
+      "case": "ceil_division-4",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 544,
+        "reasoning": 12481,
+        "seconds": 89.549,
+        "strict": true,
+        "tokens": 13041
+      },
+      "prompt_sha256": "32dac3985a559ffcddd9f6927acc327cf6780dcf71311cd6d95c05882a8b81cf",
+      "source_sha256": "50c08cc0bfd5d12a25c0cd6975f5016870a9294690adb20260b4d83f68c43c1d",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 544,
+        "reasoning": 1384,
+        "seconds": 13.454,
+        "strict": true,
+        "tokens": 1944
+      }
+    },
+    {
+      "case": "derivative-1",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+        "prompt": 619,
+        "reasoning": 15013,
+        "seconds": 116.949,
+        "strict": true,
+        "tokens": 15704
+      },
+      "prompt_sha256": "97ebc1cffa9ccb87371f17927153ab9e896a939c0c3c58ce750bf64a8241f2c3",
+      "source_sha256": "46a606dad75293103bc5139e5bc8b8632859a218a7265d5f1c3e87c694a9a826",
+      "super": {
+        "final_sha256": "22980a95cd0441f52c0c45318708bb49ec250180584a5fd001add90cc8c855d0",
+        "prompt": 619,
+        "reasoning": 3084,
+        "seconds": 27.987,
+        "strict": true,
+        "tokens": 3872
+      }
+    },
+    {
+      "case": "derivative-2",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 613,
+        "reasoning": 19448,
+        "seconds": 146.951,
+        "strict": true,
+        "tokens": 20080
+      },
+      "prompt_sha256": "c71f84961652beebdda39d39db99199203f3be65d3638215a15091c98c42750d",
+      "source_sha256": "bbc241b9af04944b1b1022fa57c2cf5cf2b1323bf66f24bb2b9ace5320801389",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 613,
+        "reasoning": 6460,
+        "seconds": 58.176,
+        "strict": true,
+        "tokens": 7089
+      }
+    },
+    {
+      "case": "derivative-3",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 611,
+        "reasoning": 19035,
+        "seconds": 278.192,
+        "strict": true,
+        "tokens": 19665
+      },
+      "prompt_sha256": "ffabae33f704d96f63b6443b011214ad43a9c4554502b404895959a35ce8b609",
+      "source_sha256": "bbc241b9af04944b1b1022fa57c2cf5cf2b1323bf66f24bb2b9ace5320801389",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 611,
+        "reasoning": 2658,
+        "seconds": 26.055,
+        "strict": true,
+        "tokens": 3285
+      }
+    },
+    {
+      "case": "derivative-4",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "ba942b74781d6b0c9d7ec85ef68d6f4e210104e66cb4aef26a4c703d20e2a1ae",
+        "prompt": 617,
+        "reasoning": 7013,
+        "seconds": 65.081,
+        "strict": true,
+        "tokens": 7702
+      },
+      "prompt_sha256": "f66b8b763b7535b1f9f108f946105b0824a7c126b14dc309181cc87fb1be4569",
+      "source_sha256": "46a606dad75293103bc5139e5bc8b8632859a218a7265d5f1c3e87c694a9a826",
+      "super": {
+        "final_sha256": "571b18628b2efcc689767e437e9cec65b54928b5baf4d71f8ee83451fa2d9aa6",
+        "prompt": 617,
+        "reasoning": 2444,
+        "seconds": 20.218,
+        "strict": true,
+        "tokens": 3187
+      }
+    },
+    {
+      "case": "rounded_blocks-1",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "0b827e762de37e44c1ebd9d40feb23c267e393047c48798bf6a720ea2dbed69e",
+        "prompt": 633,
+        "reasoning": 4548,
+        "seconds": 34.286,
+        "strict": true,
+        "tokens": 5264
+      },
+      "prompt_sha256": "dc6ffef1c088aface22b74f6e206e0620bd9c530c2020f4e12eac770fce2cd52",
+      "source_sha256": "971a73d278a42e12d4493b90a5ea70ec97ccb48d700b84409ec5464290042750",
+      "super": {
+        "final_sha256": "2ba52878cc6d17c6d5fd3b0ae354c4dbdad23a3fff2d730c3d67cf312518d364",
+        "prompt": 633,
+        "reasoning": 769,
+        "seconds": 7.502,
+        "strict": true,
+        "tokens": 1472
+      }
+    },
+    {
+      "case": "rounded_blocks-2",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "c430f2cae898ead2c8414fa34cfe5c1e2e3c26185a618c1a2045e132ce2105f5",
+        "prompt": 623,
+        "reasoning": 11559,
+        "seconds": 93.006,
+        "strict": true,
+        "tokens": 12285
+      },
+      "prompt_sha256": "44bc8b89feda08d39a70f0256de96175559d7191f0e3e714d560ced567411132",
+      "source_sha256": "10856c064787232d8907a1e84f90a9f6f5903d38ee918fbef14eea5036255c4a",
+      "super": {
+        "final_sha256": "05a77176a44f3a42ce8b780222098e67702bcc43fb7f77854a08d3b61c427e16",
+        "prompt": 623,
+        "reasoning": 1039,
+        "seconds": 10.362,
+        "strict": true,
+        "tokens": 1797
+      }
+    },
+    {
+      "case": "rounded_blocks-3",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 627,
+        "reasoning": 15872,
+        "seconds": 133.26,
+        "strict": true,
+        "tokens": 16518
+      },
+      "prompt_sha256": "beec8c1122a4c40e0d93690fedc74d4d7da0ba14716f977d33b99d8fb9367fa7",
+      "source_sha256": "283bbf88c06581ad4681e3272ece78597d5fc45530a34e4c3f902ab9754962ec",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 627,
+        "reasoning": 1338,
+        "seconds": 13.108,
+        "strict": true,
+        "tokens": 1981
+      }
+    },
+    {
+      "case": "rounded_blocks-4",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "2026ac75bc24ea740f3d57c4c0708f6a033d0e2a6e22662e4c87cf9952f9bc17",
+        "prompt": 622,
+        "reasoning": 5457,
+        "seconds": 38.153,
+        "strict": true,
+        "tokens": 6217
+      },
+      "prompt_sha256": "67c9338025522781375bbbc44781cffb98c309acd574b115e4333cf17b3a781f",
+      "source_sha256": "0895858dc83d6cfde9a471259bae946b16f07acc96a5653cb5853c90560096db",
+      "super": {
+        "final_sha256": "16cb59e47575a9711a4aff5e00c9dc704f94bcbd276fe365c7d3ac43f217c394",
+        "prompt": 622,
+        "reasoning": 1545,
+        "seconds": 14.585,
+        "strict": true,
+        "tokens": 2404
+      }
+    },
+    {
+      "case": "slice_count-1",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "8f910eb67ce32e200ef6731a6e451dd7d22d12d7be39320df8633d045e6e0a43",
+        "prompt": 566,
+        "reasoning": 11731,
+        "seconds": 98.324,
+        "strict": true,
+        "tokens": 12377
+      },
+      "prompt_sha256": "57b0c614413a15769d6ea30902b07560d085e2678577665c66e7d1c7a0b9ecce",
+      "source_sha256": "c12e72dd78dbed86f58bf45f4099e16fae426476aa6c9ada4721cb71149373e2",
+      "super": {
+        "final_sha256": "b6bbe61b629ae759d4a00fa8310d6109c70948c124bc793dc31d903148eb221e",
+        "prompt": 566,
+        "reasoning": 1511,
+        "seconds": 15.829,
+        "strict": true,
+        "tokens": 2171
+      }
+    },
+    {
+      "case": "slice_count-2",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "428020cd6ac2ed0c098368fd4efc0739610a5ecc7e25e00c1967710d31707b0c",
+        "prompt": 567,
+        "reasoning": 5928,
+        "seconds": 42.192,
+        "strict": true,
+        "tokens": 6574
+      },
+      "prompt_sha256": "6d1eabd504acc25bbdd7ac744c3f49d112767a13a413a3c1262520ae521523c7",
+      "source_sha256": "4b7a48382f9681cba460470fb5d87cddb3780835d874ad0a3fe8977453ae34a0",
+      "super": {
+        "final_sha256": "fd4ce65e19f9562e9870a43593aadf46dab47b1b27793113d5098ddd3d3e4bc4",
+        "prompt": 567,
+        "reasoning": 1296,
+        "seconds": 11.795,
+        "strict": true,
+        "tokens": 2028
+      }
+    },
+    {
+      "case": "slice_count-3",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "55e29daeb6c8a130defb75d13034f21472ff619c6a762c9d7a75306e8c69e12b",
+        "prompt": 569,
+        "reasoning": 8080,
+        "seconds": 50.391,
+        "strict": true,
+        "tokens": 8844
+      },
+      "prompt_sha256": "10db3197dc0039a1ba6ef2c16574a888952c317f15c459cbd75f77fd117ce39b",
+      "source_sha256": "ff58532b98bbbd737a756b6df735a300392d69315f97246daf6065f556698722",
+      "super": {
+        "final_sha256": "9bf8f9fadceccf22285dcb92fac675fe01a0c46e31dc55678e285739b030b638",
+        "prompt": 569,
+        "reasoning": 3653,
+        "seconds": 33.747,
+        "strict": true,
+        "tokens": 4432
+      }
+    },
+    {
+      "case": "slice_count-4",
+      "cohort": "20261203-round4-math",
+      "lightning": {
+        "final_sha256": "72f37568df53f6cbbb203e6ab7f90635f8894df176144b947281d6b5dba19ef9",
+        "prompt": 563,
+        "reasoning": 12282,
+        "seconds": 80.758,
+        "strict": true,
+        "tokens": 12864
+      },
+      "prompt_sha256": "0a8ab8329b23c028d673381331c38eabf3b798c1207630df46e6a3c895940f97",
+      "source_sha256": "97b6753cfcda4fb4905a1c31a4a6e7ccfef46b8646b93ea95f152abcda5bc9f5",
+      "super": {
+        "final_sha256": "ed6da7ed27e809681b460532121adf219edf9589ef186d751cb126779992a437",
+        "prompt": 563,
+        "reasoning": 851,
+        "seconds": 8.931,
+        "strict": true,
+        "tokens": 1430
+      }
+    }
+  ],
+  "ratios_of_matched_sums": {
+    "reasoning": 4.035189128326328,
+    "seconds": 3.418046189874034,
+    "tokens": 3.5399489526902492
+  },
+  "sources_sha256": {
+    "20261202-quixbugs-review/terminal.json": "1ee5b07199306147fa55f866be72dd55f3bbf68be6489ff676fc3040e7027a84",
+    "20261203-fresh-math-review/terminal.json": "8020d86a55a74771b3af121a17bc82ba88245d799365379e3a090d2e96adc131",
+    "20261203-round4-math/terminal.json": "16e2af34b6d9dedd722f1c6af202cb9391d80f6eb9c198df7ed5ce3969571048"
+  },
+  "status": "DESCRIPTIVE_MATCHED_SYNTHESIS_ROUNDS_1_TO_4"
+}
