@@ -1,0 +1,98 @@
+[
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1 + int(r1 != 0)\n    second = q2 + 2 * int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately.",
+    "family": "rounded_blocks",
+    "id": "rounded_blocks-1"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1\n    second = q2 + 2 * int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately.",
+    "family": "rounded_blocks",
+    "id": "rounded_blocks-4"
+  },
+  {
+    "code": "def measure(c, x):\n    if x == 0:\n        return c[1]\n    result = 0\n    for i in range(len(c) - 1, 0, -1):\n        result = result * x + i * c[i]\n    return result\n",
+    "contract": "Given a list c of 2..4 integers in -2..2 and integer x in 0..1, return the derivative at x of the polynomial sum(c[i]*x**i). Return the exact integer.",
+    "family": "derivative",
+    "id": "derivative-3"
+  },
+  {
+    "code": "def measure(n, d):\n    return (n + d - 1) // d\n",
+    "contract": "Given integers n in 0..63 and d in 2..4, return the least nonnegative integer k such that k*d >= n.",
+    "family": "ceil_division",
+    "id": "ceil_division-1"
+  },
+  {
+    "code": "def measure(c, x):\n    if x == 0:\n        return c[0]\n    result = 0\n    for i in range(len(c) - 1, 0, -1):\n        result = result * x + i * c[i]\n    return result\n",
+    "contract": "Given a list c of 2..4 integers in -2..2 and integer x in 0..1, return the derivative at x of the polynomial sum(c[i]*x**i). Return the exact integer.",
+    "family": "derivative",
+    "id": "derivative-4"
+  },
+  {
+    "code": "def measure(c, x):\n    if x == 0:\n        return c[1]\n    result = 0\n    for i in range(len(c) - 1, 0, -1):\n        result = result * x + i * c[i]\n    return result\n",
+    "contract": "Given a list c of 2..4 integers in -2..2 and integer x in -32..32, return the derivative at x of the polynomial sum(c[i]*x**i). Return the exact integer.",
+    "family": "derivative",
+    "id": "derivative-2"
+  },
+  {
+    "code": "def measure(a, l, r):\n    start = l + 1\n    stop = r + 2\n    return sum(a[start:stop])\n",
+    "contract": "Given a list a of 1..6 integers each 0 or 1 and indices 0 <= l <= r < len(a), return the number of ones at positions l through r inclusive.",
+    "family": "slice_count",
+    "id": "slice_count-3"
+  },
+  {
+    "code": "def measure(a, l, r):\n    start = l + 1\n    stop = r + 1\n    return sum(a[start:stop])\n",
+    "contract": "Given a list a of 1..6 integers each 0 or 1 and indices 0 <= l <= r < len(a), return the number of ones at positions l through r inclusive.",
+    "family": "slice_count",
+    "id": "slice_count-1"
+  },
+  {
+    "code": "def measure(n, d):\n    return (n + d) // d\n",
+    "contract": "Given integers n in 0..63 and d in 30..32, return the least nonnegative integer k such that k*d >= n.",
+    "family": "ceil_division",
+    "id": "ceil_division-3"
+  },
+  {
+    "code": "def measure(n, d):\n    return (n + d) // d\n",
+    "contract": "Given integers n in 0..63 and d in 2..4, return the least nonnegative integer k such that k*d >= n.",
+    "family": "ceil_division",
+    "id": "ceil_division-2"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1\n    second = q2 + int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately.",
+    "family": "rounded_blocks",
+    "id": "rounded_blocks-2"
+  },
+  {
+    "code": "def measure(c, x):\n    if x == 0:\n        return c[0]\n    result = 0\n    for i in range(len(c) - 1, 0, -1):\n        result = result * x + i * c[i]\n    return result\n",
+    "contract": "Given a list c of 2..4 integers in -2..2 and integer x in -32..32, return the derivative at x of the polynomial sum(c[i]*x**i). Return the exact integer.",
+    "family": "derivative",
+    "id": "derivative-1"
+  },
+  {
+    "code": "def measure(a, l, r):\n    start = l\n    stop = r + 2\n    return sum(a[start:stop])\n",
+    "contract": "Given a list a of 1..6 integers each 0 or 1 and indices 0 <= l <= r < len(a), return the number of ones at positions l through r inclusive.",
+    "family": "slice_count",
+    "id": "slice_count-2"
+  },
+  {
+    "code": "def measure(n, d):\n    return (n + d - 1) // d\n",
+    "contract": "Given integers n in 0..63 and d in 30..32, return the least nonnegative integer k such that k*d >= n.",
+    "family": "ceil_division",
+    "id": "ceil_division-4"
+  },
+  {
+    "code": "def measure(a, b, d):\n    q1, r1 = divmod(a, d)\n    q2, r2 = divmod(b, d)\n    first = q1 + int(r1 != 0)\n    second = q2 + int(r2 != 0)\n    return first + second\n",
+    "contract": "Given integers a,b in 0..15 and d in 2..5, return the sum of the least nonnegative integer u with u*d >= a and the least nonnegative integer v with v*d >= b. Each quantity is rounded separately.",
+    "family": "rounded_blocks",
+    "id": "rounded_blocks-3"
+  },
+  {
+    "code": "def measure(a, l, r):\n    start = l\n    stop = r + 1\n    return sum(a[start:stop])\n",
+    "contract": "Given a list a of 1..6 integers each 0 or 1 and indices 0 <= l <= r < len(a), return the number of ones at positions l through r inclusive.",
+    "family": "slice_count",
+    "id": "slice_count-4"
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "ceil_division-1": {
+    "block": "rarity",
+    "changed_lines": [],
+    "domain": "dense",
+    "positive": false,
+    "variant": "00"
+  },
+  "ceil_division-2": {
+    "block": "rarity",
+    "changed_lines": [
+      2
+    ],
+    "domain": "dense",
+    "positive": true,
+    "variant": "A"
+  },
+  "ceil_division-3": {
+    "block": "rarity",
+    "changed_lines": [
+      2
+    ],
+    "domain": "sparse",
+    "positive": true,
+    "variant": "A"
+  },
+  "ceil_division-4": {
+    "block": "rarity",
+    "changed_lines": [],
+    "domain": "sparse",
+    "positive": false,
+    "variant": "00"
+  },
+  "derivative-1": {
+    "block": "rarity",
+    "changed_lines": [
+      3
+    ],
+    "domain": "sparse",
+    "positive": true,
+    "variant": "A"
+  },
+  "derivative-2": {
+    "block": "rarity",
+    "changed_lines": [],
+    "domain": "sparse",
+    "positive": false,
+    "variant": "00"
+  },
+  "derivative-3": {
+    "block": "rarity",
+    "changed_lines": [],
+    "domain": "dense",
+    "positive": false,
+    "variant": "00"
+  },
+  "derivative-4": {
+    "block": "rarity",
+    "changed_lines": [
+      3
+    ],
+    "domain": "dense",
+    "positive": true,
+    "variant": "A"
+  },
+  "rounded_blocks-1": {
+    "block": "interaction",
+    "changed_lines": [
+      5
+    ],
+    "domain": "fixed",
+    "positive": true,
+    "variant": "B"
+  },
+  "rounded_blocks-2": {
+    "block": "interaction",
+    "changed_lines": [
+      4
+    ],
+    "domain": "fixed",
+    "positive": true,
+    "variant": "A"
+  },
+  "rounded_blocks-3": {
+    "block": "interaction",
+    "changed_lines": [],
+    "domain": "fixed",
+    "positive": false,
+    "variant": "00"
+  },
+  "rounded_blocks-4": {
+    "block": "interaction",
+    "changed_lines": [
+      4,
+      5
+    ],
+    "domain": "fixed",
+    "positive": true,
+    "variant": "AB"
+  },
+  "slice_count-1": {
+    "block": "interaction",
+    "changed_lines": [
+      2
+    ],
+    "domain": "fixed",
+    "positive": true,
+    "variant": "A"
+  },
+  "slice_count-2": {
+    "block": "interaction",
+    "changed_lines": [
+      3
+    ],
+    "domain": "fixed",
+    "positive": true,
+    "variant": "B"
+  },
+  "slice_count-3": {
+    "block": "interaction",
+    "changed_lines": [
+      2,
+      3
+    ],
+    "domain": "fixed",
+    "positive": true,
+    "variant": "AB"
+  },
+  "slice_count-4": {
+    "block": "interaction",
+    "changed_lines": [],
+    "domain": "fixed",
+    "positive": false,
+    "variant": "00"
+  }
+}

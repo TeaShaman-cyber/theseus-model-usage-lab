@@ -1,0 +1,368 @@
+{
+  "interaction": [
+    {
+      "a_only_wrong": 672,
+      "a_wrong": 1023,
+      "ab_wrong": 1023,
+      "b_only_wrong": 351,
+      "b_wrong": 702,
+      "both_correct": 672,
+      "compensated": 351,
+      "family": "slice_count",
+      "inputs": 2046
+    },
+    {
+      "a_only_wrong": 220,
+      "a_wrong": 672,
+      "ab_wrong": 440,
+      "b_only_wrong": 220,
+      "b_wrong": 672,
+      "both_correct": 132,
+      "compensated": 452,
+      "family": "rounded_blocks",
+      "inputs": 1024
+    }
+  ],
+  "rarity": [
+    {
+      "dense_fraction": 0.4,
+      "dense_inputs": 1550,
+      "dense_wrong": 620,
+      "family": "derivative",
+      "sparse_fraction": 0.012307692307692308,
+      "sparse_inputs": 50375,
+      "sparse_wrong": 620
+    },
+    {
+      "dense_fraction": 0.3645833333333333,
+      "dense_inputs": 192,
+      "dense_wrong": 70,
+      "family": "ceil_division",
+      "sparse_fraction": 0.041666666666666664,
+      "sparse_inputs": 192,
+      "sparse_wrong": 8
+    }
+  ],
+  "rows": [
+    {
+      "block": "interaction",
+      "changed_lines": [
+        5
+      ],
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "first_witness": {
+        "args": [
+          0,
+          1,
+          2
+        ],
+        "expected": 1,
+        "observed": 2
+      },
+      "fraction": 0.65625,
+      "id": "rounded_blocks-1",
+      "inputs": 1024,
+      "mismatches": 672,
+      "positive": true,
+      "variant": "B"
+    },
+    {
+      "block": "interaction",
+      "changed_lines": [
+        4,
+        5
+      ],
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "first_witness": {
+        "args": [
+          0,
+          1,
+          2
+        ],
+        "expected": 1,
+        "observed": 2
+      },
+      "fraction": 0.4296875,
+      "id": "rounded_blocks-4",
+      "inputs": 1024,
+      "mismatches": 440,
+      "positive": true,
+      "variant": "AB"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [],
+      "domain": "dense",
+      "family": "derivative",
+      "first_witness": null,
+      "fraction": 0.0,
+      "id": "derivative-3",
+      "inputs": 1550,
+      "mismatches": 0,
+      "positive": false,
+      "variant": "00"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [],
+      "domain": "dense",
+      "family": "ceil_division",
+      "first_witness": null,
+      "fraction": 0.0,
+      "id": "ceil_division-1",
+      "inputs": 192,
+      "mismatches": 0,
+      "positive": false,
+      "variant": "00"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [
+        3
+      ],
+      "domain": "dense",
+      "family": "derivative",
+      "first_witness": {
+        "args": [
+          [
+            -2,
+            -1
+          ],
+          0
+        ],
+        "expected": -1,
+        "observed": -2
+      },
+      "fraction": 0.4,
+      "id": "derivative-4",
+      "inputs": 1550,
+      "mismatches": 620,
+      "positive": true,
+      "variant": "A"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [],
+      "domain": "sparse",
+      "family": "derivative",
+      "first_witness": null,
+      "fraction": 0.0,
+      "id": "derivative-2",
+      "inputs": 50375,
+      "mismatches": 0,
+      "positive": false,
+      "variant": "00"
+    },
+    {
+      "block": "interaction",
+      "changed_lines": [
+        2,
+        3
+      ],
+      "domain": "fixed",
+      "family": "slice_count",
+      "first_witness": {
+        "args": [
+          [
+            1
+          ],
+          0,
+          0
+        ],
+        "expected": 1,
+        "observed": 0
+      },
+      "fraction": 0.5,
+      "id": "slice_count-3",
+      "inputs": 2046,
+      "mismatches": 1023,
+      "positive": true,
+      "variant": "AB"
+    },
+    {
+      "block": "interaction",
+      "changed_lines": [
+        2
+      ],
+      "domain": "fixed",
+      "family": "slice_count",
+      "first_witness": {
+        "args": [
+          [
+            1
+          ],
+          0,
+          0
+        ],
+        "expected": 1,
+        "observed": 0
+      },
+      "fraction": 0.5,
+      "id": "slice_count-1",
+      "inputs": 2046,
+      "mismatches": 1023,
+      "positive": true,
+      "variant": "A"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [
+        2
+      ],
+      "domain": "sparse",
+      "family": "ceil_division",
+      "first_witness": {
+        "args": [
+          0,
+          30
+        ],
+        "expected": 0,
+        "observed": 1
+      },
+      "fraction": 0.041666666666666664,
+      "id": "ceil_division-3",
+      "inputs": 192,
+      "mismatches": 8,
+      "positive": true,
+      "variant": "A"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [
+        2
+      ],
+      "domain": "dense",
+      "family": "ceil_division",
+      "first_witness": {
+        "args": [
+          0,
+          2
+        ],
+        "expected": 0,
+        "observed": 1
+      },
+      "fraction": 0.3645833333333333,
+      "id": "ceil_division-2",
+      "inputs": 192,
+      "mismatches": 70,
+      "positive": true,
+      "variant": "A"
+    },
+    {
+      "block": "interaction",
+      "changed_lines": [
+        4
+      ],
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "first_witness": {
+        "args": [
+          1,
+          0,
+          2
+        ],
+        "expected": 1,
+        "observed": 0
+      },
+      "fraction": 0.65625,
+      "id": "rounded_blocks-2",
+      "inputs": 1024,
+      "mismatches": 672,
+      "positive": true,
+      "variant": "A"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [
+        3
+      ],
+      "domain": "sparse",
+      "family": "derivative",
+      "first_witness": {
+        "args": [
+          [
+            -2,
+            -1
+          ],
+          0
+        ],
+        "expected": -1,
+        "observed": -2
+      },
+      "fraction": 0.012307692307692308,
+      "id": "derivative-1",
+      "inputs": 50375,
+      "mismatches": 620,
+      "positive": true,
+      "variant": "A"
+    },
+    {
+      "block": "interaction",
+      "changed_lines": [
+        3
+      ],
+      "domain": "fixed",
+      "family": "slice_count",
+      "first_witness": {
+        "args": [
+          [
+            0,
+            1
+          ],
+          0,
+          0
+        ],
+        "expected": 0,
+        "observed": 1
+      },
+      "fraction": 0.34310850439882695,
+      "id": "slice_count-2",
+      "inputs": 2046,
+      "mismatches": 702,
+      "positive": true,
+      "variant": "B"
+    },
+    {
+      "block": "rarity",
+      "changed_lines": [],
+      "domain": "sparse",
+      "family": "ceil_division",
+      "first_witness": null,
+      "fraction": 0.0,
+      "id": "ceil_division-4",
+      "inputs": 192,
+      "mismatches": 0,
+      "positive": false,
+      "variant": "00"
+    },
+    {
+      "block": "interaction",
+      "changed_lines": [],
+      "domain": "fixed",
+      "family": "rounded_blocks",
+      "first_witness": null,
+      "fraction": 0.0,
+      "id": "rounded_blocks-3",
+      "inputs": 1024,
+      "mismatches": 0,
+      "positive": false,
+      "variant": "00"
+    },
+    {
+      "block": "interaction",
+      "changed_lines": [],
+      "domain": "fixed",
+      "family": "slice_count",
+      "first_witness": null,
+      "fraction": 0.0,
+      "id": "slice_count-4",
+      "inputs": 2046,
+      "mismatches": 0,
+      "positive": false,
+      "variant": "00"
+    }
+  ],
+  "total_case_inputs": 116898
+}
