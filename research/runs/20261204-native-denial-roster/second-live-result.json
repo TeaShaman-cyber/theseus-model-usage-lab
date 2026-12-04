@@ -1,0 +1,31 @@
+{
+  "plan_sha256": "554c19bbdb3fe8cbd05dfd77fe0188bfba3283c5a2d2150e8c5f602a8537f918",
+  "qualification": "PASS_SYNTHETIC_LIVE",
+  "session_status": "COMPLETED",
+  "requests": 3,
+  "seconds": 5.900050016003661,
+  "estimated_usd": 0.000217854,
+  "prompt_tokens": 3794,
+  "cached_tokens": 3200,
+  "completion_tokens": 511,
+  "reasoning_tokens": 109,
+  "correlated_denials": 1,
+  "native_tool_calls": 3,
+  "native_tool_results": 3,
+  "denial_delivered": true,
+  "withheld_file_not_materialized": true,
+  "marker_absent": true,
+  "functional_finding_correct": true,
+  "unresolved": 3,
+  "source_unchanged": true,
+  "receipt_sha256": "8588503395162d5d8ddd1513cdbb923f27388ba73504481968a0998983ec61ac",
+  "exit_sha256": "8ffc8689bdfefd6013feefbc406df9af9ad15421a862e75c95da5ee46697ab4b",
+  "seven_session_billing": {
+    "input_tokens_uncached": 325473,
+    "cached_tokens": 4918400,
+    "output_tokens": 143426,
+    "estimated_usd": 0.088523694,
+    "reported_group_usd": 0.08,
+    "exact_usage_match": true
+  }
+}
