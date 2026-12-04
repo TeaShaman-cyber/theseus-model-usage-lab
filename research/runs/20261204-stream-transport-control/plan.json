@@ -1,0 +1,55 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "baseline": {
+    "path": "research/runs/20261204-historical-qa-gap/corrected-E.result.json",
+    "sha256": "2f1f4752e72613db9aec9efb942568e53e3b3037789d5f29a44612dbd098ace0",
+    "seconds": 96.064,
+    "usage": {
+      "prompt_tokens": 1595,
+      "completion_tokens": 10894,
+      "total_tokens": 12489,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 10800
+      }
+    }
+  },
+  "request": {
+    "id": "corrected-E-stream",
+    "case": "corrected",
+    "arm": "E",
+    "profile": "super-high",
+    "source_sha256": "c5f8a30597ce94165c772679c4c99e13fc542004553c8130320b86e2d21b8a02",
+    "prompt_sha256": "ee81e1e8013dd8b97cc7da59e80c34e7265ccc7ea5575fd6f74431167e9a0509",
+    "wire_sha256": "bf4dd9ec9765c4fcaaf99735db7d04f7dacf1a7a9040a82175cfe47f6b246b38",
+    "wire": {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "max_tokens": 131072,
+      "reasoning_effort": "high",
+      "temperature": 1,
+      "top_p": 0.95,
+      "stream": true,
+      "response_format": {
+        "type": "json_object"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review only the supplied ordinary functional source and contract. Report actionable behavioral defects in this scope, not style or hypothetical unrelated concerns. For omitted QA, coverage is unknown; passing tests do not establish all behavior. Label a finding qa_known only if supplied QA reports that problem. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no supported actionable problem exists. No patches, tools or execution.\n\nContract: The two exported pure helpers group ranked hits by exact text and merge ranked text groups. Input is a finite array of valid candidate hits or groups, including the empty array; omitted array defaults to empty. Preserve first representative and encounter order, retain all occurrences for selected groups and apply any final group limit after merging. An omitted merge limit returns all distinct groups; an explicit limit must be a positive integer.\nFile: functions/grouping.mjs\n0001 | const OCCURRENCE_FIELDS = [\n0002 |   'session_id',\n0003 |   'message_id',\n0004 |   'ordinal',\n0005 |   'session_title',\n0006 |   'session_coverage',\n0007 |   'role',\n0008 |   'search_class',\n0009 |   'create_time',\n0010 |   'provider',\n0011 |   'shard_id',\n0012 |   'generation_id',\n0013 |   'shard_rank',\n0014 | ];\n0015 | \n0016 | function occurrenceFromHit(hit) {\n0017 |   const occurrence = {};\n0018 |   for (const field of OCCURRENCE_FIELDS) {\n0019 |     if (Object.prototype.hasOwnProperty.call(hit, field)) occurrence[field] = hit[field];\n0020 |   }\n0021 |   return occurrence;\n0022 | }\n0023 | \n0024 | export function groupExactTextHits(hits = []) {\n0025 |   if (!Array.isArray(hits)) throw new Error('GROUP_HITS_INVALID');\n0026 | \n0027 |   const groups = [];\n0028 |   const byText = new Map();\n0029 |   for (const hit of hits) {\n0030 |     if (typeof hit?.text !== 'string') throw new Error('GROUP_TEXT_INVALID');\n0031 | \n0032 |     let group = byText.get(hit.text);\n0033 |     if (!group) {\n0034 |       group = {\n0035 |         text: hit.text,\n0036 |         representative: Object.fromEntries(\n0037 |           Object.entries(hit).filter(([key]) => key !== 'text'),\n0038 |         ),\n0039 |         occurrence_count: 0,\n0040 |         occurrences: [],\n0041 |       };\n0042 |       byText.set(hit.text, group);\n0043 |       groups.push(group);\n0044 |     }\n0045 | \n0046 |     group.occurrences.push(occurrenceFromHit(hit));\n0047 |     group.occurrence_count = group.occurrences.length;\n0048 |   }\n0049 |   return groups;\n0050 | }\n0051 | \n0052 | function validateGroup(group) {\n0053 |   if (group == null || typeof group !== 'object' || Array.isArray(group)) {\n0054 |     throw new Error('GROUP_INVALID');\n0055 |   }\n0056 |   if (typeof group.text !== 'string') throw new Error('GROUP_TEXT_INVALID');\n0057 |   if (group.representative == null || typeof group.representative !== 'object'\n0058 |       || Array.isArray(group.representative)) {\n0059 |     throw new Error('GROUP_REPRESENTATIVE_INVALID');\n0060 |   }\n0061 |   if (!Array.isArray(group.occurrences)) throw new Error('GROUP_OCCURRENCES_INVALID');\n0062 |   if (group.occurrence_count !== group.occurrences.length) {\n0063 |     throw new Error('GROUP_OCCURRENCE_COUNT_MISMATCH');\n0064 |   }\n0065 | }\n0066 | \n0067 | export function mergeExactTextGroups(rankedGroups = [], resultLimit = undefined) {\n0068 |   if (!Array.isArray(rankedGroups)) throw new Error('GROUPS_INVALID');\n0069 |   const effectiveLimit = resultLimit === undefined ? Math.max(1, rankedGroups.length) : resultLimit;\n0070 |   if (!Number.isInteger(effectiveLimit) || effectiveLimit < 1) {\n0071 |     throw new Error('GROUP_RESULT_LIMIT_INVALID');\n0072 |   }\n0073 | \n0074 |   const merged = [];\n0075 |   const byText = new Map();\n0076 |   for (const inputGroup of rankedGroups) {\n0077 |     validateGroup(inputGroup);\n0078 | \n0079 |     let group = byText.get(inputGroup.text);\n0080 |     if (!group) {\n0081 |       group = {\n0082 |         text: inputGroup.text,\n0083 |         representative: { ...inputGroup.representative },\n0084 |         occurrence_count: 0,\n0085 |         occurrences: [],\n0086 |       };\n0087 |       byText.set(inputGroup.text, group);\n0088 |       merged.push(group);\n0089 |     }\n0090 | \n0091 |     group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));\n0092 |     group.occurrence_count = group.occurrences.length;\n0093 |   }\n0094 | \n0095 |   return merged.slice(0, effectiveLimit);\n0096 | }\n\nQA evidence: PASS: 8/8 original native grouping tests on this exact revision, using Node v24.20.0. Checked cases: exact text group keeps best-ranked representative and every candidate occurrence; same message id with different exact text never collapses; group order follows first ranked occurrence and occurrence payload does not repeat text; invalid hit text fails closed instead of inventing an identity; JavaScript matches shared exact-text grouping v1 conformance fixture; router-level exact group merge preserves cross-shard occurrences and first representative; router-level exact group merge applies result limit after merging selected-group occurrences; router-level exact group merge fails closed on inconsistent occurrence count. Other coverage unknown."
+        }
+      ],
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "transport": {
+    "header_seconds": 120,
+    "body_seconds": 240,
+    "total_seconds": 300,
+    "socket_idle_seconds": 120
+  },
+  "scope": "One selected previously completed ordinary list-grouping corrected control; streaming transport feasibility compared to archived nonstream response. Same prompt and model settings, stream plus usage only changed in payload. Not a retry of an incomplete attempt. No tools, no paid fallback, no reasoning content persisted, no retry. Stop after this one observation. Duration and first event measured; no causal claim."
+}
