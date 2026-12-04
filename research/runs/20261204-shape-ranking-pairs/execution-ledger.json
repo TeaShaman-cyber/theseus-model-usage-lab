@@ -1,0 +1,46 @@
+{
+  "status": "PARTIAL_STOPPED",
+  "planned": 4,
+  "admitted": 3,
+  "entered": 3,
+  "complete": 2,
+  "interrupted": 1,
+  "unstarted": 1,
+  "rows": [
+    {
+      "id": "original-J-pair1",
+      "admitted": true,
+      "entered": true,
+      "status": "COMPLETE",
+      "target_found": true,
+      "additional_confirmed": 0,
+      "result_sha256": "aebb206c0644186c1e86271bd3829602adca81b02ae726e93481d05fa356f394"
+    },
+    {
+      "id": "original-I-pair1",
+      "admitted": true,
+      "entered": true,
+      "status": "COMPLETE",
+      "target_found": true,
+      "additional_confirmed": 0,
+      "result_sha256": "81199bc92017e04040c8925a1dff97a909f354029ce9b503b5797a031d1ca7a1"
+    },
+    {
+      "id": "corrected-I-pair1",
+      "admitted": true,
+      "entered": true,
+      "status": "INTERRUPTED_NO_TERMINAL_RECEIPT",
+      "provider_outcome": null,
+      "usage": null
+    },
+    {
+      "id": "corrected-J-pair1",
+      "admitted": false,
+      "entered": false,
+      "status": "UNSTARTED",
+      "provider_outcome": null,
+      "usage": null
+    }
+  ],
+  "reason": "Corrected I dispatch exists, no terminal receipt, no matching process at observed 2026-12-04T16:34:52Z. Provider outcome and cost unknown. No retry; corrected J not admitted."
+}

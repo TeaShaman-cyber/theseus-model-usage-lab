@@ -1,0 +1,64 @@
+{
+  "plan": [
+    {
+      "id": "original-J-pair1",
+      "case": "original",
+      "arm": "J",
+      "profile": "super-high",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "6eb912fde2be55108034d21374991a9fa7938405d375d651f17153d303da4389"
+    },
+    {
+      "id": "original-I-pair1",
+      "case": "original",
+      "arm": "I",
+      "profile": "super-high",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "bbc4dce3b3dd334a6bbe426b2ba7b1932549014a243f0018a3c7533a0398cd10"
+    },
+    {
+      "id": "corrected-I-pair1",
+      "case": "corrected",
+      "arm": "I",
+      "profile": "super-high",
+      "source_sha256": "29b234b696c1d707da837e5f1cfbfbed7e8e63e8ccdf7aa56ae812d53dc98dc2",
+      "prompt_sha256": "c8c2a917843948bfe6b492b35d4fb3d3366b3f716d3824e7c3100f8aa549483b"
+    },
+    {
+      "id": "corrected-J-pair1",
+      "case": "corrected",
+      "arm": "J",
+      "profile": "super-high",
+      "source_sha256": "29b234b696c1d707da837e5f1cfbfbed7e8e63e8ccdf7aa56ae812d53dc98dc2",
+      "prompt_sha256": "679fbeff91b7b9966e7fa24f5ae5f750cc98486df7f7be4eef9f432d92137268"
+    }
+  ],
+  "observations": [
+    {
+      "id": "original-J-pair1",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "6eb912fde2be55108034d21374991a9fa7938405d375d651f17153d303da4389",
+      "status": "COMPLETE",
+      "seconds": 123.409,
+      "usage": {
+        "prompt_tokens": 3145,
+        "completion_tokens": 8639,
+        "total_tokens": 11784,
+        "reasoning_tokens": 8135
+      }
+    },
+    {
+      "id": "original-I-pair1",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "bbc4dce3b3dd334a6bbe426b2ba7b1932549014a243f0018a3c7533a0398cd10",
+      "status": "COMPLETE",
+      "seconds": 89.202,
+      "usage": {
+        "prompt_tokens": 3057,
+        "completion_tokens": 6693,
+        "total_tokens": 9750,
+        "reasoning_tokens": 6291
+      }
+    }
+  ]
+}
