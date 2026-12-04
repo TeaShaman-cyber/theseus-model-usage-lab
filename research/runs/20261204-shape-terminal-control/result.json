@@ -1,0 +1,28 @@
+{
+  "id": "corrected-J-terminal-control",
+  "wire_sha256": "a38c5114958a76b1d15d248c28f097138f9bf87da00f566b105a7143a7c91d8e",
+  "prompt_sha256": "679fbeff91b7b9966e7fa24f5ae5f750cc98486df7f7be4eef9f432d92137268",
+  "source_sha256": "29b234b696c1d707da837e5f1cfbfbed7e8e63e8ccdf7aa56ae812d53dc98dc2",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3300,
+    "completion_tokens": 15975,
+    "total_tokens": 19275
+  },
+  "schema_valid": false,
+  "phase": "finished",
+  "header_seconds": 0.36,
+  "stream_done": true,
+  "output_chars": 932,
+  "reasoning_chars": 65196,
+  "reasoning_present": true,
+  "first_event_seconds": 0.559,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 15727,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 45, \"kind\": \"correctness\", \"claim\": \"metrics.complete treats an empty gold roster as incomplete due to `bool(gold) and hits==len(gold)`; the independent audit defines complete as set subset `g<=p`, which is vacuously true for empty gold.\", \"evidence\": \"ranking_probe.py line 0045: `complete=bool(gold) and hits==len(gold)`. independent.py line 0033: `complete=sum(g<=p for p,g in packets)`. fixture.py line 0044 shows en/ru queries have non-empty gold, so no en/ru/all report impact is shown for the current roster, but the function diverges from the audit subset semantics for empty gold.\"}, \"qa_known\"], \"assessment\": \"One supported correctness defect: metrics.complete is wrong for empty gold relative to the audit's subset definition; no en/ru/all population or arithmetic mismatch is proven for the supplied non-empty engineering roster.\"}",
+  "final_sha256": "16422b8bc7a657fe9e4a4956cb38aa8a6ec5bb8100d302a6ca3bdfbf196dc410",
+  "seconds": 195.726,
+  "status": "COMPLETE"
+}

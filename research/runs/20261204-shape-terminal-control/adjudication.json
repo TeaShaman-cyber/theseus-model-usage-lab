@@ -1,0 +1,12 @@
+{
+  "process_terminal": "VERIFIED",
+  "provider_transport": "COMPLETE",
+  "strict_schema": "FAIL",
+  "quality_acceptance": "INVALID_RESPONSE",
+  "historical_population_defect_reported": false,
+  "additional_confirmed": 0,
+  "raw_finding_disposition": "OUTSIDE_PINNED_ROSTER",
+  "note": "Raw first finding compares empty-gold complete semantics. Corrected target lines 146-147 and audit lines 23-24 both exclude control queries; fixture line 44 gives nonempty gold to each en/ru query. The empty-gold control at fixture line 63 is outside the reviewed engineering population. No demonstrated defect within the pinned scope. Raw findings array also contains a string qa_known and the finding lacks the required boolean; no normalization or CLEAN verdict.",
+  "final_sha256": "16422b8bc7a657fe9e4a4956cb38aa8a6ec5bb8100d302a6ca3bdfbf196dc410",
+  "billing": "UNKNOWN"
+}

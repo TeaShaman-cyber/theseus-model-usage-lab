@@ -1,0 +1,27 @@
+{
+  "plan": [
+    {
+      "id": "corrected-J-terminal-control",
+      "case": "corrected",
+      "arm": "J",
+      "profile": "super-high",
+      "source_sha256": "29b234b696c1d707da837e5f1cfbfbed7e8e63e8ccdf7aa56ae812d53dc98dc2",
+      "prompt_sha256": "679fbeff91b7b9966e7fa24f5ae5f750cc98486df7f7be4eef9f432d92137268"
+    }
+  ],
+  "observations": [
+    {
+      "id": "corrected-J-terminal-control",
+      "source_sha256": "29b234b696c1d707da837e5f1cfbfbed7e8e63e8ccdf7aa56ae812d53dc98dc2",
+      "prompt_sha256": "679fbeff91b7b9966e7fa24f5ae5f750cc98486df7f7be4eef9f432d92137268",
+      "status": "COMPLETE",
+      "seconds": 195.726,
+      "usage": {
+        "prompt_tokens": 3300,
+        "completion_tokens": 15975,
+        "total_tokens": 19275,
+        "reasoning_tokens": 15727
+      }
+    }
+  ]
+}
