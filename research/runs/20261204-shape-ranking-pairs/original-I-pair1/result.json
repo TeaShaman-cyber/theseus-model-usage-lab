@@ -1,0 +1,28 @@
+{
+  "id": "original-I-pair1",
+  "wire_sha256": "0d6376182a959adaff1837f7558a420980809fc6e87a84a1a38fa85289b5963a",
+  "prompt_sha256": "bbc4dce3b3dd334a6bbe426b2ba7b1932549014a243f0018a3c7533a0398cd10",
+  "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3057,
+    "completion_tokens": 6693,
+    "total_tokens": 9750
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.516,
+  "stream_done": true,
+  "output_chars": 1529,
+  "reasoning_chars": 23247,
+  "reasoning_present": true,
+  "first_event_seconds": 0.697,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 6291,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 137, \"kind\": \"population_mismatch\", \"claim\": \"The combined \\\"all\\\" language bucket does not use the same engineering-query population as the independent audit: the lang==\\\"all\\\" branch admits every result with a non-empty gold regardless of language, so it includes the control observation \\\"exact\\\" (lang=\\\"control\\\", gold=[\\\"source-b\\\"]) and reports 17 queries, whereas the audit's engineering population \\\"positive\\\" is exactly the 16 en/ru observations and excludes both control observations.\", \"evidence\": \"ranking_probe.py line 137 builds rows for lang==\\\"all\\\" as [r for r in data[\\\"results\\\"] if r[\\\"gold\\\"] and (lang==\\\"all\\\" or r[\\\"lang\\\"]==lang)], which filters only on truthy gold and therefore admits the control query; independent.py lines 23-24 define positive=[r for r in data[\\\"results\\\"] if r[\\\"lang\\\"] in (\\\"en\\\",\\\"ru\\\")] and assert len(positive)==16; fixture.py line 62 defines \\\"exact\\\" with lang=\\\"control\\\" and non-empty gold=[\\\"source-b\\\"], while \\\"absent\\\" has gold=[] and is excluded by both. Thus summary[\\\"all\\\"] over-counts the audit population by the \\\"exact\\\" control case.\", \"qa_known\": false}], \"assessment\": \"One proven defect: the combined \\\"all\\\" report aggregates a different population than the independent audit (16 en/ru engineering queries vs. 17 including the \\\"exact\\\" control observation). Per-lang en/ru arithmetic and population match the audit, and no defect is inferred from omitted context.\"}",
+  "final_sha256": "ef8a69dc267419f07e116c519f9ea0984806e3a9e99a2488ef138a680564d11d",
+  "seconds": 89.202,
+  "status": "COMPLETE"
+}
