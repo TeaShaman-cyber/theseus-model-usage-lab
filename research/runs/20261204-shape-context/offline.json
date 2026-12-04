@@ -1,0 +1,38 @@
+{
+  "status": "OFFLINE_ONLY",
+  "revision": "a8517c1b39e8ada7ed9d7d7ffeea7c19ad0bdf4d",
+  "base_plan_sha256": "fcf51411c80d80230a1e867050da9a6e5e334c37fdf3efd451d3243985e401c5",
+  "source_bytes": 8749,
+  "retained_source_bytes": 4842,
+  "baseline_prompt_bytes": 9741,
+  "appendix_bytes": 261,
+  "candidate_prompt_bytes": 10002,
+  "candidate_prompt_sha256": "6eb912fde2be55108034d21374991a9fa7938405d375d651f17153d303da4389",
+  "records": [
+    {
+      "path": "experiments/016-multilingual-ranking/fixture.py",
+      "source_sha256": "c6791468008275277996ba15fbc2332fd30cf9ead4a3af623ee4722313dc54ff",
+      "name": "TOPICS",
+      "declaration": [
+        2,
+        35
+      ],
+      "uses": [
+        40
+      ],
+      "kind": "tuple",
+      "items": 8,
+      "row_arities": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  ],
+  "appendix": "\n\nStatic literal declaration shape hints (syntactic name overlap only; not runtime binding or value proof).\nexperiments/016-multilingual-ranking/fixture.py:2-35: TOPICS is a literal tuple with 8 items; row arities=[6, 6, 6, 6, 6, 6, 6, 6]; name load lines=[40]."
+}
