@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "mode": "observe",
+      "observer_killed": true,
+      "terminal": {
+        "exit_code": "exited",
+        "exit_status": "0",
+        "service_result": "success"
+      },
+      "response": {
+        "synthetic": true,
+        "value": 42
+      },
+      "classification": "RESPONSE_PRESENT_UNVERIFIED"
+    },
+    {
+      "mode": "empty",
+      "observer_killed": false,
+      "terminal": {
+        "exit_code": "exited",
+        "exit_status": "0",
+        "service_result": "success"
+      },
+      "response": null,
+      "classification": "NO_RESPONSE_RECEIPT"
+    },
+    {
+      "mode": "fail",
+      "observer_killed": false,
+      "terminal": {
+        "exit_code": "exited",
+        "exit_status": "7",
+        "service_result": "exit-code"
+      },
+      "response": null,
+      "classification": "NO_RESPONSE_RECEIPT"
+    },
+    {
+      "mode": "timeout",
+      "observer_killed": false,
+      "terminal": {
+        "exit_code": "killed",
+        "exit_status": "TERM",
+        "service_result": "timeout"
+      },
+      "response": null,
+      "classification": "NO_RESPONSE_RECEIPT"
+    },
+    {
+      "mode": "after",
+      "observer_killed": false,
+      "terminal": {
+        "exit_code": "killed",
+        "exit_status": "TERM",
+        "service_result": "timeout"
+      },
+      "response": {
+        "synthetic": true,
+        "value": 42
+      },
+      "classification": "RESPONSE_PRESENT_UNVERIFIED"
+    }
+  ]
+}
