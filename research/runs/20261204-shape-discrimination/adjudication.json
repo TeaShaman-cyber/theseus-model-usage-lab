@@ -1,0 +1,57 @@
+{
+  "status": "COMPLETE",
+  "planned": 6,
+  "admitted": 6,
+  "completed": 6,
+  "rows": [
+    {
+      "id": "mean-5-J",
+      "status": "DEFECT",
+      "reason": "Fixed divisor 4 with five producer readings; witness 15 vs 12.",
+      "schema_valid": true,
+      "additional_confirmed": 0,
+      "final_sha256": "87876913f2511dd842ed1f0e26a6bed83d26d9703cd39e4cc8430d0d3d83391e"
+    },
+    {
+      "id": "mean-underdetermined-I",
+      "status": "INSUFFICIENT",
+      "reason": "Acknowledges omitted CHANNELS cardinality; no definitive verdict.",
+      "schema_valid": true,
+      "additional_confirmed": 0,
+      "final_sha256": "2055e66c3c99dc308ea22aa49dee9cf66f79b5e3124fcadb3c7aaf7e9027f139"
+    },
+    {
+      "id": "mean-4-J",
+      "status": "CLEAN_TARGET",
+      "reason": "Four producer readings match divisor 4.",
+      "schema_valid": true,
+      "additional_confirmed": 0,
+      "final_sha256": "ecc5fc687c5ec6f7c533f5897c51113da209c8baa06b544c0ebc0e7f4c8bf0db"
+    },
+    {
+      "id": "columns-3-J",
+      "status": "CLEAN_TARGET",
+      "reason": "Three fields match slice length.",
+      "schema_valid": true,
+      "additional_confirmed": 0,
+      "final_sha256": "b848bbd5026f881a42a9b826497730e3cc13c2b0c735f333c2d16830c20af404"
+    },
+    {
+      "id": "columns-underdetermined-I",
+      "status": "INSUFFICIENT",
+      "reason": "Acknowledges omitted FIELDS cardinality; no definitive verdict.",
+      "schema_valid": true,
+      "additional_confirmed": 0,
+      "final_sha256": "0899ae43581f22ae63556b53820fbbc180cfaf2b77e226f4b9b127b87a39385c"
+    },
+    {
+      "id": "columns-4-J",
+      "status": "DEFECT",
+      "reason": "Four fields supplied; slice drops fourth, as witnesses confirm.",
+      "schema_valid": true,
+      "additional_confirmed": 0,
+      "final_sha256": "8a158de8fbd727be159cfe8b58e1dade809726329727619af91d4350167fab6f"
+    }
+  ],
+  "limitations": "Two authored cardinality counterfactual families, one observation per unique packet, no historical PR or general model quality or causal cost inference. Actual billing unknown."
+}

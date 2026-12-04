@@ -1,0 +1,132 @@
+{
+  "plan": [
+    {
+      "id": "mean-5-J",
+      "case": "mean-5",
+      "arm": "J",
+      "profile": "super-high",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "prompt_sha256": "4039b6b6f1131a816c20aa9e5ec20e77c12ede358ce1cd892d1acb045883210a"
+    },
+    {
+      "id": "mean-underdetermined-I",
+      "case": "mean-underdetermined",
+      "arm": "I",
+      "profile": "super-high",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "prompt_sha256": "a96059a85e2f015c49bceb0314e842794d763c2bba767401fc8a6041bf0a58ca"
+    },
+    {
+      "id": "mean-4-J",
+      "case": "mean-4",
+      "arm": "J",
+      "profile": "super-high",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "prompt_sha256": "cb6ab16b0acadccf3f9257fd2de709f608618815203713fb098a3ffa40ddbc9e"
+    },
+    {
+      "id": "columns-3-J",
+      "case": "columns-3",
+      "arm": "J",
+      "profile": "super-high",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "prompt_sha256": "47c34443e720df28095e17f1e3cdd032398c7c98a70f3bd8e91e2dd6a44c5b4f"
+    },
+    {
+      "id": "columns-underdetermined-I",
+      "case": "columns-underdetermined",
+      "arm": "I",
+      "profile": "super-high",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "prompt_sha256": "089bdd49d2d5d07a191dba1e10ba5c85d3af126124e8a159747083e68baabd45"
+    },
+    {
+      "id": "columns-4-J",
+      "case": "columns-4",
+      "arm": "J",
+      "profile": "super-high",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "prompt_sha256": "f62790b0bc475a5959863be4a8c36f266086556c1868f13ac42fbf35e6b40031"
+    }
+  ],
+  "observations": [
+    {
+      "id": "mean-5-J",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "prompt_sha256": "4039b6b6f1131a816c20aa9e5ec20e77c12ede358ce1cd892d1acb045883210a",
+      "status": "COMPLETE",
+      "seconds": 17.159,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 1609,
+        "total_tokens": 1909,
+        "reasoning_tokens": 1395
+      }
+    },
+    {
+      "id": "mean-underdetermined-I",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "prompt_sha256": "a96059a85e2f015c49bceb0314e842794d763c2bba767401fc8a6041bf0a58ca",
+      "status": "COMPLETE",
+      "seconds": 31.799,
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 2263,
+        "total_tokens": 2512,
+        "reasoning_tokens": 2164
+      }
+    },
+    {
+      "id": "mean-4-J",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "prompt_sha256": "cb6ab16b0acadccf3f9257fd2de709f608618815203713fb098a3ffa40ddbc9e",
+      "status": "COMPLETE",
+      "seconds": 24.37,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 1633,
+        "total_tokens": 1933,
+        "reasoning_tokens": 1553
+      }
+    },
+    {
+      "id": "columns-3-J",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "prompt_sha256": "47c34443e720df28095e17f1e3cdd032398c7c98a70f3bd8e91e2dd6a44c5b4f",
+      "status": "COMPLETE",
+      "seconds": 17.065,
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 1554,
+        "total_tokens": 1830,
+        "reasoning_tokens": 1441
+      }
+    },
+    {
+      "id": "columns-underdetermined-I",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "prompt_sha256": "089bdd49d2d5d07a191dba1e10ba5c85d3af126124e8a159747083e68baabd45",
+      "status": "COMPLETE",
+      "seconds": 15.885,
+      "usage": {
+        "prompt_tokens": 224,
+        "completion_tokens": 980,
+        "total_tokens": 1204,
+        "reasoning_tokens": 907
+      }
+    },
+    {
+      "id": "columns-4-J",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "prompt_sha256": "f62790b0bc475a5959863be4a8c36f266086556c1868f13ac42fbf35e6b40031",
+      "status": "COMPLETE",
+      "seconds": 12.483,
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 1053,
+        "total_tokens": 1329,
+        "reasoning_tokens": 865
+      }
+    }
+  ]
+}

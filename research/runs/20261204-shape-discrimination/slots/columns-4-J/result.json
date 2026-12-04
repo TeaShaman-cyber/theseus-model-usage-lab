@@ -1,0 +1,28 @@
+{
+  "id": "columns-4-J",
+  "wire_sha256": "49bd4f1a425465bb1e022ef9a136b1a3225ce3923a54af730fc855533fb14c43",
+  "prompt_sha256": "f62790b0bc475a5959863be4a8c36f266086556c1868f13ac42fbf35e6b40031",
+  "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 276,
+    "completion_tokens": 1053,
+    "total_tokens": 1329
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.331,
+  "stream_done": true,
+  "output_chars": 708,
+  "reasoning_chars": 3408,
+  "reasoning_present": true,
+  "first_event_seconds": 0.425,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 865,
+  "final_content": "{\"findings\": [{\"file\": \"consumer.py\", \"line\": 2, \"kind\": \"defect\", \"claim\": \"summarize does not return every field of the valid row; it returns only the first three fields and drops the remainder.\", \"evidence\": \"consumer.py line 2 returns list(report[\\\"row\\\"][:3]); producer.py line 4 constructs report[\\\"row\\\"] by iterating over FIELDS, which is declared as a 4-item literal tuple, so valid rows contain 4 fields in producer order and the [:3] slice omits the fourth field.\", \"qa_known\": false}], \"assessment\": \"Confirmed defect: the contract requires every field in producer order without dropping fields, but consumer.py line 2 truncates the row to 3 fields while the producer emits 4 fields per FIELDS.\"}",
+  "final_sha256": "8a158de8fbd727be159cfe8b58e1dade809726329727619af91d4350167fab6f",
+  "seconds": 12.483,
+  "status": "COMPLETE"
+}
