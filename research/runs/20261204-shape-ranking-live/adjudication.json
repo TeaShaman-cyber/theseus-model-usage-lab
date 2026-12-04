@@ -1,0 +1,9 @@
+{
+  "baseline_archive_sha256": "0d4639f0481c2966c24b209d739b4e6d0a4eb1f2c340caae75fe349b4e37f0c4",
+  "target_adjudication": {
+    "historical_target_found": true,
+    "additional_confirmed": 0,
+    "note": "Exact pinned lines ranking_probe.py:136-147, independent.py:23-24 and fixture.py:61-63 support the wrong population finding; 17 rather than 16. The structural hint gives eight topic rows. The finding correctly distinguishes wrong population from universal numeric changes. The final assessment that other arithmetic agrees is not established by this check."
+  },
+  "limitations": "One selected original case; one stochastic observation per arm at different times. No corrected J control, held-out case, or causal attribution. Provider catalog advertises free development endpoint; actual account billing unknown."
+}

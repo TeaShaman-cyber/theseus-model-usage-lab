@@ -1,0 +1,28 @@
+{
+  "id": "original-J-stream",
+  "wire_sha256": "70d8e5cc4dd4f7623bb06046e91ec2c8b4e4d34121387f1ad794aa5df5802d96",
+  "prompt_sha256": "6eb912fde2be55108034d21374991a9fa7938405d375d651f17153d303da4389",
+  "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3145,
+    "completion_tokens": 7013,
+    "total_tokens": 10158
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.383,
+  "stream_done": true,
+  "output_chars": 1577,
+  "reasoning_chars": 24768,
+  "reasoning_present": true,
+  "first_event_seconds": 0.57,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 6598,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 137, \"kind\": \"wrong_population\", \"claim\": \"In summarize, the combined \\\"all\\\" aggregate is built from every result with non-empty gold regardless of language (`rows = [r for r in data[\\\"results\\\"] if r[\\\"gold\\\"] and (lang == \\\"all\\\" or ...)]`), which admits the control observation \\\"exact\\\" (fixture.py:62-63, lang=\\\"control\\\", gold=[\\\"source-b\\\"]) and therefore covers 17 rows. The independent audit defines the engineering-query population as `positive = [r for r in data[\\\"results\\\"] if r[\\\"lang\\\"] in (\\\"en\\\",\\\"ru\\\")]` = 16 rows and explicitly excludes both control queries (independent.py:23-24). Because the combined report must use the audit population, \\\"all\\\" overstates the roster and its hits/required/complete/noise/text_bytes aggregates are computed over the wrong population.\", \"evidence\": \"ranking_probe.py:137 selects rows for lang==\\\"all\\\" using only r[\\\"gold\\\"]; independent.py:23-24 builds positive from lang in (\\\"en\\\",\\\"ru\\\") and asserts len(positive)==16; fixture.py:62-63 add control queries exact (non-empty gold) and absent (empty gold).\", \"qa_known\": false}], \"assessment\": \"One supported defect: the combined \\\"all\\\" language report uses the wrong observation population (includes the \\\"exact\\\" control query, 17 rows) instead of the independent audit's en/ru engineering-query population (16 rows). The per-language en/ru aggregates and the ranking/metrics arithmetic otherwise agree with the audit; no other provable defect exists in the supplied functions.\"}",
+  "final_sha256": "947eed7da02e65591d517beb288206e7f7f4aa5d7986fc8a41eb603e22fd8196",
+  "seconds": 85.287,
+  "status": "COMPLETE"
+}
