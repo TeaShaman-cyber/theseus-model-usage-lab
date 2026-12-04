@@ -1,0 +1,72 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "policy_source": "Session Search 6d7ba485 .coderabbit/instructions/behavior.md and qa-evidence.md",
+  "order": [
+    {
+      "id": "super-a-base",
+      "model": "super",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "a91a05e618013bbefaba97640ab084fd0072cd5d7b2a0eafdbd1851af33ec7c5",
+      "wire_sha256": "70eca243073dd90b5d3d7157fb679f6c75e73fe253bcb64d89b02a80de8c5167"
+    },
+    {
+      "id": "super-b-rule",
+      "model": "super",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "92d2a144374d404cf535d0cad5ef48dc0b5463a2357ef0fe42a05b5b2871612a",
+      "wire_sha256": "13f4789481d5524863959ced7244f515fabd5c7beffd6064097fa44def52edde"
+    },
+    {
+      "id": "super-a-rule",
+      "model": "super",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "45e286e4e4769f88ef5e0967a1e0c14cb106c46443b745471539b6cb8362348c",
+      "wire_sha256": "3045ea8872c89d8d6f6ecf8bb1738d8d7fec3989188303272d7fee5c5e9c84f4"
+    },
+    {
+      "id": "super-b-base",
+      "model": "super",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "7f4f20fda433f878a2df5dd4fc8fa7e12792fd87ef4de1788a0230805da86c3c",
+      "wire_sha256": "437e5263c5e241fc9d65646dcaba34a53ee539515733c46ba79dd84ce129c1d4"
+    },
+    {
+      "id": "lightning-b-base",
+      "model": "lightning",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "7ede2ad483e7eb471e2ac062db61049c9eeba8d5faf473fbf080fd3d188a618e",
+      "wire_sha256": "51eb0b2c8138ea3d8cabbc981565e19733697aa678218dfac1a8dd2ecee52a00"
+    },
+    {
+      "id": "lightning-a-rule",
+      "model": "lightning",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "3270bf5f6f5911ffce83eed8b7a511aac5067b63128cc5dcf672a8a475f2e306",
+      "wire_sha256": "c68dd1ca5bf8ca4da4b45f28e311956d517d04ad71c6b13705f6cefedc75e13d"
+    },
+    {
+      "id": "lightning-b-rule",
+      "model": "lightning",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "c6e2ef54aa5e2469f4f948ad9a2f60c17e65cdb1556393f16d1253604c0c7d9a",
+      "wire_sha256": "cc59daa716f7aaaa5fc629e509dae1d638eb7e56c2f71270b0245208329b6fce"
+    },
+    {
+      "id": "lightning-a-base",
+      "model": "lightning",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "a503f3bf301e89f3538fe4315b9a3aa78d6503aa8cdf0633d3254110869e0463",
+      "wire_sha256": "48ad1630f17aadf4972b86e06a89a19c281cf41024e9c1879edd31cf406acae2"
+    }
+  ],
+  "max_attempts": 8,
+  "stop": "No retry; stop new admission on incomplete transport or nonzero cost evidence; one in-flight per model."
+}

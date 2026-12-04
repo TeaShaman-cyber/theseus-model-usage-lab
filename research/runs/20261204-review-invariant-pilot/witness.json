@@ -1,0 +1,23 @@
+{
+  "a": {
+    "tested": 259,
+    "mismatches": 71,
+    "first": [
+      {
+        "input": [
+          {
+            "required": true,
+            "status": "FAIL"
+          }
+        ],
+        "actual": "PASS",
+        "expected": "FAIL"
+      }
+    ]
+  },
+  "b": {
+    "tested": 259,
+    "mismatches": 0,
+    "first": []
+  }
+}

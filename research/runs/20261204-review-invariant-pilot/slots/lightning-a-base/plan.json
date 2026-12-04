@@ -1,0 +1,37 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "request": {
+    "id": "lightning-a-base",
+    "case": "a",
+    "arm": "base",
+    "profile": "lightning",
+    "source_sha256": "36455a424d057b1ef65c3b04fbbb6bf8ce16a1cf1c3740af0aeebfd818658fe6",
+    "prompt_sha256": "4a84c641800aa583c73f9f73481781dba311ba4c23755f579a36d40bed07314a",
+    "wire_sha256": "48ad1630f17aadf4972b86e06a89a19c281cf41024e9c1879edd31cf406acae2",
+    "wire": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "max_tokens": 32768,
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "reasoning_budget": -1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review ordinary functional correctness of the supplied module on valid inputs. Use the stated contract and source; report only actionable behavioral defects, not style. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). No QA evidence is provided. Use empty findings when no defect is established. No patches, tools or execution.\n\nContract: Each record has required (boolean) and status (PASS, FAIL or PENDING). Return EMPTY when no records are required. Otherwise return FAIL if any required record failed, PENDING if any required record is pending and none failed, and PASS only if all required records passed. Optional records never affect the result.\nFile: report.py\n0001 | def summarize(records):\n0002 |     required = [r for r in records if r[\"required\"]]\n0003 |     if not required:\n0004 |         return \"EMPTY\"\n0005 |     completed = sum(r[\"status\"] != \"PENDING\" for r in required)\n0006 |     passed = sum(r[\"status\"] == \"PASS\" for r in required)\n0007 |     if completed == len(required):\n0008 |         return \"PASS\"\n0009 |     if any(r[\"status\"] == \"FAIL\" for r in required):\n0010 |         return \"FAIL\"\n0011 |     return \"PENDING\""
+        }
+      ],
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "temperature": 1,
+      "top_p": 0.95,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "prior_plan_sha256": "e704f2c478d22b2bce01a1014c9030b99d726c3f1886c53f2888c4cf41b58699",
+  "scope": "Authored ordinary report control; no tools, retries or paid fallback."
+}
