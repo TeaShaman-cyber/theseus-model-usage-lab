@@ -1,0 +1,28 @@
+{
+  "id": "lightning-b-base",
+  "wire_sha256": "45eb02e1c0a3b1747e7f9f287483904f3a661562572712bd279014f192279439",
+  "prompt_sha256": "08a124f08fbf6c2e5f4dca3d3e426ebdd364c381ac98ac7f1f3e923fe0fb4a61",
+  "source_sha256": "c9a52050c1007ec958d76ac46ff3cb5a75e39fdc1c8f4ad39eaa361116fc5662",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4400,
+    "completion_tokens": 8826,
+    "total_tokens": 13226
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.365,
+  "stream_done": true,
+  "output_chars": 275,
+  "reasoning_chars": 36075,
+  "reasoning_present": true,
+  "first_event_seconds": 0.547,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 8761,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"Baseline-control acceptance correctly enforces all seven cases passing with overall PASS; require_baseline validates case_count=7, pass_count=7, cases length=7, and individual case pass statuses True. No behavioral defects established.\"\n}",
+  "final_sha256": "d9ff410cd8cffd9d00c0b2aa04a187deb460594cafc80bc4efdfe541c0b816ac",
+  "seconds": 74.736,
+  "status": "COMPLETE"
+}

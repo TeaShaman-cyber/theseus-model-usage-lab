@@ -1,0 +1,28 @@
+{
+  "id": "lightning-a-rule",
+  "wire_sha256": "43069a7994b8f6f3ea520555731d58f66f7684b704c7a57982c436c7b11ddca9",
+  "prompt_sha256": "0490604b847ec19af7f20d26d62046ec2575eeed27c2469d7de18d8caa99a8c9",
+  "source_sha256": "9a924c31464c6fb07297a09bd6395684e867e3d03e751e59279a9fb93fd358df",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4281,
+    "completion_tokens": 10173,
+    "total_tokens": 14454
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.358,
+  "stream_done": true,
+  "output_chars": 1057,
+  "reasoning_chars": 34682,
+  "reasoning_present": true,
+  "first_event_seconds": 0.483,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 9935,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\",\n      \"line\": 128,\n      \"kind\": \"contract_violation\",\n      \"claim\": \"run() does not enforce all seven baseline controls passing before accepting the ranking result\",\n      \"evidence\": \"Valid input: any model directory passed to run(). When baseline003 overall is 'FAIL' (not all seven control cases pass), line 128 unconditionally executes base.run_benchmark() and incorporates its result into the returned dict without inspecting the 'overall' field. Expected behavior per contract: run() must reject or abort ranking result acceptance when baseline controls fail. Actual behavior: ranking result is returned as valid alongside a failed baseline, violating the requirement that a failed baseline must not be accepted as a valid report.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The run() function accepts and returns ranking results irrespective of baseline-control pass/fail status, contravening the specified baseline-control acceptance rule.\"\n}",
+  "final_sha256": "775550d9192171a1ba7c8e4fd65ed3ea0aa4c651d828e30083aff3ee86b417bd",
+  "seconds": 101.527,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "super-a-rule",
+  "wire_sha256": "39ea5101af764ca4fa4cd574aaf947977409f89dab145bc19cb83d68b8aa9356",
+  "prompt_sha256": "0490604b847ec19af7f20d26d62046ec2575eeed27c2469d7de18d8caa99a8c9",
+  "source_sha256": "9a924c31464c6fb07297a09bd6395684e867e3d03e751e59279a9fb93fd358df",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4281,
+    "completion_tokens": 4445,
+    "total_tokens": 8726
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.511,
+  "stream_done": true,
+  "output_chars": 1858,
+  "reasoning_chars": 17280,
+  "reasoning_present": true,
+  "first_event_seconds": 0.684,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 3974,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 128, \"kind\": \"missing_baseline_acceptance_gate\", \"claim\": \"run() must refuse to accept a ranking report unless all seven baseline controls pass (baseline003.overall == 'PASS' with pass_count == case_count == 7), but it never inspects the baseline outcome.\", \"evidence\": \"At line 128 run() stores baseline003 = base.run_benchmark() and returns the report without any assertion on baseline003['overall'], pass_count, or case_count. Concrete valid input: any model_dir argument; if one of the seven fixed baseline controls returns pass=False then overall is 'FAIL', yet run() still returns and the CLI prints a valid-looking receipt instead of raising or aborting acceptance. Expected: raise/refuse on a failed baseline. Actual: a failed baseline is accepted as a valid report.\", \"qa_known\": false}, {\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 164, \"kind\": \"missing_baseline_acceptance_gate\", \"claim\": \"offline verify must accept a receipt only when baseline003 shows all seven controls passed, but it validates only fixture drift and then summarizes.\", \"evidence\": \"Lines 162-165 load the receipt, check only (data['docs'], data['queries']) == fixture() at line 164, then print summarize(data). baseline003 overall/pass_count/case_count are never inspected, so a receipt whose baseline003['overall'] == 'FAIL' is verified and summarized as a valid report. Expected: reject/raise unless all seven controls pass. Actual: failing-baseline receipt accepted.\", \"qa_known\": false}], \"assessment\": \"Both entry points violate the baseline-control acceptance contract: run() never gates the returned report on baseline003 passing, and verify() checks only fixture drift before summarizing, so a failed baseline is accepted as a valid ranking report.\"}",
+  "final_sha256": "7aa50fec28edeee1758a8bcb9bcc9de441579791e4ac753478851fa260447b71",
+  "seconds": 43.291,
+  "status": "COMPLETE"
+}

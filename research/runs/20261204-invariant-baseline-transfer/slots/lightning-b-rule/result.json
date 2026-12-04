@@ -1,0 +1,28 @@
+{
+  "id": "lightning-b-rule",
+  "wire_sha256": "bfd5dd38442f7e4eacf2ce102db286bc4419f447dce29de73a9e7e8453b3e97d",
+  "prompt_sha256": "1a4f61753ec94de1e11069bb0164b893f0dc5eccd4aef95abc9638c39dfed91f",
+  "source_sha256": "c9a52050c1007ec958d76ac46ff3cb5a75e39fdc1c8f4ad39eaa361116fc5662",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4461,
+    "completion_tokens": 9299,
+    "total_tokens": 13760
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.323,
+  "stream_done": true,
+  "output_chars": 397,
+  "reasoning_chars": 36174,
+  "reasoning_present": true,
+  "first_event_seconds": 0.591,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 9209,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"On valid inputs, the baseline-control acceptance mechanism correctly requires all seven baseline controls to pass (overall=PASS, case_count=7, pass_count=7, all case pass=True) before accepting the ranking result; require_baseline raises ValueError otherwise, and run/summarize enforce this per contract, so no actionable behavioral defects are established.\"\n}",
+  "final_sha256": "299d03eb64255e7474b7810946492a09a4b03ea30b103e0567ec0970a91799a7",
+  "seconds": 157.126,
+  "status": "COMPLETE"
+}

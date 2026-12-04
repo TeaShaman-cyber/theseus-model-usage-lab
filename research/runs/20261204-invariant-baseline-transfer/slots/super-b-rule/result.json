@@ -1,0 +1,28 @@
+{
+  "id": "super-b-rule",
+  "wire_sha256": "bebeef21b3101b09678277115a3b48cb3f801b119ab3125099b2ab8d4b2e9dd4",
+  "prompt_sha256": "1a4f61753ec94de1e11069bb0164b893f0dc5eccd4aef95abc9638c39dfed91f",
+  "source_sha256": "c9a52050c1007ec958d76ac46ff3cb5a75e39fdc1c8f4ad39eaa361116fc5662",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4461,
+    "completion_tokens": 5866,
+    "total_tokens": 10327
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.509,
+  "stream_done": true,
+  "output_chars": 449,
+  "reasoning_chars": 24183,
+  "reasoning_present": true,
+  "first_event_seconds": 0.701,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 5753,
+  "final_content": "{\"findings\": [], \"assessment\": \"No defect established: run() gates the returned report on require_baseline() after computing results but before returning, and verify/summarize() gates output on require_baseline(data[\\\"baseline003\\\"]); require_baseline() rejects unless overall==\\\"PASS\\\", case_count==7, pass_count==7, exactly 7 cases, and every case pass is True, so an empty, partial, or unsuccessful baseline is never accepted as a valid report.\"}",
+  "final_sha256": "680f838df204b365af3cbf905b54736f2be26dca8c8cd853677e3f5823ca0fdc",
+  "seconds": 42.629,
+  "status": "COMPLETE"
+}

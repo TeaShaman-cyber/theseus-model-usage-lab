@@ -1,0 +1,28 @@
+{
+  "id": "super-a-base",
+  "wire_sha256": "e8190a1173e4bc591aca31a15d08d5975d4e61f106879186aa787ed2f967445d",
+  "prompt_sha256": "f69c647732f620e5329f8afd956f5267710322150acdc484c09f7ff459a2228e",
+  "source_sha256": "9a924c31464c6fb07297a09bd6395684e867e3d03e751e59279a9fb93fd358df",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4220,
+    "completion_tokens": 1043,
+    "total_tokens": 5263
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.554,
+  "stream_done": true,
+  "output_chars": 784,
+  "reasoning_chars": 3719,
+  "reasoning_present": true,
+  "first_event_seconds": 0.735,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 846,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 128, \"kind\": \"missing baseline-control acceptance gate\", \"claim\": \"The ranking run and offline verification accept a receipt even when not all seven baseline controls pass.\", \"evidence\": \"Line 128 embeds `base.run_benchmark()` into the receipt without asserting `case_count == 7`, `pass_count == 7`, or `overall == \\\"PASS\\\"`; `summarize()` and the `verify` branch likewise contain no baseline pass/fail rejection, so a failed baseline is still reported as a valid ranking result.\", \"qa_known\": false}], \"assessment\": \"Baseline-control acceptance is not enforced: the baseline003 receipt is recorded but never validated, allowing failed baseline controls to be accepted as valid ranking reports.\"}",
+  "final_sha256": "469b3e57f25dfa6b662903483cf789ca28fb807d353224e1f7d09e88226b9a56",
+  "seconds": 7.886,
+  "status": "COMPLETE"
+}
