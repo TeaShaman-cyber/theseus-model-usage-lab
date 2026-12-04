@@ -1,0 +1,28 @@
+{
+  "id": "original-J-pair1",
+  "wire_sha256": "70d8e5cc4dd4f7623bb06046e91ec2c8b4e4d34121387f1ad794aa5df5802d96",
+  "prompt_sha256": "6eb912fde2be55108034d21374991a9fa7938405d375d651f17153d303da4389",
+  "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3145,
+    "completion_tokens": 8639,
+    "total_tokens": 11784
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.35,
+  "stream_done": true,
+  "output_chars": 1867,
+  "reasoning_chars": 30930,
+  "reasoning_present": true,
+  "first_event_seconds": 0.763,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 8135,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 137, \"kind\": \"wrong_population\", \"claim\": \"The combined 'all' report's row set is every result with a non-empty gold roster regardless of language, so it includes the control observation 'exact' (lang='control', gold=['source-b']) and reports queries=17 with arithmetic summed over 17 rows. The independent audit's engineering-query population is positive = results with lang in ('en','ru'), exactly 16 rows, over which its packets/counts are computed (independent.py lines 23-24, 27-36). Hence the combined language report does not use the same engineering-query population as the audit, and its 'all' queries/hits/required/complete/noise/returned/mrr-denominator/text_bytes are not comparable to the audit population.\", \"evidence\": \"ranking_probe.py line 137 builds rows with `r['gold'] and (lang=='all' or r['lang']==lang)`; for lang='all' this keeps all non-empty-gold results. independent.py lines 23-24 define `positive=[r for r in data['results'] if r['lang'] in ('en','ru')]` and assert `len(positive)==16`; lines 27-36 compute counts over `positive`. fixture.py lines 61-63 supply control query 'exact' (lang='control', non-empty gold) and 'absent' (gold=[]), so 'all' contains 16 en/ru rows plus 'exact' = 17, not the audit's 16.\", \"qa_known\": false}], \"assessment\": \"One supported defect: summarize's combined 'all' report uses a population (all non-empty-gold results, 17 rows including the control 'exact' query) different from the independent audit's engineering-query population (lang in ('en','ru'), 16 rows), so its 'all' population counts and arithmetic do not match the audit. The en/ru reports and the rank/fusion/metrics arithmetic are consistent with the audit where comparable; no other population or arithmetic defect is proven by the supplied evidence.\"}",
+  "final_sha256": "5032e5b0d8dabf655fed87cebed644d107ed7238f7ada888be16a738aa6f11e0",
+  "seconds": 123.409,
+  "status": "COMPLETE"
+}
