@@ -1,0 +1,28 @@
+{
+  "id": "original-B-stream",
+  "wire_sha256": "7ba2471bba84a6a57770016001ef0c350cb7f37a1cc8b53401a70a6eb4b91627",
+  "prompt_sha256": "247e7639175bb0454bf248748780d12478ca9f6ca3b8ed6240f433a97012a268",
+  "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1249,
+    "completion_tokens": 11287,
+    "total_tokens": 12536
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.59,
+  "stream_done": true,
+  "output_chars": 964,
+  "reasoning_chars": 44049,
+  "reasoning_present": true,
+  "first_event_seconds": 0.742,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 11013,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 146, \"kind\": \"Arithmetic defect (unguarded mean)\", \"claim\": \"summarize computes mrr as sum(...)/len(ms) without ensuring len(ms) > 0, so it raises ZeroDivisionError for any language bucket whose rows list is empty (no qualifying gold observations for that language).\", \"evidence\": \"Line 0146: mrr=sum(1/m[\\\"first_rank\\\"] if m[\\\"first_rank\\\"] else 0 for m in ms)/len(ms); ms is built from rows at line 0142, and rows can be empty for \\\"en\\\"/\\\"ru\\\"/\\\"all\\\" when no result has a truthy gold roster. No guard for the empty population.\", \"qa_known\": false}], \"assessment\": \"The only provable defect is the unguarded len(ms) division for an empty language bucket; rank/fusion/metrics show no defect for non-empty rosters, and alignment of the \\\"all\\\" population with an external independent audit cannot be determined from the supplied code (unknown context, not a proven defect).\"}",
+  "final_sha256": "be0fc8185a4373563281c12fc9fb97dfad2c3284c929df9bb0c1e53e41ab75b7",
+  "seconds": 193.818,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,11 @@
+{
+  "target_detected": false,
+  "additional_confirmed": 0,
+  "conditional_unconfirmed": 1,
+  "observed_nonempty_gold_buckets": {
+    "en": 8,
+    "ru": 8,
+    "control": 1
+  },
+  "note": "The historical population mismatch was not identified; the answer explicitly marks audit alignment unknown without the audit file. Division by zero can occur for an empty language bucket, but the stated archived valid observation roster has nonempty en and ru gold buckets. Empty-input support is not established by this scope. Do not count as a confirmed defect on the pinned dataset."
+}
