@@ -1,0 +1,172 @@
+{
+  "scope": "Exact pure aggregation AST replay on archived synthetic observations; no inference, database, network execution of candidate or original whole CI replay. Existing audit.json is historical independent result.",
+  "receipt_sha256": "4cb0022b929d35ec13ae0dd6c86d66c7e7fe850270332b2205ee78d257739f77",
+  "audit_source_sha256": "47833cc6f32a4e72290fe96157c07c5bc82c9ee9fa229fcf414f4d860718ec47",
+  "audit_excerpt": "0019 |     docs={d[\"id\"]:d[\"text\"] for d in data[\"docs\"]}\n0020 |     queries={q[\"id\"]:q for q in data[\"queries\"]}\n0021 |     assert len(queries)==len(data[\"results\"])==18\n0022 |     assert {r[\"query\"] for r in data[\"results\"]}==set(queries)\n0023 |     positive=[r for r in data[\"results\"] if r[\"lang\"] in (\"en\",\"ru\")]\n0024 |     assert len(positive)==16\n0025 |     arms=(\"strict\",\"recall\",\"dense\",\"hybrid\",\"lexical_cross\",\"hybrid_cross\")\n0026 |     counts={}\n0027 |     for arm in arms:\n0028 |         counts[arm]={}\n0029 |         for k in (3,5,8):\n0030 |             packets=[(set(r[\"orders\"][arm][:k]),set(queries[r[\"query\"]][\"gold\"])) for r in positive]\n0031 |             counts[arm][str(k)]=dict(\n0032 |                 hits=sum(len(p&g) for p,g in packets),\n0033 |                 complete=sum(g<=p for p,g in packets),\n0034 |                 noise=sum(len(p-g) for p,g in packets),\n0035 |                 text_bytes=sum(len(docs[i].encode()) for p,_ in packets for i in p),\n0036 |             )\n0037 |         for lang in (\"en\",\"ru\"):\n0038 |             rows=[r for r in positive if r[\"lang\"]==lang]\n0039 |             hits=[len(set(r[\"orders\"][arm][:5])&set(queries[r[\"query\"]][\"gold\"])) for r in rows]\n0040 |             assert summary[lang][arm][\"5\"][\"hits\"]==sum(hits)\n0041 |             assert summary[lang][arm][\"5\"][\"complete\"]==sum(h==2 for h in hits)\n0042 |         base=[len(set(r[\"orders\"][\"recall\"][:5])&set(queries[r[\"query\"]][\"gold\"])) for r in positive]\n0043 |         candidate=[len(set(r[\"orders\"][arm][:5])&set(queries[r[\"query\"]][\"gold\"])) for r in positive]\n0044 |         counts[arm][\"paired_at5\"]=dict(gain=sum(c>b for b,c in zip(base,candidate)),\n0045 |             loss=sum(c<b for b,c in zip(base,candidate)),equal=sum(c==b for b,c in zip(base,candidate)))",
+  "query_roster": [
+    {
+      "id": "cache-en",
+      "lang": "en",
+      "gold": [
+        "cache-a",
+        "cache-b"
+      ]
+    },
+    {
+      "id": "cache-ru",
+      "lang": "ru",
+      "gold": [
+        "cache-a",
+        "cache-b"
+      ]
+    },
+    {
+      "id": "rollback-en",
+      "lang": "en",
+      "gold": [
+        "rollback-a",
+        "rollback-b"
+      ]
+    },
+    {
+      "id": "rollback-ru",
+      "lang": "ru",
+      "gold": [
+        "rollback-a",
+        "rollback-b"
+      ]
+    },
+    {
+      "id": "clock-en",
+      "lang": "en",
+      "gold": [
+        "clock-a",
+        "clock-b"
+      ]
+    },
+    {
+      "id": "clock-ru",
+      "lang": "ru",
+      "gold": [
+        "clock-a",
+        "clock-b"
+      ]
+    },
+    {
+      "id": "budget-en",
+      "lang": "en",
+      "gold": [
+        "budget-a",
+        "budget-b"
+      ]
+    },
+    {
+      "id": "budget-ru",
+      "lang": "ru",
+      "gold": [
+        "budget-a",
+        "budget-b"
+      ]
+    },
+    {
+      "id": "conflict-en",
+      "lang": "en",
+      "gold": [
+        "conflict-a",
+        "conflict-b"
+      ]
+    },
+    {
+      "id": "conflict-ru",
+      "lang": "ru",
+      "gold": [
+        "conflict-a",
+        "conflict-b"
+      ]
+    },
+    {
+      "id": "source-en",
+      "lang": "en",
+      "gold": [
+        "source-a",
+        "source-b"
+      ]
+    },
+    {
+      "id": "source-ru",
+      "lang": "ru",
+      "gold": [
+        "source-a",
+        "source-b"
+      ]
+    },
+    {
+      "id": "fan-en",
+      "lang": "en",
+      "gold": [
+        "fan-a",
+        "fan-b"
+      ]
+    },
+    {
+      "id": "fan-ru",
+      "lang": "ru",
+      "gold": [
+        "fan-a",
+        "fan-b"
+      ]
+    },
+    {
+      "id": "quota-en",
+      "lang": "en",
+      "gold": [
+        "quota-a",
+        "quota-b"
+      ]
+    },
+    {
+      "id": "quota-ru",
+      "lang": "ru",
+      "gold": [
+        "quota-a",
+        "quota-b"
+      ]
+    },
+    {
+      "id": "exact",
+      "lang": "control",
+      "gold": [
+        "source-b"
+      ]
+    },
+    {
+      "id": "absent",
+      "lang": "control",
+      "gold": []
+    }
+  ],
+  "summary_checks": {
+    "a8517c1b39e8ada7ed9d7d7ffeea7c19ad0bdf4d": {
+      "queries": 17,
+      "hits": 11,
+      "required": 33,
+      "complete": 4,
+      "noise": 36,
+      "returned": 47,
+      "mrr": 0.3647058823529412,
+      "text_bytes": 3323
+    },
+    "1d1c70cb1156b40f1a6ab7682fc59de06b58ea68": {
+      "queries": 16,
+      "hits": 10,
+      "required": 32,
+      "complete": 3,
+      "noise": 34,
+      "returned": 44,
+      "mrr": 0.325,
+      "text_bytes": 3074
+    }
+  },
+  "corrected_audit_metric_cells": 72,
+  "original_ci": "verify and measure failed on original exact head; not a historical green-QA claim"
+}
