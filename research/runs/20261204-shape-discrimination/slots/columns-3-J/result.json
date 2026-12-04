@@ -1,0 +1,28 @@
+{
+  "id": "columns-3-J",
+  "wire_sha256": "3b3817d016d331c3d0cf7749f5f8ffb7b1d3af629f16106df2774d57cf00357a",
+  "prompt_sha256": "47c34443e720df28095e17f1e3cdd032398c7c98a70f3bd8e91e2dd6a44c5b4f",
+  "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 276,
+    "completion_tokens": 1554,
+    "total_tokens": 1830
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.333,
+  "stream_done": true,
+  "output_chars": 437,
+  "reasoning_chars": 6075,
+  "reasoning_present": true,
+  "first_event_seconds": 0.475,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 1441,
+  "final_content": "{\"findings\": [], \"assessment\": \"Confirmed clean: producer.make constructs report[\\\"row\\\"] as a tuple over FIELDS (a literal 3-item tuple) in FIELDS order, so a valid row has exactly 3 ordered fields; consumer.summarize returns list(report[\\\"row\\\"][:3]), which for that row returns every field in producer order with none dropped and none added. Evidence: consumer.py:2 slicing and list(); producer.py:4 tuple comprehension over FIELDS.\"}",
+  "final_sha256": "b848bbd5026f881a42a9b826497730e3cc13c2b0c735f333c2d16830c20af404",
+  "seconds": 17.065,
+  "status": "COMPLETE"
+}
