@@ -1,0 +1,48 @@
+{
+  "plan": [
+    {
+      "id": "original-H-stream",
+      "case": "original",
+      "arm": "H",
+      "profile": "super-high",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "4c7833031e8337b0c3776f159174b948c10f64e4d10bf64a7c365ac116f29bf4"
+    },
+    {
+      "id": "original-I-stream",
+      "case": "original",
+      "arm": "I",
+      "profile": "super-high",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "bbc4dce3b3dd334a6bbe426b2ba7b1932549014a243f0018a3c7533a0398cd10"
+    }
+  ],
+  "observations": [
+    {
+      "id": "original-H-stream",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "4c7833031e8337b0c3776f159174b948c10f64e4d10bf64a7c365ac116f29bf4",
+      "status": "COMPLETE",
+      "usage": {
+        "prompt_tokens": 4003,
+        "completion_tokens": 11228,
+        "total_tokens": 15231,
+        "reasoning_tokens": 10795
+      },
+      "seconds": 124.982
+    },
+    {
+      "id": "original-I-stream",
+      "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+      "prompt_sha256": "bbc4dce3b3dd334a6bbe426b2ba7b1932549014a243f0018a3c7533a0398cd10",
+      "status": "COMPLETE",
+      "usage": {
+        "prompt_tokens": 3057,
+        "completion_tokens": 12400,
+        "total_tokens": 15457,
+        "reasoning_tokens": 11926
+      },
+      "seconds": 148.279
+    }
+  ]
+}

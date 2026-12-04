@@ -1,0 +1,14 @@
+{
+  "baseline_path": "research/runs/20261204-automatic-ranking-context/result.json",
+  "baseline_sha256": "aa46b259fd68e1a6284792e72e6c3a26ce28f5beb2e7ad1e3de796c2b6bcee72",
+  "full_related_source_bytes": 8749,
+  "retained_related_source_bytes": 4842,
+  "full_prompt_bytes": 13739,
+  "compact_prompt_bytes": 9741,
+  "target_adjudication": {
+    "historical_target_found": true,
+    "additional_confirmed": 0,
+    "note": "Wrong population confirmed by the historical native replay (17 vs 16) and exact source lines. The claim that every aggregate value changes is broader than demonstrated; wrong population does not require each numerical value to differ. TOPICS is omitted, so full fixture cardinality is not independently derivable from this excerpt; the audit asserts 16 and fixture retains the control construction. No proof of semantic equivalence or absence of other arithmetic defects."
+  },
+  "limitations": "One known selected original candidate, no corrected I control, stochastic observations at different times. Both detect target. No causal claim or general reviewer improvement. Actual billing unknown."
+}
