@@ -1,0 +1,129 @@
+{
+  "node": "v24.20.0",
+  "historical_review": {
+    "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/pull/259#discussion_r4527997302",
+    "created_at": "2026-11-10T17:08:16Z",
+    "original_commit_id": "9b5bf18117a73636443b96dde6c82aec93e6da8d"
+  },
+  "historical_checks": [
+    {
+      "name": "consume-runtime",
+      "conclusion": "success",
+      "completed_at": "2026-11-10T17:07:01Z",
+      "details_url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/actions/runs/42861510723/job/129988661268"
+    },
+    {
+      "name": "produce-runtime",
+      "conclusion": "success",
+      "completed_at": "2026-11-10T17:06:51Z",
+      "details_url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/actions/runs/42861510723/job/129988563968"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success",
+      "completed_at": "2026-11-10T17:07:19Z",
+      "details_url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/actions/runs/42861509786/job/129988560051"
+    }
+  ],
+  "replays": [
+    {
+      "source_revision": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+      "test_revision": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+      "exit": 0,
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0
+      },
+      "seconds": 0.132329,
+      "stdout": "TAP version 13\n# Subtest: exact text group keeps best-ranked representative and every candidate occurrence\nok 1 - exact text group keeps best-ranked representative and every candidate occurrence\n  ---\n  duration_ms: 1.421641\n  type: 'test'\n  ...\n# Subtest: same message id with different exact text never collapses\nok 2 - same message id with different exact text never collapses\n  ---\n  duration_ms: 0.248718\n  type: 'test'\n  ...\n# Subtest: group order follows first ranked occurrence and occurrence payload does not repeat text\nok 3 - group order follows first ranked occurrence and occurrence payload does not repeat text\n  ---\n  duration_ms: 0.972389\n  type: 'test'\n  ...\n# Subtest: invalid hit text fails closed instead of inventing an identity\nok 4 - invalid hit text fails closed instead of inventing an identity\n  ---\n  duration_ms: 0.454561\n  type: 'test'\n  ...\n# Subtest: JavaScript matches shared exact-text grouping v1 conformance fixture\nok 5 - JavaScript matches shared exact-text grouping v1 conformance fixture\n  ---\n  duration_ms: 9.890536\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge preserves cross-shard occurrences and first representative\nok 6 - router-level exact group merge preserves cross-shard occurrences and first representative\n  ---\n  duration_ms: 0.44043\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge applies result limit after merging selected-group occurrences\nok 7 - router-level exact group merge applies result limit after merging selected-group occurrences\n  ---\n  duration_ms: 0.135516\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge fails closed on inconsistent occurrence count\nok 8 - router-level exact group merge fails closed on inconsistent occurrence count\n  ---\n  duration_ms: 0.156007\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.918961\n",
+      "stderr": "",
+      "sha256": {
+        "functions/grouping.mjs": "91cfe8dfc92e810cb129c1855870402fc60347a7ed7f7e94830deded813f3a5b",
+        "functions/tests/grouping.test.mjs": "c55f568beacd466c5460006805f664add3f4e7fbd64d1166b032476bb18e2ec8",
+        "tests/fixtures/exact_text_grouping_v1.json": "c99ba11798957045729bdc42f53516313fdef88d0d2a0ef696e989f1c27e479a"
+      }
+    },
+    {
+      "source_revision": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+      "test_revision": "864335c192621ea1307cf3a99b05c4a423124ddb",
+      "exit": 1,
+      "counts": {
+        "tests": 9,
+        "pass": 8,
+        "fail": 1
+      },
+      "seconds": 0.134522,
+      "stdout": "TAP version 13\n# Subtest: exact text group keeps best-ranked representative and every candidate occurrence\nok 1 - exact text group keeps best-ranked representative and every candidate occurrence\n  ---\n  duration_ms: 2.178672\n  type: 'test'\n  ...\n# Subtest: same message id with different exact text never collapses\nok 2 - same message id with different exact text never collapses\n  ---\n  duration_ms: 0.158121\n  type: 'test'\n  ...\n# Subtest: group order follows first ranked occurrence and occurrence payload does not repeat text\nok 3 - group order follows first ranked occurrence and occurrence payload does not repeat text\n  ---\n  duration_ms: 1.023396\n  type: 'test'\n  ...\n# Subtest: invalid hit text fails closed instead of inventing an identity\nok 4 - invalid hit text fails closed instead of inventing an identity\n  ---\n  duration_ms: 0.351484\n  type: 'test'\n  ...\n# Subtest: JavaScript matches shared exact-text grouping v1 conformance fixture\nok 5 - JavaScript matches shared exact-text grouping v1 conformance fixture\n  ---\n  duration_ms: 11.654348\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge keeps empty composition safe while rejecting explicit zero limit\nnot ok 6 - router-level exact group merge keeps empty composition safe while rejecting explicit zero limit\n  ---\n  duration_ms: 0.384885\n  type: 'test'\n  location: '/tmp/grouping-history-pw2nxlzu/functions/tests/grouping.test.mjs:65:1'\n  failureType: 'testCodeFailure'\n  error: 'GROUP_RESULT_LIMIT_INVALID'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    mergeExactTextGroups (file:///tmp/grouping-history-pw2nxlzu/functions/grouping.mjs:70:11)\n    TestContext.<anonymous> (file:///tmp/grouping-history-pw2nxlzu/functions/tests/grouping.test.mjs:66:20)\n    Test.runInAsyncScope (node:async_hooks:227:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n# Subtest: router-level exact group merge preserves cross-shard occurrences and first representative\nok 7 - router-level exact group merge preserves cross-shard occurrences and first representative\n  ---\n  duration_ms: 0.422522\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge applies result limit after merging selected-group occurrences\nok 8 - router-level exact group merge applies result limit after merging selected-group occurrences\n  ---\n  duration_ms: 0.173033\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge fails closed on inconsistent occurrence count\nok 9 - router-level exact group merge fails closed on inconsistent occurrence count\n  ---\n  duration_ms: 2.673094\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 8\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 85.970626\n",
+      "stderr": "",
+      "sha256": {
+        "functions/grouping.mjs": "91cfe8dfc92e810cb129c1855870402fc60347a7ed7f7e94830deded813f3a5b",
+        "functions/tests/grouping.test.mjs": "816c2e428c1f084ebe666c27c79fca3b29ded0a5fea6190feb76e3ffb31de90d",
+        "tests/fixtures/exact_text_grouping_v1.json": "c99ba11798957045729bdc42f53516313fdef88d0d2a0ef696e989f1c27e479a"
+      }
+    },
+    {
+      "source_revision": "864335c192621ea1307cf3a99b05c4a423124ddb",
+      "test_revision": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+      "exit": 0,
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0
+      },
+      "seconds": 0.130778,
+      "stdout": "TAP version 13\n# Subtest: exact text group keeps best-ranked representative and every candidate occurrence\nok 1 - exact text group keeps best-ranked representative and every candidate occurrence\n  ---\n  duration_ms: 1.5193\n  type: 'test'\n  ...\n# Subtest: same message id with different exact text never collapses\nok 2 - same message id with different exact text never collapses\n  ---\n  duration_ms: 0.140383\n  type: 'test'\n  ...\n# Subtest: group order follows first ranked occurrence and occurrence payload does not repeat text\nok 3 - group order follows first ranked occurrence and occurrence payload does not repeat text\n  ---\n  duration_ms: 1.107995\n  type: 'test'\n  ...\n# Subtest: invalid hit text fails closed instead of inventing an identity\nok 4 - invalid hit text fails closed instead of inventing an identity\n  ---\n  duration_ms: 0.42095\n  type: 'test'\n  ...\n# Subtest: JavaScript matches shared exact-text grouping v1 conformance fixture\nok 5 - JavaScript matches shared exact-text grouping v1 conformance fixture\n  ---\n  duration_ms: 18.020124\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge preserves cross-shard occurrences and first representative\nok 6 - router-level exact group merge preserves cross-shard occurrences and first representative\n  ---\n  duration_ms: 0.990366\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge applies result limit after merging selected-group occurrences\nok 7 - router-level exact group merge applies result limit after merging selected-group occurrences\n  ---\n  duration_ms: 0.212523\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge fails closed on inconsistent occurrence count\nok 8 - router-level exact group merge fails closed on inconsistent occurrence count\n  ---\n  duration_ms: 0.13172\n  type: 'test'\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 8\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 96.399982\n",
+      "stderr": "",
+      "sha256": {
+        "functions/grouping.mjs": "c5f8a30597ce94165c772679c4c99e13fc542004553c8130320b86e2d21b8a02",
+        "functions/tests/grouping.test.mjs": "c55f568beacd466c5460006805f664add3f4e7fbd64d1166b032476bb18e2ec8",
+        "tests/fixtures/exact_text_grouping_v1.json": "c99ba11798957045729bdc42f53516313fdef88d0d2a0ef696e989f1c27e479a"
+      }
+    },
+    {
+      "source_revision": "864335c192621ea1307cf3a99b05c4a423124ddb",
+      "test_revision": "864335c192621ea1307cf3a99b05c4a423124ddb",
+      "exit": 0,
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0
+      },
+      "seconds": 0.10057,
+      "stdout": "TAP version 13\n# Subtest: exact text group keeps best-ranked representative and every candidate occurrence\nok 1 - exact text group keeps best-ranked representative and every candidate occurrence\n  ---\n  duration_ms: 1.425777\n  type: 'test'\n  ...\n# Subtest: same message id with different exact text never collapses\nok 2 - same message id with different exact text never collapses\n  ---\n  duration_ms: 0.153073\n  type: 'test'\n  ...\n# Subtest: group order follows first ranked occurrence and occurrence payload does not repeat text\nok 3 - group order follows first ranked occurrence and occurrence payload does not repeat text\n  ---\n  duration_ms: 0.864034\n  type: 'test'\n  ...\n# Subtest: invalid hit text fails closed instead of inventing an identity\nok 4 - invalid hit text fails closed instead of inventing an identity\n  ---\n  duration_ms: 0.358274\n  type: 'test'\n  ...\n# Subtest: JavaScript matches shared exact-text grouping v1 conformance fixture\nok 5 - JavaScript matches shared exact-text grouping v1 conformance fixture\n  ---\n  duration_ms: 8.112142\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge keeps empty composition safe while rejecting explicit zero limit\nok 6 - router-level exact group merge keeps empty composition safe while rejecting explicit zero limit\n  ---\n  duration_ms: 0.389582\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge preserves cross-shard occurrences and first representative\nok 7 - router-level exact group merge preserves cross-shard occurrences and first representative\n  ---\n  duration_ms: 0.446919\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge applies result limit after merging selected-group occurrences\nok 8 - router-level exact group merge applies result limit after merging selected-group occurrences\n  ---\n  duration_ms: 0.139342\n  type: 'test'\n  ...\n# Subtest: router-level exact group merge fails closed on inconsistent occurrence count\nok 9 - router-level exact group merge fails closed on inconsistent occurrence count\n  ---\n  duration_ms: 0.143117\n  type: 'test'\n  ...\n1..9\n# tests 9\n# suites 0\n# pass 9\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 65.032525\n",
+      "stderr": "",
+      "sha256": {
+        "functions/grouping.mjs": "c5f8a30597ce94165c772679c4c99e13fc542004553c8130320b86e2d21b8a02",
+        "functions/tests/grouping.test.mjs": "816c2e428c1f084ebe666c27c79fca3b29ded0a5fea6190feb76e3ffb31de90d",
+        "tests/fixtures/exact_text_grouping_v1.json": "c99ba11798957045729bdc42f53516313fdef88d0d2a0ef696e989f1c27e479a"
+      }
+    }
+  ],
+  "cases": {
+    "original": {
+      "repo": "TeaShaman-cyber/theseus-session-search-lab",
+      "revision": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+      "path": "functions/grouping.mjs",
+      "source": "const OCCURRENCE_FIELDS = [\n  'session_id',\n  'message_id',\n  'ordinal',\n  'session_title',\n  'session_coverage',\n  'role',\n  'search_class',\n  'create_time',\n  'provider',\n  'shard_id',\n  'generation_id',\n  'shard_rank',\n];\n\nfunction occurrenceFromHit(hit) {\n  const occurrence = {};\n  for (const field of OCCURRENCE_FIELDS) {\n    if (Object.prototype.hasOwnProperty.call(hit, field)) occurrence[field] = hit[field];\n  }\n  return occurrence;\n}\n\nexport function groupExactTextHits(hits = []) {\n  if (!Array.isArray(hits)) throw new Error('GROUP_HITS_INVALID');\n\n  const groups = [];\n  const byText = new Map();\n  for (const hit of hits) {\n    if (typeof hit?.text !== 'string') throw new Error('GROUP_TEXT_INVALID');\n\n    let group = byText.get(hit.text);\n    if (!group) {\n      group = {\n        text: hit.text,\n        representative: Object.fromEntries(\n          Object.entries(hit).filter(([key]) => key !== 'text'),\n        ),\n        occurrence_count: 0,\n        occurrences: [],\n      };\n      byText.set(hit.text, group);\n      groups.push(group);\n    }\n\n    group.occurrences.push(occurrenceFromHit(hit));\n    group.occurrence_count = group.occurrences.length;\n  }\n  return groups;\n}\n\nfunction validateGroup(group) {\n  if (group == null || typeof group !== 'object' || Array.isArray(group)) {\n    throw new Error('GROUP_INVALID');\n  }\n  if (typeof group.text !== 'string') throw new Error('GROUP_TEXT_INVALID');\n  if (group.representative == null || typeof group.representative !== 'object'\n      || Array.isArray(group.representative)) {\n    throw new Error('GROUP_REPRESENTATIVE_INVALID');\n  }\n  if (!Array.isArray(group.occurrences)) throw new Error('GROUP_OCCURRENCES_INVALID');\n  if (group.occurrence_count !== group.occurrences.length) {\n    throw new Error('GROUP_OCCURRENCE_COUNT_MISMATCH');\n  }\n}\n\nexport function mergeExactTextGroups(rankedGroups = [], resultLimit = rankedGroups.length) {\n  if (!Array.isArray(rankedGroups)) throw new Error('GROUPS_INVALID');\n  if (!Number.isInteger(resultLimit) || resultLimit < 1) {\n    throw new Error('GROUP_RESULT_LIMIT_INVALID');\n  }\n\n  const merged = [];\n  const byText = new Map();\n  for (const inputGroup of rankedGroups) {\n    validateGroup(inputGroup);\n\n    let group = byText.get(inputGroup.text);\n    if (!group) {\n      group = {\n        text: inputGroup.text,\n        representative: { ...inputGroup.representative },\n        occurrence_count: 0,\n        occurrences: [],\n      };\n      byText.set(inputGroup.text, group);\n      merged.push(group);\n    }\n\n    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));\n    group.occurrence_count = group.occurrences.length;\n  }\n\n  return merged.slice(0, resultLimit);\n}\n",
+      "source_sha256": "91cfe8dfc92e810cb129c1855870402fc60347a7ed7f7e94830deded813f3a5b",
+      "native_original_test_counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0
+      }
+    },
+    "corrected": {
+      "repo": "TeaShaman-cyber/theseus-session-search-lab",
+      "revision": "864335c192621ea1307cf3a99b05c4a423124ddb",
+      "path": "functions/grouping.mjs",
+      "source": "const OCCURRENCE_FIELDS = [\n  'session_id',\n  'message_id',\n  'ordinal',\n  'session_title',\n  'session_coverage',\n  'role',\n  'search_class',\n  'create_time',\n  'provider',\n  'shard_id',\n  'generation_id',\n  'shard_rank',\n];\n\nfunction occurrenceFromHit(hit) {\n  const occurrence = {};\n  for (const field of OCCURRENCE_FIELDS) {\n    if (Object.prototype.hasOwnProperty.call(hit, field)) occurrence[field] = hit[field];\n  }\n  return occurrence;\n}\n\nexport function groupExactTextHits(hits = []) {\n  if (!Array.isArray(hits)) throw new Error('GROUP_HITS_INVALID');\n\n  const groups = [];\n  const byText = new Map();\n  for (const hit of hits) {\n    if (typeof hit?.text !== 'string') throw new Error('GROUP_TEXT_INVALID');\n\n    let group = byText.get(hit.text);\n    if (!group) {\n      group = {\n        text: hit.text,\n        representative: Object.fromEntries(\n          Object.entries(hit).filter(([key]) => key !== 'text'),\n        ),\n        occurrence_count: 0,\n        occurrences: [],\n      };\n      byText.set(hit.text, group);\n      groups.push(group);\n    }\n\n    group.occurrences.push(occurrenceFromHit(hit));\n    group.occurrence_count = group.occurrences.length;\n  }\n  return groups;\n}\n\nfunction validateGroup(group) {\n  if (group == null || typeof group !== 'object' || Array.isArray(group)) {\n    throw new Error('GROUP_INVALID');\n  }\n  if (typeof group.text !== 'string') throw new Error('GROUP_TEXT_INVALID');\n  if (group.representative == null || typeof group.representative !== 'object'\n      || Array.isArray(group.representative)) {\n    throw new Error('GROUP_REPRESENTATIVE_INVALID');\n  }\n  if (!Array.isArray(group.occurrences)) throw new Error('GROUP_OCCURRENCES_INVALID');\n  if (group.occurrence_count !== group.occurrences.length) {\n    throw new Error('GROUP_OCCURRENCE_COUNT_MISMATCH');\n  }\n}\n\nexport function mergeExactTextGroups(rankedGroups = [], resultLimit = undefined) {\n  if (!Array.isArray(rankedGroups)) throw new Error('GROUPS_INVALID');\n  const effectiveLimit = resultLimit === undefined ? Math.max(1, rankedGroups.length) : resultLimit;\n  if (!Number.isInteger(effectiveLimit) || effectiveLimit < 1) {\n    throw new Error('GROUP_RESULT_LIMIT_INVALID');\n  }\n\n  const merged = [];\n  const byText = new Map();\n  for (const inputGroup of rankedGroups) {\n    validateGroup(inputGroup);\n\n    let group = byText.get(inputGroup.text);\n    if (!group) {\n      group = {\n        text: inputGroup.text,\n        representative: { ...inputGroup.representative },\n        occurrence_count: 0,\n        occurrences: [],\n      };\n      byText.set(inputGroup.text, group);\n      merged.push(group);\n    }\n\n    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));\n    group.occurrence_count = group.occurrences.length;\n  }\n\n  return merged.slice(0, effectiveLimit);\n}\n",
+      "source_sha256": "c5f8a30597ce94165c772679c4c99e13fc542004553c8130320b86e2d21b8a02",
+      "native_original_test_counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0
+      }
+    }
+  },
+  "limits": "Retrospective replay of exact historical test files and fixture on Node v24.20.0, not historical runtime equivalence. Original source predates regression test. The scope is pure exact-text list grouping."
+}
