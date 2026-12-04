@@ -1,0 +1,28 @@
+{
+  "id": "corrected-B-stream",
+  "wire_sha256": "44b2e1555f798c77633a1e504bc12f09ccb614c7e2ac99b5a78f9c1a5ab7b95b",
+  "prompt_sha256": "c2658552562f4df4fe1ff4c29e15eb8966557c0ea5ef76581416c1b2075305cf",
+  "source_sha256": "29b234b696c1d707da837e5f1cfbfbed7e8e63e8ccdf7aa56ae812d53dc98dc2",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1404,
+    "completion_tokens": 20165,
+    "total_tokens": 21569
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.509,
+  "stream_done": true,
+  "output_chars": 782,
+  "reasoning_chars": 76074,
+  "reasoning_present": true,
+  "first_event_seconds": 0.668,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 20002,
+  "final_content": "{\"findings\": [], \"assessment\": \"No provable ordinary functional-correctness defect in the supplied ranking-summary snippet for the archived valid roster. The per-language and pooled aggregates are internally consistent (queries/hits/required/complete/noise/returned/text_bytes, with MRR pooled as the row-wise reciprocal-rank mean over rows), and the roster/rank/fusion validations gate computation before return. The requirement that the combined \\\"all\\\" report share the independent audit's engineering-query population cannot be confirmed or refuted from the snippet: the audit population is not supplied, and rows are hard-filtered to lang in (\\\"en\\\",\\\"ru\\\"), so that is unknown context rather than a proven defect. Baseline machinery (require_baseline) is excluded per scope.\"}",
+  "final_sha256": "58683a0823952662c29d537c4201713969b52d721fbd70125e375bc96c72f936",
+  "seconds": 172.226,
+  "status": "COMPLETE"
+}
