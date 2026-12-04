@@ -1,0 +1,14 @@
+{
+  "native_exit": 0,
+  "completed": true,
+  "provider_responses": 4,
+  "correlated_tool_results": 3,
+  "denial_status": "error",
+  "denial_message_delivered": true,
+  "withheld_content_absent": true,
+  "allowed_read_after_denial": true,
+  "final_receipts": 1,
+  "source_unchanged": true,
+  "receipt_hashes_verified": true,
+  "external_inference": 0
+}
