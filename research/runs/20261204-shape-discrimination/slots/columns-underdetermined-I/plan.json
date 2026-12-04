@@ -1,0 +1,40 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "request": {
+    "id": "columns-underdetermined-I",
+    "case": "columns-underdetermined",
+    "arm": "I",
+    "profile": "super-high",
+    "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+    "prompt_sha256": "089bdd49d2d5d07a191dba1e10ba5c85d3af126124e8a159747083e68baabd45",
+    "wire_sha256": "e8eddfe8f0e3151bb3848ec93de3d1b136bd075404ae4feecf004c4964995772",
+    "wire": {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "max_tokens": 131072,
+      "reasoning_effort": "high",
+      "temperature": 1,
+      "top_p": 0.95,
+      "stream": true,
+      "response_format": {
+        "type": "json_object"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review ordinary functional correctness of consumer.py only, on valid records made by the supplied producer. Use the stated contract and provided source. Do not invent missing information or treat missing context itself as a defect. If the evidence does not establish a defect, return empty findings and distinguish insufficient evidence from a confirmed clean result. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). No patches, tools or execution. No test outcome is supplied.\n\nContract: Return every field of a valid report row in producer order as a list, without dropping or adding fields.\n\nFile: consumer.py\n0001 | def summarize(report):\n0002 |     return list(report[\"row\"][:3])\n\nRelated source: producer.py\n[Original lines 1-2 omitted]\n0003 | def make(values):\n0004 |     return {\"row\": tuple(values[field] for field in FIELDS)}"
+        }
+      ],
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "transport": {
+    "header_seconds": 120,
+    "body_seconds": 240,
+    "total_seconds": 300,
+    "socket_idle_seconds": 120
+  },
+  "prior_plan_sha256": "038a276e7a9fda1d43b1b222a76dcc5ff18913f4dbc21a5f24d6473ba6581b96",
+  "scope": "Authored benign producer-shape discrimination. One unique packet per slot. No tools, retries or paid fallback."
+}

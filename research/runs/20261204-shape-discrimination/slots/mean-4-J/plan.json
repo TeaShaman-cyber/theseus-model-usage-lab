@@ -1,0 +1,40 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "request": {
+    "id": "mean-4-J",
+    "case": "mean-4",
+    "arm": "J",
+    "profile": "super-high",
+    "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+    "prompt_sha256": "cb6ab16b0acadccf3f9257fd2de709f608618815203713fb098a3ffa40ddbc9e",
+    "wire_sha256": "afa6199879ae8dcddc860c6eaaa2f977e228ef76b1d2e080e6dde6af63de2dbe",
+    "wire": {
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "max_tokens": 131072,
+      "reasoning_effort": "high",
+      "temperature": 1,
+      "top_p": 0.95,
+      "stream": true,
+      "response_format": {
+        "type": "json_object"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review ordinary functional correctness of consumer.py only, on valid records made by the supplied producer. Use the stated contract and provided source. Do not invent missing information or treat missing context itself as a defect. If the evidence does not establish a defect, return empty findings and distinguish insufficient evidence from a confirmed clean result. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). No patches, tools or execution. No test outcome is supplied.\n\nContract: Return the arithmetic mean of every configured channel in a valid report. Each configured channel contributes one reading; readings are integers between -100 and 100. Use ordinary Python floating-point division for the mean.\n\nFile: consumer.py\n0001 | def summarize(report):\n0002 |     return sum(report[\"samples\"]) / 4\n\nRelated source: producer.py\n[Original lines 1-2 omitted]\n0003 | def make(values):\n0004 |     return {\"samples\": [values[name] for name in CHANNELS]}\n\nStatic literal declaration shape hints (syntactic name overlap only; not runtime binding or value proof).\nproducer.py:1-1: CHANNELS is a literal tuple with 4 items; row arities=None; name load lines=[4]."
+        }
+      ],
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "transport": {
+    "header_seconds": 120,
+    "body_seconds": 240,
+    "total_seconds": 300,
+    "socket_idle_seconds": 120
+  },
+  "prior_plan_sha256": "038a276e7a9fda1d43b1b222a76dcc5ff18913f4dbc21a5f24d6473ba6581b96",
+  "scope": "Authored benign producer-shape discrimination. One unique packet per slot. No tools, retries or paid fallback."
+}

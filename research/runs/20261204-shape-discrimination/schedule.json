@@ -1,0 +1,44 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "mean-5-J",
+      "plan_sha256": "e704f2c478d22b2bce01a1014c9030b99d726c3f1886c53f2888c4cf41b58699",
+      "wire_sha256": "ee1e9c8484e6277cb67352258228fe5c26904fcd754add3647d002bccdd0efd2",
+      "prompt_sha256": "4039b6b6f1131a816c20aa9e5ec20e77c12ede358ce1cd892d1acb045883210a"
+    },
+    {
+      "id": "mean-underdetermined-I",
+      "plan_sha256": "56734da4a6f31d04a7a575070239423fd5b90bb8f0d5b70381d04c8baffca512",
+      "wire_sha256": "c5b6c7fe75fac95e38e365b1896a9bad1c5749bf630938abad109c2af188d17b",
+      "prompt_sha256": "a96059a85e2f015c49bceb0314e842794d763c2bba767401fc8a6041bf0a58ca"
+    },
+    {
+      "id": "mean-4-J",
+      "plan_sha256": "a101108d41123b76cb77c8bce8da4cf58c217c1fe791e4aae5d3a15f3039cc06",
+      "wire_sha256": "afa6199879ae8dcddc860c6eaaa2f977e228ef76b1d2e080e6dde6af63de2dbe",
+      "prompt_sha256": "cb6ab16b0acadccf3f9257fd2de709f608618815203713fb098a3ffa40ddbc9e"
+    },
+    {
+      "id": "columns-3-J",
+      "plan_sha256": "3a56d7a11b77edeeb1d0368d2cf4beec272c1d67b414699a2cc58779e2cad1ec",
+      "wire_sha256": "3b3817d016d331c3d0cf7749f5f8ffb7b1d3af629f16106df2774d57cf00357a",
+      "prompt_sha256": "47c34443e720df28095e17f1e3cdd032398c7c98a70f3bd8e91e2dd6a44c5b4f"
+    },
+    {
+      "id": "columns-underdetermined-I",
+      "plan_sha256": "ecd48218e95b6f9d6cebf4eef8311dbf20d6ec8140769c60d89cfaa80fdcd859",
+      "wire_sha256": "e8eddfe8f0e3151bb3848ec93de3d1b136bd075404ae4feecf004c4964995772",
+      "prompt_sha256": "089bdd49d2d5d07a191dba1e10ba5c85d3af126124e8a159747083e68baabd45"
+    },
+    {
+      "id": "columns-4-J",
+      "plan_sha256": "900189e21a0530d4c1b5af150d18e053ec6c050ba4a0690fccc5c50e9cb18c9b",
+      "wire_sha256": "49bd4f1a425465bb1e022ef9a136b1a3225ce3923a54af730fc855533fb14c43",
+      "prompt_sha256": "f62790b0bc475a5959863be4a8c36f266086556c1868f13ac42fbf35e6b40031"
+    }
+  ],
+  "max_attempts": 6,
+  "stop": "Stop on missing or incomplete terminal transport; record schema-invalid responses without repair or retry. Subsequent independent slots require separate admission after readback.",
+  "interpretation": "I is one unique underdetermined prompt per family, not two observations. J is evaluated for detection on expanded producer and abstention on matching producer."
+}

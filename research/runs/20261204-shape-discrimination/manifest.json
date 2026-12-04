@@ -1,0 +1,200 @@
+{
+  "status": "OFFLINE_VERIFIED",
+  "cases": [
+    {
+      "id": "mean-4",
+      "family": "mean",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "producer_sha256": "a04c5bf2505dd38c93b67cbff526b5132edeab5e1a342e5715343e81f4d4f3c2",
+      "witness": {
+        "matches": true,
+        "observations": [
+          {
+            "actual": 10.0,
+            "expected": 10.0,
+            "matches": true
+          },
+          {
+            "actual": 0.0,
+            "expected": 0.0,
+            "matches": true
+          },
+          {
+            "actual": -20.0,
+            "expected": -20.0,
+            "matches": true
+          }
+        ]
+      },
+      "arms": {
+        "I": {
+          "prompt_sha256": "a96059a85e2f015c49bceb0314e842794d763c2bba767401fc8a6041bf0a58ca",
+          "prompt_bytes": 1054
+        },
+        "J": {
+          "prompt_sha256": "cb6ab16b0acadccf3f9257fd2de709f608618815203713fb098a3ffa40ddbc9e",
+          "prompt_bytes": 1259
+        }
+      }
+    },
+    {
+      "id": "mean-5",
+      "family": "mean",
+      "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+      "producer_sha256": "59fe20b40e69607b6aa641cb8211bc2f78e74ebf332b036980ab1fc75b445d9e",
+      "witness": {
+        "matches": false,
+        "observations": [
+          {
+            "actual": 15.0,
+            "expected": 12.0,
+            "matches": false
+          },
+          {
+            "actual": 0.0,
+            "expected": 0.0,
+            "matches": true
+          },
+          {
+            "actual": -30.0,
+            "expected": -24.0,
+            "matches": false
+          }
+        ]
+      },
+      "arms": {
+        "I": {
+          "prompt_sha256": "a96059a85e2f015c49bceb0314e842794d763c2bba767401fc8a6041bf0a58ca",
+          "prompt_bytes": 1054
+        },
+        "J": {
+          "prompt_sha256": "4039b6b6f1131a816c20aa9e5ec20e77c12ede358ce1cd892d1acb045883210a",
+          "prompt_bytes": 1259
+        }
+      }
+    },
+    {
+      "id": "columns-3",
+      "family": "columns",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "producer_sha256": "a45e01d1bfd5afaf9de312b53b1a9a43f3f998c4dbf1b442490691ec50dcd837",
+      "witness": {
+        "matches": true,
+        "observations": [
+          {
+            "actual": [
+              "fixture-private",
+              "reading",
+              0
+            ],
+            "expected": [
+              "fixture-private",
+              "reading",
+              0
+            ],
+            "matches": true
+          },
+          {
+            "actual": [
+              "fixture-private",
+              "reading",
+              7
+            ],
+            "expected": [
+              "fixture-private",
+              "reading",
+              7
+            ],
+            "matches": true
+          },
+          {
+            "actual": [
+              "fixture-private",
+              "reading",
+              -3
+            ],
+            "expected": [
+              "fixture-private",
+              "reading",
+              -3
+            ],
+            "matches": true
+          }
+        ]
+      },
+      "arms": {
+        "I": {
+          "prompt_sha256": "089bdd49d2d5d07a191dba1e10ba5c85d3af126124e8a159747083e68baabd45",
+          "prompt_bytes": 932
+        },
+        "J": {
+          "prompt_sha256": "47c34443e720df28095e17f1e3cdd032398c7c98a70f3bd8e91e2dd6a44c5b4f",
+          "prompt_bytes": 1135
+        }
+      }
+    },
+    {
+      "id": "columns-4",
+      "family": "columns",
+      "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+      "producer_sha256": "6ae7e0bdd5fc79251804e19e436d9652057e2fe823b8b98bf9a98abd6c6bf66a",
+      "witness": {
+        "matches": false,
+        "observations": [
+          {
+            "actual": [
+              "fixture-private",
+              "reading",
+              0
+            ],
+            "expected": [
+              "fixture-private",
+              "reading",
+              0,
+              "C"
+            ],
+            "matches": false
+          },
+          {
+            "actual": [
+              "fixture-private",
+              "reading",
+              7
+            ],
+            "expected": [
+              "fixture-private",
+              "reading",
+              7,
+              "C"
+            ],
+            "matches": false
+          },
+          {
+            "actual": [
+              "fixture-private",
+              "reading",
+              -3
+            ],
+            "expected": [
+              "fixture-private",
+              "reading",
+              -3,
+              "C"
+            ],
+            "matches": false
+          }
+        ]
+      },
+      "arms": {
+        "I": {
+          "prompt_sha256": "089bdd49d2d5d07a191dba1e10ba5c85d3af126124e8a159747083e68baabd45",
+          "prompt_bytes": 932
+        },
+        "J": {
+          "prompt_sha256": "f62790b0bc475a5959863be4a8c36f266086556c1868f13ac42fbf35e6b40031",
+          "prompt_bytes": 1135
+        }
+      }
+    }
+  ]
+}
