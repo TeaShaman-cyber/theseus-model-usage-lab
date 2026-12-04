@@ -1,0 +1,29 @@
+{
+  "id": "original-G",
+  "prompt_sha256": "3c99334a3de9303dc4e4c02474de5bbc44ace1ca752202e21f76e055b14b0aeb",
+  "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+  "wire_sha256": "21354fab6ba5fe3533b3f728ca2314ed504283d8ea5e97915dd88bdbef8dcac8",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 2159,
+    "completion_tokens": 9053,
+    "total_tokens": 11212,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8595
+    }
+  },
+  "response_bytes": 35859,
+  "response_sha256": "bf07e30f1fa93489b5afa7a67a73051db08ef95d871aaa016d3085e7efef9bbe",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 137, \"kind\": \"wrong_observation_population\", \"claim\": \"The combined \\\"all\\\" language bucket is selected by r[\\\"gold\\\"] truthiness across all languages instead of the engineering-query population, so it includes the control query \\\"exact\\\" (lang=control, required=1, non-empty gold) and drops \\\"absent\\\" by gold emptiness, yielding 17 observations; the independent audit's population is exactly the 16 en/ru queries (lang in (\\\"en\\\",\\\"ru\\\")), excluding both control queries. Hence the combined aggregates (queries/hits/required/complete/noise/returned/mrr/text_bytes) do not use the same population as the independent audit and are contaminated by the control observation.\", \"evidence\": \"Archived roster: 18 queries - 16 with lang en/ru (required 2) plus control \\\"exact\\\" (required 1) and control \\\"absent\\\" (required 0). independent.py defines positive=[r for r in data[\\\"results\\\"] if r[\\\"lang\\\"] in (\\\"en\\\",\\\"ru\\\")] and asserts len(positive)==16, auditing only that population. ranking_probe.py line 0137 filters r[\\\"gold\\\"] and (lang==\\\"all\\\" or r[\\\"lang\\\"]==lang); for lang==\\\"all\\\" this selects every non-empty-gold row = 16 en/ru + \\\"exact\\\" = 17, not 16.\", \"qa_known\": false}], \"assessment\": \"One supported defect: the combined \\\"all\\\" report aggregates 17 observations (16 en/ru plus control \\\"exact\\\") rather than the independent audit's 16-query en/ru engineering population, corrupting all combined aggregates; per-language en/ru buckets (8 each) and the metric arithmetic otherwise agree with the independent audit for the valid roster. qa_known=false because no test outcome is supplied.\"}",
+  "final_sha256": "3ac335ee6cf9c965f2fb2fd9e87e30408aaf56567462e24b7da5e229a3c5d3fe",
+  "seconds": 74.478,
+  "status": "COMPLETE"
+}
