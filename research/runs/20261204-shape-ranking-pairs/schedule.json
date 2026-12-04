@@ -1,0 +1,28 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "original-J-pair1",
+      "plan_sha256": "e0478e24fc6386e6442c672f16f299a868fe817326b48cd85de3bc2336326f73",
+      "wire_sha256": "70d8e5cc4dd4f7623bb06046e91ec2c8b4e4d34121387f1ad794aa5df5802d96"
+    },
+    {
+      "id": "original-I-pair1",
+      "plan_sha256": "2027e1c05869eabef9feb705d83024b44f9fe33683dff0247bb764226ca23d0e",
+      "wire_sha256": "0d6376182a959adaff1837f7558a420980809fc6e87a84a1a38fa85289b5963a"
+    },
+    {
+      "id": "corrected-I-pair1",
+      "plan_sha256": "1dcd39aa8823655dfcac528702ed478b553df9aeab68f893d68cdbac0c4ab877",
+      "wire_sha256": "7ab8350f977e67fda685845d8f5a47b53b85b2abf2ce229cfc595cdca9628d38"
+    },
+    {
+      "id": "corrected-J-pair1",
+      "plan_sha256": "61ddfc567d73ed94bb22d4cb55d23c446e32d1252054ba09dd5810c4694272d3",
+      "wire_sha256": "a38c5114958a76b1d15d248c28f097138f9bf87da00f566b105a7143a7c91d8e"
+    }
+  ],
+  "stop": "Stop new admissions on first incomplete or invalid response; no retry or fallback.",
+  "max_attempts": 4,
+  "case_basis": "One repeat original, one historical corrected pair; same related-file bytes verified at both source revisions."
+}
