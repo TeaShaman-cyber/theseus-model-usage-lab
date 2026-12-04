@@ -1,0 +1,18 @@
+{
+  "a": {
+    "revision": "d913a5a80e76287458ebaa6729f2b26150eb99f9",
+    "source_sha256": "9a924c31464c6fb07297a09bd6395684e867e3d03e751e59279a9fb93fd358df",
+    "outcome": {
+      "passing": "ACCEPTED",
+      "failing": "ACCEPTED"
+    }
+  },
+  "b": {
+    "revision": "1d1c70cb1156b40f1a6ab7682fc59de06b58ea68",
+    "source_sha256": "c9a52050c1007ec958d76ac46ff3cb5a75e39fdc1c8f4ad39eaa361116fc5662",
+    "outcome": {
+      "passing": "ACCEPTED",
+      "failing": "baseline003 control failed"
+    }
+  }
+}

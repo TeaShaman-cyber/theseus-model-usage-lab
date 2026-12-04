@@ -1,0 +1,72 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "super-a-base",
+      "model": "super",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "f5ed9d8aad303febd6fd9fd7662fcf2f0e187821a8f19aee500057762e885420",
+      "wire_sha256": "e8190a1173e4bc591aca31a15d08d5975d4e61f106879186aa787ed2f967445d"
+    },
+    {
+      "id": "super-b-rule",
+      "model": "super",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "82cf40bad532dd56b83b16607b30d8c3071076694a4d0fa9d09404e5eb46309d",
+      "wire_sha256": "bebeef21b3101b09678277115a3b48cb3f801b119ab3125099b2ab8d4b2e9dd4"
+    },
+    {
+      "id": "super-a-rule",
+      "model": "super",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "4525e2ea28044c5da54c902fd392382205536d21351b6b2941f04b19610e0d19",
+      "wire_sha256": "39ea5101af764ca4fa4cd574aaf947977409f89dab145bc19cb83d68b8aa9356"
+    },
+    {
+      "id": "super-b-base",
+      "model": "super",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "c84e5a4f1b680525afd76440a50b771f6a605fc8f67e18fca6d483657c7858d9",
+      "wire_sha256": "98185044cc1a066b7bbf0fe8cfac1700229538fb238d268b848e27072d54ddde"
+    },
+    {
+      "id": "lightning-b-base",
+      "model": "lightning",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "dfbd4d7c2e0acf224a0edffb4b00be476b4488a49eb5823300349a6ccc85555a",
+      "wire_sha256": "45eb02e1c0a3b1747e7f9f287483904f3a661562572712bd279014f192279439"
+    },
+    {
+      "id": "lightning-a-rule",
+      "model": "lightning",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "fd3f35ed6280fcbc86932e1a596ecc197d7fba55b1d34c07d3cf1fc01acfdb68",
+      "wire_sha256": "43069a7994b8f6f3ea520555731d58f66f7684b704c7a57982c436c7b11ddca9"
+    },
+    {
+      "id": "lightning-b-rule",
+      "model": "lightning",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "ee6d6ba1409455175effd44fc3763fea294b8871dd4221cbcc3e04cada0d821b",
+      "wire_sha256": "bfd5dd38442f7e4eacf2ce102db286bc4419f447dce29de73a9e7e8453b3e97d"
+    },
+    {
+      "id": "lightning-a-base",
+      "model": "lightning",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "f30ae7275a29bdd3662255f9a6d34a5addb4692ad822136c957926c27129b594",
+      "wire_sha256": "cae0a3275d65999d133b2148db7b0e839e54eb2cdd9fb9d5e005f929c49280ad"
+    }
+  ],
+  "max_attempts": 8,
+  "stop": "No retry; stop on incomplete transport; one request per model in flight.",
+  "limitation": "Retrospective scoped contract, selected historical case, opposite historical revisions differ outside target."
+}
