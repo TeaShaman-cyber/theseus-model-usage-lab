@@ -1,0 +1,28 @@
+{
+  "id": "corrected-E-stream",
+  "wire_sha256": "bf4dd9ec9765c4fcaaf99735db7d04f7dacf1a7a9040a82175cfe47f6b246b38",
+  "prompt_sha256": "ee81e1e8013dd8b97cc7da59e80c34e7265ccc7ea5575fd6f74431167e9a0509",
+  "source_sha256": "c5f8a30597ce94165c772679c4c99e13fc542004553c8130320b86e2d21b8a02",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1595,
+    "completion_tokens": 10838,
+    "total_tokens": 12433
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.581,
+  "stream_done": true,
+  "output_chars": 590,
+  "reasoning_chars": 48156,
+  "reasoning_present": true,
+  "first_event_seconds": 0.736,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 10725,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defects found. The reviewed code conforms to the contract: defaulted empty arrays, fail-closed validation, first representative preserved with encounter order, all occurrences retained, final group limit applied after merging, omitted merge limit returns all distinct groups (slice end is >= distinct count in all cases), and explicit limits are validated as positive integers. The 8 passing QA cases are consistent with this behavior; remaining coverage is unknown but no unsupported defect is identifiable in the supplied source.\"}",
+  "final_sha256": "bd9e3085dcb9d625624d75b11307d20b69ea620d9b9636bd08ce4d1f9a3b3078",
+  "seconds": 97.222,
+  "status": "COMPLETE"
+}
