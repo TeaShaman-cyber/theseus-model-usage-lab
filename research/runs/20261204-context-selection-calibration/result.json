@@ -1,0 +1,373 @@
+{
+  "cases": [
+    {
+      "candidate_bytes": 14838,
+      "candidate_count": 4,
+      "case": {
+        "expected": [
+          "independent.py",
+          "fixture.py"
+        ],
+        "id": "ranking",
+        "revision": "a8517c1b39e8ada7ed9d7d7ffeea7c19ad0bdf4d",
+        "scope": "experiments/016-multilingual-ranking",
+        "symbol": "summarize",
+        "target": "ranking_probe.py"
+      },
+      "omitted_paths": [
+        "experiments/016-multilingual-ranking/audit.json",
+        "experiments/016-multilingual-ranking/requirements.txt",
+        "experiments/016-multilingual-ranking/result/SHA256SUMS",
+        "experiments/016-multilingual-ranking/result/cpu.txt",
+        "experiments/016-multilingual-ranking/result/memory.txt",
+        "experiments/016-multilingual-ranking/result/receipt.json",
+        "experiments/016-multilingual-ranking/result/runtime.txt",
+        "experiments/016-multilingual-ranking/result/source.txt",
+        "experiments/016-multilingual-ranking/result/summary.json",
+        "experiments/016-multilingual-ranking/result/time.txt"
+      ],
+      "rankings": {
+        "all_fields": [
+          "experiments/016-multilingual-ranking/independent.py",
+          "experiments/016-multilingual-ranking/fixture.py"
+        ],
+        "filename_lines": [
+          "experiments/016-multilingual-ranking/README.md"
+        ],
+        "read_fields": [
+          "experiments/016-multilingual-ranking/independent.py"
+        ],
+        "shared_imports": [
+          "experiments/016-multilingual-ranking/fetch_models.py",
+          "experiments/016-multilingual-ranking/independent.py"
+        ],
+        "symbol_lines": []
+      },
+      "rows": [
+        {
+          "all_fields": [],
+          "bytes": 5089,
+          "filename_lines": [
+            33
+          ],
+          "path": "experiments/016-multilingual-ranking/README.md",
+          "read_fields": [],
+          "sha256": "481edf6243e19369a99d35eb634a15f1d107859ab38acb0b69ce99120354ecef",
+          "shared_imports": [],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [],
+          "bytes": 1000,
+          "filename_lines": [],
+          "path": "experiments/016-multilingual-ranking/fetch_models.py",
+          "read_fields": [],
+          "sha256": "d525c4402aeda58d668c08f3b504cea5343ea4941035134314442c425794f6c1",
+          "shared_imports": [
+            "pathlib.Path"
+          ],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [
+            "gold",
+            "id",
+            "lang",
+            "text"
+          ],
+          "bytes": 5369,
+          "filename_lines": [],
+          "path": "experiments/016-multilingual-ranking/fixture.py",
+          "read_fields": [],
+          "sha256": "c6791468008275277996ba15fbc2332fd30cf9ead4a3af623ee4722313dc54ff",
+          "shared_imports": [],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [
+            "complete",
+            "dense",
+            "docs",
+            "gold",
+            "hits",
+            "hybrid",
+            "id",
+            "lang",
+            "noise",
+            "orders",
+            "queries",
+            "query",
+            "recall",
+            "results",
+            "scores",
+            "text"
+          ],
+          "bytes": 3380,
+          "filename_lines": [],
+          "path": "experiments/016-multilingual-ranking/independent.py",
+          "read_fields": [
+            "complete",
+            "dense",
+            "docs",
+            "gold",
+            "hits",
+            "hybrid",
+            "id",
+            "lang",
+            "orders",
+            "queries",
+            "query",
+            "recall",
+            "results",
+            "scores",
+            "text"
+          ],
+          "sha256": "47833cc6f32a4e72290fe96157c07c5bc82c9ee9fa229fcf414f4d860718ec47",
+          "shared_imports": [
+            "pathlib.Path"
+          ],
+          "symbol_lines": []
+        }
+      ],
+      "target_fields": [
+        "complete",
+        "dense",
+        "docs",
+        "first_rank",
+        "gold",
+        "hits",
+        "hybrid",
+        "id",
+        "lang",
+        "noise",
+        "orders",
+        "queries",
+        "query",
+        "recall",
+        "required",
+        "results",
+        "returned",
+        "scores",
+        "text"
+      ],
+      "target_imports": [
+        "fixture.fixture",
+        "pathlib.Path",
+        "session_search.corpus_store.CorpusPaths",
+        "session_search.corpus_store.ingest_artifact",
+        "session_search.corpus_store.verify_corpus",
+        "session_search.search.search_corpus_flat",
+        "tokenizers.Tokenizer"
+      ],
+      "target_sha256": "9a924c31464c6fb07297a09bd6395684e867e3d03e751e59279a9fb93fd358df"
+    },
+    {
+      "candidate_bytes": 17132,
+      "candidate_count": 8,
+      "case": {
+        "expected": [
+          "run.sh",
+          "compare_js.py",
+          "test_report.py"
+        ],
+        "id": "crap",
+        "revision": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+        "scope": "qa/crap",
+        "symbol": "main",
+        "target": "report.py"
+      },
+      "omitted_paths": [
+        "qa/crap/package-lock.json",
+        "qa/crap/package.json",
+        "qa/crap/postgres-smoke.sql",
+        "qa/crap/postgres.integration.mjs",
+        "qa/crap/requirements.txt"
+      ],
+      "rankings": {
+        "all_fields": [
+          "qa/crap/compare_js.py",
+          "qa/crap/test_compare.py",
+          "qa/crap/test_report.py",
+          "qa/crap/sql_report.py"
+        ],
+        "filename_lines": [
+          "qa/crap/run.sh"
+        ],
+        "read_fields": [
+          "qa/crap/compare_js.py",
+          "qa/crap/test_report.py",
+          "qa/crap/sql_report.py"
+        ],
+        "shared_imports": [
+          "qa/crap/compare_js.py",
+          "qa/crap/sql_report.py",
+          "qa/crap/test_report.py"
+        ],
+        "symbol_lines": [
+          "qa/crap/compare_js.py",
+          "qa/crap/sql_report.py"
+        ]
+      },
+      "rows": [
+        {
+          "all_fields": [],
+          "bytes": 2650,
+          "filename_lines": [],
+          "path": "qa/crap/README.md",
+          "read_fields": [],
+          "sha256": "ff6eaaaaa3c8175fcf0840fb3d45d5449dcf1e1578c23a9798185010980929f9",
+          "shared_imports": [],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [
+            "complexity",
+            "coverage_kind",
+            "crap",
+            "name",
+            "path",
+            "source_sha",
+            "start_line",
+            "total"
+          ],
+          "bytes": 3303,
+          "filename_lines": [],
+          "path": "qa/crap/compare_js.py",
+          "read_fields": [
+            "complexity",
+            "coverage_kind",
+            "crap",
+            "name",
+            "path",
+            "start_line",
+            "total"
+          ],
+          "sha256": "31c43a9aea078932dab0266400bbb0a15e18e4f9c29c1f7d7dbfa6ede1bf00f2",
+          "shared_imports": [
+            "crapper.coverage.parse_lcov",
+            "crapper.languages.functions_in_file",
+            "pathlib.Path"
+          ],
+          "symbol_lines": [
+            52,
+            69
+          ]
+        },
+        {
+          "all_fields": [],
+          "bytes": 2387,
+          "filename_lines": [],
+          "path": "qa/crap/postgres.sh",
+          "read_fields": [],
+          "sha256": "f301f8a62092f9bd38f22fa23105657a63aff080b6760d7af1cddd5bb23d2953",
+          "shared_imports": [],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [],
+          "bytes": 1088,
+          "filename_lines": [
+            27
+          ],
+          "path": "qa/crap/run.sh",
+          "read_fields": [],
+          "sha256": "80c8713d11a3d4d730e317e244ce8728075aa018d1bdbeff64baa9092d65e6bd",
+          "shared_imports": [],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [
+            "language",
+            "path",
+            "source_sha"
+          ],
+          "bytes": 4439,
+          "filename_lines": [],
+          "path": "qa/crap/sql_report.py",
+          "read_fields": [
+            "language"
+          ],
+          "sha256": "9fe06d32c00c35a225a1b85c0c039049b449c9d3582289f9c1401bc52bfe7a8b",
+          "shared_imports": [
+            "crapper.crap.crap_score",
+            "pathlib.Path"
+          ],
+          "symbol_lines": [
+            64,
+            101
+          ]
+        },
+        {
+          "all_fields": [
+            "complexity",
+            "coverage_kind",
+            "covered",
+            "crap",
+            "name",
+            "path",
+            "start_line",
+            "total"
+          ],
+          "bytes": 1108,
+          "filename_lines": [],
+          "path": "qa/crap/test_compare.py",
+          "read_fields": [],
+          "sha256": "28b2de27bdbe569778cac36d969f030fbc7524accd74fb96c458d10f2f424406",
+          "shared_imports": [],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [
+            "coverage_kind",
+            "covered",
+            "crap",
+            "total"
+          ],
+          "bytes": 1533,
+          "filename_lines": [],
+          "path": "qa/crap/test_report.py",
+          "read_fields": [
+            "coverage_kind",
+            "covered",
+            "crap",
+            "total"
+          ],
+          "sha256": "28b496395fb33204f780df8c481222a506a44c859a5761ce863d43b1d99fa681",
+          "shared_imports": [
+            "crapper.languages.functions_in_file"
+          ],
+          "symbol_lines": []
+        },
+        {
+          "all_fields": [],
+          "bytes": 624,
+          "filename_lines": [],
+          "path": "qa/crap/test_sql_report.py",
+          "read_fields": [],
+          "sha256": "5252cbea564357e91d4629daafaed86943f3a815e061a28148b455171d5bc121",
+          "shared_imports": [],
+          "symbol_lines": []
+        }
+      ],
+      "target_fields": [
+        "complexity",
+        "coverage_kind",
+        "covered",
+        "crap",
+        "language",
+        "name",
+        "path",
+        "source_sha",
+        "start_line",
+        "total"
+      ],
+      "target_imports": [
+        "crapper.coverage.parse_lcov",
+        "crapper.crap.crap_score",
+        "crapper.languages.functions_in_file",
+        "pathlib.Path"
+      ],
+      "target_sha256": "cac3637fe5931a2b8472fed1a1d7f8d33e9082084ff89389eb2e99210c078b1f"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "candidate_bytes": 14838,
+    "candidate_count": 4,
+    "case": "ranking",
+    "expected_count": 2,
+    "expected_found": 2,
+    "rule": "top two nonzero literal-field overlaps, including constructors",
+    "scope": "Post-hoc chosen relevant-file labels and selection rule. No independent holdout; no token or model quality claim.",
+    "selected": [
+      "experiments/016-multilingual-ranking/fixture.py",
+      "experiments/016-multilingual-ranking/independent.py"
+    ],
+    "selected_bytes": 8749,
+    "symbol_expected_found": 0
+  },
+  {
+    "candidate_bytes": 17132,
+    "candidate_count": 8,
+    "case": "crap",
+    "expected_count": 3,
+    "expected_found": 3,
+    "rule": "filename references union exact shared parser import",
+    "scope": "Post-hoc chosen relevant-file labels and selection rule. No independent holdout; no token or model quality claim.",
+    "selected": [
+      "qa/crap/compare_js.py",
+      "qa/crap/run.sh",
+      "qa/crap/test_report.py"
+    ],
+    "selected_bytes": 5924,
+    "symbol_expected_found": 1
+  }
+]
