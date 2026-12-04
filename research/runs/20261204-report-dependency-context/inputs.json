@@ -1,0 +1,43 @@
+{
+  "plan": [
+    {
+      "id": "original-F",
+      "case": "original",
+      "arm": "F",
+      "profile": "super-high",
+      "prompt_sha256": "fb674c022152e7b9d050a735e738f8d852b1f8256028960f297c650bb3acd817",
+      "source_sha256": "df3f8c70a7c8c2e0307afd29ff5a97ba3aa6f4669210c75d41e924edd2fc5c9d"
+    },
+    {
+      "id": "corrected-F",
+      "case": "corrected",
+      "arm": "F",
+      "profile": "super-high",
+      "prompt_sha256": "5201c023237804b9d3b5a54b2dba9e33232c6dc091c4a8d0880903bb8832a899",
+      "source_sha256": "f269bc40243a61d7e310a2d9d70504f4e7835863982e4b9fd7a4e3632d678382"
+    }
+  ],
+  "observations": [
+    {
+      "id": "original-F",
+      "prompt_sha256": "fb674c022152e7b9d050a735e738f8d852b1f8256028960f297c650bb3acd817",
+      "source_sha256": "df3f8c70a7c8c2e0307afd29ff5a97ba3aa6f4669210c75d41e924edd2fc5c9d",
+      "status": "COMPLETE",
+      "usage": {
+        "prompt_tokens": 1899,
+        "completion_tokens": 4284,
+        "total_tokens": 6183,
+        "reasoning_tokens": 4041
+      },
+      "seconds": 35.911
+    },
+    {
+      "id": "corrected-F",
+      "prompt_sha256": "5201c023237804b9d3b5a54b2dba9e33232c6dc091c4a8d0880903bb8832a899",
+      "source_sha256": "f269bc40243a61d7e310a2d9d70504f4e7835863982e4b9fd7a4e3632d678382",
+      "status": "INCOMPLETE",
+      "usage": null,
+      "seconds": 120.239
+    }
+  ]
+}

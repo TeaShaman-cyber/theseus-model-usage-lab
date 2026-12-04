@@ -1,0 +1,29 @@
+{
+  "id": "original-F",
+  "prompt_sha256": "fb674c022152e7b9d050a735e738f8d852b1f8256028960f297c650bb3acd817",
+  "source_sha256": "df3f8c70a7c8c2e0307afd29ff5a97ba3aa6f4669210c75d41e924edd2fc5c9d",
+  "wire_sha256": "7d827b73399d3956d966bd7f6f0395fc671b1868fd9e1bb3a84369f7e45cd473",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1899,
+    "completion_tokens": 4284,
+    "total_tokens": 6183,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4041
+    }
+  },
+  "response_bytes": 18764,
+  "response_sha256": "456f67519864f74d4e467067ba52c2906b08ed231dff02654e6e4a1996b2f74b",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"qa/crap/report.py\", \"line\": 45, \"kind\": \"enumeration_incomplete\", \"claim\": \"Tracked Python source under scripts/ is silently omitted from the advisory report, violating the contract which requires both session_search/ and scripts/ to be enumerated.\", \"evidence\": \"Line 45 only matches paths under session_search/ ending in .py; there is no branch for scripts/, so no rows are produced for scripts/*.py even though the coverage producer measures session_search,scripts and the documented Python reporting population is tracked .py files under both directories.\", \"qa_known\": false}], \"assessment\": \"One supported defect: the Python enumeration misses scripts/, so tracked Python units there are absent from the JSON/Markdown report and language summaries. The JavaScript exclusions (functions/tests/, functions/build.mjs, functions/verify-bundle.mjs), the branch-then-line coverage preference, unknown handling, and unit/unknown/above-30 summaries align with the contract and supplied conventions. QA reports only passing calibration tests, so no finding is qa_known.\"}",
+  "final_sha256": "37b59d8e484e30157aec3a2eb5a1bea3c655eeea361313043ed4821d7397298c",
+  "seconds": 35.911,
+  "status": "COMPLETE"
+}
