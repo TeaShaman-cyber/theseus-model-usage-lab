@@ -10,9 +10,9 @@ import tempfile
 import threading
 
 from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES
-from repository_review import TASK, assess, continuation, observed_reads, review_profile
+from repository_review import assess, continuation, observed_reads, revision_task, review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
-from smoke import MODEL, check_result, serve
+from smoke import MODEL, check_result, git, serve
 from provider_experiment import MODEL as PROVIDER_MODEL
 from wire_debug import encoded
 
@@ -46,6 +46,7 @@ class Mock:
         self.observed = {}
         self.reasoning_retained = []
         self.prior_reasoning_retained = None
+        self.assignment = None
 
     def reasoning(self, index):
         marker = THINKING+f" {index}"
@@ -64,6 +65,11 @@ class Mock:
     def next(self, body):
         body = self.native_view(body)
         index = self.count
+        if index == 0 and not any(
+            m.get("role") == "user" and m.get("content") == self.assignment
+            for m in body["messages"]
+        ):
+            raise ValueError("pinned diff assignment absent from model-facing request")
         names = {t["function"]["name"] for t in body.get("tools", [])}
         if (body.get("model") != MODEL or body.get("reasoning_effort") != "low"
                 or body.get("thinking") != {"type":"enabled"}
@@ -179,8 +185,20 @@ def run(binary, case, *, through_relay=False):
         root.chmod(0o755)
         repo = root/"repo"
         repo.mkdir(mode=0o755)
+        git(repo, "init", "-q")
+        git(repo, "config", "user.email", "fixture@example.invalid")
+        git(repo, "config", "user.name", "Fixture")
         for name, source in SOURCES.items():
             (repo/name).write_text(source)
+        (repo/TARGET).write_text(SOURCES[TARGET].replace("a - b", "a + b"))
+        git(repo, "add", ".")
+        git(repo, "commit", "-qm", "base")
+        base = git(repo, "rev-parse", "HEAD").strip()
+        (repo/TARGET).write_text(SOURCES[TARGET])
+        git(repo, "commit", "-qam", "head")
+        head = git(repo, "rev-parse", "HEAD").strip()
+        mock.assignment = revision_task(repo, base, head, max_diff_bytes=4096)
+        for name in SOURCES:
             (repo/name).chmod(0o444)
         home = root/"home"
         home.mkdir(mode=0o700)
@@ -215,7 +233,7 @@ def run(binary, case, *, through_relay=False):
         first_coverage = None
         same_session = None
         try:
-            proc = rec.run([*args,TASK+"\nReview module.py."],cwd=repo,
+            proc = rec.run([*args,mock.assignment],cwd=repo,
                            env={"PATH":os.environ["PATH"]},timeout=100)
             if case == "resume":
                 proc, first_coverage, same_session = resume_review(rec, proc, mock, args, repo)
@@ -229,6 +247,7 @@ def run(binary, case, *, through_relay=False):
             subprocess.run(["sudo","-n","rm","-rf","--",str(home)],check=True)
         unchanged = all((repo/path).read_text()==source for path,source in SOURCES.items())
         receipt = result(case, mock, rec, proc, unchanged, first_coverage, same_session)
+        receipt.update(base=base, head=head, diff_assignment_delivered=True)
         if through_relay:
             receipt.update(check_custody(custody,mock.provider_digests))
         return receipt

@@ -1,5 +1,8 @@
 """Review evidence and coverage are distinct from a native final message."""
 import json
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 
 from repository_review import assess, review_profile
@@ -104,3 +107,46 @@ class RepositoryReviewTests(unittest.TestCase):
         call = {"role":"assistant","tool_calls":[{"id":"r","function":{
             "name":"read","arguments":json.dumps({"file_path":"/fixture/module.py"})}}]}
         self.assertEqual(observed_reads([call,result],SOURCES,root="/fixture"),{"module.py":{2}})
+
+
+class RevisionTaskTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        self.git("init", "-q")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.git("config", "user.name", "Fixture")
+        (self.repo / "module.py").write_text("def add(a, b):\n    return a + b\n")
+        self.git("add", "module.py")
+        self.git("commit", "-qm", "base")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        (self.repo / "module.py").write_text("def add(a, b):\n    return a - b\n")
+        self.git("commit", "-qam", "head")
+        self.head = self.git("rev-parse", "HEAD").strip()
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.repo), *args], text=True)
+
+    def test_exact_revision_diff_ignores_worktree_edits(self):
+        from repository_review import revision_task
+        (self.repo / "module.py").write_text("uncommitted sentinel")
+        prompt = revision_task(self.repo, self.base, self.head, max_diff_bytes=4096)
+        self.assertIn(self.base, prompt)
+        self.assertIn(self.head, prompt)
+        self.assertIn("-    return a + b", prompt)
+        self.assertIn("+    return a - b", prompt)
+        self.assertNotIn("uncommitted sentinel", prompt)
+        self.assertIn("repository-relative", prompt)
+
+    def test_rejects_moving_refs_and_oversize_diff(self):
+        from repository_review import revision_task
+        with self.assertRaises(ValueError):
+            revision_task(self.repo, self.base, "HEAD", max_diff_bytes=4096)
+        with self.assertRaises(ValueError):
+            revision_task(self.repo, self.base, self.head, max_diff_bytes=1)
+
+    def test_empty_diff_is_not_a_review_assignment(self):
+        from repository_review import revision_task
+        with self.assertRaises(ValueError):
+            revision_task(self.repo, self.base, self.base, max_diff_bytes=4096)

@@ -47,6 +47,27 @@ Native controls preserve 254625 synthetic reasoning characters and
 real read/search results across six exchanges. No paid multi-turn
 execution or semantic quality claim is implied by this control.
 
+## Practical review path (2026-12-04)
+
+Return to the native standalone reviewer. Start with the exact base/head
+Git diff and the verified head snapshot; let native read/grep/glob gather
+additional source, contracts and tests as needed. Do not require a separate
+LLM, a bespoke structural projection, a new index or the Nemotron laboratory
+pipeline. Prior structural-context experiments are evidence, not mandatory
+runtime stages. Preserve missing-evidence reporting, anchored findings,
+existing transport/cost admission and independent deterministic QA.
+
+`revision_task` is a small trusted-supervisor helper: it checks full commit
+IDs, obtains native Git diff without external diff/text conversion, rejects
+empty or oversized diff rather than silently truncating, and supplies the
+exact base/head in the assignment. The caller chooses the intended PR base,
+verifies the corresponding head snapshot and provides an explicit byte
+budget. The byte check bounds the accepted prompt, not Git's allocation
+during diff generation; large/binary changes and complete PR coverage remain
+separate concerns. The native keyless fixture checks that the assignment
+reaches the model-facing request unchanged; it does not measure live-model
+quality. No paid invocation, deployment or new QA authority.
+
 ## Observed calibration profile
 
 At df5e44870914d4187aaf258c114f1f9dfadefa7d, mandatory_context.py asks for
