@@ -1,0 +1,86 @@
+{
+  "historical_review": {
+    "html_url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/pull/352#discussion_r4728019135",
+    "created_at": "2026-11-28T17:01:33Z",
+    "original_commit_id": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a"
+  },
+  "checks": [
+    {
+      "name": "classify",
+      "conclusion": "success",
+      "completed_at": "2026-11-28T16:26:45Z"
+    },
+    {
+      "name": "review-gate",
+      "conclusion": "failure",
+      "completed_at": "2026-11-28T17:01:46Z"
+    },
+    {
+      "name": "postgres",
+      "conclusion": "success",
+      "completed_at": "2026-11-28T16:27:19Z"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success",
+      "completed_at": "2026-11-28T16:27:00Z"
+    },
+    {
+      "name": "measure",
+      "conclusion": "success",
+      "completed_at": "2026-11-28T16:27:23Z"
+    }
+  ],
+  "replays": [
+    {
+      "source_revision": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+      "test_revision": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+      "exit": 0,
+      "seconds": 0.200675,
+      "stdout": "",
+      "stderr": "test_known_branch_and_unknown (test_report.Calibration.test_known_branch_and_unknown) ... ok\ntest_nested_js_policy_and_line_fallback (test_report.Calibration.test_nested_js_policy_and_line_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.045s\n\nOK\n",
+      "source_sha256": "cac3637fe5931a2b8472fed1a1d7f8d33e9082084ff89389eb2e99210c078b1f",
+      "test_sha256": "28b496395fb33204f780df8c481222a506a44c859a5761ce863d43b1d99fa681"
+    },
+    {
+      "source_revision": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+      "test_revision": "c00199a905a3e922c04a8190e43ba576921beeb3",
+      "exit": 1,
+      "seconds": 0.2547,
+      "stdout": "",
+      "stderr": "test_known_branch_and_unknown (test_report.Calibration.test_known_branch_and_unknown) ... ok\ntest_nested_js_policy_and_line_fallback (test_report.Calibration.test_nested_js_policy_and_line_fallback) ... ok\ntest_report_includes_tracked_operational_scripts (test_report.Calibration.test_report_includes_tracked_operational_scripts) ... FAIL\n\n======================================================================\nFAIL: test_report_includes_tracked_operational_scripts (test_report.Calibration.test_report_includes_tracked_operational_scripts)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/report-scope-qa-3sgrtohb/test_report.py\", line 49, in test_report_includes_tracked_operational_scripts\n    self.assertEqual(set(rows), {\"session_search/core.py\", \"scripts/operational.py\", \"scripts/unprofiled.py\"})\nAssertionError: Items in the second set but not the first:\n'scripts/operational.py'\n'scripts/unprofiled.py'\n\n----------------------------------------------------------------------\nRan 3 tests in 0.165s\n\nFAILED (failures=1)\n",
+      "source_sha256": "cac3637fe5931a2b8472fed1a1d7f8d33e9082084ff89389eb2e99210c078b1f",
+      "test_sha256": "233b1ca7092543762fbdc2d24b49c10b243de6233d431af5b5ff3b43477a739d"
+    },
+    {
+      "source_revision": "c00199a905a3e922c04a8190e43ba576921beeb3",
+      "test_revision": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+      "exit": 0,
+      "seconds": 0.070519,
+      "stdout": "",
+      "stderr": "test_known_branch_and_unknown (test_report.Calibration.test_known_branch_and_unknown) ... ok\ntest_nested_js_policy_and_line_fallback (test_report.Calibration.test_nested_js_policy_and_line_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.015s\n\nOK\n",
+      "source_sha256": "f62eb97f81899ee258c58066ce0677f4dc1d1e7845abccdd92eee1d49bca89fa",
+      "test_sha256": "28b496395fb33204f780df8c481222a506a44c859a5761ce863d43b1d99fa681"
+    },
+    {
+      "source_revision": "c00199a905a3e922c04a8190e43ba576921beeb3",
+      "test_revision": "c00199a905a3e922c04a8190e43ba576921beeb3",
+      "exit": 0,
+      "seconds": 0.156387,
+      "stdout": "",
+      "stderr": "test_known_branch_and_unknown (test_report.Calibration.test_known_branch_and_unknown) ... ok\ntest_nested_js_policy_and_line_fallback (test_report.Calibration.test_nested_js_policy_and_line_fallback) ... ok\ntest_report_includes_tracked_operational_scripts (test_report.Calibration.test_report_includes_tracked_operational_scripts) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.101s\n\nOK\n",
+      "source_sha256": "f62eb97f81899ee258c58066ce0677f4dc1d1e7845abccdd92eee1d49bca89fa",
+      "test_sha256": "233b1ca7092543762fbdc2d24b49c10b243de6233d431af5b5ff3b43477a739d"
+    }
+  ],
+  "producer_source_sha256": "80c8713d11a3d4d730e317e244ce8728075aa018d1bdbeff64baa9092d65e6bd",
+  "producer_coverage": "source = session_search,scripts",
+  "toolchain": {
+    "python": "Python 3.12.3",
+    "crapper_commit": "fdd0c01387e4211c74b23c2cdd11c06d90883838",
+    "tree-sitter": "0.27.0",
+    "tree-sitter-language-pack": "1.28.0",
+    "coverage": "7.13.5"
+  },
+  "scope": "Native report tests only, not full repository or original hosted CI replay."
+}
