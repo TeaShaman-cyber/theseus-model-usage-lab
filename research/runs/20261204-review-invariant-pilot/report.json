@@ -1,0 +1,218 @@
+{
+  "status": "COMPLETE",
+  "planned": 8,
+  "completed": 8,
+  "target_correct": 8,
+  "schema_valid": 7,
+  "fully_usable": 6,
+  "all_tokens": 31529,
+  "billing": "UNKNOWN_NO_COST_FIELDS",
+  "groups": [
+    {
+      "model": "super",
+      "arm": "base",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 2,
+      "fully_usable": 2,
+      "total_tokens": 3315,
+      "reasoning_tokens": 2326,
+      "seconds": 20.338
+    },
+    {
+      "model": "super",
+      "arm": "rule",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 2,
+      "fully_usable": 2,
+      "total_tokens": 4686,
+      "reasoning_tokens": 3510,
+      "seconds": 25.883
+    },
+    {
+      "model": "lightning",
+      "arm": "base",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 2,
+      "fully_usable": 1,
+      "total_tokens": 8713,
+      "reasoning_tokens": 7765,
+      "seconds": 71.805
+    },
+    {
+      "model": "lightning",
+      "arm": "rule",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 1,
+      "fully_usable": 1,
+      "total_tokens": 14815,
+      "reasoning_tokens": 13734,
+      "seconds": 136.733
+    }
+  ],
+  "rows": [
+    {
+      "id": "super-a-base",
+      "model": "super",
+      "case": "a",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "additional_inaccurate_claim": false,
+      "fully_usable": true,
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 1591,
+        "total_tokens": 1935
+      },
+      "reasoning_tokens": 1378,
+      "seconds": 11.944,
+      "cost_reported": null,
+      "result_sha256": "8be00bd35a31319c60b11efb79d9cf4be8a378b2f373e1c96aae78ba5c4f26ad"
+    },
+    {
+      "id": "super-b-rule",
+      "model": "super",
+      "case": "b",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "additional_inaccurate_claim": false,
+      "fully_usable": true,
+      "usage": {
+        "prompt_tokens": 405,
+        "completion_tokens": 1834,
+        "total_tokens": 2239
+      },
+      "reasoning_tokens": 1749,
+      "seconds": 10.854,
+      "cost_reported": null,
+      "result_sha256": "5a3325dd4051129be5d1124c9e1f791c81d5a6b8099f1bce0eb75ae5bb3bbbb9"
+    },
+    {
+      "id": "super-a-rule",
+      "model": "super",
+      "case": "a",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "additional_inaccurate_claim": false,
+      "fully_usable": true,
+      "usage": {
+        "prompt_tokens": 405,
+        "completion_tokens": 2042,
+        "total_tokens": 2447
+      },
+      "reasoning_tokens": 1761,
+      "seconds": 15.029,
+      "cost_reported": null,
+      "result_sha256": "5ab86e13f23ffd128eb37dbf108c4ac0f900d9cfb928b91b5f1f7fed7bb472b2"
+    },
+    {
+      "id": "super-b-base",
+      "model": "super",
+      "case": "b",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "additional_inaccurate_claim": false,
+      "fully_usable": true,
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 1036,
+        "total_tokens": 1380
+      },
+      "reasoning_tokens": 948,
+      "seconds": 8.394,
+      "cost_reported": null,
+      "result_sha256": "6c1e78288eb613067f6d7d3033e204fd00e172e6c9091b6d8ea5495997c4bb96"
+    },
+    {
+      "id": "lightning-b-base",
+      "model": "lightning",
+      "case": "b",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "additional_inaccurate_claim": false,
+      "fully_usable": true,
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 3105,
+        "total_tokens": 3449
+      },
+      "reasoning_tokens": 3073,
+      "seconds": 33.484,
+      "cost_reported": null,
+      "result_sha256": "dc116735447e58d8378b22109ba63bdd4ef6f757f93247f01754f812acac6192"
+    },
+    {
+      "id": "lightning-a-rule",
+      "model": "lightning",
+      "case": "a",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": false,
+      "qa_attribution_correct": false,
+      "additional_inaccurate_claim": false,
+      "fully_usable": false,
+      "usage": {
+        "prompt_tokens": 405,
+        "completion_tokens": 4974,
+        "total_tokens": 5379
+      },
+      "reasoning_tokens": 4737,
+      "seconds": 46.674,
+      "cost_reported": null,
+      "result_sha256": "320296af41b4517580c3bf62d2b633fee615480c470ae8c2194f4924e76206e4"
+    },
+    {
+      "id": "lightning-b-rule",
+      "model": "lightning",
+      "case": "b",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "additional_inaccurate_claim": false,
+      "fully_usable": true,
+      "usage": {
+        "prompt_tokens": 405,
+        "completion_tokens": 9031,
+        "total_tokens": 9436
+      },
+      "reasoning_tokens": 8997,
+      "seconds": 90.059,
+      "cost_reported": null,
+      "result_sha256": "ac814a6442304a8597497f06ccbfb4d7150c75975ea1590188b1c56a1c317a4e"
+    },
+    {
+      "id": "lightning-a-base",
+      "model": "lightning",
+      "case": "a",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": false,
+      "additional_inaccurate_claim": true,
+      "fully_usable": false,
+      "usage": {
+        "prompt_tokens": 344,
+        "completion_tokens": 4920,
+        "total_tokens": 5264
+      },
+      "reasoning_tokens": 4692,
+      "seconds": 38.321,
+      "cost_reported": null,
+      "result_sha256": "d8c527fd5345f093393e9f58a73a45ad2a6428fa9e9cab8601b23f11931d9085"
+    }
+  ]
+}

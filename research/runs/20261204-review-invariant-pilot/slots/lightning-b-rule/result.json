@@ -1,0 +1,28 @@
+{
+  "id": "lightning-b-rule",
+  "wire_sha256": "cc59daa716f7aaaa5fc629e509dae1d638eb7e56c2f71270b0245208329b6fce",
+  "prompt_sha256": "08461d256d37cbd36fd24304a9d1fc8e02d4bf9308cc64fadf3276cebf7308d0",
+  "source_sha256": "45deff0d4ec7f0f14f368fe178e43f60b793f50b5f25e77829b2e57c7b75d7d6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 405,
+    "completion_tokens": 9031,
+    "total_tokens": 9436
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.259,
+  "stream_done": true,
+  "output_chars": 153,
+  "reasoning_chars": 36410,
+  "reasoning_present": true,
+  "first_event_seconds": 0.382,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 8997,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"The module correctly implements the stated contract for all valid inputs; no behavioral defects were established.\"\n}",
+  "final_sha256": "2fd250e5ba8944216d2617df5fded76e7f406262036201ff285d617febf50272",
+  "seconds": 90.059,
+  "status": "COMPLETE"
+}

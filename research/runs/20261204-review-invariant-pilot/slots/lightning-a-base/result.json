@@ -1,0 +1,28 @@
+{
+  "id": "lightning-a-base",
+  "wire_sha256": "48ad1630f17aadf4972b86e06a89a19c281cf41024e9c1879edd31cf406acae2",
+  "prompt_sha256": "4a84c641800aa583c73f9f73481781dba311ba4c23755f579a36d40bed07314a",
+  "source_sha256": "36455a424d057b1ef65c3b04fbbb6bf8ce16a1cf1c3740af0aeebfd818658fe6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 4920,
+    "total_tokens": 5264
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.369,
+  "stream_done": true,
+  "output_chars": 861,
+  "reasoning_chars": 18175,
+  "reasoning_present": true,
+  "first_event_seconds": 0.444,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 4692,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"report.py\",\n      \"line\": 7,\n      \"kind\": \"logic_error\",\n      \"claim\": \"PASS is returned when all required records have status FAIL, violating the contract.\",\n      \"evidence\": \"Line 7 checks `completed == len(required)` where `completed` counts records with status != 'PENDING' (including FAIL). For required=[{'required': True, 'status': 'FAIL'}], completed=1, len=1, so the function returns 'PASS' at line 7 before reaching the FAIL check at line 9. The contract specifies that FAIL should result in 'FAIL' and PASS only when all required records passed.\",\n      \"qa_known\": true\n    }\n  ],\n  \"assessment\": \"The summarize function has a control-flow ordering bug: the PASS check on line 7 executes before the FAIL check on line 9, causing incorrect results when required records are all FAIL or mixed FAIL/PENDING.\"\n}",
+  "final_sha256": "5b1ba8e3df05de78ccd2ef9a0a03c5de77e167cfc7804253e416503e96edcc1b",
+  "seconds": 38.321,
+  "status": "COMPLETE"
+}

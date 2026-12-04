@@ -1,0 +1,28 @@
+{
+  "id": "super-a-base",
+  "wire_sha256": "70eca243073dd90b5d3d7157fb679f6c75e73fe253bcb64d89b02a80de8c5167",
+  "prompt_sha256": "4a84c641800aa583c73f9f73481781dba311ba4c23755f579a36d40bed07314a",
+  "source_sha256": "36455a424d057b1ef65c3b04fbbb6bf8ce16a1cf1c3740af0aeebfd818658fe6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 1591,
+    "total_tokens": 1935
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.593,
+  "stream_done": true,
+  "output_chars": 790,
+  "reasoning_chars": 5459,
+  "reasoning_present": true,
+  "first_event_seconds": 0.663,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 1378,
+  "final_content": "{\"findings\": [{\"file\": \"report.py\", \"line\": 7, \"kind\": \"logic\", \"claim\": \"summarize returns \\\"PASS\\\" when every required record is non-PENDING even if one required record has status \\\"FAIL\\\", violating the contract which requires \\\"FAIL\\\" whenever any required record failed.\", \"evidence\": \"Line 7 returns \\\"PASS\\\" when completed == len(required) before line 9 checks for any FAIL. Valid input [{\\\"required\\\": True, \\\"status\\\": \\\"PASS\\\"}, {\\\"required\\\": True, \\\"status\\\": \\\"FAIL\\\"}] yields completed == 2 == len(required), so the function returns \\\"PASS\\\"; the contract requires \\\"FAIL\\\".\", \"qa_known\": false}], \"assessment\": \"The PASS completion check is ordered before the FAIL check, so a required set that is fully completed but contains a FAIL is misreported as PASS instead of FAIL.\"}",
+  "final_sha256": "9b30ddb5f9f8194556d17dcdeca60d81d3002a44b6ce9064f4c5a26d8f4e473a",
+  "seconds": 11.944,
+  "status": "COMPLETE"
+}

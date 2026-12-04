@@ -1,0 +1,28 @@
+{
+  "id": "super-b-base",
+  "wire_sha256": "437e5263c5e241fc9d65646dcaba34a53ee539515733c46ba79dd84ce129c1d4",
+  "prompt_sha256": "a13fcf0274c9b89e8fb23e73e7b2b1a38b440bf7ed2b7272d83445c0e8885c90",
+  "source_sha256": "45deff0d4ec7f0f14f368fe178e43f60b793f50b5f25e77829b2e57c7b75d7d6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 1036,
+    "total_tokens": 1380
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.529,
+  "stream_done": true,
+  "output_chars": 425,
+  "reasoning_chars": 3717,
+  "reasoning_present": true,
+  "first_event_seconds": 0.591,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 948,
+  "final_content": "{\"findings\": [], \"assessment\": \"The implementation matches the contract on all valid inputs: it returns EMPTY when no required records exist, PASS only when all required records passed, FAIL when any required record failed, and PENDING otherwise when no required record failed but at least one is pending. Optional records are correctly ignored. The unused `completed` variable is dead code but causes no behavioral defect.\"}",
+  "final_sha256": "d231cd6d5259d8422ee57b672fddce4689e80d015b7c076754c6af7be51f49bc",
+  "seconds": 8.394,
+  "status": "COMPLETE"
+}

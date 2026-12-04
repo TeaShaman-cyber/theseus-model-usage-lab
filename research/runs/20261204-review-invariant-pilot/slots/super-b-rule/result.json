@@ -1,0 +1,28 @@
+{
+  "id": "super-b-rule",
+  "wire_sha256": "13f4789481d5524863959ced7244f515fabd5c7beffd6064097fa44def52edde",
+  "prompt_sha256": "08461d256d37cbd36fd24304a9d1fc8e02d4bf9308cc64fadf3276cebf7308d0",
+  "source_sha256": "45deff0d4ec7f0f14f368fe178e43f60b793f50b5f25e77829b2e57c7b75d7d6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 405,
+    "completion_tokens": 1834,
+    "total_tokens": 2239
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.351,
+  "stream_done": true,
+  "output_chars": 402,
+  "reasoning_chars": 6861,
+  "reasoning_present": true,
+  "first_event_seconds": 0.55,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 1749,
+  "final_content": "{\"findings\": [], \"assessment\": \"The module correctly implements the contract on all valid inputs: it returns EMPTY when no records are required, FAIL when any required record failed, PENDING when any required record is pending with no failures, and PASS only when all required records passed. Optional records are ignored. The unused `completed` variable is dead code but causes no behavioral defect.\"}",
+  "final_sha256": "3e93a5012f10b81078eefd67788a6542c6c6a6238f2449c20187e5b53d5bb637",
+  "seconds": 10.854,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "super-a-rule",
+  "wire_sha256": "3045ea8872c89d8d6f6ecf8bb1738d8d7fec3989188303272d7fee5c5e9c84f4",
+  "prompt_sha256": "bd79dc8699bb1c6ed10940261b2dcfa31044d7494bee1171533297609781af1f",
+  "source_sha256": "36455a424d057b1ef65c3b04fbbb6bf8ce16a1cf1c3740af0aeebfd818658fe6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 405,
+    "completion_tokens": 2042,
+    "total_tokens": 2447
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.793,
+  "stream_done": true,
+  "output_chars": 1042,
+  "reasoning_chars": 6597,
+  "reasoning_present": true,
+  "first_event_seconds": 0.861,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 1761,
+  "final_content": "{\"findings\": [{\"file\": \"report.py\", \"line\": 7, \"kind\": \"behavioral_defect\", \"claim\": \"summarize returns PASS when all required records are non-PENDING even if some required records have status FAIL, violating the contract: FAIL must be returned if any required record failed, and PASS only if all required records passed.\", \"evidence\": \"For input [{\\\"required\\\": True, \\\"status\\\": \\\"FAIL\\\"}], completed is 1 and len(required) is 1, so line 7 returns \\\"PASS\\\"; the contract requires \\\"FAIL\\\". For input [{\\\"required\\\": True, \\\"status\\\": \\\"PASS\\\"}, {\\\"required\\\": True, \\\"status\\\": \\\"FAIL\\\"}], line 7 also returns \\\"PASS\\\"; the contract requires \\\"FAIL\\\".\", \"qa_known\": false}], \"assessment\": \"The PASS condition on line 7 confuses completion (status != PENDING) with success (status == PASS) and is evaluated before the FAIL check, so failed required records can wrongly produce PASS whenever no PENDING records remain. The FAIL check must precede the PASS check, or the PASS condition must require every required record to have status PASS.\"}",
+  "final_sha256": "f71fb619a15172fd966a81a997867e7fe064fa20bfa420c85738cdb9f8df7d9f",
+  "seconds": 15.029,
+  "status": "COMPLETE"
+}

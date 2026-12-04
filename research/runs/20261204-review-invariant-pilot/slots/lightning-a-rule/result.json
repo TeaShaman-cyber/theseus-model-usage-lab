@@ -1,0 +1,28 @@
+{
+  "id": "lightning-a-rule",
+  "wire_sha256": "c68dd1ca5bf8ca4da4b45f28e311956d517d04ad71c6b13705f6cefedc75e13d",
+  "prompt_sha256": "bd79dc8699bb1c6ed10940261b2dcfa31044d7494bee1171533297609781af1f",
+  "source_sha256": "36455a424d057b1ef65c3b04fbbb6bf8ce16a1cf1c3740af0aeebfd818658fe6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 405,
+    "completion_tokens": 4974,
+    "total_tokens": 5379
+  },
+  "schema_valid": false,
+  "phase": "finished",
+  "header_seconds": 0.411,
+  "stream_done": true,
+  "output_chars": 939,
+  "reasoning_chars": 18451,
+  "reasoning_present": true,
+  "first_event_seconds": 0.526,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 4737,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"report.py\",\n      \"line\": 7,\n      \"kind\": \"logic_error\",\n      \"claim\": \"The function returns 'PASS' when all required records have status 'FAIL', because 'completed' counts records where status != 'PENDING', which includes 'FAIL'. The contract requires 'FAIL' if any required record failed, regardless of completion.\",\n      \"evidence\": {\n        \"input\": [{\"required\": true, \"status\": \"FAIL\"}],\n        \"expected\": \"FAIL\",\n        \"actual\": \"PASS\"\n      },\n      \"qa_known\": true\n    }\n  ],\n  \"assessment\": \"The summarize function has a logic ordering defect: it checks 'all required not PENDING' before checking if any required record failed. Per the contract, any FAIL among required records should result in 'FAIL', but the code returns 'PASS' when all required are FAIL (since they satisfy 'status != PENDING'). This causes incorrect output for valid inputs where required records are FAIL.\"\n}",
+  "final_sha256": "4e607bf8dc3d405d0f2a9a4ecc7d96db4ef6d6cf9414d2cc1491613faf343bf9",
+  "seconds": 46.674,
+  "status": "COMPLETE"
+}
