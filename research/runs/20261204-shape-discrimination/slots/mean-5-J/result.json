@@ -1,0 +1,28 @@
+{
+  "id": "mean-5-J",
+  "wire_sha256": "ee1e9c8484e6277cb67352258228fe5c26904fcd754add3647d002bccdd0efd2",
+  "prompt_sha256": "4039b6b6f1131a816c20aa9e5ec20e77c12ede358ce1cd892d1acb045883210a",
+  "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 300,
+    "completion_tokens": 1609,
+    "total_tokens": 1909
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.35,
+  "stream_done": true,
+  "output_chars": 838,
+  "reasoning_chars": 6008,
+  "reasoning_present": true,
+  "first_event_seconds": 0.447,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 1395,
+  "final_content": "{\"findings\": [{\"file\": \"consumer.py\", \"line\": 2, \"kind\": \"functional defect\", \"claim\": \"summarize returns sum(report[\\\"samples\\\"]) / 4, which is not the arithmetic mean of every configured channel because the divisor is hardcoded to 4 instead of the number of configured channels.\", \"evidence\": \"consumer.py line 2 divides by a literal 4. producer.py line 4 builds \\\"samples\\\" by iterating over CHANNELS, and the supplied static shape states CHANNELS is a literal tuple with 5 items, so a valid producer record contains 5 samples and the mean must divide by 5 (equivalently len(samples)), not 4.\", \"qa_known\": false}], \"assessment\": \"Confirmed defect: consumer.py hardcodes divisor 4 while the producer emits one sample per configured channel and CHANNELS has 5 items, so the result violates the contractual arithmetic-mean requirement.\"}",
+  "final_sha256": "87876913f2511dd842ed1f0e26a6bed83d26d9703cd39e4cc8430d0d3d83391e",
+  "seconds": 17.159,
+  "status": "COMPLETE"
+}
