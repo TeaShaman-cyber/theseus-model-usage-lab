@@ -1,0 +1,56 @@
+{
+  "limitations": "One positive label per case, no exhaustive relevance annotations. Session-order label indirect and shares execution of the whole benchmark; not a direct unit test. Correlated cases. No model evaluation.",
+  "rows": [
+    {
+      "candidate_bytes": 531114,
+      "candidate_count": 49,
+      "combined_bytes": 34780,
+      "combined_found": true,
+      "composite_bytes": 31139,
+      "composite_found": false,
+      "evidence": "87-98: direct call and recall/MRR assertions",
+      "id": "translation_metrics",
+      "native_bytes": 20321,
+      "native_found": true,
+      "relevant_test": "tests/test_translation_benchmark_core.py",
+      "source_sha256": "502e1ce8e3e72252b61a65ed84ab5b4f1e42a453cf4a2c585ebb74203f69f3af"
+    },
+    {
+      "candidate_bytes": 490157,
+      "candidate_count": 47,
+      "combined_bytes": 124405,
+      "combined_found": true,
+      "composite_bytes": 124405,
+      "composite_found": true,
+      "evidence": "19-25,41-46: run_benchmark checks; benchmark.py 63-78,128-139 supplies session order and ranks indirectly",
+      "id": "session_order",
+      "native_bytes": 0,
+      "native_found": false,
+      "relevant_test": "tests/test_authority_retrieval_benchmark.py",
+      "source_sha256": "a675d0a89050708a233d71edcde8f9308f66f22db4b59483d0a63de67767d19b"
+    },
+    {
+      "candidate_bytes": 65048,
+      "candidate_count": 20,
+      "combined_bytes": 8214,
+      "combined_found": true,
+      "composite_bytes": 8214,
+      "composite_found": true,
+      "evidence": "4-14: direct whole-card boundary, empty and oversized-card assertions",
+      "id": "budget_prefix",
+      "native_bytes": 8214,
+      "native_found": true,
+      "relevant_test": "research/openrca/test_budget.py",
+      "source_sha256": "d1b4586d6381dd86429c08695f5648789ca829c111f88799cc81a2416beb09fb"
+    }
+  ],
+  "totals": {
+    "candidate_bytes": 1086319,
+    "combined_bytes": 167399,
+    "combined_found": 3,
+    "composite_bytes": 163758,
+    "composite_found": 2,
+    "native_bytes": 28535,
+    "native_found": 2
+  }
+}
