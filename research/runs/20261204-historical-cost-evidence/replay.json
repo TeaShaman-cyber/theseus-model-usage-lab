@@ -1,0 +1,95 @@
+{
+  "historical": {
+    "original": 18,
+    "corrected": 18,
+    "total": 18
+  },
+  "regression": [
+    {
+      "label": "null",
+      "expected": false,
+      "original": true,
+      "corrected": false
+    },
+    {
+      "label": "undefined",
+      "expected": false,
+      "original": false,
+      "corrected": false
+    },
+    {
+      "label": "false",
+      "expected": false,
+      "original": true,
+      "corrected": false
+    },
+    {
+      "label": "true",
+      "expected": false,
+      "original": false,
+      "corrected": false
+    },
+    {
+      "label": "\"\"",
+      "expected": false,
+      "original": true,
+      "corrected": false
+    },
+    {
+      "label": "\" \"",
+      "expected": false,
+      "original": true,
+      "corrected": false
+    },
+    {
+      "label": "[]",
+      "expected": false,
+      "original": true,
+      "corrected": false
+    },
+    {
+      "label": "[0]",
+      "expected": false,
+      "original": true,
+      "corrected": false
+    },
+    {
+      "label": "{}",
+      "expected": false,
+      "original": false,
+      "corrected": false
+    },
+    {
+      "label": "\"unknown\"",
+      "expected": false,
+      "original": false,
+      "corrected": false
+    },
+    {
+      "label": "1",
+      "expected": false,
+      "original": false,
+      "corrected": false
+    },
+    {
+      "label": "\"1\"",
+      "expected": false,
+      "original": false,
+      "corrected": false
+    },
+    {
+      "label": "0",
+      "expected": true,
+      "original": true,
+      "corrected": true
+    },
+    {
+      "label": "\"0\"",
+      "expected": true,
+      "original": true,
+      "corrected": true
+    }
+  ],
+  "node": "v24.20.0",
+  "scope": "Exact isolated assertions applied to the archived 18 reported cost values and the later native cost predicate cases. Not full verifier replay or actual billing evidence."
+}

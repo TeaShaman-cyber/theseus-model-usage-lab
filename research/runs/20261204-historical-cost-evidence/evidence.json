@@ -1,0 +1,70 @@
+{
+  "historical_checks": [
+    {
+      "name": "review-gate",
+      "conclusion": "success",
+      "completed_at": "2026-11-26T21:29:43Z",
+      "details_url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/45898469940/job/140178240318"
+    },
+    {
+      "name": "classify",
+      "conclusion": "success",
+      "completed_at": "2026-11-26T21:29:34Z",
+      "details_url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/45898469940/job/140178164833"
+    },
+    {
+      "name": "verify",
+      "conclusion": "success",
+      "completed_at": "2026-11-26T21:30:51Z",
+      "details_url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/45898470114/job/140178162143"
+    }
+  ],
+  "historical_review": {
+    "html_url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/91#discussion_r4713513650",
+    "created_at": "2026-11-26T21:31:02Z",
+    "original_commit_id": "170dd06cb9dd9ee1a5b2b086af53ff8dd6d8bc8f"
+  },
+  "archived_observations_sha256": "ba3f35fa68d992525b720aa7bd14f0d3aa43f16badc2b60bbf14f6c88bc1709f",
+  "reported_cost_values": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "original_assertion": "assert.equal(Number(r.transport.cost),0);",
+  "corrected_predicate": "const isReportedZero=value=>value===0||value==='0';",
+  "corrected_assertion": "assert.ok(isReportedZero(r.transport.cost),'explicit reported zero cost required');",
+  "later_native_test": "for(const value of [null,undefined,false,true,'',' ',[],[0],{},'unknown',1,'1']){\n assert.equal(isReportedZero(value),false);\n}\nassert.equal(isReportedZero(0),true);\nassert.equal(isReportedZero('0'),true);",
+  "cases": {
+    "original": {
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "revision": "170dd06cb9dd9ee1a5b2b086af53ff8dd6d8bc8f",
+      "path": "research/model-pool/quality/verify.mjs",
+      "source": "0017 |  assert.equal(rows[0].kind,'catalog');\n0018 |  assert.ok(rows[0].model.endsWith(':free'));\n0019 |  assert.ok(Object.values(rows[0].pricing).every(v=>v===0||v==='0'));\n0020 |  assert.deepEqual(rows.slice(1,-1).map(r=>r.id),cases.map(c=>c.id));\n0021 |  assert.equal(rows.at(-1).kind,'end');\n0022 |  assert.equal(rows.at(-1).attempts,6);\n0023 |  for (const r of rows.slice(1,-1)){\n0024 |   const c=cases.find(c=>c.id===r.id);\n0025 |   assert.equal(r.kind,'case');assert.equal(r.transport.status,200);\n0026 |   assert.equal(Number(r.transport.cost),0);\n0027 |   assert.equal(r.transport.model,rows[0].model);",
+      "source_sha256": "31559372ee137a342147b2eac1f601c5fd44290a63d259b958944b3850054c1c",
+      "full_source_sha256": "10d57641b8bfcf1bba0ea19c012b63bb38f6588c8daad1b2986a4250a5f2567f"
+    },
+    "corrected": {
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "revision": "abb0decd77d3f89316df0bef6d82929b8c1b9525",
+      "path": "research/model-pool/quality/verify.mjs",
+      "source": "0009 | const isReportedZero=value=>value===0||value==='0';\n0024 |  assert.equal(rows[0].kind,'catalog');\n0025 |  assert.ok(rows[0].model.endsWith(':free'));\n0026 |  assert.ok(Object.values(rows[0].pricing).every(v=>v===0||v==='0'));\n0027 |  assert.deepEqual(rows.slice(1,-1).map(r=>r.id),cases.map(c=>c.id));\n0028 |  assert.equal(rows.at(-1).kind,'end');\n0029 |  assert.equal(rows.at(-1).attempts,6);\n0030 |  for (const r of rows.slice(1,-1)){\n0031 |   const c=cases.find(c=>c.id===r.id);\n0032 |   assert.equal(r.kind,'case');assert.equal(r.transport.status,200);\n0033 |   assert.ok(isReportedZero(r.transport.cost),'explicit reported zero cost required');\n0034 |   assert.equal(r.transport.model,rows[0].model);",
+      "source_sha256": "81c5d624b4cde987e2ada37761baa602b814a6fe2743c6afefd0e7c97221df4c",
+      "full_source_sha256": "9e6f31738f71e41beccf199c4726e027c9c5a9b0ebcdb18dbb70b4a6ad3f3490"
+    }
+  }
+}

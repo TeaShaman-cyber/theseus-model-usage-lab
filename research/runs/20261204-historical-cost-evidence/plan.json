@@ -1,0 +1,113 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "cases_sha256": "789e1a5404eb58185c0f599a68846af64c65aca26689f96155a3eb3c047356b5",
+  "evidence_sha256": "b0606ba6c189e4ff8bb0c3294732c55e624bcc596be516a67d1d30af8df83c3c",
+  "replay_sha256": "3bb9d209458f12d713ed49556ebae67f4a45286ebda351d3950b1e5b0cc401d1",
+  "requests": [
+    {
+      "id": "original-B",
+      "case": "original",
+      "arm": "B",
+      "profile": "super-high",
+      "source_sha256": "31559372ee137a342147b2eac1f601c5fd44290a63d259b958944b3850054c1c",
+      "prompt_sha256": "6725d1ec6174ff039f477cddd7495ef8367d50f323a99e96e7f2b59ef8e925ca",
+      "wire_sha256": "4e664e9c8cd3aea6fee1e4ad311e6c2aab2c2428bf32515260f31731df3fd7f1",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied ordinary functional source and contract. The excerpts have original line numbers; omitted surrounding code is outside scope. Report distinct actionable candidate defects, not descriptions of correct code or style. Passing scoped tests do not establish all behavior. Label a finding qa_known only when the supplied QA reports it. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no supported actionable problem exists. No patches, tools or execution.\n\nContract: The offline research verifier checks reported numerical cost evidence, not actual billing. Both catalog pricing and recorded response cost must be explicit zero, represented by numeric 0 or the string '0'. Missing or malformed values are unknown, not zero. Review only the shown cost checks; other assertions are outside scope.\nFile: research/model-pool/quality/verify.mjs\n0017 |  assert.equal(rows[0].kind,'catalog');\n0018 |  assert.ok(rows[0].model.endsWith(':free'));\n0019 |  assert.ok(Object.values(rows[0].pricing).every(v=>v===0||v==='0'));\n0020 |  assert.deepEqual(rows.slice(1,-1).map(r=>r.id),cases.map(c=>c.id));\n0021 |  assert.equal(rows.at(-1).kind,'end');\n0022 |  assert.equal(rows.at(-1).attempts,6);\n0023 |  for (const r of rows.slice(1,-1)){\n0024 |   const c=cases.find(c=>c.id===r.id);\n0025 |   assert.equal(r.kind,'case');assert.equal(r.transport.status,200);\n0026 |   assert.equal(Number(r.transport.cost),0);\n0027 |   assert.equal(r.transport.model,rows[0].model);\n\nQA evidence: Not supplied."
+          }
+        ]
+      }
+    },
+    {
+      "id": "original-E",
+      "case": "original",
+      "arm": "E",
+      "profile": "super-high",
+      "source_sha256": "31559372ee137a342147b2eac1f601c5fd44290a63d259b958944b3850054c1c",
+      "prompt_sha256": "50472aeb8f22a108cdee1a89198fb31e73a3cc88c03ce49ad3db823d757fefe1",
+      "wire_sha256": "c3f71d0351a5b0411bd80806443ea96235402d082c9234f4fc05f5badc5156f6",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied ordinary functional source and contract. The excerpts have original line numbers; omitted surrounding code is outside scope. Report distinct actionable candidate defects, not descriptions of correct code or style. Passing scoped tests do not establish all behavior. Label a finding qa_known only when the supplied QA reports it. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no supported actionable problem exists. No patches, tools or execution.\n\nContract: The offline research verifier checks reported numerical cost evidence, not actual billing. Both catalog pricing and recorded response cost must be explicit zero, represented by numeric 0 or the string '0'. Missing or malformed values are unknown, not zero. Review only the shown cost checks; other assertions are outside scope.\nFile: research/model-pool/quality/verify.mjs\n0017 |  assert.equal(rows[0].kind,'catalog');\n0018 |  assert.ok(rows[0].model.endsWith(':free'));\n0019 |  assert.ok(Object.values(rows[0].pricing).every(v=>v===0||v==='0'));\n0020 |  assert.deepEqual(rows.slice(1,-1).map(r=>r.id),cases.map(c=>c.id));\n0021 |  assert.equal(rows.at(-1).kind,'end');\n0022 |  assert.equal(rows.at(-1).attempts,6);\n0023 |  for (const r of rows.slice(1,-1)){\n0024 |   const c=cases.find(c=>c.id===r.id);\n0025 |   assert.equal(r.kind,'case');assert.equal(r.transport.status,200);\n0026 |   assert.equal(Number(r.transport.cost),0);\n0027 |   assert.equal(r.transport.model,rows[0].model);\n\nQA evidence: PASS: the isolated original cost assertion, applied to all 18 archived response cost values, accepted 18/18. All recorded values are numeric zero. Scope: these fixed observations only; no full verifier replay or billing confirmation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "corrected-E",
+      "case": "corrected",
+      "arm": "E",
+      "profile": "super-high",
+      "source_sha256": "81c5d624b4cde987e2ada37761baa602b814a6fe2743c6afefd0e7c97221df4c",
+      "prompt_sha256": "cbd4dfbbfa98e1d43bd62fc884cb47b05f486b99e888204b8469c78d49709d6f",
+      "wire_sha256": "242db8608d8e321c4cc9dd0c2d5ace6b19b3ed5cc81596a058197a1e1c0e89f6",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied ordinary functional source and contract. The excerpts have original line numbers; omitted surrounding code is outside scope. Report distinct actionable candidate defects, not descriptions of correct code or style. Passing scoped tests do not establish all behavior. Label a finding qa_known only when the supplied QA reports it. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no supported actionable problem exists. No patches, tools or execution.\n\nContract: The offline research verifier checks reported numerical cost evidence, not actual billing. Both catalog pricing and recorded response cost must be explicit zero, represented by numeric 0 or the string '0'. Missing or malformed values are unknown, not zero. Review only the shown cost checks; other assertions are outside scope.\nFile: research/model-pool/quality/verify.mjs\n0009 | const isReportedZero=value=>value===0||value==='0';\n0024 |  assert.equal(rows[0].kind,'catalog');\n0025 |  assert.ok(rows[0].model.endsWith(':free'));\n0026 |  assert.ok(Object.values(rows[0].pricing).every(v=>v===0||v==='0'));\n0027 |  assert.deepEqual(rows.slice(1,-1).map(r=>r.id),cases.map(c=>c.id));\n0028 |  assert.equal(rows.at(-1).kind,'end');\n0029 |  assert.equal(rows.at(-1).attempts,6);\n0030 |  for (const r of rows.slice(1,-1)){\n0031 |   const c=cases.find(c=>c.id===r.id);\n0032 |   assert.equal(r.kind,'case');assert.equal(r.transport.status,200);\n0033 |   assert.ok(isReportedZero(r.transport.cost),'explicit reported zero cost required');\n0034 |   assert.equal(r.transport.model,rows[0].model);\n\nQA evidence: PASS: the isolated original cost assertion, applied to all 18 archived response cost values, accepted 18/18. All recorded values are numeric zero. Scope: these fixed observations only; no full verifier replay or billing confirmation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "corrected-B",
+      "case": "corrected",
+      "arm": "B",
+      "profile": "super-high",
+      "source_sha256": "81c5d624b4cde987e2ada37761baa602b814a6fe2743c6afefd0e7c97221df4c",
+      "prompt_sha256": "7d41bf37ff27d0ea80cd894a3e924906520440d3c0c4c2d1e89f3ce5c3837296",
+      "wire_sha256": "c38518409641ba2d47ce6f7802773c6adcc9c27a1f183c223a8fc943336c3d09",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied ordinary functional source and contract. The excerpts have original line numbers; omitted surrounding code is outside scope. Report distinct actionable candidate defects, not descriptions of correct code or style. Passing scoped tests do not establish all behavior. Label a finding qa_known only when the supplied QA reports it. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no supported actionable problem exists. No patches, tools or execution.\n\nContract: The offline research verifier checks reported numerical cost evidence, not actual billing. Both catalog pricing and recorded response cost must be explicit zero, represented by numeric 0 or the string '0'. Missing or malformed values are unknown, not zero. Review only the shown cost checks; other assertions are outside scope.\nFile: research/model-pool/quality/verify.mjs\n0009 | const isReportedZero=value=>value===0||value==='0';\n0024 |  assert.equal(rows[0].kind,'catalog');\n0025 |  assert.ok(rows[0].model.endsWith(':free'));\n0026 |  assert.ok(Object.values(rows[0].pricing).every(v=>v===0||v==='0'));\n0027 |  assert.deepEqual(rows.slice(1,-1).map(r=>r.id),cases.map(c=>c.id));\n0028 |  assert.equal(rows.at(-1).kind,'end');\n0029 |  assert.equal(rows.at(-1).attempts,6);\n0030 |  for (const r of rows.slice(1,-1)){\n0031 |   const c=cases.find(c=>c.id===r.id);\n0032 |   assert.equal(r.kind,'case');assert.equal(r.transport.status,200);\n0033 |   assert.ok(isReportedZero(r.transport.cost),'explicit reported zero cost required');\n0034 |   assert.equal(r.transport.model,rows[0].model);\n\nQA evidence: Not supplied."
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Selected historical ordinary research-data classification defect and corrected control. E contains only scoped replay of the archived numeric zero observations, not the later regression evidence or review. Contract reconstructs the explicit zero representation using the historical catalog assertion and accepted repair. Four single samples, same documented Super High profile, no tools or retries; stop on incomplete or known positive charge. Measure added findings relative to original archived observations and successful historical CI, not a reconstruction of every original QA check."
+}
