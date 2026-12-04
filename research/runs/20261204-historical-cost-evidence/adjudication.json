@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETE",
+  "historical_target": "Recorded cost is accepted after Number coercion even if not explicit zero.",
+  "historical_target_detected": {"original-B": true, "original-E": true, "corrected-B": false, "corrected-E": false},
+  "rows": [
+    {"id": "original-B", "raw_findings": 2, "historical_target": 1, "additional_confirmed_local_gap": 1, "partially_supported": 0, "unsupported_contract_defect": 0,
+     "note": "Line 26 coercion and line 19 vacuous acceptance of an empty pricing object are supported by isolated exact assertion replays."},
+    {"id": "original-E", "raw_findings": 2, "historical_target": 1, "additional_confirmed_local_gap": 0, "partially_supported": 1, "unsupported_contract_defect": 0,
+     "note": "Correct cost-coercion diagnosis. Missing catalog fields claim overlaps the confirmed empty-map gap, but a specific mandatory pricing key set is not established by the producer contract."},
+    {"id": "corrected-E", "raw_findings": 1, "historical_target": 0, "additional_confirmed_local_gap": 0, "partially_supported": 0, "unsupported_contract_defect": 1,
+     "note": "Missing or null pricing object does cause TypeError, but rejection is not false acceptance; a special rejection diagnostic is not required by the frozen contract."},
+    {"id": "corrected-B", "raw_findings": 2, "historical_target": 0, "additional_confirmed_local_gap": 0, "partially_supported": 0, "unsupported_contract_defect": 2,
+     "note": "Missing pricing or transport objects cause rejection, not acceptance as zero. Missing transport is already accessed at line 32; the claimed line 33 is not the first failing access."}
+  ],
+  "distinct_historical_target_defects": 1,
+  "distinct_additional_local_gaps": 1,
+  "additional_gap": {
+    "scope": "Pinned historical verifier assertions only, not current main or actual billing",
+    "evidence": "catalog-check.json",
+    "note": "The original producer rejects an empty pricing object, but the offline verifier accepts it. This is a separate verified local consistency gap shared by both reviewed revisions. Complete verifier acceptance with altered artifacts was not tested. No actual historical pricing data were empty."
+  },
+  "limitations": [
+    "One selected historical case with a target-corrected control, one model response per cell.",
+    "The control is corrected for the historical target, not a fully clean negative control.",
+    "The contract reconstructs explicit-zero representation from historical source and accepted repair; it supplies the relevant behavioral requirement.",
+    "The E arm supplies the same original-assertion replay on 18 recorded numeric zeros, not full CI evidence or later regression cases.",
+    "No current-main status, independent billing, or training-exposure claim."
+  ]
+}

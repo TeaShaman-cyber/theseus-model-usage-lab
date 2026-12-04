@@ -1,0 +1,39 @@
+{
+  "scope": "Isolated producer/verifier catalog assertions on synthetic ordinary pricing records. No full verifier replay or billing evidence.",
+  "producer": {
+    "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+    "revision": "abb0decd77d3f89316df0bef6d82929b8c1b9525",
+    "path": "research/model-pool/quality/run.mjs",
+    "line": 50,
+    "source_sha256": "f1a365a861a9ead82a4e2ecbdffdf4b760903869ce5f91ff1cb37ff167348f6e",
+    "assertion": "assert.ok(m?.id.endsWith(':free')&&m.pricing&&Object.keys(m.pricing).length&&Object.values(m.pricing).every(v=>v===0||v==='0'));"
+  },
+  "rows": [
+    {
+      "label": "complete",
+      "producer": "ACCEPT",
+      "verifier": "ACCEPT"
+    },
+    {
+      "label": "empty",
+      "producer": "AssertionError",
+      "verifier": "ACCEPT"
+    },
+    {
+      "label": "partial",
+      "producer": "ACCEPT",
+      "verifier": "ACCEPT"
+    },
+    {
+      "label": "absent",
+      "producer": "AssertionError",
+      "verifier": "TypeError"
+    },
+    {
+      "label": "null",
+      "producer": "AssertionError",
+      "verifier": "TypeError"
+    }
+  ],
+  "interpretation": "Empty pricing is rejected by producer but accepted by offline verifier; a concrete local consistency gap. Partial nonempty map is accepted by both: no required key set is established by these assertions. Null/absent objects reject via TypeError, not false acceptance; clean diagnostic handling is not required by the frozen task contract."
+}

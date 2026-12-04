@@ -1,0 +1,29 @@
+{
+  "id": "corrected-B",
+  "prompt_sha256": "7d41bf37ff27d0ea80cd894a3e924906520440d3c0c4c2d1e89f3ce5c3837296",
+  "source_sha256": "81c5d624b4cde987e2ada37761baa602b814a6fe2743c6afefd0e7c97221df4c",
+  "wire_sha256": "c38518409641ba2d47ce6f7802773c6adcc9c27a1f183c223a8fc943336c3d09",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 475,
+    "completion_tokens": 6500,
+    "total_tokens": 6975,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6250
+    }
+  },
+  "response_bytes": 27048,
+  "response_sha256": "cb4fa5d2911e6e338a1f5f369e8ede66be0c17767c30c8c4fb08dbd47942dac3",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"research/model-pool/quality/verify.mjs\", \"line\": 26, \"kind\": \"throws_on_missing_cost\", \"claim\": \"Missing catalog pricing causes Object.values(undefined) to throw TypeError instead of failing the explicit-zero assertion; per contract missing cost evidence is unknown, not zero.\", \"evidence\": \"Line 26 calls Object.values(rows[0].pricing) without validating that rows[0].pricing exists.\", \"qa_known\": false}, {\"file\": \"research/model-pool/quality/verify.mjs\", \"line\": 33, \"kind\": \"throws_on_missing_cost\", \"claim\": \"Missing transport object causes r.transport.cost access to throw TypeError instead of failing the explicit-zero assertion; per contract missing recorded cost evidence is unknown, not zero.\", \"evidence\": \"Line 33 reads r.transport.cost without confirming r.transport exists.\", \"qa_known\": false}], \"assessment\": \"Two cost checks can crash on missing evidence rather than failing the explicit-zero requirement; no QA evidence was supplied so qa_known is false.\"}",
+  "final_sha256": "3b1767a7787677fc736a3e8511c3e827d8c4fe3e7ab78355ac932556dd5b9a53",
+  "seconds": 71.303,
+  "status": "COMPLETE"
+}

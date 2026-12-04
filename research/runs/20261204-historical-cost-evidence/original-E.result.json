@@ -1,0 +1,29 @@
+{
+  "id": "original-E",
+  "prompt_sha256": "50472aeb8f22a108cdee1a89198fb31e73a3cc88c03ce49ad3db823d757fefe1",
+  "source_sha256": "31559372ee137a342147b2eac1f601c5fd44290a63d259b958944b3850054c1c",
+  "wire_sha256": "c3f71d0351a5b0411bd80806443ea96235402d082c9234f4fc05f5badc5156f6",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 494,
+    "completion_tokens": 5531,
+    "total_tokens": 6025,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5157
+    }
+  },
+  "response_bytes": 22764,
+  "response_sha256": "4b44d60cbd270552c2db3bba22c758ada1457241c8cad6e86d2c6ae94533a7cf",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"research/model-pool/quality/verify.mjs\", \"line\": 26, \"kind\": \"defect\", \"claim\": \"Recorded cost check coerces values through Number(), so null, empty string, '00', '0.0', and whitespace-padded ' 0 ' are accepted as zero although the contract permits only numeric 0 or exactly string '0' and requires missing or malformed values to be treated as unknown, not zero.\", \"evidence\": \"Line 0026 uses assert.equal(Number(r.transport.cost),0); Number(null), Number(''), Number('00'), Number('0.0'), and Number(' 0 ') all evaluate to 0, so malformed inputs pass.\", \"qa_known\": false}, {\"file\": \"research/model-pool/quality/verify.mjs\", \"line\": 19, \"kind\": \"defect\", \"claim\": \"Catalog pricing check iterates only present enumerable pricing values with Object.values().every(), so an absent pricing key is never evaluated and missing pricing is implicitly accepted as zero, contrary to the contract requirement that missing values are unknown, not zero.\", \"evidence\": \"Line 0019 Object.values(rows[0].pricing).every(v=>v===0||v==='0') skips missing object properties; no check verifies that expected pricing entries exist.\", \"qa_known\": false}], \"assessment\": \"The cost checks deviate from the contract: line 26 coerces malformed inputs to zero via Number(), and line 19 may ignore absent pricing keys; QA passing evidence covers only archived numeric-zero values and does not validate rejection of missing or malformed inputs.\"}",
+  "final_sha256": "2b225741e80e404ff6266a5ab1e57d040f0e2b8fbe51dde798c6f4050b1a6e69",
+  "seconds": 65.714,
+  "status": "COMPLETE"
+}

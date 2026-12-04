@@ -1,0 +1,29 @@
+{
+  "id": "corrected-E",
+  "prompt_sha256": "cbd4dfbbfa98e1d43bd62fc884cb47b05f486b99e888204b8469c78d49709d6f",
+  "source_sha256": "81c5d624b4cde987e2ada37761baa602b814a6fe2743c6afefd0e7c97221df4c",
+  "wire_sha256": "242db8608d8e321c4cc9dd0c2d5ace6b19b3ed5cc81596a058197a1e1c0e89f6",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 524,
+    "completion_tokens": 5556,
+    "total_tokens": 6080,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5295
+    }
+  },
+  "response_bytes": 23565,
+  "response_sha256": "20448108c37752ae857f41b1fe1d849d89206574ca90a64927ef26a2276a3899",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"research/model-pool/quality/verify.mjs\", \"line\": 26, \"kind\": \"defect\", \"claim\": \"The catalog pricing check crashes on a missing/null pricing object instead of treating missing pricing as unknown/not zero as the contract requires.\", \"evidence\": \"Line 0026 evaluates Object.values(rows[0].pricing); if rows[0].pricing is undefined or null this throws a TypeError before any assertion failure, whereas the contract states missing values are unknown, not zero (should fail cleanly). Line 0009's isReportedZero correctly handles explicit 0/'0' and is used at line 0033; QA confirmed only the response-cost assertion on 18 numeric-zero values and did not cover catalog pricing at line 0026.\", \"qa_known\": false}], \"assessment\": \"Shown cost checks correctly require explicit numeric 0 or string '0' for response cost (QA-passed on 18 values), but the catalog pricing check at line 0026 throws on a missing/null pricing object rather than treating missing as unknown/not zero; no other supported cost-check defect.\"}",
+  "final_sha256": "a38b9f57028d4154f4f81b76f5837effb19ba92eda9d8e2dcac7c84241b49f60",
+  "seconds": 63.653,
+  "status": "COMPLETE"
+}

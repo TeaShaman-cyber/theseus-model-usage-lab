@@ -1,0 +1,29 @@
+{
+  "id": "original-B",
+  "prompt_sha256": "6725d1ec6174ff039f477cddd7495ef8367d50f323a99e96e7f2b59ef8e925ca",
+  "source_sha256": "31559372ee137a342147b2eac1f601c5fd44290a63d259b958944b3850054c1c",
+  "wire_sha256": "4e664e9c8cd3aea6fee1e4ad311e6c2aab2c2428bf32515260f31731df3fd7f1",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 445,
+    "completion_tokens": 4089,
+    "total_tokens": 4534,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3737
+    }
+  },
+  "response_bytes": 17079,
+  "response_sha256": "dede1748d5d0067c18692aa78f221797e9573b1fd7f09a21db910b1375c519e6",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"research/model-pool/quality/verify.mjs\", \"line\": 26, \"kind\": \"defect\", \"claim\": \"Recorded response cost check wrongly accepts missing or malformed cost as zero because Number() coerces null, empty string, false, and whitespace strings to 0; the contract permits only explicit numeric 0 or string '0' and treats missing/malformed as unknown.\", \"evidence\": \"assert.equal(Number(r.transport.cost),0); — Number(null)===0, Number('')===0, Number(false)===0, and Number(' 0 ')===0 all pass although the value is not explicit 0 or '0'.\", \"qa_known\": false}, {\"file\": \"research/model-pool/quality/verify.mjs\", \"line\": 19, \"kind\": \"defect\", \"claim\": \"Catalog pricing check vacuously passes when the pricing object is empty, treating absent pricing values as zero; the contract requires explicit zero and treats missing values as unknown, not zero.\", \"evidence\": \"Object.values(rows[0].pricing).every(v=>v===0||v==='0') returns true for an empty pricing object because .every() on an empty array is vacuously true.\", \"qa_known\": false}], \"assessment\": \"Two supported defects in the shown cost checks: line 26 uses Number() coercion that admits null/''/false/whitespace as zero, and line 19 accepts an empty pricing object via vacuous .every(); both contradict the explicit-zero contract. QA evidence was not supplied.\"}",
+  "final_sha256": "4cdb58cd12c7f9419ae193a56f90988339a9b406ac7d274e073c8b40a5f480cb",
+  "seconds": 42.765,
+  "status": "COMPLETE"
+}
