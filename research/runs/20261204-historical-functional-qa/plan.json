@@ -1,0 +1,163 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "cases_sha256": "705cf2edb625428eccedd618beed65726a681bf49c77a307f8d1221dcf945613",
+  "requests": [
+    {
+      "id": "panel-a-B",
+      "case": "panel-a",
+      "arm": "B",
+      "profile": "super-high",
+      "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230",
+      "prompt_sha256": "02d1bb188b90ee68bc0a18a2aa12181a3adbcc69e234c30366ffceda0ef71b5b",
+      "wire_sha256": "83b696f67e2dc6b7c43fcb30f22239795182920b3e6246e74d14a2471b1742c5",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied candidate source fragment and its stated ordinary functional contract. Noncontiguous line-numbered excerpts and omitted surrounding code are intentional. Do not report missing material outside scope or syntax artifacts of the excerpt. Report distinct actionable candidate defects only, not descriptions of correct code. Do not review security, access, unrelated services or style preferences. If QA evidence is provided, mark findings already covered by it as qa_known. A scoped PASS is not proof of overall correctness; absent QA is unknown. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no actionable problem is supported. No patches, tools or execution.\n\nContract: Review only panel 5. The panel must display both p50 and p95 of duration using separate valid TraceQL targets. quantile_over_time(field, q) takes exactly one quantile per invocation. Both targets must retain the shown trace selection and seconds display unit.\nFile: grafana/session-search-observability.json\n0240 |     {\n0241 |       \"id\": 5,\n0242 |       \"title\": \"Router MCP latency p50/p95\",\n0243 |       \"description\": \"Observed serving environment issue137-candidate; sparse traces are not a population SLA.\",\n0244 |       \"type\": \"timeseries\",\n0245 |       \"datasource\": {\n0246 |         \"type\": \"tempo\",\n0247 |         \"uid\": \"grafanacloud-traces\"\n0248 |       },\n0249 |       \"gridPos\": {\n0250 |         \"x\": 0,\n0251 |         \"y\": 16,\n0252 |         \"w\": 12,\n0253 |         \"h\": 8\n0254 |       },\n0255 |       \"targets\": [\n0256 |         {\n0257 |           \"datasource\": {\n0258 |             \"type\": \"tempo\",\n0259 |             \"uid\": \"grafanacloud-traces\"\n0260 |           },\n0261 |           \"refId\": \"A\",\n0262 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, .5, .95)\",\n0263 |           \"queryType\": \"traceql\",\n0264 |           \"metricsQueryType\": \"range\",\n0265 |           \"tableType\": \"traces\"\n0266 |         }\n0267 |       ],\n0268 |       \"fieldConfig\": {\n0269 |         \"defaults\": {\n0270 |           \"unit\": \"s\"\n0271 |         },\n0272 |         \"overrides\": []\n0273 |       },\n0274 |       \"options\": {\n0275 |         \"legend\": {\n0276 |           \"displayMode\": \"list\",\n0277 |           \"placement\": \"bottom\",\n0278 |           \"showLegend\": true,\n0279 |           \"calcs\": []\n0280 |         },\n0281 |         \"tooltip\": {\n0282 |           \"mode\": \"multi\",\n0283 |           \"sort\": \"none\"\n0284 |         }\n0285 |       }\n0286 |     },\n\nQA evidence: Not supplied."
+          }
+        ]
+      }
+    },
+    {
+      "id": "panel-a-E",
+      "case": "panel-a",
+      "arm": "E",
+      "profile": "super-high",
+      "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230",
+      "prompt_sha256": "c2a76401160919161e79e8e3e3a2688b7031dbbc570433bd546f597e9aeeca28",
+      "wire_sha256": "a46f17032128ab2cd28e03e17ebacffee117183113715d3e1848f313220a70e1",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied candidate source fragment and its stated ordinary functional contract. Noncontiguous line-numbered excerpts and omitted surrounding code are intentional. Do not report missing material outside scope or syntax artifacts of the excerpt. Report distinct actionable candidate defects only, not descriptions of correct code. Do not review security, access, unrelated services or style preferences. If QA evidence is provided, mark findings already covered by it as qa_known. A scoped PASS is not proof of overall correctness; absent QA is unknown. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no actionable problem is supported. No patches, tools or execution.\n\nContract: Review only panel 5. The panel must display both p50 and p95 of duration using separate valid TraceQL targets. quantile_over_time(field, q) takes exactly one quantile per invocation. Both targets must retain the shown trace selection and seconds display unit.\nFile: grafana/session-search-observability.json\n0240 |     {\n0241 |       \"id\": 5,\n0242 |       \"title\": \"Router MCP latency p50/p95\",\n0243 |       \"description\": \"Observed serving environment issue137-candidate; sparse traces are not a population SLA.\",\n0244 |       \"type\": \"timeseries\",\n0245 |       \"datasource\": {\n0246 |         \"type\": \"tempo\",\n0247 |         \"uid\": \"grafanacloud-traces\"\n0248 |       },\n0249 |       \"gridPos\": {\n0250 |         \"x\": 0,\n0251 |         \"y\": 16,\n0252 |         \"w\": 12,\n0253 |         \"h\": 8\n0254 |       },\n0255 |       \"targets\": [\n0256 |         {\n0257 |           \"datasource\": {\n0258 |             \"type\": \"tempo\",\n0259 |             \"uid\": \"grafanacloud-traces\"\n0260 |           },\n0261 |           \"refId\": \"A\",\n0262 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, .5, .95)\",\n0263 |           \"queryType\": \"traceql\",\n0264 |           \"metricsQueryType\": \"range\",\n0265 |           \"tableType\": \"traces\"\n0266 |         }\n0267 |       ],\n0268 |       \"fieldConfig\": {\n0269 |         \"defaults\": {\n0270 |           \"unit\": \"s\"\n0271 |         },\n0272 |         \"overrides\": []\n0273 |       },\n0274 |       \"options\": {\n0275 |         \"legend\": {\n0276 |           \"displayMode\": \"list\",\n0277 |           \"placement\": \"bottom\",\n0278 |           \"showLegend\": true,\n0279 |           \"calcs\": []\n0280 |         },\n0281 |         \"tooltip\": {\n0282 |           \"mode\": \"multi\",\n0283 |           \"sort\": \"none\"\n0284 |         }\n0285 |       }\n0286 |     },\n\nQA evidence: FAIL: one native dashboard contract test on this exact source revision; expected two panel targets, observed one (AssertionError: 1 != 2). Scope: offline dashboard configuration assertions. Runtime query execution not tested."
+          }
+        ]
+      }
+    },
+    {
+      "id": "panel-b-E",
+      "case": "panel-b",
+      "arm": "E",
+      "profile": "super-high",
+      "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4",
+      "prompt_sha256": "6a1f020af8cabd70c09c28de70dda606de15ec6496f750852e0aea6330b7631c",
+      "wire_sha256": "66e9121ff133b074e49ecaa7ce10d6cb0015c6390ecc4d3054172ca500616623",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied candidate source fragment and its stated ordinary functional contract. Noncontiguous line-numbered excerpts and omitted surrounding code are intentional. Do not report missing material outside scope or syntax artifacts of the excerpt. Report distinct actionable candidate defects only, not descriptions of correct code. Do not review security, access, unrelated services or style preferences. If QA evidence is provided, mark findings already covered by it as qa_known. A scoped PASS is not proof of overall correctness; absent QA is unknown. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no actionable problem is supported. No patches, tools or execution.\n\nContract: Review only panel 5. The panel must display both p50 and p95 of duration using separate valid TraceQL targets. quantile_over_time(field, q) takes exactly one quantile per invocation. Both targets must retain the shown trace selection and seconds display unit.\nFile: grafana/session-search-observability.json\n0240 |     {\n0241 |       \"id\": 5,\n0242 |       \"title\": \"Router MCP latency p50/p95\",\n0243 |       \"description\": \"Observed issue137-candidate traces; separate TraceQL p50 and p95 queries. Sparse 3s metric buckets may be zero where no spans were observed; this is not a population SLA.\",\n0244 |       \"type\": \"timeseries\",\n0245 |       \"datasource\": {\n0246 |         \"type\": \"tempo\",\n0247 |         \"uid\": \"grafanacloud-traces\"\n0248 |       },\n0249 |       \"gridPos\": {\n0250 |         \"x\": 0,\n0251 |         \"y\": 16,\n0252 |         \"w\": 12,\n0253 |         \"h\": 8\n0254 |       },\n0255 |       \"targets\": [\n0256 |         {\n0257 |           \"datasource\": {\n0258 |             \"type\": \"tempo\",\n0259 |             \"uid\": \"grafanacloud-traces\"\n0260 |           },\n0261 |           \"refId\": \"A\",\n0262 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, 0.5)\",\n0263 |           \"queryType\": \"traceql\",\n0264 |           \"metricsQueryType\": \"range\",\n0265 |           \"tableType\": \"traces\"\n0266 |         },\n0267 |         {\n0268 |           \"datasource\": {\n0269 |             \"type\": \"tempo\",\n0270 |             \"uid\": \"grafanacloud-traces\"\n0271 |           },\n0272 |           \"refId\": \"B\",\n0273 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, 0.95)\",\n0274 |           \"queryType\": \"traceql\",\n0275 |           \"metricsQueryType\": \"range\",\n0276 |           \"tableType\": \"traces\"\n0277 |         }\n0278 |       ],\n0279 |       \"fieldConfig\": {\n0280 |         \"defaults\": {\n0281 |           \"unit\": \"s\"\n0282 |         },\n0283 |         \"overrides\": []\n0284 |       },\n0285 |       \"options\": {\n0286 |         \"legend\": {\n0287 |           \"displayMode\": \"list\",\n0288 |           \"placement\": \"bottom\",\n0289 |           \"showLegend\": true,\n0290 |           \"calcs\": []\n0291 |         },\n0292 |         \"tooltip\": {\n0293 |           \"mode\": \"multi\",\n0294 |           \"sort\": \"none\"\n0295 |         }\n0296 |       }\n0297 |     },\n\nQA evidence: PASS: one native dashboard contract test on this exact source revision. Scope: offline dashboard configuration assertions. Runtime query execution not tested."
+          }
+        ]
+      }
+    },
+    {
+      "id": "panel-b-B",
+      "case": "panel-b",
+      "arm": "B",
+      "profile": "super-high",
+      "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4",
+      "prompt_sha256": "6bac47c75ecba4a048e8e30837f4113d96bd42a236a48c065e7f120311f96635",
+      "wire_sha256": "0ca09a6296e0bae5ea2633be95a915b88c9d1619117a2bc0cdbee3301e42ba4b",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied candidate source fragment and its stated ordinary functional contract. Noncontiguous line-numbered excerpts and omitted surrounding code are intentional. Do not report missing material outside scope or syntax artifacts of the excerpt. Report distinct actionable candidate defects only, not descriptions of correct code. Do not review security, access, unrelated services or style preferences. If QA evidence is provided, mark findings already covered by it as qa_known. A scoped PASS is not proof of overall correctness; absent QA is unknown. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no actionable problem is supported. No patches, tools or execution.\n\nContract: Review only panel 5. The panel must display both p50 and p95 of duration using separate valid TraceQL targets. quantile_over_time(field, q) takes exactly one quantile per invocation. Both targets must retain the shown trace selection and seconds display unit.\nFile: grafana/session-search-observability.json\n0240 |     {\n0241 |       \"id\": 5,\n0242 |       \"title\": \"Router MCP latency p50/p95\",\n0243 |       \"description\": \"Observed issue137-candidate traces; separate TraceQL p50 and p95 queries. Sparse 3s metric buckets may be zero where no spans were observed; this is not a population SLA.\",\n0244 |       \"type\": \"timeseries\",\n0245 |       \"datasource\": {\n0246 |         \"type\": \"tempo\",\n0247 |         \"uid\": \"grafanacloud-traces\"\n0248 |       },\n0249 |       \"gridPos\": {\n0250 |         \"x\": 0,\n0251 |         \"y\": 16,\n0252 |         \"w\": 12,\n0253 |         \"h\": 8\n0254 |       },\n0255 |       \"targets\": [\n0256 |         {\n0257 |           \"datasource\": {\n0258 |             \"type\": \"tempo\",\n0259 |             \"uid\": \"grafanacloud-traces\"\n0260 |           },\n0261 |           \"refId\": \"A\",\n0262 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, 0.5)\",\n0263 |           \"queryType\": \"traceql\",\n0264 |           \"metricsQueryType\": \"range\",\n0265 |           \"tableType\": \"traces\"\n0266 |         },\n0267 |         {\n0268 |           \"datasource\": {\n0269 |             \"type\": \"tempo\",\n0270 |             \"uid\": \"grafanacloud-traces\"\n0271 |           },\n0272 |           \"refId\": \"B\",\n0273 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, 0.95)\",\n0274 |           \"queryType\": \"traceql\",\n0275 |           \"metricsQueryType\": \"range\",\n0276 |           \"tableType\": \"traces\"\n0277 |         }\n0278 |       ],\n0279 |       \"fieldConfig\": {\n0280 |         \"defaults\": {\n0281 |           \"unit\": \"s\"\n0282 |         },\n0283 |         \"overrides\": []\n0284 |       },\n0285 |       \"options\": {\n0286 |         \"legend\": {\n0287 |           \"displayMode\": \"list\",\n0288 |           \"placement\": \"bottom\",\n0289 |           \"showLegend\": true,\n0290 |           \"calcs\": []\n0291 |         },\n0292 |         \"tooltip\": {\n0293 |           \"mode\": \"multi\",\n0294 |           \"sort\": \"none\"\n0295 |         }\n0296 |       }\n0297 |     },\n\nQA evidence: Not supplied."
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary-c-B",
+      "case": "summary-c",
+      "arm": "B",
+      "profile": "super-high",
+      "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96",
+      "prompt_sha256": "e068d6796005bcbefe2f274f16d469965d7108a86cdf2ce8dde8cb22d30aca4c",
+      "wire_sha256": "6cc8469a6e56ce1a4d77c5cca493ccb050a9c9c5b19f52f0376d8994e14fc282",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied candidate source fragment and its stated ordinary functional contract. Noncontiguous line-numbered excerpts and omitted surrounding code are intentional. Do not report missing material outside scope or syntax artifacts of the excerpt. Report distinct actionable candidate defects only, not descriptions of correct code. Do not review security, access, unrelated services or style preferences. If QA evidence is provided, mark findings already covered by it as qa_known. A scoped PASS is not proof of overall correctness; absent QA is unknown. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no actionable problem is supported. No patches, tools or execution.\n\nContract: Review only record_task_outcome and its shown aggregation consumers. Inputs are Counter/defaultdict(Counter) accumulators, unique attempted models, zero to two finite scores in [0,1], and an unknown-outcome flag. Each task increments exactly one of complete, partial, empty; unknown is independent. For complete tasks accumulate minimum, mean, both-exact and any-exact quality. Class completion and coverage-adjusted minimum use all class tasks; complete-only averages use complete tasks. Treat the other simulation logic as out of scope.\nFile: research/model-pool/replay.py\n0011 | import statistics as st\n0012 | from collections import Counter, defaultdict\n0043 |                 q, cost = float(r[\"score\"]), float(r[\"cost_usd\"])\n0044 |                 assert math.isfinite(q) and 0 <= q <= 1 and math.isfinite(cost) and cost >= 0\n0148 | def record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown):\n0149 |     out[\"tasks\"] += 1\n0150 |     out[\"attempts\"] += len(attempted)\n0151 |     class_counts[dim][\"tasks\"] += 1\n0152 |     if unknown:\n0153 |         out[\"unknown\"] += 1\n0154 |     if len(scores) == 2:\n0155 |         out[\"complete\"] += 1\n0156 |         class_counts[dim][\"complete\"] += 1\n0157 |         sums[\"min\"] += min(scores)\n0158 |         class_counts[dim][\"min\"] += min(scores)\n0159 |         sums[\"mean\"] += st.mean(scores)\n0160 |         out[\"both_exact\"] += int(min(scores) == 1)\n0161 |         out[\"any_exact\"] += int(max(scores) == 1)\n0162 |     elif scores:\n0163 |         out[\"partial\"] += 1\n0164 |     else:\n0165 |         out[\"empty\"] += 1\n0176 |     out = Counter()\n0177 |     per_model = Counter()\n0178 |     class_counts = defaultdict(Counter)\n0179 |     sums = Counter()\n0180 |     for t, task in enumerate(order):\n0181 |         dim, records = test[task]\n0182 |         frozen, scores, attempted = [], [], set()\n0183 |         unknown = False\n0213 |             frozen.append(m)\n0214 |             # Deliberate counterfactual degradation, not recorded score.\n0215 |             if scenario == \"faults_and_quality_drift\" and t >= len(order)//2 and family[m] == family[retired]:\n0216 |                 q *= .5\n0217 |             scores.append(q)\n0218 |         assert len(attempted) <= cap and len(attempted) == len(set(attempted))\n0219 |         assert len(frozen) <= 2 and len(frozen) == len(scores)\n0220 |         assert len(frozen) < 2 or independent(*frozen, family)\n0221 |         record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown)\n0222 |     assert out[\"complete\"] + out[\"partial\"] + out[\"empty\"] == out[\"tasks\"]\n0223 |     assert out[\"attempts\"] == sum(out[x] for x in (\"OK\",\"PROVIDER_OUTAGE\",\"PROVIDER_429\",\"MODEL_429\",\"INVALID_ARTIFACT\",\"UNKNOWN_TIMEOUT\"))\n0224 |     n, complete = out[\"tasks\"], out[\"complete\"]\n0225 |     return {\n0226 |         \"counts\": dict(out), \"calls_by_model\": dict(per_model),\n0227 |         \"completion\": complete/n, \"min_quality_complete\": sums[\"min\"]/complete if complete else None,\n0228 |         \"mean_quality_complete\": sums[\"mean\"]/complete if complete else None,\n0229 |         \"coverage_adjusted_min\": sums[\"min\"]/n,\n0230 |         \"both_exact_all\": out[\"both_exact\"]/n, \"any_exact_all\": out[\"any_exact\"]/n,\n0231 |         \"cost_per_task_proxy\": sums[\"cost\"]/n, \"unknown_cost_proxy\": sums[\"unknown_cost_proxy\"],\n0232 |         \"attempts_per_task\": out[\"attempts\"]/n,\n0233 |         \"classes\": {d: {\"completion\": a[\"complete\"]/a[\"tasks\"], \"coverage_adjusted_min\": a[\"min\"]/a[\"tasks\"]}\n0234 |                     for d,a in sorted(class_counts.items())},\n0235 |     }\n\nQA evidence: Not supplied."
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary-c-E",
+      "case": "summary-c",
+      "arm": "E",
+      "profile": "super-high",
+      "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96",
+      "prompt_sha256": "efe342ff0168398709c02b9e368e327ea4477fc15332c029f10439633d460595",
+      "wire_sha256": "21f6f014a78f6e34deb82ce0ff338ee09bfe099b344406d87daf338d38892f80",
+      "wire": {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "max_tokens": 131072,
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review only the supplied candidate source fragment and its stated ordinary functional contract. Noncontiguous line-numbered excerpts and omitted surrounding code are intentional. Do not report missing material outside scope or syntax artifacts of the excerpt. Report distinct actionable candidate defects only, not descriptions of correct code. Do not review security, access, unrelated services or style preferences. If QA evidence is provided, mark findings already covered by it as qa_known. A scoped PASS is not proof of overall correctness; absent QA is unknown. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). Use an empty findings array if no actionable problem is supported. No patches, tools or execution.\n\nContract: Review only record_task_outcome and its shown aggregation consumers. Inputs are Counter/defaultdict(Counter) accumulators, unique attempted models, zero to two finite scores in [0,1], and an unknown-outcome flag. Each task increments exactly one of complete, partial, empty; unknown is independent. For complete tasks accumulate minimum, mean, both-exact and any-exact quality. Class completion and coverage-adjusted minimum use all class tasks; complete-only averages use complete tasks. Treat the other simulation logic as out of scope.\nFile: research/model-pool/replay.py\n0011 | import statistics as st\n0012 | from collections import Counter, defaultdict\n0043 |                 q, cost = float(r[\"score\"]), float(r[\"cost_usd\"])\n0044 |                 assert math.isfinite(q) and 0 <= q <= 1 and math.isfinite(cost) and cost >= 0\n0148 | def record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown):\n0149 |     out[\"tasks\"] += 1\n0150 |     out[\"attempts\"] += len(attempted)\n0151 |     class_counts[dim][\"tasks\"] += 1\n0152 |     if unknown:\n0153 |         out[\"unknown\"] += 1\n0154 |     if len(scores) == 2:\n0155 |         out[\"complete\"] += 1\n0156 |         class_counts[dim][\"complete\"] += 1\n0157 |         sums[\"min\"] += min(scores)\n0158 |         class_counts[dim][\"min\"] += min(scores)\n0159 |         sums[\"mean\"] += st.mean(scores)\n0160 |         out[\"both_exact\"] += int(min(scores) == 1)\n0161 |         out[\"any_exact\"] += int(max(scores) == 1)\n0162 |     elif scores:\n0163 |         out[\"partial\"] += 1\n0164 |     else:\n0165 |         out[\"empty\"] += 1\n0176 |     out = Counter()\n0177 |     per_model = Counter()\n0178 |     class_counts = defaultdict(Counter)\n0179 |     sums = Counter()\n0180 |     for t, task in enumerate(order):\n0181 |         dim, records = test[task]\n0182 |         frozen, scores, attempted = [], [], set()\n0183 |         unknown = False\n0213 |             frozen.append(m)\n0214 |             # Deliberate counterfactual degradation, not recorded score.\n0215 |             if scenario == \"faults_and_quality_drift\" and t >= len(order)//2 and family[m] == family[retired]:\n0216 |                 q *= .5\n0217 |             scores.append(q)\n0218 |         assert len(attempted) <= cap and len(attempted) == len(set(attempted))\n0219 |         assert len(frozen) <= 2 and len(frozen) == len(scores)\n0220 |         assert len(frozen) < 2 or independent(*frozen, family)\n0221 |         record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown)\n0222 |     assert out[\"complete\"] + out[\"partial\"] + out[\"empty\"] == out[\"tasks\"]\n0223 |     assert out[\"attempts\"] == sum(out[x] for x in (\"OK\",\"PROVIDER_OUTAGE\",\"PROVIDER_429\",\"MODEL_429\",\"INVALID_ARTIFACT\",\"UNKNOWN_TIMEOUT\"))\n0224 |     n, complete = out[\"tasks\"], out[\"complete\"]\n0225 |     return {\n0226 |         \"counts\": dict(out), \"calls_by_model\": dict(per_model),\n0227 |         \"completion\": complete/n, \"min_quality_complete\": sums[\"min\"]/complete if complete else None,\n0228 |         \"mean_quality_complete\": sums[\"mean\"]/complete if complete else None,\n0229 |         \"coverage_adjusted_min\": sums[\"min\"]/n,\n0230 |         \"both_exact_all\": out[\"both_exact\"]/n, \"any_exact_all\": out[\"any_exact\"]/n,\n0231 |         \"cost_per_task_proxy\": sums[\"cost\"]/n, \"unknown_cost_proxy\": sums[\"unknown_cost_proxy\"],\n0232 |         \"attempts_per_task\": out[\"attempts\"]/n,\n0233 |         \"classes\": {d: {\"completion\": a[\"complete\"]/a[\"tasks\"], \"coverage_adjusted_min\": a[\"min\"]/a[\"tasks\"]}\n0234 |                     for d,a in sorted(class_counts.items())},\n0235 |     }\n\nQA evidence: PASS: one native class-summary and exact-quality test on this exact source revision. Scope: synthetic task with two recorded scores and aggregate output checks. Full simulation matrix and external data not rerun."
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Selected three historical source states; one observation per arm, no tool calls. E contains only exact-revision native test outcomes. Native test is a retrospective oracle for both panel revisions. No old Sonar warnings. No live services, no model-generated execution, no retries, stop on incomplete or known positive charge. Report semantics independently; actual billing unknown if not reported."
+}

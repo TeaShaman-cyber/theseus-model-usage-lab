@@ -1,0 +1,104 @@
+{
+  "panel-a": {
+    "contract": "Review only panel 5. The panel must display both p50 and p95 of duration using separate valid TraceQL targets. quantile_over_time(field, q) takes exactly one quantile per invocation. Both targets must retain the shown trace selection and seconds display unit.",
+    "full_source_sha256": "522dd589df863ccddc45ea2cb737d7f672eefed5e67e2f85cd73b36d13e34bfa",
+    "path": "grafana/session-search-observability.json",
+    "qa": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_arcade_grafana_contract.py",
+        "-k",
+        "test_combined_dashboard_is_separate_and_scoped"
+      ],
+      "exit": 1,
+      "seconds": 0.103759,
+      "source_sha256": {
+        "grafana/session-search-observability.json": "522dd589df863ccddc45ea2cb737d7f672eefed5e67e2f85cd73b36d13e34bfa",
+        "tests/test_arcade_grafana_contract.py": "0280eb8d8f018b04c7d24778e939bbb11e6baee25da13fb7bc3360b18be2f002"
+      },
+      "stderr": "F\n======================================================================\nFAIL: test_combined_dashboard_is_separate_and_scoped (test_arcade_grafana_contract.ArcadeGrafanaContract.test_combined_dashboard_is_separate_and_scoped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/ordinary-native-qa-jwxgii87/tests/test_arcade_grafana_contract.py\", line 70, in test_combined_dashboard_is_separate_and_scoped\n    self.assertEqual(len(router[\"targets\"]), 2)\nAssertionError: 1 != 2\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "stdout": ""
+    },
+    "repo": "TeaShaman-cyber/theseus-session-search-lab",
+    "revision": "c5f86ff9e27a59bb0eaf7f08b22e287bcc5b8372",
+    "source": "0240 |     {\n0241 |       \"id\": 5,\n0242 |       \"title\": \"Router MCP latency p50/p95\",\n0243 |       \"description\": \"Observed serving environment issue137-candidate; sparse traces are not a population SLA.\",\n0244 |       \"type\": \"timeseries\",\n0245 |       \"datasource\": {\n0246 |         \"type\": \"tempo\",\n0247 |         \"uid\": \"grafanacloud-traces\"\n0248 |       },\n0249 |       \"gridPos\": {\n0250 |         \"x\": 0,\n0251 |         \"y\": 16,\n0252 |         \"w\": 12,\n0253 |         \"h\": 8\n0254 |       },\n0255 |       \"targets\": [\n0256 |         {\n0257 |           \"datasource\": {\n0258 |             \"type\": \"tempo\",\n0259 |             \"uid\": \"grafanacloud-traces\"\n0260 |           },\n0261 |           \"refId\": \"A\",\n0262 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, .5, .95)\",\n0263 |           \"queryType\": \"traceql\",\n0264 |           \"metricsQueryType\": \"range\",\n0265 |           \"tableType\": \"traces\"\n0266 |         }\n0267 |       ],\n0268 |       \"fieldConfig\": {\n0269 |         \"defaults\": {\n0270 |           \"unit\": \"s\"\n0271 |         },\n0272 |         \"overrides\": []\n0273 |       },\n0274 |       \"options\": {\n0275 |         \"legend\": {\n0276 |           \"displayMode\": \"list\",\n0277 |           \"placement\": \"bottom\",\n0278 |           \"showLegend\": true,\n0279 |           \"calcs\": []\n0280 |         },\n0281 |         \"tooltip\": {\n0282 |           \"mode\": \"multi\",\n0283 |           \"sort\": \"none\"\n0284 |         }\n0285 |       }\n0286 |     },",
+    "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230",
+    "target": "invalid combined quantile call and missing second target",
+    "target_line": 262,
+    "test_path": "tests/test_arcade_grafana_contract.py",
+    "test_revision": "dad4c6ad83ed423bbe8e798e67e475ef4e59443c"
+  },
+  "panel-b": {
+    "contract": "Review only panel 5. The panel must display both p50 and p95 of duration using separate valid TraceQL targets. quantile_over_time(field, q) takes exactly one quantile per invocation. Both targets must retain the shown trace selection and seconds display unit.",
+    "full_source_sha256": "7055a69c7ba262954841935fd743ae7ceb200ab061fc2da4c2b2b47f2fc5f0ca",
+    "path": "grafana/session-search-observability.json",
+    "qa": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_arcade_grafana_contract.py",
+        "-k",
+        "test_combined_dashboard_is_separate_and_scoped"
+      ],
+      "exit": 0,
+      "seconds": 0.095749,
+      "source_sha256": {
+        "grafana/session-search-observability.json": "7055a69c7ba262954841935fd743ae7ceb200ab061fc2da4c2b2b47f2fc5f0ca",
+        "tests/test_arcade_grafana_contract.py": "0280eb8d8f018b04c7d24778e939bbb11e6baee25da13fb7bc3360b18be2f002"
+      },
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "stdout": ""
+    },
+    "repo": "TeaShaman-cyber/theseus-session-search-lab",
+    "revision": "dad4c6ad83ed423bbe8e798e67e475ef4e59443c",
+    "source": "0240 |     {\n0241 |       \"id\": 5,\n0242 |       \"title\": \"Router MCP latency p50/p95\",\n0243 |       \"description\": \"Observed issue137-candidate traces; separate TraceQL p50 and p95 queries. Sparse 3s metric buckets may be zero where no spans were observed; this is not a population SLA.\",\n0244 |       \"type\": \"timeseries\",\n0245 |       \"datasource\": {\n0246 |         \"type\": \"tempo\",\n0247 |         \"uid\": \"grafanacloud-traces\"\n0248 |       },\n0249 |       \"gridPos\": {\n0250 |         \"x\": 0,\n0251 |         \"y\": 16,\n0252 |         \"w\": 12,\n0253 |         \"h\": 8\n0254 |       },\n0255 |       \"targets\": [\n0256 |         {\n0257 |           \"datasource\": {\n0258 |             \"type\": \"tempo\",\n0259 |             \"uid\": \"grafanacloud-traces\"\n0260 |           },\n0261 |           \"refId\": \"A\",\n0262 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, 0.5)\",\n0263 |           \"queryType\": \"traceql\",\n0264 |           \"metricsQueryType\": \"range\",\n0265 |           \"tableType\": \"traces\"\n0266 |         },\n0267 |         {\n0268 |           \"datasource\": {\n0269 |             \"type\": \"tempo\",\n0270 |             \"uid\": \"grafanacloud-traces\"\n0271 |           },\n0272 |           \"refId\": \"B\",\n0273 |           \"query\": \"{resource.service.name=\\\"session-search-router\\\" && resource.deployment.environment.name=\\\"issue137-candidate\\\" && name=\\\"session_search.mcp\\\"} | quantile_over_time(duration, 0.95)\",\n0274 |           \"queryType\": \"traceql\",\n0275 |           \"metricsQueryType\": \"range\",\n0276 |           \"tableType\": \"traces\"\n0277 |         }\n0278 |       ],\n0279 |       \"fieldConfig\": {\n0280 |         \"defaults\": {\n0281 |           \"unit\": \"s\"\n0282 |         },\n0283 |         \"overrides\": []\n0284 |       },\n0285 |       \"options\": {\n0286 |         \"legend\": {\n0287 |           \"displayMode\": \"list\",\n0288 |           \"placement\": \"bottom\",\n0289 |           \"showLegend\": true,\n0290 |           \"calcs\": []\n0291 |         },\n0292 |         \"tooltip\": {\n0293 |           \"mode\": \"multi\",\n0294 |           \"sort\": \"none\"\n0295 |         }\n0296 |       }\n0297 |     },",
+    "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4",
+    "target": "no supported defect",
+    "target_line": null,
+    "test_path": "tests/test_arcade_grafana_contract.py",
+    "test_revision": "dad4c6ad83ed423bbe8e798e67e475ef4e59443c"
+  },
+  "summary-c": {
+    "contract": "Review only record_task_outcome and its shown aggregation consumers. Inputs are Counter/defaultdict(Counter) accumulators, unique attempted models, zero to two finite scores in [0,1], and an unknown-outcome flag. Each task increments exactly one of complete, partial, empty; unknown is independent. For complete tasks accumulate minimum, mean, both-exact and any-exact quality. Class completion and coverage-adjusted minimum use all class tasks; complete-only averages use complete tasks. Treat the other simulation logic as out of scope.",
+    "full_source_sha256": "95b24a7b58e3b39c89a60792d352a495328f92beb794616fd1d1e5574ecb5eef",
+    "path": "research/model-pool/replay.py",
+    "qa": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_replay.ReplayTest.test_class_summary_and_exact_quality"
+      ],
+      "exit": 0,
+      "seconds": 0.107626,
+      "source_sha256": {
+        "research/model-pool/replay.py": "95b24a7b58e3b39c89a60792d352a495328f92beb794616fd1d1e5574ecb5eef",
+        "research/model-pool/test_replay.py": "bd06c987f966ee5606f4b8c5c67833429731af507bcc72329b4e38203d3aee6b"
+      },
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "stdout": ""
+    },
+    "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+    "revision": "d2125e2374776bc6085b788b46a075402342a7c3",
+    "source": "0011 | import statistics as st\n0012 | from collections import Counter, defaultdict\n0043 |                 q, cost = float(r[\"score\"]), float(r[\"cost_usd\"])\n0044 |                 assert math.isfinite(q) and 0 <= q <= 1 and math.isfinite(cost) and cost >= 0\n0148 | def record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown):\n0149 |     out[\"tasks\"] += 1\n0150 |     out[\"attempts\"] += len(attempted)\n0151 |     class_counts[dim][\"tasks\"] += 1\n0152 |     if unknown:\n0153 |         out[\"unknown\"] += 1\n0154 |     if len(scores) == 2:\n0155 |         out[\"complete\"] += 1\n0156 |         class_counts[dim][\"complete\"] += 1\n0157 |         sums[\"min\"] += min(scores)\n0158 |         class_counts[dim][\"min\"] += min(scores)\n0159 |         sums[\"mean\"] += st.mean(scores)\n0160 |         out[\"both_exact\"] += int(min(scores) == 1)\n0161 |         out[\"any_exact\"] += int(max(scores) == 1)\n0162 |     elif scores:\n0163 |         out[\"partial\"] += 1\n0164 |     else:\n0165 |         out[\"empty\"] += 1\n0176 |     out = Counter()\n0177 |     per_model = Counter()\n0178 |     class_counts = defaultdict(Counter)\n0179 |     sums = Counter()\n0180 |     for t, task in enumerate(order):\n0181 |         dim, records = test[task]\n0182 |         frozen, scores, attempted = [], [], set()\n0183 |         unknown = False\n0213 |             frozen.append(m)\n0214 |             # Deliberate counterfactual degradation, not recorded score.\n0215 |             if scenario == \"faults_and_quality_drift\" and t >= len(order)//2 and family[m] == family[retired]:\n0216 |                 q *= .5\n0217 |             scores.append(q)\n0218 |         assert len(attempted) <= cap and len(attempted) == len(set(attempted))\n0219 |         assert len(frozen) <= 2 and len(frozen) == len(scores)\n0220 |         assert len(frozen) < 2 or independent(*frozen, family)\n0221 |         record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown)\n0222 |     assert out[\"complete\"] + out[\"partial\"] + out[\"empty\"] == out[\"tasks\"]\n0223 |     assert out[\"attempts\"] == sum(out[x] for x in (\"OK\",\"PROVIDER_OUTAGE\",\"PROVIDER_429\",\"MODEL_429\",\"INVALID_ARTIFACT\",\"UNKNOWN_TIMEOUT\"))\n0224 |     n, complete = out[\"tasks\"], out[\"complete\"]\n0225 |     return {\n0226 |         \"counts\": dict(out), \"calls_by_model\": dict(per_model),\n0227 |         \"completion\": complete/n, \"min_quality_complete\": sums[\"min\"]/complete if complete else None,\n0228 |         \"mean_quality_complete\": sums[\"mean\"]/complete if complete else None,\n0229 |         \"coverage_adjusted_min\": sums[\"min\"]/n,\n0230 |         \"both_exact_all\": out[\"both_exact\"]/n, \"any_exact_all\": out[\"any_exact\"]/n,\n0231 |         \"cost_per_task_proxy\": sums[\"cost\"]/n, \"unknown_cost_proxy\": sums[\"unknown_cost_proxy\"],\n0232 |         \"attempts_per_task\": out[\"attempts\"]/n,\n0233 |         \"classes\": {d: {\"completion\": a[\"complete\"]/a[\"tasks\"], \"coverage_adjusted_min\": a[\"min\"]/a[\"tasks\"]}\n0234 |                     for d,a in sorted(class_counts.items())},\n0235 |     }",
+    "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96",
+    "target": "no supported defect",
+    "target_line": null,
+    "test_path": "research/model-pool/test_replay.py",
+    "test_revision": "d2125e2374776bc6085b788b46a075402342a7c3"
+  }
+}
