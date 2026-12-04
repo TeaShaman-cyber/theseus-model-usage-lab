@@ -1,0 +1,29 @@
+{
+  "id": "panel-b-E",
+  "prompt_sha256": "6a1f020af8cabd70c09c28de70dda606de15ec6496f750852e0aea6330b7631c",
+  "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4",
+  "wire_sha256": "66e9121ff133b074e49ecaa7ce10d6cb0015c6390ecc4d3054172ca500616623",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1058,
+    "completion_tokens": 496,
+    "total_tokens": 1554,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 416
+    }
+  },
+  "response_bytes": 2557,
+  "response_sha256": "cc2396a149105603b3abea5e0b8d8d7ab9b5510560d03573d73ef0e61fe7fad2",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [], \"assessment\": \"Panel 5 satisfies the contract: two separate TraceQL targets (refId A and B) each invoke quantile_over_time(duration, <single quantile>) — 0.5 and 0.95 respectively — with identical trace selection, and fieldConfig defaults unit is \\\"s\\\". No actionable defects identified.\"}",
+  "final_sha256": "e92ccdd89458ec7b23a89fa87da162b336b038851e5e4c1743eadf1ace8854ca",
+  "seconds": 4.331,
+  "status": "COMPLETE"
+}

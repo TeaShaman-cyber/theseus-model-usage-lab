@@ -1,0 +1,29 @@
+{
+  "id": "summary-c-E",
+  "prompt_sha256": "efe342ff0168398709c02b9e368e327ea4477fc15332c029f10439633d460595",
+  "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96",
+  "wire_sha256": "21f6f014a78f6e34deb82ce0ff338ee09bfe099b344406d87daf338d38892f80",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1345,
+    "completion_tokens": 8756,
+    "total_tokens": 10101,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8668
+    }
+  },
+  "response_bytes": 35294,
+  "response_sha256": "9f53c3a34759c38f7dce6298549051168e989ca0918c9aa2f61d4d1f5cb827e4",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [], \"assessment\": \"PASS (scoped): record_task_outcome increments exactly one of complete/partial/empty per task, treats unknown as independent, accumulates min/mean/both-exact/any-exact only for complete (two-score) tasks, and the shown consumers divide class min/completion by all class tasks while complete-only averages divide by complete counts, matching the contract.\"}",
+  "final_sha256": "dfb6babbccd037c4b2b348b28842cad0b794e428d52fc1b1196959832eaae9a8",
+  "seconds": 84.254,
+  "status": "COMPLETE"
+}

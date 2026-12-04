@@ -1,0 +1,29 @@
+{
+  "id": "summary-c-B",
+  "prompt_sha256": "e068d6796005bcbefe2f274f16d469965d7108a86cdf2ce8dde8cb22d30aca4c",
+  "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96",
+  "wire_sha256": "6cc8469a6e56ce1a4d77c5cca493ccb050a9c9c5b19f52f0376d8994e14fc282",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1307,
+    "completion_tokens": 10845,
+    "total_tokens": 12152,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10455
+    }
+  },
+  "response_bytes": 43494,
+  "response_sha256": "ab1ac021594263c90a1197d0e1d1d1d00f1229a4113dbbf75b9af65f7a459468",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"research/model-pool/replay.py\", \"line\": 223, \"kind\": \"logic_error\", \"claim\": \"The assertion compares out['attempts'] to status counters that are never incremented in the scoped code, so it fails whenever any models are attempted.\", \"evidence\": \"Line 0150 increments out['attempts']; line 0223 sums out[x] for six status keys that are never assigned in record_task_outcome or the shown consumer snippet.\", \"qa_known\": false}, {\"file\": \"research/model-pool/replay.py\", \"line\": 231, \"kind\": \"missing_accumulation\", \"claim\": \"sums['cost'] and sums['unknown_cost_proxy'] are read by the consumer but never accumulated anywhere in the supplied fragment, so cost metrics are always zero.\", \"evidence\": \"Line 0231 returns sums['cost']/n and sums['unknown_cost_proxy']; no statement in the fragment increments either key.\", \"qa_known\": false}, {\"file\": \"research/model-pool/replay.py\", \"line\": 229, \"kind\": \"zero_division\", \"claim\": \"n = out['tasks'] may be zero, causing ZeroDivisionError in coverage_adjusted_min and other unguarded divisions by n.\", \"evidence\": \"Line 0224 sets n = out['tasks']; line 0229 divides sums['min'] by n without a zero guard, and lines 0230 and 0232 also divide by n.\", \"qa_known\": false}], \"assessment\": \"Scoped defects found: invalid assertion due to unincremented status counters, uninitialized cost counters, and possible division by zero when no tasks are processed.\"}",
+  "final_sha256": "e813be713b0f56841f52f5b3c781f7809d0fe83079c73c468a5105cfb46fd6a6",
+  "seconds": 87.902,
+  "status": "COMPLETE"
+}

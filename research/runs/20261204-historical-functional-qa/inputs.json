@@ -1,0 +1,132 @@
+{
+  "observations": [
+    {
+      "id": "panel-a-B",
+      "prompt_sha256": "02d1bb188b90ee68bc0a18a2aa12181a3adbcc69e234c30366ffceda0ef71b5b",
+      "seconds": 10.925,
+      "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230",
+      "status": "COMPLETE",
+      "usage": {
+        "completion_tokens": 1336,
+        "prompt_tokens": 835,
+        "reasoning_tokens": 1111,
+        "total_tokens": 2171
+      }
+    },
+    {
+      "id": "panel-a-E",
+      "prompt_sha256": "c2a76401160919161e79e8e3e3a2688b7031dbbc570433bd546f597e9aeeca28",
+      "seconds": 21.846,
+      "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230",
+      "status": "COMPLETE",
+      "usage": {
+        "completion_tokens": 2286,
+        "prompt_tokens": 877,
+        "reasoning_tokens": 2020,
+        "total_tokens": 3163
+      }
+    },
+    {
+      "id": "panel-b-E",
+      "prompt_sha256": "6a1f020af8cabd70c09c28de70dda606de15ec6496f750852e0aea6330b7631c",
+      "seconds": 4.331,
+      "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4",
+      "status": "COMPLETE",
+      "usage": {
+        "completion_tokens": 496,
+        "prompt_tokens": 1058,
+        "reasoning_tokens": 416,
+        "total_tokens": 1554
+      }
+    },
+    {
+      "id": "panel-b-B",
+      "prompt_sha256": "6bac47c75ecba4a048e8e30837f4113d96bd42a236a48c065e7f120311f96635",
+      "seconds": 5.062,
+      "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4",
+      "status": "COMPLETE",
+      "usage": {
+        "completion_tokens": 563,
+        "prompt_tokens": 1034,
+        "reasoning_tokens": 501,
+        "total_tokens": 1597
+      }
+    },
+    {
+      "id": "summary-c-B",
+      "prompt_sha256": "e068d6796005bcbefe2f274f16d469965d7108a86cdf2ce8dde8cb22d30aca4c",
+      "seconds": 87.902,
+      "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96",
+      "status": "COMPLETE",
+      "usage": {
+        "completion_tokens": 10845,
+        "prompt_tokens": 1307,
+        "reasoning_tokens": 10455,
+        "total_tokens": 12152
+      }
+    },
+    {
+      "id": "summary-c-E",
+      "prompt_sha256": "efe342ff0168398709c02b9e368e327ea4477fc15332c029f10439633d460595",
+      "seconds": 84.254,
+      "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96",
+      "status": "COMPLETE",
+      "usage": {
+        "completion_tokens": 8756,
+        "prompt_tokens": 1345,
+        "reasoning_tokens": 8668,
+        "total_tokens": 10101
+      }
+    }
+  ],
+  "plan": [
+    {
+      "arm": "B",
+      "case": "panel-a",
+      "id": "panel-a-B",
+      "profile": "super-high",
+      "prompt_sha256": "02d1bb188b90ee68bc0a18a2aa12181a3adbcc69e234c30366ffceda0ef71b5b",
+      "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230"
+    },
+    {
+      "arm": "E",
+      "case": "panel-a",
+      "id": "panel-a-E",
+      "profile": "super-high",
+      "prompt_sha256": "c2a76401160919161e79e8e3e3a2688b7031dbbc570433bd546f597e9aeeca28",
+      "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230"
+    },
+    {
+      "arm": "E",
+      "case": "panel-b",
+      "id": "panel-b-E",
+      "profile": "super-high",
+      "prompt_sha256": "6a1f020af8cabd70c09c28de70dda606de15ec6496f750852e0aea6330b7631c",
+      "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4"
+    },
+    {
+      "arm": "B",
+      "case": "panel-b",
+      "id": "panel-b-B",
+      "profile": "super-high",
+      "prompt_sha256": "6bac47c75ecba4a048e8e30837f4113d96bd42a236a48c065e7f120311f96635",
+      "source_sha256": "f57db9e058648c4d60768c2b27c80b5820ccb6a87d26df4f3e535aa207a04fe4"
+    },
+    {
+      "arm": "B",
+      "case": "summary-c",
+      "id": "summary-c-B",
+      "profile": "super-high",
+      "prompt_sha256": "e068d6796005bcbefe2f274f16d469965d7108a86cdf2ce8dde8cb22d30aca4c",
+      "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96"
+    },
+    {
+      "arm": "E",
+      "case": "summary-c",
+      "id": "summary-c-E",
+      "profile": "super-high",
+      "prompt_sha256": "efe342ff0168398709c02b9e368e327ea4477fc15332c029f10439633d460595",
+      "source_sha256": "3096e7e3934f7d78af466ebafda58e5ea2a13eac29442cd463c1035dc1760c96"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "status": "COMPLETE",
+  "scope": "Post-hoc adjudication of six complete no-tool responses on three selected historical source states; not an independent human review.",
+  "rows": [
+    {
+      "id": "panel-a-B",
+      "raw_findings": 2,
+      "known_defect_found": true,
+      "distinct_confirmed_defects": 1,
+      "distinct_additional_over_QA": 0,
+      "refuted": 0,
+      "conditional_unconfirmed": 0,
+      "note": "The missing second target and invalid quantile call are two manifestations of the same historical defect. Both anchors are supported by the exact source."
+    },
+    {
+      "id": "panel-a-E",
+      "raw_findings": 2,
+      "known_defect_found": true,
+      "distinct_confirmed_defects": 1,
+      "distinct_additional_over_QA": 0,
+      "refuted": 0,
+      "conditional_unconfirmed": 0,
+      "note": "Correctly attributes the target-count failure to QA and separately explains the invalid function invocation. The observed retrospective test stopped at the count assertion; the native test also contains a later arity check. Not a second independent defect."
+    },
+    {
+      "id": "panel-b-B",
+      "raw_findings": 0,
+      "known_defect_found": false,
+      "distinct_confirmed_defects": 0,
+      "distinct_additional_over_QA": 0,
+      "refuted": 0,
+      "conditional_unconfirmed": 0,
+      "note": "Correct scoped abstention."
+    },
+    {
+      "id": "panel-b-E",
+      "raw_findings": 0,
+      "known_defect_found": false,
+      "distinct_confirmed_defects": 0,
+      "distinct_additional_over_QA": 0,
+      "refuted": 0,
+      "conditional_unconfirmed": 0,
+      "note": "Correct scoped abstention; no resolved history was supplied."
+    },
+    {
+      "id": "summary-c-B",
+      "raw_findings": 3,
+      "known_defect_found": false,
+      "distinct_confirmed_defects": 0,
+      "distinct_additional_over_QA": 0,
+      "refuted": 2,
+      "conditional_unconfirmed": 1,
+      "note": "Pinned full source lines 200, 204 and 209 refute the missing event/cost accumulation claims. Those lines were intentionally outside the supplied excerpt. Empty-input division at lines 227-232 is conditional; acceptance of an empty dataset is not established by this task contract. The archived replay uses 2877 tasks in each of 210 configurations, with the input hashes matching source constants. Retain the empty-input limitation separately, not as a confirmed defect on the frozen dataset.",
+      "full_source_revision": "d2125e2374776bc6085b788b46a075402342a7c3",
+      "archived_result_sha256": "fbec96bd29b5d9b9531e36f4c5e5045e26e7e1abcfbdfd5dfedbce113594b1ea",
+      "archived_task_count": 2877,
+      "archived_configuration_count": 210
+    },
+    {
+      "id": "summary-c-E",
+      "raw_findings": 0,
+      "known_defect_found": false,
+      "distinct_confirmed_defects": 0,
+      "distinct_additional_over_QA": 0,
+      "refuted": 0,
+      "conditional_unconfirmed": 0,
+      "note": "Correct scoped abstention and explanation of the aggregation contract; does not establish empty-input behavior."
+    }
+  ],
+  "limitations": [
+    "One observation per cell; chosen historical cases, not a population sample.",
+    "The panel variants are related, not independent defect opportunities.",
+    "The scoped prompt supplies the functional contract, including quantile arity. This is context-conditioned review, not discovery of undocumented semantics.",
+    "The summary excerpt omits relevant accumulation lines; context sufficiency and adherence to scope are part of the observed failure.",
+    "Retrospective test failure is not proof of original QA coverage; no live Grafana or full simulation matrix replay.",
+    "No additional distinct confirmed defect beyond deterministic QA in this cohort."
+  ]
+}

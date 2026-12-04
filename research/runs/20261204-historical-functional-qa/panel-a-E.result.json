@@ -1,0 +1,29 @@
+{
+  "id": "panel-a-E",
+  "prompt_sha256": "c2a76401160919161e79e8e3e3a2688b7031dbbc570433bd546f597e9aeeca28",
+  "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230",
+  "wire_sha256": "a46f17032128ab2cd28e03e17ebacffee117183113715d3e1848f313220a70e1",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 877,
+    "completion_tokens": 2286,
+    "total_tokens": 3163,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2020
+    }
+  },
+  "response_bytes": 9496,
+  "response_sha256": "a3e50542b1536c14fcd53ac4c8b3d0d04322124425af33b0c7e33f4890f0fb0e",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"grafana/session-search-observability.json\", \"line\": 262, \"kind\": \"contract_violation\", \"claim\": \"quantile_over_time(duration, .5, .95) passes two quantiles in a single invocation, violating the exactly-one-quantile-per-invocation rule.\", \"evidence\": \"Line 262 query contains `quantile_over_time(duration, .5, .95)`.\", \"qa_known\": false}, {\"file\": \"grafana/session-search-observability.json\", \"line\": 256, \"kind\": \"contract_violation\", \"claim\": \"Only one TraceQL target is present; the panel requires two separate targets, one for p50 and one for p95.\", \"evidence\": \"targets array at lines 255-267 contains only refId A; QA evidence reports expected two targets but observed one.\", \"qa_known\": true}], \"assessment\": \"Panel 5 fails the contract: it supplies a single target with a two-quantile quantile_over_time call instead of two separate single-quantile TraceQL targets retaining the trace selection and seconds unit.\"}",
+  "final_sha256": "3a3e26e371cb7b52e8282db02e95f6c11a22b32cbc837579325ffa5a168b8845",
+  "seconds": 21.846,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "panel-a-B",
+  "prompt_sha256": "02d1bb188b90ee68bc0a18a2aa12181a3adbcc69e234c30366ffceda0ef71b5b",
+  "source_sha256": "4c7bcb976c31172b14ee1748b4b79a74c2af339dc75821b8fb4b3532118db230",
+  "wire_sha256": "83b696f67e2dc6b7c43fcb30f22239795182920b3e6246e74d14a2471b1742c5",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 835,
+    "completion_tokens": 1336,
+    "total_tokens": 2171,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1111
+    }
+  },
+  "response_bytes": 5572,
+  "response_sha256": "23a8c77af57ef2c29c5a073b22fedcdb91cf1d606db58bd5284c6367134caf01",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"grafana/session-search-observability.json\", \"line\": 255, \"kind\": \"contract\", \"claim\": \"Panel 5 must display p50 and p95 using separate TraceQL targets\", \"evidence\": \"The targets array contains only a single target (refId A); no separate target exists for the second quantile.\", \"qa_known\": false}, {\"file\": \"grafana/session-search-observability.json\", \"line\": 262, \"kind\": \"contract\", \"claim\": \"quantile_over_time(field, q) takes exactly one quantile per invocation\", \"evidence\": \"The query invokes quantile_over_time(duration, .5, .95), passing two quantiles in one call instead of one quantile per invocation.\", \"qa_known\": false}], \"assessment\": \"Panel 5 violates the contract by using one target and a combined quantile_over_time call rather than separate p50 and p95 TraceQL targets.\"}",
+  "final_sha256": "db3d653934e588e221533d1cc7d8c1c04e374d6b67e626b6bbc66703ca97b9cd",
+  "seconds": 10.925,
+  "status": "COMPLETE"
+}
