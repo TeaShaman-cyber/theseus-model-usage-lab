@@ -1,0 +1,29 @@
+{
+  "id": "original-E",
+  "prompt_sha256": "b27003283788485f1d7eea477eeadec0cdf1c3aa6f1b35f2292e03030a44bea2",
+  "source_sha256": "df3f8c70a7c8c2e0307afd29ff5a97ba3aa6f4669210c75d41e924edd2fc5c9d",
+  "wire_sha256": "e63ccc7f3be805144781f5bca895aba92887ade4d3dc9bb85bf4b2f99a6d79b2",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1736,
+    "completion_tokens": 5376,
+    "total_tokens": 7112,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5201
+    }
+  },
+  "response_bytes": 23582,
+  "response_sha256": "04f4ed63a767ba4bdfc816fd11fabe52fbd5ff9d157a74c8c101d49ef8c949b0",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"qa/crap/report.py\", \"line\": 45, \"kind\": \"contract_violation\", \"claim\": \"Python source under scripts/ is never enumerated, so those functions and their coverage are omitted from the report.\", \"evidence\": \"Line 45 only selects paths under session_search/ ending in .py; the contract requires Python source under both session_search/ and scripts/. A scripts/*.py path reaches the else branch on line 52 and is skipped, producing no rows or summary units for it.\", \"qa_known\": false}], \"assessment\": \"One supported contract violation: scripts/ Python sources are excluded from enumeration, making the Python unit list, unknown counts, and scores incomplete. No other defects are substantiated by the supplied module and contract.\"}",
+  "final_sha256": "d7a6d37b6352daa08b253e5ff9c82d24e8aa654e89fa707a717756442fa83d20",
+  "seconds": 45.447,
+  "status": "COMPLETE"
+}

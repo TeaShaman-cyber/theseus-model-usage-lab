@@ -1,0 +1,29 @@
+{
+  "id": "corrected-E",
+  "prompt_sha256": "51f158e13d9495488ec0528bd5872eb52de354efcf3811cfb0e8426836b78c4e",
+  "source_sha256": "f269bc40243a61d7e310a2d9d70504f4e7835863982e4b9fd7a4e3632d678382",
+  "wire_sha256": "d0b1242294cba8326b74195eef52ae42af1fc2841d10d1bee0c18f0bfecb570f",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1740,
+    "completion_tokens": 7777,
+    "total_tokens": 9517,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7473
+    }
+  },
+  "response_bytes": 34220,
+  "response_sha256": "35113a66c83f71dab81b0dbc03aff99b323d80ed474b088ab361be820c6baf75",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"qa/crap/report.py\", \"line\": 45, \"kind\": \"contract violation\", \"claim\": \"Python enumeration under session_search/ and scripts/ does not exclude test files, so tracked Python tests would be included in the advisory report although the contract requires excluding tests.\", \"evidence\": \"The Python filter at lines 45-46 accepts any path under session_search/ or scripts/ ending in .py with no test exclusion, while the JavaScript branch explicitly excludes functions/tests/ at line 48.\", \"qa_known\": false}, {\"file\": \"qa/crap/report.py\", \"line\": 50, \"kind\": \"contract violation\", \"claim\": \"JavaScript modules under functions/ are labeled 'typescript' and the language summary is built over ('python','typescript'), but the contract enumerates JavaScript modules and JavaScript LCOV, so row language and summary keys use the wrong language.\", \"evidence\": \"Line 50 assigns language='typescript' to functions/ .mjs records and line 57 summarizes only 'python' and 'typescript' rather than JavaScript.\", \"qa_known\": false}], \"assessment\": \"Two supported contract violations are present: Python test files are not excluded from enumeration, and JavaScript/.mjs units are mislabeled as typescript in rows and summaries; neither is asserted by the supplied passing QA tests.\"}",
+  "final_sha256": "45ccdcab9ab4d0f5a1c0e7fba2e927015fd6ac90726c4fee542dbbf7e03b56a4",
+  "seconds": 77.247,
+  "status": "COMPLETE"
+}
