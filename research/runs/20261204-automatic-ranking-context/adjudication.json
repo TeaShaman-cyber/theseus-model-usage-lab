@@ -1,0 +1,38 @@
+{
+  "baseline_path": "research/runs/20261204-cross-file-ranking-stream-baseline/original-B/result.json",
+  "baseline_sha256": "14bd9d1c05e75d9799349fa673a1c1d6d7c376d1331ab61b341ae9931d659ee9",
+  "observations": [
+    {
+      "id": "original-B-stream",
+      "arm": "B",
+      "usage": {
+        "prompt_tokens": 1249,
+        "completion_tokens": 11287,
+        "total_tokens": 12536,
+        "reasoning_tokens": 11013
+      },
+      "seconds": 193.818,
+      "target_detected": false,
+      "final_sha256": "be0fc8185a4373563281c12fc9fb97dfad2c3284c929df9bb0c1e53e41ab75b7"
+    },
+    {
+      "id": "original-H-stream",
+      "arm": "H",
+      "usage": {
+        "prompt_tokens": 4003,
+        "completion_tokens": 11228,
+        "total_tokens": 15231,
+        "reasoning_tokens": 10795
+      },
+      "seconds": 124.982,
+      "target_detected": true,
+      "final_sha256": "b8e8e2fa8991b834c512e5c06989c207eb0cff3e4e290276fef53d4f76ec70df"
+    }
+  ],
+  "target_adjudication": {
+    "historical_target_found": true,
+    "additional_confirmed": 0,
+    "evidence": "Exact pinned source: ranking_probe.py 136-137 filters all rows on truthy gold, independent.py 23-24 uses en/ru and asserts 16, fixture.py 61-63 creates exact gold-bearing control and absent empty-gold control. Matches previously reproduced historical population mismatch. All three source references checked."
+  },
+  "limitations": "One known calibration case, earlier rule selected post hoc. Two sampled streaming observations at different times, not causal. Source-only conditional empty-bucket concern not confirmed on archived roster. No corrected H control or full PR review. Actual billing unknown."
+}

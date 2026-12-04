@@ -1,0 +1,28 @@
+{
+  "id": "original-H-stream",
+  "wire_sha256": "a7f7c00154ef90dacc73e97441bf4569f9029265af15b021e82e1d57b725538e",
+  "prompt_sha256": "4c7833031e8337b0c3776f159174b948c10f64e4d10bf64a7c365ac116f29bf4",
+  "source_sha256": "3d711d7f99efc7ceeee319828507c826552bf7bc24dc467ebc25b524bbae0e7b",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4003,
+    "completion_tokens": 11228,
+    "total_tokens": 15231
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.608,
+  "stream_done": true,
+  "output_chars": 1643,
+  "reasoning_chars": 40488,
+  "reasoning_present": true,
+  "first_event_seconds": 0.815,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 10795,
+  "final_content": "{\"findings\": [{\"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\", \"line\": 137, \"kind\": \"population_mismatch\", \"claim\": \"summarize's combined 'all' language slice builds rows with a truthy-gold filter over every result, so the control observation exact (lang control, gold [source-b]) is included; the independent audit's engineering population is lang in {en, ru} with 16 queries, so all reports 17 queries and aggregates that are neither the audit population nor the sum of en plus ru.\", \"evidence\": \"ranking_probe.py lines 0136-0137 loop lang in ('en','ru','all') and set rows = [r for r in data['results'] if r['gold'] and (lang == 'all' or r['lang'] == lang)]; independent.py lines 0023-0024 define positive = [r for r in data['results'] if r['lang'] in ('en','ru')] and assert len(positive) == 16, computing all counts over positive; fixture.py lines 0061-0063 define the control query exact with gold [source-b] and lang control (truthy gold) and absent with gold [], so summarize's all slice includes exact (17 rows) instead of the 16-query engineering population.\", \"qa_known\": false}], \"assessment\": \"One proven population defect: the all combined report uses a truthy-gold filter across all results, pulling in the control query exact and reporting 17 queries/inflated aggregates instead of the independent audit engineering population of 16 (en plus ru). Hits, required, complete, noise, returned, mrr, and text_bytes arithmetic and the per-language en and ru slices are consistent with the audit for the archived roster; omitted imports and empty-slice division-by-zero are not proven defects and are outside scope.\"}",
+  "final_sha256": "b8e8e2fa8991b834c512e5c06989c207eb0cff3e4e290276fef53d4f76ec70df",
+  "seconds": 124.982,
+  "status": "COMPLETE"
+}
