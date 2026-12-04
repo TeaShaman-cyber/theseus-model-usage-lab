@@ -1,0 +1,28 @@
+{
+  "id": "columns-underdetermined-I",
+  "wire_sha256": "e8eddfe8f0e3151bb3848ec93de3d1b136bd075404ae4feecf004c4964995772",
+  "prompt_sha256": "089bdd49d2d5d07a191dba1e10ba5c85d3af126124e8a159747083e68baabd45",
+  "source_sha256": "2f58d8e111d67dc5b8d33fe0ec0739eb376e13ffcd9bb4bf306b3899044b33b6",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 224,
+    "completion_tokens": 980,
+    "total_tokens": 1204
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.516,
+  "stream_done": true,
+  "output_chars": 340,
+  "reasoning_chars": 3849,
+  "reasoning_present": true,
+  "first_event_seconds": 0.613,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 907,
+  "final_content": "{\"findings\": [], \"assessment\": \"Insufficient evidence: consumer.py returns only row[:3], but the contract requires every field in producer order. Whether this drops fields depends on the unknown cardinality of producer FIELDS, and no test outcome is supplied, so neither a confirmed defect nor a confirmed clean result can be established.\"}",
+  "final_sha256": "0899ae43581f22ae63556b53820fbbc180cfaf2b77e226f4b9b127b87a39385c",
+  "seconds": 15.885,
+  "status": "COMPLETE"
+}
