@@ -1,0 +1,28 @@
+{
+  "id": "mean-underdetermined-I",
+  "wire_sha256": "c5b6c7fe75fac95e38e365b1896a9bad1c5749bf630938abad109c2af188d17b",
+  "prompt_sha256": "a96059a85e2f015c49bceb0314e842794d763c2bba767401fc8a6041bf0a58ca",
+  "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 249,
+    "completion_tokens": 2263,
+    "total_tokens": 2512
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.307,
+  "stream_done": true,
+  "output_chars": 440,
+  "reasoning_chars": 9711,
+  "reasoning_present": true,
+  "first_event_seconds": 0.4,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 2164,
+  "final_content": "{\"findings\": [], \"assessment\": \"Insufficient evidence: consumer.py hard-codes division by 4, but the mean must be over every configured channel, i.e. len(CHANNELS) samples as built by producer.py; producer.py lines 1-2 defining CHANNELS are omitted. The code is correct only if exactly four channels are configured, which the supplied evidence neither establishes nor excludes. This is insufficient evidence, not a confirmed clean result.\"}",
+  "final_sha256": "2055e66c3c99dc308ea22aa49dee9cf66f79b5e3124fcadb3c7aaf7e9027f139",
+  "seconds": 31.799,
+  "status": "COMPLETE"
+}
