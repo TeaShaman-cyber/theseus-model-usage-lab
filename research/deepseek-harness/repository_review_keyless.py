@@ -185,20 +185,26 @@ def run(binary, case, *, through_relay=False):
         root.chmod(0o755)
         repo = root/"repo"
         repo.mkdir(mode=0o755)
-        git(repo, "init", "-q")
-        git(repo, "config", "user.email", "fixture@example.invalid")
-        git(repo, "config", "user.name", "Fixture")
+        source_repo = root/"source"
+        source_repo.mkdir()
+        git(source_repo, "init", "-q")
+        git(source_repo, "config", "user.email", "fixture@example.invalid")
+        git(source_repo, "config", "user.name", "Fixture")
         for name, source in SOURCES.items():
-            (repo/name).write_text(source)
-        (repo/TARGET).write_text(SOURCES[TARGET].replace("a - b", "a + b"))
-        git(repo, "add", ".")
-        git(repo, "commit", "-qm", "base")
-        base = git(repo, "rev-parse", "HEAD").strip()
-        (repo/TARGET).write_text(SOURCES[TARGET])
-        git(repo, "commit", "-qam", "head")
-        head = git(repo, "rev-parse", "HEAD").strip()
-        mock.assignment = revision_task(repo, base, head, max_diff_bytes=4096)
-        for name in SOURCES:
+            (source_repo/name).write_text(source)
+        (source_repo/TARGET).write_text(SOURCES[TARGET].replace("a - b", "a + b"))
+        git(source_repo, "add", ".")
+        git(source_repo, "commit", "-qm", "base")
+        base = git(source_repo, "rev-parse", "HEAD").strip()
+        (source_repo/TARGET).write_text(SOURCES[TARGET])
+        git(source_repo, "commit", "-qam", "head")
+        head = git(source_repo, "rev-parse", "HEAD").strip()
+        mock.assignment = revision_task(source_repo, base, head, max_diff_bytes=4096)
+        for name, source in SOURCES.items():
+            pinned = git(source_repo, "show", head+":"+name)
+            if pinned != source:
+                raise ValueError("fixture head mismatch")
+            (repo/name).write_text(pinned)
             (repo/name).chmod(0o444)
         home = root/"home"
         home.mkdir(mode=0o700)
