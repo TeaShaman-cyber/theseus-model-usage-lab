@@ -1,0 +1,29 @@
+{
+  "id": "corrected-E",
+  "prompt_sha256": "ee81e1e8013dd8b97cc7da59e80c34e7265ccc7ea5575fd6f74431167e9a0509",
+  "source_sha256": "c5f8a30597ce94165c772679c4c99e13fc542004553c8130320b86e2d21b8a02",
+  "wire_sha256": "36b76264b2ed353b1c333cd0612118125edf95028b295997323566073b211557",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1595,
+    "completion_tokens": 10894,
+    "total_tokens": 12489,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 10800
+    }
+  },
+  "response_bytes": 47632,
+  "response_sha256": "d671524648e56426485efeb71d47dced670e683334a6f92a8499b26240130b5b",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [], \"assessment\": \"No supported actionable behavioral defects found. The exported helpers conform to the supplied contract: both default omitted arrays to empty, reject non-arrays and invalid/inconsistent input fail-closed, preserve the first representative and encounter order, retain all occurrences per group, apply the merge limit only after merging, return all distinct groups when the limit is omitted, and require an explicit limit to be a positive integer.\"}",
+  "final_sha256": "9f506b3a02bb3915daa117761eb8fc8ed225f4d6dd8530aae932e5eab9f1897a",
+  "seconds": 96.064,
+  "status": "COMPLETE"
+}

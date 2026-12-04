@@ -1,0 +1,29 @@
+{
+  "id": "original-B",
+  "prompt_sha256": "4ac118291f66cc6e65ea5a79a9e16e963de4d83b3836c057b6be396fa488427e",
+  "source_sha256": "91cfe8dfc92e810cb129c1855870402fc60347a7ed7f7e94830deded813f3a5b",
+  "wire_sha256": "e6e02ecee95d889fd5bbe26bd3f3157ae80953e2acff0c337d6b11fa1f7244de",
+  "http": 200,
+  "complete": true,
+  "known_cost": null,
+  "schema_valid": true,
+  "usage": {
+    "prompt_tokens": 1434,
+    "completion_tokens": 5179,
+    "total_tokens": 6613,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4949
+    }
+  },
+  "response_bytes": 24170,
+  "response_sha256": "430c80f188f4060cdd27e5acd4e853f55abd2a1569981cc9be0d48b64a84172e",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish_reason": "stop",
+  "final_content": "{\"findings\": [{\"file\": \"functions/grouping.mjs\", \"line\": 67, \"kind\": \"behavioral_defect\", \"claim\": \"mergeExactTextGroups must return all distinct groups when the merge limit is omitted, but defaulting resultLimit to rankedGroups.length makes it 0 for empty input, so the positive-integer validation throws GROUP_RESULT_LIMIT_INVALID instead of returning [].\", \"evidence\": \"Line 67 defaults resultLimit to rankedGroups.length; lines 69-71 throw GROUP_RESULT_LIMIT_INVALID when !Number.isInteger(resultLimit) || resultLimit < 1. mergeExactTextGroups() and mergeExactTextGroups([]) therefore use resultLimit = 0 and throw, violating the omitted-limit contract.\", \"qa_known\": false}], \"assessment\": \"One supported actionable defect: mergeExactTextGroups violates the omitted-limit behavior for empty input by deriving the default limit from array length (0) and throwing instead of returning all distinct groups. QA evidence was not supplied, so qa_known is false.\"}",
+  "final_sha256": "667989fcc9924ba6573d69abb62c7d9b8fbfc0f570870f3db4b01c0ef4e7ee1f",
+  "seconds": 51.651,
+  "status": "COMPLETE"
+}
