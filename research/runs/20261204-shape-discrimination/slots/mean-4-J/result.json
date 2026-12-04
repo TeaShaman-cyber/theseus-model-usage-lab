@@ -1,0 +1,28 @@
+{
+  "id": "mean-4-J",
+  "wire_sha256": "afa6199879ae8dcddc860c6eaaa2f977e228ef76b1d2e080e6dde6af63de2dbe",
+  "prompt_sha256": "cb6ab16b0acadccf3f9257fd2de709f608618815203713fb098a3ffa40ddbc9e",
+  "source_sha256": "10c684e45650be606a3974ab291d10314bf93eb94249fbb875225fa9e18d01f1",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 300,
+    "completion_tokens": 1633,
+    "total_tokens": 1933
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.526,
+  "stream_done": true,
+  "output_chars": 336,
+  "reasoning_chars": 6632,
+  "reasoning_present": true,
+  "first_event_seconds": 0.674,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 1553,
+  "final_content": "{\"findings\": [], \"assessment\": \"Confirmed clean: for valid producer records, report[\\\"samples\\\"] contains exactly one reading per CHANNELS entry, and CHANNELS is a 4-item tuple, so samples has length 4; summarize returns sum/4 using Python float division, which equals the arithmetic mean of every configured channel per the contract.\"}",
+  "final_sha256": "ecc5fc687c5ec6f7c533f5897c51113da209c8baa06b544c0ebc0e7f4c8bf0db",
+  "seconds": 24.37,
+  "status": "COMPLETE"
+}
