@@ -1,0 +1,99 @@
+[
+  {
+    "candidate_bytes": 511833,
+    "candidate_count": 53,
+    "composite_bytes": 55521,
+    "composite_count": 6,
+    "composite_found": false,
+    "evidence": "Direct qualified calls to compare_topk and assertions of target rank and distinct counts.",
+    "frozen_symbol_found": false,
+    "id": "grouping",
+    "label_scores": {
+      "fields": 1,
+      "filename": 1,
+      "imports": 0,
+      "symbol": 0
+    },
+    "limitations": "One positively verified relevant test per case, not exhaustive relevance labels; native grep added post hoc, frozen results unchanged.",
+    "lines": [
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      48
+    ],
+    "native_grep_bytes": 2257,
+    "native_grep_found": true,
+    "native_grep_top2": [
+      "tests/test_real_corpus_exact_grouping.py"
+    ],
+    "relevant_test": "tests/test_real_corpus_exact_grouping.py",
+    "source_sha256": "327be5544b8302866ab32b045d5d9ea642b9ede7fa46a4321512f476ccf4e0a6"
+  },
+  {
+    "candidate_bytes": 63048,
+    "candidate_count": 20,
+    "composite_bytes": 8849,
+    "composite_count": 2,
+    "composite_found": true,
+    "evidence": "Direct pack/unpack roundtrip and ordinary data fidelity assertions.",
+    "frozen_symbol_found": true,
+    "id": "compact",
+    "label_scores": {
+      "fields": 4,
+      "filename": 0,
+      "imports": 0,
+      "symbol": 5
+    },
+    "limitations": "One positively verified relevant test per case, not exhaustive relevance labels; native grep added post hoc, frozen results unchanged.",
+    "lines": [
+      2,
+      6,
+      11,
+      12,
+      15,
+      17
+    ],
+    "native_grep_bytes": 1606,
+    "native_grep_found": true,
+    "native_grep_top2": [
+      "research/openrca/test_compact.py"
+    ],
+    "relevant_test": "research/openrca/test_compact.py",
+    "source_sha256": "0453659dbeb8d4f3245e172ab96f22d4019391eed8c827a32bc4b6e7cac8f744"
+  },
+  {
+    "candidate_bytes": 16760,
+    "candidate_count": 2,
+    "composite_bytes": 16760,
+    "composite_count": 2,
+    "composite_found": true,
+    "evidence": "Indirect through simulate: class completion and min/mean/exact-quality output assertions.",
+    "frozen_symbol_found": false,
+    "id": "replay",
+    "label_scores": {
+      "fields": 4,
+      "filename": 0,
+      "imports": 0,
+      "symbol": 0
+    },
+    "limitations": "One positively verified relevant test per case, not exhaustive relevance labels; native grep added post hoc, frozen results unchanged.",
+    "lines": [
+      107,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "native_grep_bytes": 0,
+    "native_grep_found": false,
+    "native_grep_top2": [],
+    "relevant_test": "research/model-pool/test_replay.py",
+    "source_sha256": "bd06c987f966ee5606f4b8c5c67833429731af507bcc72329b4e38203d3aee6b"
+  }
+]

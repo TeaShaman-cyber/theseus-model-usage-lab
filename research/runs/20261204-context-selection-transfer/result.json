@@ -1,0 +1,1256 @@
+{
+  "cases": [
+    {
+      "candidate_bytes": 511833,
+      "candidate_count": 53,
+      "case": {
+        "id": "grouping",
+        "repo": "theseus-session-search-lab",
+        "revision": "4209b8744f88a235c437bdbb853113098d7038db",
+        "symbol": "compare_topk",
+        "target": "experiments/008-real-corpus-exact-grouping/benchmark.py",
+        "test_root": "tests"
+      },
+      "channels": {
+        "fields": [
+          "tests/test_azure_v3_dynamic_dictionary_runner.py",
+          "tests/test_azure_v3_protected_runner.py"
+        ],
+        "filename": [
+          "experiments/008-real-corpus-exact-grouping/README.md",
+          "tests/test_authority_retrieval_benchmark.py"
+        ],
+        "imports": [
+          "tests/test_corpus_search.py",
+          "tests/test_deepseek_export.py"
+        ],
+        "symbol": []
+      },
+      "omitted": [],
+      "rows": [
+        {
+          "bytes": 2310,
+          "fields": 0,
+          "filename": 1,
+          "filename_lines": [
+            33
+          ],
+          "imports": 0,
+          "path": "experiments/008-real-corpus-exact-grouping/README.md",
+          "sha256": "01a6a824af1abf2f7049738178c437300a25a73e384754bd19e5103f4fe89ae3",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 5551,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_activation_ops.py",
+          "sha256": "66763d2db8efef2ea503f0279c831d5b354601d8eea43a118b90a7975cfc00aa",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 10247,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_bundle_consumer.py",
+          "sha256": "45747e69eb4be0b29c3e686277eaef39191470283ce48c5beaf39d99b3989e6f",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6166,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_inspect_ops.py",
+          "sha256": "9685b20406d7ffe4a90310b9950f485348eca7c6c59fd128be3a4313a60127ff",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 7238,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_materialize_ops.py",
+          "sha256": "e94d82931d7c959487fd62ad8726f3d29f432f700b35262505ed2aa790d53e95",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 19684,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_neon_loader.py",
+          "sha256": "5a04998e487d466cae0a0a83d2249afd0129129aaa00cf2aa180a8c18c5d7367",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6014,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_ready_ops.py",
+          "sha256": "8a9bf702116d1f70e37d77ab33e5314b68f23160783c3bc753533a5d6b2279bf",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6589,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_stage_ready.py",
+          "sha256": "9b446c8256c9e110c3f0f8036c02a2d1ac4d5dd270d26bc9122a24597528c73c",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 9251,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_stage_ready_plan.py",
+          "sha256": "3fa331e969e80a1ab6e174f8b5a0828934cbda79f9ca5d50ae175570d404b164",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 9841,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_stage_ready_server.py",
+          "sha256": "462bc3e114fa188f63c2d9a8448d6a96ed939f536f4dbac909515e2dc046ccee",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 813,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_arcade_workflow_identity.py",
+          "sha256": "642c6de8af6d253904511442c2e8303540320ad002607033d92bf74b3c546ed0",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 5892,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_artifact_normalization.py",
+          "sha256": "f56c5cd4d779ee881ecdfe2cc7596240a2641414aa12ee889e76c01d6f828b4e",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 8524,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_artifact_overlap.py",
+          "sha256": "504221cdb711079afcc6a476020c50fae8f62f073a3fdc20e1e2d8815c5f9515",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1777,
+          "fields": 0,
+          "filename": 1,
+          "filename_lines": [
+            7
+          ],
+          "imports": 0,
+          "path": "tests/test_authority_retrieval_benchmark.py",
+          "sha256": "a675d0a89050708a233d71edcde8f9308f66f22db4b59483d0a63de67767d19b",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6919,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_azure_translation_benchmark_runner.py",
+          "sha256": "7a302b06758976062649fceb3f3718298f4cf45e10b7b74081d78ff71284243a",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 3384,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_azure_translator_sp_login_wrapper.py",
+          "sha256": "c01f519011d1930788549a99e011f044aaf8cac4273e3a54aa7f0d6b1e9904fc",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 3608,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_azure_v3_dynamic_dictionary_runner.py",
+          "sha256": "ecaf1ac8e23e26ef1707391b16d41bb6f0657abd8a7c806af197a047414df929",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 4319,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_azure_v3_protected_runner.py",
+          "sha256": "04c3ad0d677946544b5e3952545a4353842456a9bb46a673998d06ccfaa6018b",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 8359,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_barn_recovery.py",
+          "sha256": "0d15b498b522aa47f8592623ed02705e3c734e1bf61641181297410320e09b7c",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 11795,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_bootstrap_contract.py",
+          "sha256": "6549d307fc3bd7dcd706c61be19a893c0ed934345d8e36ef92b0ded128183e2b",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 4775,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_bothub_translation_benchmark_runner.py",
+          "sha256": "9630695d638f7684bbafdabc8aa91ee2661a2f5d3afbec0764e9f50a8a7705ed",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 72109,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_chatgpt_export.py",
+          "sha256": "3176d340abf831fb32cfa2d65418cb8b29a34fc1458a872565639e5d25510682",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 8943,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_codex_review_status.py",
+          "sha256": "6fae2785f28e11d94235f5d711b6db4518031addf049f82226f8616c35f8e538",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 14516,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 1,
+          "path": "tests/test_corpus_search.py",
+          "sha256": "90d61df05ce17e9415fbe6ef69c31f11402ca298fb06698dd2b4a196518871f9",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [
+            "session_search.search.search_corpus"
+          ],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 46889,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_corpus_store.py",
+          "sha256": "d6f1e2638aeb8be1b9d4e8823d14ea2d21cdca5febff6cbe37e8dad3ddd0e166",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 28991,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 1,
+          "path": "tests/test_deepseek_export.py",
+          "sha256": "55ac52e774a76b01f75a5ec710aad7fd4da125c0a406ee628a29bd3ec202849a",
+          "shared_fields": [],
+          "shared_imports": [
+            "session_search.search.search_corpus"
+          ],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 2828,
+          "fields": 1,
+          "filename": 1,
+          "filename_lines": [
+            6
+          ],
+          "imports": 0,
+          "path": "tests/test_exact_topk_diversity.py",
+          "sha256": "3f22124f79e55ef5c29c46afda830ef2397fe7f7a574867a34fa26717c999e00",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 2520,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_grafana_dashboard_contract.py",
+          "sha256": "bf1618aae5ebb6821e393f6809ba04e9d9a2f3d2dafe6fa4620f0d7fcc6159cd",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 3704,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_handoff.py",
+          "sha256": "3913b37845e2d045641ef9faff35bf570474b3635d52700dbc36186baa73670e",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 4263,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_hybrid_azure_local_phi_runner.py",
+          "sha256": "3f638ef06e7b6f8c13b10a28ef53ed8dc3d7f0f16a38d129cfbb1dd75e9ee69d",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6441,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_neon_federated_contract.py",
+          "sha256": "f03ff60592faa73226d61ba3b8cdcee8c112fc3e6c8dc259db5913a57d3212ba",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 8862,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_neon_materializer.py",
+          "sha256": "f4955a8ee583f5d434cfa3bfb2149fcbb4824d32472b3caa70cac9b3951af891",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1631,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_neon_transfer_workflow.py",
+          "sha256": "d571bd89fbfc532e070998a18b5130e57ca89ac213937bac13727008b805ee8b",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 5993,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_openrouter_translation_benchmark_runner.py",
+          "sha256": "294b52ea2bd7858a883ff1f66085573f5309ef9f144b7f814f3cb34dd3069cec",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1965,
+          "fields": 0,
+          "filename": 1,
+          "filename_lines": [
+            7
+          ],
+          "imports": 0,
+          "path": "tests/test_plugin_retrieval_policy_benchmark.py",
+          "sha256": "818cc64e177bfe2a0b610a23d0944e34686cb8b56a43168cebdfc8f9ee7b65ee",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6138,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_portable_runtime.py",
+          "sha256": "16e9a5eca3c75d980a7de5d9bec78fdd7f19196b5e0fe28174ad11575c8d924b",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 3165,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_projection_batch_finalize.py",
+          "sha256": "cecaf930c8e21e5e8d7531d628934fdb3cc8d016683317af597285dd1dc5d2c2",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 5225,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_projection_consistency_verify.py",
+          "sha256": "036d8e71212abd204060f17cf7c7d4a07040da36a40fcce3297e3fb1bb31d6c1",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 7395,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_provenance_graph_experiment.py",
+          "sha256": "813d0b526fe4ed192cb54f0aeabc7dbcdaf457bce5f35d22c859db3db8ae2659",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 2257,
+          "fields": 1,
+          "filename": 1,
+          "filename_lines": [
+            6
+          ],
+          "imports": 0,
+          "path": "tests/test_real_corpus_exact_grouping.py",
+          "sha256": "327be5544b8302866ab32b045d5d9ea642b9ede7fa46a4321512f476ccf4e0a6",
+          "shared_fields": [
+            "text"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 11511,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_reconciliation.py",
+          "sha256": "483e461a1920b63c139939c3f17c5740b8ac941049d140e6246c3aee4ada0bc0",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 3709,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_reconciliation_candidate.py",
+          "sha256": "a7e790c9ce5977c3a618dc32a3953327c4e3858e45cb8c7264fd4b955eb2c026",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 11790,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_refresh_plan.py",
+          "sha256": "89c67581ea536b05ab5de4a1d3ec2b48122e3d87e619045d2c520f0be4f5ec5b",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 4635,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_refresh_readiness.py",
+          "sha256": "fef48583523dc41d5156d858e99dcd38bd398318ad2892a4bfde0205de571500",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 8863,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_shard_allocation.py",
+          "sha256": "f33334bf01b26408885eb94d8ca2543b645a75d05d821e1f1661efccadecdfce",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 10520,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_shard_bundle.py",
+          "sha256": "6918a49c71edd1a09a8b8236987e71b7cffa5d42e918e60b01a4d3041a36eaa8",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 12251,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_shard_integrity.py",
+          "sha256": "c5513f8d7e56cf964d3d27f212183a8dd357cd1a0f233487cc3b26fe02b3ea1b",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1721,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_shell_syntax_audit.py",
+          "sha256": "d4544b0e08b61d2cc9a5ed5bd9b2f38bead1dc4720476a98822205c882f24ae2",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 33319,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 1,
+          "path": "tests/test_speed_booster_export.py",
+          "sha256": "64a533771c20ac3ca42318d9b2985ba2fe5de7f9e8d894be12dd769c7c60051d",
+          "shared_fields": [],
+          "shared_imports": [
+            "session_search.search.search_corpus"
+          ],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 3641,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_translation_benchmark_core.py",
+          "sha256": "502e1ce8e3e72252b61a65ed84ab5b4f1e42a453cf4a2c585ebb74203f69f3af",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 2590,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_verifier_route_query_budget.py",
+          "sha256": "8744e60e524164c03b6147a77da231248d460fd76aef59cab7be99f63aeb78c9",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 4824,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "tests/test_verifier_session_metadata_batch.py",
+          "sha256": "78072d987c0966f2109b07f1c1abf93364bf756cf7e9727f4810152a36ede976",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 25568,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 1,
+          "path": "tests/test_xai_export.py",
+          "sha256": "d29440dc64f29e9e90ae59288f2abdb2a18f612811b27051fcd0c237d6b50b69",
+          "shared_fields": [],
+          "shared_imports": [
+            "session_search.search.search_corpus"
+          ],
+          "symbol": 0,
+          "symbol_lines": []
+        }
+      ],
+      "seed_fields": [
+        "text"
+      ],
+      "seed_imports": [
+        "session_search.search.fts_query",
+        "session_search.search.rerank_recall_rows",
+        "session_search.search.search_corpus"
+      ],
+      "selected": [
+        "experiments/008-real-corpus-exact-grouping/README.md",
+        "tests/test_authority_retrieval_benchmark.py",
+        "tests/test_azure_v3_dynamic_dictionary_runner.py",
+        "tests/test_azure_v3_protected_runner.py",
+        "tests/test_corpus_search.py",
+        "tests/test_deepseek_export.py"
+      ],
+      "selected_bytes": 55521,
+      "symbol_bytes": 0,
+      "target_sha256": "bbef8b2d830e5a6bf9bdd9d1a67aea537794ca8507c8e5898ab689df5f817354"
+    },
+    {
+      "candidate_bytes": 63048,
+      "candidate_count": 20,
+      "case": {
+        "id": "compact",
+        "repo": "theseus-dreaming-worker",
+        "revision": "47f13b44d6e50dddc81d092ad1802894b4ee3f08",
+        "symbol": "pack",
+        "target": "research/openrca/compact.py",
+        "test_root": null
+      },
+      "channels": {
+        "fields": [
+          "research/openrca/test_compact.py",
+          "research/openrca/trace_batch.py"
+        ],
+        "filename": [],
+        "imports": [],
+        "symbol": [
+          "research/openrca/test_compact.py"
+        ]
+      },
+      "omitted": [
+        "research/openrca/manifest.json",
+        "research/openrca/non-lfs-digests.json",
+        "research/openrca/retention-pins.json",
+        "research/openrca/token-receipt-pins.json",
+        "research/openrca/trace-manifest.json"
+      ],
+      "rows": [
+        {
+          "bytes": 2811,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/README.md",
+          "sha256": "f83c2becd0d952a08b8e2b8f4318d1532ded68c8be2fac491d1b6de92dd3dd10",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6729,
+          "fields": 2,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/batch.py",
+          "sha256": "6fdb3af61a0e0034a9cecdabcb875543427e68c3a74b48863679d97b9a77f619",
+          "shared_fields": [
+            "component",
+            "metrics"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 798,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/budget.py",
+          "sha256": "98c54a0cc20beaad422a77432880d480aabf490b53f6d40d0b811a4686158516",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 571,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/scratch.py",
+          "sha256": "85de5fc2af68d2d932c32d7a5efda863195a907c4929b600d4564abad873c18b",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1042,
+          "fields": 2,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/slice.py",
+          "sha256": "fc556ccb56b5eced40d05a593e9923ee2b6aa3b2d867c969537b746ab1f9a8a1",
+          "shared_fields": [
+            "component",
+            "metrics"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1045,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_batch.py",
+          "sha256": "b5535deef631ff82adb01b51d832517de9254b437e3601b4419fc21d3862dfe7",
+          "shared_fields": [
+            "component"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 971,
+          "fields": 1,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_budget.py",
+          "sha256": "d1b4586d6381dd86429c08695f5648789ca829c111f88799cc81a2416beb09fb",
+          "shared_fields": [
+            "component"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1606,
+          "fields": 4,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_compact.py",
+          "sha256": "0453659dbeb8d4f3245e172ab96f22d4019391eed8c827a32bc4b6e7cac8f744",
+          "shared_fields": [
+            "component",
+            "evidence",
+            "metrics",
+            "ranks"
+          ],
+          "shared_imports": [],
+          "symbol": 5,
+          "symbol_lines": [
+            2,
+            11,
+            12,
+            15,
+            17
+          ]
+        },
+        {
+          "bytes": 1898,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_io_boundary.py",
+          "sha256": "b66aa013632aff2be52fd47cf08b36be822800f55099e6e3aacdf1b902366deb",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 886,
+          "fields": 2,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_slice.py",
+          "sha256": "7298dd196833113ca2f81bb19c3c97cf1351bd446ee2227151b22019b8379c48",
+          "shared_fields": [
+            "component",
+            "metrics"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1764,
+          "fields": 3,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_trace.py",
+          "sha256": "236ecd2a908f2507efe479ce2a3ffeafa81f72b223a2eca347dac04891781da6",
+          "shared_fields": [
+            "component",
+            "metrics",
+            "ranks"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 3652,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_verify_budget.py",
+          "sha256": "ef15e03593033bce8d0d5a4b78c9c1466c7027dea8a3b6b347216a32fb385137",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 7020,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_verify_metric.py",
+          "sha256": "68b89b552884accd8eea35a738b2bac5d0c5391ccce5723ad28fb1a16a17c0e8",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 1343,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_verify_token.py",
+          "sha256": "8d564f99b86a75987f5bfc90352fd9e5df8d1c6d3c01946b0d5eb757bf7c29ab",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6944,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/test_verify_trace.py",
+          "sha256": "65ec75a8f15697b9aa98a90a27f26965e91402ffa856d07b2bc2ed2caccc6011",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 832,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/tokenizer_setup.py",
+          "sha256": "f061651a4959035788e3f3e8020d851c84c883a8a2214a4587f155a3e0308dbd",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 7243,
+          "fields": 4,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/trace_batch.py",
+          "sha256": "5eae38e079b2c0bca5b036e27ee9a74096bda003991eb083e8516ec533e24291",
+          "shared_fields": [
+            "component",
+            "evidence",
+            "metrics",
+            "ranks"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 4598,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/verify_budget.py",
+          "sha256": "bcc1db9661f36d275c6b20eb2eb805a50066b8c1e5694f288d8404f3e414573d",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 4317,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/verify_token.py",
+          "sha256": "3aa2c4273078fae4dae2a4847dd3305bbb196e6a5ab688ee45823f667ecaebb8",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6978,
+          "fields": 0,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/openrca/verify_trace.py",
+          "sha256": "47cb779404a888781b8f910b21c448ecd526733857ca0ba7bf360a74f154eae7",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        }
+      ],
+      "seed_fields": [
+        "component",
+        "evidence",
+        "metrics",
+        "ranks"
+      ],
+      "seed_imports": [],
+      "selected": [
+        "research/openrca/test_compact.py",
+        "research/openrca/trace_batch.py"
+      ],
+      "selected_bytes": 8849,
+      "symbol_bytes": 1606,
+      "target_sha256": "b73cb467600911f2af6d3262350f4e3c9dfe2c0cafae5645e61760554e9f84b9"
+    },
+    {
+      "candidate_bytes": 16760,
+      "candidate_count": 2,
+      "case": {
+        "id": "replay",
+        "repo": "theseus-dreaming-worker",
+        "revision": "d2125e2374776bc6085b788b46a075402342a7c3",
+        "symbol": "record_task_outcome",
+        "target": "research/model-pool/replay.py",
+        "test_root": null
+      },
+      "channels": {
+        "fields": [
+          "research/model-pool/test_replay.py"
+        ],
+        "filename": [
+          "research/model-pool/README.md"
+        ],
+        "imports": [],
+        "symbol": []
+      },
+      "omitted": [
+        "research/model-pool/formal/PoolJournal.lean",
+        "research/model-pool/formal/README.md",
+        "research/model-pool/formal/check.sh",
+        "research/model-pool/formal/compare-traces.mjs",
+        "research/model-pool/live-acceptance/README.md",
+        "research/model-pool/live-acceptance/continuation.jsonl",
+        "research/model-pool/live-acceptance/critique.jsonl",
+        "research/model-pool/live-acceptance/executed-continue.mjs.txt",
+        "research/model-pool/live-acceptance/executed-critique.mjs.txt",
+        "research/model-pool/live-acceptance/executed-run.mjs.txt",
+        "research/model-pool/live-acceptance/generate-live-source.py",
+        "research/model-pool/live-acceptance/heldout-critique-raw-4096.jsonl",
+        "research/model-pool/live-acceptance/heldout-critique-raw-8192.jsonl",
+        "research/model-pool/live-acceptance/heldout-live-v3-manifest.json",
+        "research/model-pool/live-acceptance/heldout-live-v3-observations.jsonl",
+        "research/model-pool/live-acceptance/heldout-live-v3-readback.json",
+        "research/model-pool/live-acceptance/heldout-live-v3-replay.jsonl",
+        "research/model-pool/live-acceptance/heldout-live-v5-manifest.json",
+        "research/model-pool/live-acceptance/heldout-live-v5-observations.jsonl",
+        "research/model-pool/live-acceptance/heldout-live-v5-readback.json",
+        "research/model-pool/live-acceptance/heldout-live-v5-receipt.json",
+        "research/model-pool/live-acceptance/heldout-live-v5-replay.jsonl",
+        "research/model-pool/live-acceptance/heldout-live-v6-raw-manifest.json",
+        "research/model-pool/live-acceptance/heldout-live-v6-raw-observations.jsonl",
+        "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+        "research/model-pool/live-acceptance/heldout-source.json",
+        "research/model-pool/live-acceptance/manifest.json",
+        "research/model-pool/live-acceptance/observations.jsonl",
+        "research/model-pool/live-acceptance/preflight-heldout.mjs",
+        "research/model-pool/live-acceptance/raw-custody.mjs",
+        "research/model-pool/live-acceptance/run-heldout-critique.mjs",
+        "research/model-pool/live-acceptance/run-heldout-live.mjs",
+        "research/model-pool/live-acceptance/run-heldout-raw.mjs",
+        "research/model-pool/live-acceptance/verify-heldout-live-v5.mjs",
+        "research/model-pool/live-acceptance/verify-heldout-live.mjs",
+        "research/model-pool/live-acceptance/verify-heldout-raw.mjs",
+        "research/model-pool/live-acceptance/verify.mjs",
+        "research/model-pool/quality/README.md",
+        "research/model-pool/quality/cases.json",
+        "research/model-pool/quality/handles-compatible-observation.jsonl",
+        "research/model-pool/quality/handles-schema-rejected.jsonl",
+        "research/model-pool/quality/nim-first-observation.jsonl",
+        "research/model-pool/quality/nim-first-observation.md",
+        "research/model-pool/quality/nim-lightning-observation.jsonl",
+        "research/model-pool/quality/nim-lightning-process.json",
+        "research/model-pool/quality/nim-native-schema-observation.jsonl",
+        "research/model-pool/quality/nim-reasoning-budget.md",
+        "research/model-pool/quality/nim-reasoning-observation.jsonl",
+        "research/model-pool/quality/observations.json",
+        "research/model-pool/quality/packet-handles.md",
+        "research/model-pool/quality/packet-handles.mjs",
+        "research/model-pool/quality/run-bounded.sh",
+        "research/model-pool/quality/run-handles.mjs",
+        "research/model-pool/quality/run-nim.mjs",
+        "research/model-pool/quality/run.mjs",
+        "research/model-pool/quality/strict-json.py",
+        "research/model-pool/quality/test-handles.mjs",
+        "research/model-pool/quality/test_launcher.py",
+        "research/model-pool/quality/verify-handles-observation.mjs",
+        "research/model-pool/quality/verify-nim-reasoning.mjs",
+        "research/model-pool/quality/verify.mjs",
+        "research/model-pool/result.json"
+      ],
+      "rows": [
+        {
+          "bytes": 10413,
+          "fields": 0,
+          "filename": 1,
+          "filename_lines": [
+            133
+          ],
+          "imports": 0,
+          "path": "research/model-pool/README.md",
+          "sha256": "471d374f1d2713f355bc8f10ea7be31cf9886bd43a61ea96dc293bd72e348199",
+          "shared_fields": [],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        },
+        {
+          "bytes": 6347,
+          "fields": 4,
+          "filename": 0,
+          "filename_lines": [],
+          "imports": 0,
+          "path": "research/model-pool/test_replay.py",
+          "sha256": "bd06c987f966ee5606f4b8c5c67833429731af507bcc72329b4e38203d3aee6b",
+          "shared_fields": [
+            "attempts",
+            "complete",
+            "partial",
+            "unknown"
+          ],
+          "shared_imports": [],
+          "symbol": 0,
+          "symbol_lines": []
+        }
+      ],
+      "seed_fields": [
+        "any_exact",
+        "attempts",
+        "both_exact",
+        "complete",
+        "empty",
+        "mean",
+        "min",
+        "partial",
+        "tasks",
+        "unknown"
+      ],
+      "seed_imports": [],
+      "selected": [
+        "research/model-pool/README.md",
+        "research/model-pool/test_replay.py"
+      ],
+      "selected_bytes": 16760,
+      "symbol_bytes": 0,
+      "target_sha256": "95b24a7b58e3b39c89a60792d352a495328f92beb794616fd1d1e5574ecb5eef"
+    }
+  ]
+}
