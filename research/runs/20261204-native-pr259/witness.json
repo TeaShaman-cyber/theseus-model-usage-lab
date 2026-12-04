@@ -1,0 +1,31 @@
+{
+  "empty_merge": {
+    "node": "v18.19.1",
+    "original": {
+      "revision": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+      "sha256": "91cfe8dfc92e810cb129c1855870402fc60347a7ed7f7e94830deded813f3a5b",
+      "default_empty_error": "GROUP_RESULT_LIMIT_INVALID",
+      "explicit_zero_error": "GROUP_RESULT_LIMIT_INVALID",
+      "explicit_one": []
+    },
+    "corrected": {
+      "revision": "864335c192621ea1307cf3a99b05c4a423124ddb",
+      "sha256": "c5f8a30597ce94165c772679c4c99e13fc542004553c8130320b86e2d21b8a02",
+      "default_empty": [],
+      "explicit_zero_error": "GROUP_RESULT_LIMIT_INVALID",
+      "explicit_one": []
+    }
+  },
+  "budget": {
+    "revision": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+    "session_id": "session-a",
+    "texts": ["lightweight IDE", "lightweight IDE", "lightweight IDE unique"],
+    "query": "lightweight IDE",
+    "scopes": ["dialogue", "evidence"],
+    "scoped_limit2_budget2": [["lightweight IDE", 2]],
+    "scoped_limit2_budget3": [["lightweight IDE", 2]],
+    "scoped_limit2_budget10": [["lightweight IDE", 2]],
+    "unfiltered_limit2_budget3": [["lightweight IDE", 2]],
+    "scoped_limit3_budget10": [["lightweight IDE", 2], ["lightweight IDE unique", 1]]
+  }
+}
