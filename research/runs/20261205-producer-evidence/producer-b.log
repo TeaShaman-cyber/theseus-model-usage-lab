@@ -1,0 +1,6 @@
+dekko: mapped 355 files (python 303, javascript 52)
+  symbols: 3263 functions/methods, 291 types, 144 variables
+  call edges: 6417 resolved, 1064 ambiguous, 13945 external
+  skipped: no grammar installed 21
+  NOT parsed (no symbols, no edges): sql 15, bash 6 -- grammar not installed; install the extras to map them: pip install 'dekko[all]'  (or: uv tool install 'dekko[all]')
+  wrote MAP.md (59.3 KB), map.json (3798.1 KB), 47 pages under map/ (2041.0 KB)

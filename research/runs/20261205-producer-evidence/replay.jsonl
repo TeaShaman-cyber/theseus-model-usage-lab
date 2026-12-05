@@ -1,0 +1,2 @@
+{"case": "a", "revision": "6d7ba485cb8e6f773520c49874deabf044046bf0", "workflow_build_step_exit": 1, "projection_equal": true, "parsed_rows": 353, "detail_pages": 47, "note": "Timestamp/root-dependent artifact bytes not asserted identical"}
+{"case": "b", "revision": "89824d1d3282cb3f7c7ad84502538f2b6f0c7dc0", "workflow_build_step_exit": 0, "projection_equal": true, "parsed_rows": 355, "detail_pages": 47, "note": "Timestamp/root-dependent artifact bytes not asserted identical"}

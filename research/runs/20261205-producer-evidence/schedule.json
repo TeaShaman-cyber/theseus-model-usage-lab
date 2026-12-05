@@ -1,0 +1,80 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "super-map-a-base",
+      "model": "super",
+      "family": "map",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "454d77c8589c15f9dc13e60745ca89f2b2346883971f79141a5918b40d986566",
+      "wire_sha256": "836e6bc88531cd5809fef537e0c0deda88e397119cbbf6ed8d3f7d520715a486"
+    },
+    {
+      "id": "super-map-b-evidence",
+      "model": "super",
+      "family": "map",
+      "case": "b",
+      "arm": "evidence",
+      "plan_sha256": "09a7b9f76733ffcea1fb0b9a26ba6faf0ae40973d4bbf3d0315ca86bf525e6bd",
+      "wire_sha256": "f10d56e5f13b1d9265ba617a75d9c2b1ba834c1aeed1e6ebc9baa8d6a1612504"
+    },
+    {
+      "id": "super-map-a-evidence",
+      "model": "super",
+      "family": "map",
+      "case": "a",
+      "arm": "evidence",
+      "plan_sha256": "c88d7b3bccb676b76bfd25925cf4782474a2b1ab3dc9cf38c77e1b665ba31a71",
+      "wire_sha256": "5557b3351d9f96c9e0b2cb0f7981d692298bb954a40f6c5a8bcb839720db3f8d"
+    },
+    {
+      "id": "super-map-b-base",
+      "model": "super",
+      "family": "map",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "7e9e7babe01ff186b72bbef3659792b155c46442878c9e934ca060abbc028d7b",
+      "wire_sha256": "4b76daeed758c1ef9d8e225a2c3c3759e9d5a17eac57ff36928d526ff19813a3"
+    },
+    {
+      "id": "lightning-map-b-base",
+      "model": "lightning",
+      "family": "map",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "5c1c5611ddc435ec8e3caff9bd3269ae7922f414090623a6974299784184f2a1",
+      "wire_sha256": "37912a92f31e02c9e517e2c0dee7f5ab0e76e5fc90f3c5a246f919c6ea4ac525"
+    },
+    {
+      "id": "lightning-map-a-evidence",
+      "model": "lightning",
+      "family": "map",
+      "case": "a",
+      "arm": "evidence",
+      "plan_sha256": "e9bd4c57845db490fbd8e8507bd3ec2759a36f9bbf9b4908f0f818e6db3b9271",
+      "wire_sha256": "dee03f8eabb76b2e39452314034add47262ab590f012ac5ad0bd537f19b4453c"
+    },
+    {
+      "id": "lightning-map-b-evidence",
+      "model": "lightning",
+      "family": "map",
+      "case": "b",
+      "arm": "evidence",
+      "plan_sha256": "30167e2a05d49b4664b438ef48d6f244ce1181344224d8319096b3ac9b68bdd9",
+      "wire_sha256": "7080b7feffab49234dd1b7d3ce12380cd9035d4a28f1efed6fd125ebfdabd437"
+    },
+    {
+      "id": "lightning-map-a-base",
+      "model": "lightning",
+      "family": "map",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "8737f2487c8efda09f34c2dda80d2c33d4e861a539a5cf066fea380bfc7f8bd8",
+      "wire_sha256": "cced453f4a52241a2340492ff9f57a6acf875413215d8233c8ee241c31c445cb"
+    }
+  ],
+  "max_attempts": 8,
+  "stop": "No retries, stop on incomplete transport or nonzero reported cost, one in flight per model, no paid fallback.",
+  "limitation": "One selected historical family, two revisions, one sample per cell. Evidence is generic lexical path selection and measured producer metadata, not a gold finding. No later test content, evaluator results or semantic rule."
+}

@@ -1,0 +1,201 @@
+{
+  "source_revision": "89824d1d3282cb3f7c7ad84502538f2b6f0c7dc0",
+  "generator": "dekko",
+  "schema_version": 11,
+  "generator_version": "1.9.0",
+  "source_sha256": {
+    ".github/workflows/repository-map.yml": "fbfba655c8601bdf6a6662b988b71170ec8e550c5bee489b9b709930ed5aa817",
+    "scripts/verify_repository_map.py": "5406808b9a564c173f180493c81dc18bcf402a6c9e9c3ecf2b670348e0a65c59"
+  },
+  "git_tree_listing_sha256": "90cb4f953b3a71edd31d4d117668a11f971843437d218cccd8f3aa6d485c102a",
+  "artifact_sha256": {
+    "map.json": "85dcc36c718d8669286ee74a3f64ae93a6ab2ac5c59c0bb913ed05a62f4c6c86",
+    "MAP.md": "a506abbaa87135d0b6498a694c155a3ae9bbadf01105e6f35bc0b78585f77dd6",
+    "map/arcade-session-search-materializer-src-session-search-arcade-materializer.md": "4d869968e5807fc2e948c10b9b5e60277d8d156da10eff0d71c88a4853217fae",
+    "map/experiments-002-provenance-graph.md": "06b73dd4b6f7d29311880bddf95ae4da8f61adfa59cd3330a4130a4ffbaa2724",
+    "map/experiments-003-authority-retrieval-benchmark.md": "3262bd88af17aba3874a61410e461d4387bba1499d4cca2e2c22cd8030aca945",
+    "map/experiments-004-reconciliation-candidate.md": "35295e707df5b2711ea80e63da9fb70fd3c8223a8eb9abe6266eb1b25e2237d4",
+    "map/experiments-005-translation-provider-selection.md": "6bdf331fbfa1d63451e61b68a623d4db4f903daaa292fa990b7bfc80ff91b0a6",
+    "map/experiments-006-plugin-retrieval-policy-usability.md": "23248f65909970260f7724b0b5f1381339605ea09805412c1e73447cfedf0e1a",
+    "map/experiments-007-exact-topk-diversity.md": "1448bdca5fbb5274a3181a7100889d7a62bec53b1e1a74ee7619af611693b281",
+    "map/experiments-008-real-corpus-exact-grouping.md": "6180f44afbdc00d9d1e1191b51c9d2c493cdc7a340419f2350d515483ba4648f",
+    "map/experiments-009-mmr-diversity.md": "99523bd300d3e46e9b7f21c408cee72e0d7b261b413e20ac2e5946c317d543d2",
+    "map/experiments-010-candidate-ranker-separation.md": "3c2c39695f5bfe22b9a6b60a4a6c8088384dc92bedf5c379638872feb3e9487d",
+    "map/experiments-011-local-candidate-policy.md": "6fb8b9693435fd6a241f8c94ade7501348249c76d28a2bc8e70f4406c85dcc0b",
+    "map/experiments-012-independent-holdout.md": "30134bb9ce8dc651d69bae119b3ca862ff22aa1aa48b88d29d5602b23250fe11",
+    "map/experiments-013-per-session-cap-curve.md": "f8b52c0cf61b24d126fefdb9e486a81e83590f79b5730c6fd51b375a283b570d",
+    "map/experiments-014-multilingual-lexical-seam.md": "39496d2d30d90ee5ba1bad9d64a1f13f6da4aa6038de36401c1e6cc6ce7c3958",
+    "map/experiments-016-multilingual-ranking.md": "41c3c23c49e571b4f3373d6c45712e751454b561d9dda7da8cc607d54697088e",
+    "map/experiments-016-sparse-view-planner.md": "25f6fdc0210d0c0a9b7416b5cb74d69c53c3d527d0d5ab11f4f88ae210bc5fc8",
+    "map/experiments-017-dual-lexical-view-fusion.md": "3f8d561ac4895257943beb3fe2c6fb454c7a0c8cfc613ac57bf75b094e7f95ad",
+    "map/experiments-018-selective-sparse-view.md": "4e3ad999ce357aa913f4338b3fc6957963b56147942258b852ba97f2ab055b57",
+    "map/experiments-019-cli-semantic-sidecar.md": "95e0646ed1e4397740effc11a569d0c966b2d9f1ba5aca2c3a9f0f322aecce07",
+    "map/experiments-044-semantic-search-live.md": "0f8ff69b7a0ad6262d338ac5fe2836013b30ac87029b4f227c811bcf1445a406",
+    "map/experiments-045-semantic-capture-cost.md": "e1c22e4ed624fed48010b937a3c4d849774ec9a747a7f069ac6698cfc6a7596e",
+    "map/experiments-046-semantic-query-batch.md": "34f75f82ab0b3b69cbea2d6720f0750f210c501ac2179b71ed9896ff214cb316",
+    "map/experiments-047-semantic-grouped-readback.md": "8cdbda9235894cd826986ec44d373bf8ff27efff961e6ae81d741accdfbd5e72",
+    "map/experiments-050-semantic-byte-witness-live.md": "fe91b330e5b1dcbb3601ccdeb2600781bef411a8e52e6867e98f2625bac730d9",
+    "map/experiments-059-semantic-pages-live.md": "78e33dbb04aa1ce200d4ba89fb99fa1db07c7bf1647ead78e85db73b0e0b19bb",
+    "map/experiments-060-semantic-depth-50.md": "4e592fbbc9f86d102e0d5705c27d0f995373b1c3c56bce5662003e9a6c72324a",
+    "map/experiments-061-bounded-artifact.md": "ffbc8722fdf625ad99c98a75db07f953188911ee0106fb851e7a498c2fecee5d",
+    "map/experiments-062-historical-pages-live.md": "f08ef6bdaf7ba4da040e27562aba67d9497c73aad72ed07051f4d4539fab6303",
+    "map/experiments-063-historical-read-budget.md": "65b1548a977dd2add463e6f57fd687efcdbc78b4af1679d7e9afc5ffed4e1ffc",
+    "map/experiments-064-user2-window-encoding.md": "21bfcbaa9b68fd8200aa2ce9af2be5c2135242eada061dbb2f6cca8ab98fd026",
+    "map/experiments-065-local-window-sidecar.md": "ea6aa48169366b131064fe4a674bd16c2ac5eb36964a274d6d23ec3cd0b717ea",
+    "map/experiments-066-long-window-stream.md": "be73bba721bbaa783e94cd324cbe224a3eca27f7b21322f54ff3f6e0b7ad5f5b",
+    "map/experiments-072-maxsim-matrix-contract.md": "7be630ac065777d2e3f7831e22c53263c2acf2b4695af79fd34ef9ef95b68796",
+    "map/experiments-073-maxsim-operator-offline.md": "691874e949f05be050febc8d377d4d0111cfd25ed079942e77139ee5ab7789c6",
+    "map/experiments-074-maxsim-cli-live.md": "34a62fbb79c2b9381348cb574beba9e3f5811f8a27fc10ae72619993b2701d3f",
+    "map/functions-experiments-late-delivery.md": "c550e29430e718ba2aed83967cdc8d9983766000a84839021ab86cb77b8cfa6b",
+    "map/functions-router.md": "bbc8d5de8123d17f89e7185e509df1273c2c22bc1790f512f91252054da79f07",
+    "map/functions-shard.md": "39ed770de5434c3b76a83763b744e982e16839c2df81223c25039698f93f6fdf",
+    "map/functions-tests.md": "6336e392a1a17a800658e99dfde83b6befaebc2ff52c7855c1ef51adfd53fff3",
+    "map/functions.md": "b57737ea7b5853f51f1e4559ce93433fc91df726be87ae148eb586fed15d6b15",
+    "map/qa-ast-grep.md": "831eef77e7543641cfbaa6aa773055f7e85faae3fbe4064c217f4cb5e791bd05",
+    "map/qa-crap.md": "5195a2b074c25ad84de6eaff990558eeae63ba63c0942840e769fff1115f29c0",
+    "map/scripts.md": "d5b429e1ee2df57b04538538066f13ca0c34c1ba44e66edcdfafb59247db2994",
+    "map/session-search.md": "42e05ee7e3ff89bda0a4add401a2645f84d60660abca1e96b381750e69b7c56c",
+    "map/sql-neon.md": "6bb052653462ad78e87aca676c1244b42937c161fa11df855a2010d20edf41be",
+    "map/tests.md": "aaeecabaeacfd88b49f0a08b6304cc31140f80ade49af041b9ecd26b8025290a",
+    "map/tools-pr.md": "59fbf7abf09e82539dcbf67d014ce2ff4a8c7d07cc8b487f21a1a5ca56d8a516"
+  },
+  "map_rows": 376,
+  "parsed_rows": 355,
+  "detail_page_count": 47,
+  "rows": [
+    {
+      "literal": ".github/workflows/repository-map.yml",
+      "git_type": "100644 blob",
+      "map_rows": 0,
+      "parsed_rows": 0,
+      "root_literal": false,
+      "detail_pages": []
+    },
+    {
+      "literal": "functions/router/",
+      "git_type": "040000 tree",
+      "map_rows": 5,
+      "parsed_rows": 5,
+      "root_literal": true,
+      "detail_pages": [
+        "map/functions-router.md"
+      ]
+    },
+    {
+      "literal": "functions/shard/",
+      "git_type": "040000 tree",
+      "map_rows": 3,
+      "parsed_rows": 3,
+      "root_literal": true,
+      "detail_pages": [
+        "map/functions-shard.md"
+      ]
+    },
+    {
+      "literal": "grafana/README.md",
+      "git_type": "100644 blob",
+      "map_rows": 0,
+      "parsed_rows": 0,
+      "root_literal": false,
+      "detail_pages": []
+    },
+    {
+      "literal": "scripts/verify_repository_map.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false,
+      "detail_pages": [
+        "map/scripts.md"
+      ]
+    },
+    {
+      "literal": "session_search/barn_recovery.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false,
+      "detail_pages": [
+        "map/session-search.md"
+      ]
+    },
+    {
+      "literal": "session_search/chatgpt_export.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": true,
+      "detail_pages": [
+        "map/session-search.md"
+      ]
+    },
+    {
+      "literal": "session_search/corpus_store.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": true,
+      "detail_pages": [
+        "map/session-search.md"
+      ]
+    },
+    {
+      "literal": "session_search/deepseek_export.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false,
+      "detail_pages": [
+        "map/session-search.md"
+      ]
+    },
+    {
+      "literal": "session_search/shard_integrity.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false,
+      "detail_pages": [
+        "map/session-search.md"
+      ]
+    },
+    {
+      "literal": "session_search/speed_booster_export.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false,
+      "detail_pages": [
+        "map/session-search.md"
+      ]
+    },
+    {
+      "literal": "session_search/xai_export.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false,
+      "detail_pages": [
+        "map/session-search.md"
+      ]
+    },
+    {
+      "literal": "tests/test_repository_map.py",
+      "git_type": "100644 blob",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false,
+      "detail_pages": [
+        "map/tests.md"
+      ]
+    },
+    {
+      "literal": "tools/dev/check",
+      "git_type": "100755 blob",
+      "map_rows": 0,
+      "parsed_rows": 0,
+      "root_literal": false,
+      "detail_pages": []
+    }
+  ]
+}
