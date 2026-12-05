@@ -1,0 +1,30 @@
+{
+  "id": "lightning-a-rule",
+  "wire_sha256": "2803d010e79630440fe859adc256f5d7de2615d55e6176e1b3b787bf104fabad",
+  "prompt_sha256": "59b9057016cd414b533d2e8ffaef0e68d25df0e4e1a9a55052076a836cf4c074",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3371,
+    "completion_tokens": 24231,
+    "total_tokens": 27602
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.336,
+  "stream_done": true,
+  "output_chars": 807,
+  "reasoning_chars": 94606,
+  "reasoning_present": true,
+  "first_event_seconds": 0.524,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 24045,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/report.py\",\n      \"line\": 51,\n      \"kind\": \"omission\",\n      \"claim\": \"The CRAP report omits Python files under scripts/, even though they are tracked sources with coverage data, resulting in incomplete unit coverage.\",\n      \"evidence\": \"In report.py, the file filtering loop (lines 44-51) only includes paths starting with session_search/ for Python, skipping scripts/... Python files via else: continue. The coverage.ini sources include scripts, and the project's tracked Python paths explicitly list scripts/... files.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The workflow produces an incomplete CRAP report when the repository contains Python files under scripts/, as those units are excluded from the report despite having coverage data.\"\n}",
+  "final_sha256": "367793f66d83d7ebcd841156c1ba8988aead5ed00bd7b4bdb3eb296c441abfed",
+  "capture_sha256": "d3275d28ed03e4c8f95658615c27aff0e996e90fa1c3b9a81d34661b00ad2895",
+  "response_sha256": "786c8e5764d45671614bcc8b6aff5528bfb8514de5b6a7a8b15e321cc46f69b2",
+  "seconds": 189.359,
+  "status": "COMPLETE"
+}
