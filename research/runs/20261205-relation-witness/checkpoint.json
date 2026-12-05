@@ -1,0 +1,34 @@
+[
+  {
+    "id": "lightning-crap-b-evidence",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 49.253,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3573,
+      "completion_tokens": 6309,
+      "total_tokens": 9882
+    },
+    "raw_bytes": 690478,
+    "gzip_bytes": 18567,
+    "reasoning_tokens": 6267
+  },
+  {
+    "id": "lightning-crap-a-relation",
+    "state": "DISPATCHED"
+  },
+  {
+    "id": "lightning-crap-b-relation",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-crap-a-evidence",
+    "state": "UNSTARTED"
+  }
+]
