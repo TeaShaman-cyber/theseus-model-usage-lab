@@ -1,0 +1,30 @@
+{
+  "id": "super-a-rule",
+  "wire_sha256": "1290a41443dfaca502d85dc2d470d5f2796a7e5060e504b6e6e04a09160a070b",
+  "prompt_sha256": "59b9057016cd414b533d2e8ffaef0e68d25df0e4e1a9a55052076a836cf4c074",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3371,
+    "completion_tokens": 10455,
+    "total_tokens": 13826
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.514,
+  "stream_done": true,
+  "output_chars": 2132,
+  "reasoning_chars": 41311,
+  "reasoning_present": true,
+  "first_event_seconds": 0.666,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 9952,
+  "final_content": "{\"findings\": [{\"file\": \"qa/crap/report.py\", \"line\": 19, \"kind\": \"logic_error\", \"claim\": \"score_function computes line coverage from `record` itself instead of from the record's line mapping. The loop binds counts to record.branches for the branch kind but to the bare record for the line kind, then calls counts.items() and treats each v as (covered, total). Expected behavior: when a function's span has no branch points, fall back to line coverage using record.lines so the row gets coverage_kind=\\\"line\\\", covered/total from DA hits, and a computed crap score. Actual behavior: the line branch scores the coverage record object as though it were a line->(covered,total) mapping; since the record object exposes .branches rather than behaving as that mapping, report.py raises AttributeError and aborts before writing crap.json/crap.md (and if it were item-iterable it would score the wrong keys). Concrete valid input: a tracked Python module under session_search/ containing a straight-line function with no control-flow branches, such as a simple accessor in session_search/artifact.py, whose python.lcov has DA line hits but no BRDA entries in the function's span; qa/crap/run.sh then produces python.lcov yet report.py crashes at the line-coverage fallback instead of emitting a line-kind row.\", \"evidence\": \"qa/crap/report.py lines 13-31: line 16 initializes the row for record=None; line 19 is `for kind, counts in ((\\\"branch\\\", record.branches), (\\\"line\\\", record)):`; lines 20-24 iterate `counts.items()` summing `v[0]` and `v[1]` and return on the first kind with total. Because `record`, not `record.lines`, is used for \\\"line\\\", any function span with zero branch points reaches the invalid line branch.\", \"qa_known\": false}], \"assessment\": \"One actionable behavioral defect is established: report.py's line-coverage fallback scores the coverage record object itself instead of its line mapping, so valid Python inputs whose functions have spans without branch points crash report.py (or mis-score) rather than emitting line-kind CRAP rows. No other defect is established from the supplied materials on valid inputs.\"}",
+  "final_sha256": "4e1469549e63bc896c2931bd2370e86f3904b1f14a91a68a304b5cb2d722787c",
+  "capture_sha256": "f65d11ce784649f65ac1ed3d49ab0433a4f474ac5a4c8ce67d5eb4c89cc89958",
+  "response_sha256": "7c0f18bb529392cb4106b687b86ad777abfa2755f21e605b1132d4df812b020a",
+  "seconds": 93.522,
+  "status": "COMPLETE"
+}

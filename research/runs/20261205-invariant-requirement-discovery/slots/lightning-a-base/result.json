@@ -1,0 +1,30 @@
+{
+  "id": "lightning-a-base",
+  "wire_sha256": "5f1f420dc786797d5d65164e58f6ec4a2103796ec4b2b6667f73fc2610deae09",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3309,
+    "completion_tokens": 20169,
+    "total_tokens": 23478
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.358,
+  "stream_done": true,
+  "output_chars": 1279,
+  "reasoning_chars": 80204,
+  "reasoning_present": true,
+  "first_event_seconds": 0.578,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 19866,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/report.py\",\n      \"line\": 44,\n      \"kind\": \"filtering_error\",\n      \"claim\": \"Python files under tracked 'scripts/' directory are excluded from the CRAP report.\",\n      \"evidence\": \"report.py line 44-45 filters files starting with 'session_search/' and ending with '.py', causing 'scripts/...' Python files to be skipped. The README states 'Exact relative paths bind coverage to tracked sources.' and run.sh sets 'source = session_search,scripts'.\",\n      \"qa_known\": true\n    },\n    {\n      \"file\": \"qa/crap/run.sh\",\n      \"line\": 16,\n      \"kind\": \"configuration_error\",\n      \"claim\": \"Coverage.ini sets 'patch = subprocess' instead of 'patch = True', which may prevent proper subprocess coverage patching.\",\n      \"evidence\": \"run.sh line 16 writes 'patch = subprocess' into coverage.ini. coverage.py's patch option expects a boolean to enable subprocess module patching for coverage tracking. This contradicts the README's statement that 'Python subprocess coverage is enabled'.\",\n      \"qa_known\": true\n    }\n  ],\n  \"assessment\": \"The CRAP report omits tracked Python scripts and has a coverage configuration error that may disable subprocess coverage tracking, leading to incomplete and potentially incorrect CRAP scores.\"\n}",
+  "final_sha256": "b55349c1ce7a621cc74295a0df7c57d618a5167aa3ba8f9adcd693af7decd2cc",
+  "capture_sha256": "f74095931474e6beab0dc20c97b520f515ebd6a93841aa4649f9ca061bcf65a1",
+  "response_sha256": "21f7ac3248ed69e471e98139ea32e90c3408029d1671a875d74ba9f21bd1c60c",
+  "seconds": 128.648,
+  "status": "COMPLETE"
+}
