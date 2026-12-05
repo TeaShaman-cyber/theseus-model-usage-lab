@@ -101,11 +101,27 @@
   },
   {
     "id": "super-map-b-rule",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 132.671,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 2004,
+      "completion_tokens": 15403,
+      "total_tokens": 17407
+    },
+    "raw_bytes": 1408040,
+    "gzip_bytes": 48331,
+    "reasoning_tokens": 15262
   },
   {
     "id": "super-pagination-b-base",
-    "state": "UNSTARTED"
+    "state": "DISPATCHED"
   },
   {
     "id": "super-map-a-base",

@@ -1,0 +1,30 @@
+{
+  "id": "super-map-b-rule",
+  "wire_sha256": "940c498556cf3d5fe008fc4ac51f6696fd2f75443bdab86e11542bba85611afb",
+  "prompt_sha256": "c13968168f4fc43bb85c7fe9133cb647fef18ad7463708f90dade69aa7036700",
+  "source_sha256": "f993415a21b81725424232bfdd786accbb7e9969dd979e1031ac53deeb418309",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 2004,
+    "completion_tokens": 15403,
+    "total_tokens": 17407
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.502,
+  "stream_done": true,
+  "output_chars": 674,
+  "reasoning_chars": 66294,
+  "reasoning_present": true,
+  "first_event_seconds": 0.659,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 15262,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect established on valid inputs. The verify script requires each REQUIRED_PATHS entry to be both successfully parsed (row.error is None) and present in the concatenated navigation pages; directory prefixes are trailing-slash delimited to avoid sibling-path false positives; the workflow pins SOURCE_SHA and re-confirms it with git rev-parse HEAD, confines generated outputs to untracked artifacts, and reads all paginated MAP.md/map/*.md pages. No concrete missing, extra, or misclassified item is evidenced by the supplied materials (no dekko output specification, repository contents, or QA evidence provided).\"}",
+  "final_sha256": "3ac3ef26628eb562c6a7dcbf8eaba61f34852da54ec4c1a5547176c45bba715e",
+  "capture_sha256": "3a17569ad0fc623e85f726f700b410a2b18bcde4b3d9dd81497c835334b92d63",
+  "response_sha256": "82473e70b12e492493d917def0303ed04d20ed3242e574cabc246f8da90acadf",
+  "seconds": 132.671,
+  "status": "COMPLETE"
+}
