@@ -1,0 +1,31 @@
+{
+  "id": "deepseek-flash-crap-a",
+  "wire_sha256": "1aff84af4337544a15c3e0e1497eba932be830e4fa493328f4c0b228f4fb83b4",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3048,
+    "completion_tokens": 12671,
+    "total_tokens": 15719
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.68,
+  "stream_done": true,
+  "output_chars": 612,
+  "reasoning_chars": 51671,
+  "first_event_seconds": 0.68,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 2944,
+  "reasoning_tokens": 12519,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/report.py\",\n      \"line\": 45,\n      \"kind\": \"functional\",\n      \"claim\": \"Python functions under scripts/ are omitted from CRAP output even though run.sh configures coverage for them.\",\n      \"evidence\": \"qa/crap/run.sh:15 sets coverage source to session_search,scripts, but qa/crap/report.py:45 only accepts paths starting with session_search/ and has no scripts/ branch, so scripts rows never enter rows or the Python summary.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"One actionable functional defect: script coverage is measured but not reported.\"\n}",
+  "final_sha256": "2c882cfa1048f73ba971959212907b0914aa2d86cc432ba8d06c2f249ced36c8",
+  "capture_sha256": "f49f96ff3b47dbb67acf1bd809377b112b55c7152272f0685f81c664032da555",
+  "response_sha256": "195c2843df7462f5c836e65f103107111c311620d486711ef4aa4c83e1a772c8",
+  "seconds": 132.24,
+  "status": "COMPLETE"
+}

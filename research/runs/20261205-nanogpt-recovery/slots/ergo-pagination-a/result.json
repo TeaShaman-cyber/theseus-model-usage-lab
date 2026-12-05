@@ -1,0 +1,31 @@
+{
+  "id": "ergo-pagination-a",
+  "wire_sha256": "e937b075640560f0515eb6d077d1ddfd82ca6b7def8fea465972efbb59ca66b3",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3647,
+    "completion_tokens": 4234,
+    "total_tokens": 7881
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.758,
+  "stream_done": true,
+  "output_chars": 889,
+  "reasoning_chars": 16884,
+  "first_event_seconds": 1.759,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 4006,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"tools/pr/codex-review-status.sh\",\n      \"line\": 19,\n      \"kind\": \"functional-correctness\",\n      \"claim\": \"The command can misreport the advisory state when the relevant Codex comment is outside the first 100 issue comments.\",\n      \"evidence\": \"The `gh api` request uses `per_page=100` without pagination, so only the first page is passed to the classifier. For a valid PR with more than 100 comments and the Codex summary on a later page, that summary is ignored: the classifier returns `PENDING/review-summary-missing` if no other observations exist, or can return `STALE` from older observations. This violates the current exact-head reporting contract documented in docs/qa.md line 46.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"One actionable functional defect established; the supplied materials do not establish another defect.\"\n}",
+  "final_sha256": "5ecba58c7550182caef207084ffead78639e6df1d6bd0277d40d6fce07faa66f",
+  "capture_sha256": "f132c7a38458d6669ec41717e27d05c76549c22bf536e5f9079df81ae7a939d9",
+  "response_sha256": "4e73658c22ecc46b83920270fb0ddc608a11881164915b32569a8ac1477e7d41",
+  "seconds": 46.06,
+  "status": "COMPLETE"
+}

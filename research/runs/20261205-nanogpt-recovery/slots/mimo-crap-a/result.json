@@ -1,0 +1,31 @@
+{
+  "id": "mimo-crap-a",
+  "wire_sha256": "b59ae777f119734c5f054df8911f5cd1805b993fcde3a6486d7a2ca8d368310c",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3133,
+    "completion_tokens": 25913,
+    "total_tokens": 29046
+  },
+  "schema_valid": false,
+  "phase": "finished",
+  "header_seconds": 2.436,
+  "stream_done": true,
+  "output_chars": 1712,
+  "reasoning_chars": 106511,
+  "first_event_seconds": 2.436,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 2000,
+  "reasoning_tokens": 25511,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/report.py\",\n      \"line\": 45,\n      \"kind\": \"omission\",\n      \"claim\": \"The Python source filter admits only session_search/*.py, so every tracked scripts/*.py module (23 files) is silently absent from the report — no scored row, no UNKNOWN row, and no missing-evidence reason — even though run.sh measures that package and the report claims to bind per-unit rows to tracked sources.\",\n      \"evidence\": \"qa/crap/run.sh line 15 writes '[run] source = session_search,scripts', i.e. coverage is measured for both packages (subprocess patching at line 16 also exists to capture spawned script code); qa/crap/report.py line 45 tests only `path.startswith(\\\"session_search/\\\")`, so `path` values such as 'scripts/shard_bundle.py' or 'scripts/verify_repo.py' fall into the `continue` branch at lines 51-52 and never reach functions_in_file/score_function. The supplied tracked-path inventory ('Tracked Python paths in session_search and scripts') lists those scripts/*.py files, and README lines 5-7 state the report records per-unit span, coverage kind, numerator/denominator, complexity, score and missing-evidence reason bound by exact relative paths to tracked sources. Measured coverage for scripts is therefore dropped from rows, the 'python' unit/unknown/above_30 summary (report.py lines 57-60), crap.json and crap.md.\"\n    }\n  ],\n  \"assessment\": \"One scope defect: measured and tracked scripts/*.py units are excluded from the Python half of the report despite being measured and promised as per-unit rows; the remaining scoring logic (branch-first/line-fallback, UNKNOWN reasons, path binding, summary and output guards) is consistent with the documentation.\"\n}",
+  "final_sha256": "d7b7f53b71015d010654c1997d35ed51fabe21e068bdba8bb11ebc9dc4feb00d",
+  "capture_sha256": "7bc550b79f021083113a99a4e724bc999a7f3fb419c1b09eb1db4acce83854f5",
+  "response_sha256": "d7c895482025416b33659b3541d397afa675e7cb724cb72bc1a33145f2e104a9",
+  "seconds": 195.671,
+  "status": "COMPLETE"
+}

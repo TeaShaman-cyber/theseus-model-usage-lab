@@ -1,0 +1,31 @@
+{
+  "id": "deepseek-pro-pagination-b",
+  "wire_sha256": "4ab543949927a1ce86a6c7bf313034dd8ebc09a4217c09ac9ad2f70f7a2a47c3",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3394,
+    "completion_tokens": 21576,
+    "total_tokens": 24970
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.579,
+  "stream_done": true,
+  "output_chars": 643,
+  "reasoning_chars": 86046,
+  "first_event_seconds": 1.58,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1024,
+  "reasoning_tokens": 21418,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"docs/qa.md\",\n      \"line\": 18,\n      \"kind\": \"documentation_incorrect_command_scope\",\n      \"claim\": \"`git diff --check` ensures the current tracked/staged patch has no whitespace errors.\",\n      \"evidence\": \"`git diff --check` without `--cached` only checks unstaged working-tree changes, not staged changes. A whitespace error present only in the index/staged patch is not reported.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The codex review status scripts appear functionally consistent for valid GitHub/Codex inputs; one QA documentation claim overstates the patch hygiene check scope.\"\n}",
+  "final_sha256": "e77137183c6f51a27d59945fc78f51a6bb0f87f33d78b4a5d70707dd2264a9cb",
+  "capture_sha256": "0ffa79b9662265072eb5cc845e808f730c9fece62b5de00b009f94e38584fc63",
+  "response_sha256": "7decab416da11d12ad24a0ff12d75f63edcbbe17cca5599fc7b2e023bc98454f",
+  "seconds": 350.689,
+  "status": "COMPLETE"
+}

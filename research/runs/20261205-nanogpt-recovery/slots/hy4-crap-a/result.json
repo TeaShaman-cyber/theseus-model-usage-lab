@@ -1,0 +1,31 @@
+{
+  "id": "hy4-crap-a",
+  "wire_sha256": "dbd533ecc7b13ad097e82c0f38c532b344586e82a8b9bba83cd3ad4f5a37410f",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3010,
+    "completion_tokens": 17206,
+    "total_tokens": 20216
+  },
+  "schema_valid": false,
+  "phase": "finished",
+  "header_seconds": 1.856,
+  "stream_done": true,
+  "output_chars": 511,
+  "reasoning_chars": 67767,
+  "first_event_seconds": 1.857,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 2944,
+  "reasoning_tokens": 17069,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/report.py\",\n      \"line\": 45,\n      \"kind\": \"omission\",\n      \"claim\": \"Python sources under scripts/ are tracked and included in the coverage measurement, but report.py only scores .py files under session_search/ and silently skips all scripts/*.py files, so they are absent from the report and summary.\",\n      \"evidence\": \"Lines 44-52: the only Python branch is line 45 `if path.startswith(\", \"session_search/\": \"session_search/\", \".py\" : \".py\" } \n      ]\n    }",
+  "final_sha256": "9a8d9f4935e8fb4913d710684b7ce58f313460cce5495d18d0eb5f736cce7759",
+  "capture_sha256": "238c55bbe6596443cdc4e789f874e899a4faf668b96690dabddf689686e8bcf4",
+  "response_sha256": "73b5327433f13a60f0d808c7ccfc13c92803763237a9e1571c0627e0bea21fe6",
+  "seconds": 199.694,
+  "status": "COMPLETE"
+}

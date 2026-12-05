@@ -1,0 +1,31 @@
+{
+  "id": "kimi-pagination-b",
+  "wire_sha256": "5bf3d554c92fca5ef17f71c9524998d138c02b725b77c0ff263bd8f7bcc1b194",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3118,
+    "completion_tokens": 15008,
+    "total_tokens": 18126
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.652,
+  "stream_done": true,
+  "output_chars": 121,
+  "reasoning_chars": 63971,
+  "first_event_seconds": 0.652,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1648,
+  "reasoning_tokens": 14982,
+  "final_content": " {\"findings\": [], \"assessment\": \"No actionable behavioral defects identified in the supplied materials on valid inputs.\"}",
+  "final_sha256": "d190c0f204592d058387c0dab0921706bc84bae7c26870596d968cef38fc0a99",
+  "capture_sha256": "f518f6609d79bc62ba9a79998c5ffecf3f556f5fbb36dc4de324689dc9b8fc53",
+  "response_sha256": "36c4f05a29a28a8113a5999d1a402c0791b1b030ae0f63c13494f1733e028df2",
+  "seconds": 348.598,
+  "status": "COMPLETE"
+}

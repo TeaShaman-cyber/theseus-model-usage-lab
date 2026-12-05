@@ -1,0 +1,14 @@
+{
+  "active": true,
+  "remaining": 59817727,
+  "routing": {
+    "scope": "text",
+    "recommendedMode": "subscription",
+    "reason": "included_quota_available",
+    "billingMode": "subscription_only",
+    "subscriptionRequestsPermitted": true,
+    "subscriptionQuotaAvailable": true,
+    "paidSpendPolicyAllowsBalance": false,
+    "paidOverageEnabled": false
+  }
+}

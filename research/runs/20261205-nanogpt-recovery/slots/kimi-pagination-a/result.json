@@ -1,0 +1,31 @@
+{
+  "id": "kimi-pagination-a",
+  "wire_sha256": "4a0b3f15190b0b56f58ce9263a2dbd35a5331d10086817025b0708b64c13ebe4",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 2906,
+    "completion_tokens": 6487,
+    "total_tokens": 9393
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.558,
+  "stream_done": true,
+  "output_chars": 804,
+  "reasoning_chars": 28111,
+  "first_event_seconds": 0.558,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 6285,
+  "final_content": " {\n  \"findings\": [\n    {\n      \"file\": \"tools/pr/codex-review-status.sh\",\n      \"line\": 19,\n      \"kind\": \"functional-defect\",\n      \"claim\": \"The script fetches only the first page of issue comments (at most 100), so for PRs with more than 100 comments it can miss the latest Codex review summary and report PENDING or STALE incorrectly.\",\n      \"evidence\": \"Line 19 calls `gh api \\\"/repos/$REPO/issues/$PR/comments?per_page=100\\\"` without `--paginate` or page handling. The classifier then only sees this subset, so a newer Codex comment on a later page is ignored.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"One pagination-related correctness issue in the PR status helper; otherwise the classifier matches the documented PENDING/FINDINGS/CLEAN/STALE states for the comments it receives.\"\n}",
+  "final_sha256": "5e98530f8db1cf2d6cb9a5c721c5b97c61dad7319a8b2cbeae09a793837cd94c",
+  "capture_sha256": "a03136be231e3451af91cce1346396d4bbb7dfe72ab3df13b2947f3f6c5eb968",
+  "response_sha256": "46b384814b8c973d3ce95ac5e5e760756d06c3d2d441ab4b5253facf392f44c3",
+  "seconds": 131.087,
+  "status": "COMPLETE"
+}

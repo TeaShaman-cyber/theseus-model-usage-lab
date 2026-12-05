@@ -1,0 +1,31 @@
+{
+  "id": "hy4-crap-b",
+  "wire_sha256": "1e62f7d4d6bf9696d8f63ba8bb4ad161280a9bb37840644b8f9dbd20a9727e24",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3014,
+    "completion_tokens": 20619,
+    "total_tokens": 23633
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.941,
+  "stream_done": true,
+  "output_chars": 2120,
+  "reasoning_chars": 79631,
+  "first_event_seconds": 1.942,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 2944,
+  "reasoning_tokens": 20120,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/report.py\",\n      \"line\": 50,\n      \"kind\": \"incorrect language classification\",\n      \"claim\": \"JavaScript (.mjs) sources are labeled as 'typescript', so the JSON 'language' field and summary key are 'typescript' instead of the JavaScript language documented in the README.\",\n      \"evidence\": \"report.py line 50 assigns language='typescript' for paths ending in .mjs; line 57 builds the summary for ('python','typescript'); row language becomes 'typescript' (line 54). README line 4 states 'Python and JavaScript use the existing native test suites.' The measured files are .mjs JavaScript sources, not TypeScript.\",\n      \"qa_known\": false\n    },\n    {\n      \"file\": \"qa/crap/run.sh\",\n      \"line\": 12,\n      \"kind\": \"coverage path mismatch\",\n      \"claim\": \"Python LCOV is written with absolute file paths (coverage.py default) because the generated coverage.ini does not enable relative paths, so report.py cannot match git-relative source paths and finds no coverage records for Python units.\",\n      \"evidence\": \"run.sh lines 12-18 create coverage.ini with only a [run] section and no [lcov] relative_paths=True or [run] relative_files=True; coverage lcov (line 22) therefore writes absolute SF: paths by default. report.py line 41 parses the LCOV as-is and line 46 looks up py.get(path) using git ls-files relative paths such as 'session_search/search.py' (line 40), so record is None; every Python row gets reason='missing coverage record' and total=None, contradicting README lines 4-5 that Python coverage is enabled and measured with numerator/denominator.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"Two actionable defects: (1) JavaScript (.mjs) sources are misclassified as TypeScript in report.py, producing incorrect language values and a 'typescript' summary key instead of JavaScript per README; (2) run.sh omits relative-path configuration for coverage.py, so Python LCOV paths are absolute and report.py matches no Python coverage records, making all Python CRAP/coverage UNKNOWN. No other defects are established by the supplied materials.\"\n}",
+  "final_sha256": "7d51e34a322a7d9b7f035ef28941049e44f5de16868b2c74c37b98316eaf36c3",
+  "capture_sha256": "672f500968a1b81fd2dc3511134d340554db083078a773779e896a01514de6f3",
+  "response_sha256": "f29aee45f0de871aeb72c3987f61ad58d12fcadd86e7a7357f63fef948ec7363",
+  "seconds": 248.372,
+  "status": "COMPLETE"
+}
