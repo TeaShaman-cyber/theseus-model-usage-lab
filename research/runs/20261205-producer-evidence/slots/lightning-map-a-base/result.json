@@ -1,0 +1,30 @@
+{
+  "id": "lightning-map-a-base",
+  "wire_sha256": "cced453f4a52241a2340492ff9f57a6acf875413215d8233c8ee241c31c445cb",
+  "prompt_sha256": "28fd09b25b546c501ebf10cd3756c0940dcb4b7ea99ccf3491fcaeae854c6fcb",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1485,
+    "completion_tokens": 10296,
+    "total_tokens": 11781
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.374,
+  "stream_done": true,
+  "output_chars": 1112,
+  "reasoning_chars": 38308,
+  "reasoning_present": true,
+  "first_event_seconds": 0.49,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 10058,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \".github/workflows/repository-map.yml\",\n      \"line\": 21,\n      \"kind\": \"expression_evaluation_error\",\n      \"claim\": \"The SOURCE_SHA environment variable expression may fail or resolve incorrectly on push event triggers because github.event.pull_request is unavailable on push, causing the expression to error or produce an unexpected value.\",\n      \"evidence\": \"On push events (line 4-6), github.event.pull_request is null in the GitHub Actions context. Referencing github.event.pull_request.head.sha can cause expression evaluation errors or unexpected null behavior before the || operator short-circuits, breaking the subsequent checkout ref (line 25) and source identity verification (lines 33-35). This workflow is explicitly triggered on push to main, so the expression is functionally defective for that trigger.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The workflow fails to correctly set SOURCE_SHA on push triggers, preventing proper source checkout and source identity verification, which causes the job to abort before repository map generation.\"\n}",
+  "final_sha256": "ec48810144b9d91a57ded5e9531dc9fe4e11b4e03d278696be99eb576ed27977",
+  "capture_sha256": "ce7c0cfacb3655663f737590fe216ceea1f5ea4d14e160d33c9288aebf94a322",
+  "response_sha256": "b79873abf266ec176107a3b3e0f571cb38ca97a29170b5cdcea5a9c895bb3399",
+  "seconds": 72.188,
+  "status": "COMPLETE"
+}

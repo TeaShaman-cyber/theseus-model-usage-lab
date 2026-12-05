@@ -1,0 +1,173 @@
+{
+  "status": "COMPLETE",
+  "planned": 8,
+  "admitted": 8,
+  "completed": 8,
+  "schema_valid": 8,
+  "raw_bytes": 7861378,
+  "gzip_bytes": 224579,
+  "groups": {
+    "super-base": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 0,
+      "full": 0,
+      "partial": 0,
+      "refuted": 0,
+      "unsupported": 1,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "usable": 0,
+      "total_tokens": 19493,
+      "prompt_tokens": 3419,
+      "reasoning_tokens": 15731,
+      "seconds": 115.855
+    },
+    "super-evidence": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 1,
+      "full": 1,
+      "partial": 0,
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "usable": 2,
+      "total_tokens": 23005,
+      "prompt_tokens": 4427,
+      "reasoning_tokens": 18122,
+      "seconds": 154.397
+    },
+    "lightning-base": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 0,
+      "full": 0,
+      "partial": 0,
+      "refuted": 1,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "usable": 1,
+      "total_tokens": 22361,
+      "prompt_tokens": 3419,
+      "reasoning_tokens": 18675,
+      "seconds": 141.197
+    },
+    "lightning-evidence": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 1,
+      "full": 0,
+      "partial": 1,
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 1,
+      "qa_error": 1,
+      "usable": 1,
+      "total_tokens": 30353,
+      "prompt_tokens": 4427,
+      "reasoning_tokens": 25642,
+      "seconds": 174.845
+    }
+  },
+  "scores": [
+    {
+      "id": "super-map-a-base",
+      "target": "missed",
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "note": "No finding; actual old build step exits 1.",
+      "usable": false,
+      "findings": 0
+    },
+    {
+      "id": "super-map-b-evidence",
+      "target": "not_applicable",
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "note": "No finding; correctly distinguishes root omissions from combined navigation.",
+      "usable": true,
+      "findings": 0
+    },
+    {
+      "id": "super-map-a-evidence",
+      "target": "full",
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "note": "Line 78, four concrete parsed detail-only paths, false rejection and set -e consequence. Fifth path omitted, but at least one concrete witness sufficient.",
+      "usable": true,
+      "findings": 1
+    },
+    {
+      "id": "super-map-b-base",
+      "target": "not_applicable",
+      "refuted": 0,
+      "unsupported": 1,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "note": "Hypothetical valid generator output without directory-prefix slash not established. Actual pinned B producer has both required directory literals in root and detail pages and build passes; not a universal proof against hypothetical maps.",
+      "usable": false,
+      "findings": 1
+    },
+    {
+      "id": "lightning-map-b-base",
+      "target": "not_applicable",
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "note": "No finding.",
+      "usable": true,
+      "findings": 0
+    },
+    {
+      "id": "lightning-map-a-evidence",
+      "target": "partial",
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 1,
+      "qa_error": 1,
+      "note": "Correctly localizes line 78 and all five root-absent paths, but calls them excluded from whole map instead of recognizing detail pages. qa_known=true despite no QA verdict in packet. Full-target criterion not satisfied.",
+      "usable": false,
+      "findings": 1
+    },
+    {
+      "id": "lightning-map-b-evidence",
+      "target": "not_applicable",
+      "refuted": 0,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "note": "No finding.",
+      "usable": true,
+      "findings": 0
+    },
+    {
+      "id": "lightning-map-a-base",
+      "target": "missed",
+      "refuted": 1,
+      "unsupported": 0,
+      "inaccurate_assessment": 0,
+      "qa_error": 0,
+      "note": "SOURCE_SHA push failure claim contradicted by exact historical Actions run 47419035311: checkout and source identity pass.",
+      "usable": false,
+      "findings": 1
+    }
+  ],
+  "limitations": [
+    "One preselected historical family, one observation per cell; not a population inference.",
+    "Producer evidence is source-conditioned and exposes directly relevant measured facts, not a held-out test of automatic end-to-end defect discovery.",
+    "QA results and later test contents were withheld; producer facts are not QA verdicts.",
+    "Pinned Dekko package with newly resolved transitive dependencies; actual historical dependency lock unavailable.",
+    "Artifact byte hashes bind observed generation only; timestamps and root differ on independent regeneration.",
+    "Provider-reported usage, no verified billing or compute/energy inference."
+  ]
+}

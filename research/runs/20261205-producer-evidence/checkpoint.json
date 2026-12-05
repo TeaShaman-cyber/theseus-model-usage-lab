@@ -61,7 +61,23 @@
   },
   {
     "id": "super-map-b-base",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 60.547,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 1934,
+      "completion_tokens": 7640,
+      "total_tokens": 9574
+    },
+    "raw_bytes": 661180,
+    "gzip_bytes": 22673,
+    "reasoning_tokens": 7404
   },
   {
     "id": "lightning-map-b-base",
@@ -125,6 +141,22 @@
   },
   {
     "id": "lightning-map-a-base",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 72.188,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 1485,
+      "completion_tokens": 10296,
+      "total_tokens": 11781
+    },
+    "raw_bytes": 1128197,
+    "gzip_bytes": 28508,
+    "reasoning_tokens": 10058
   }
 ]
