@@ -1,0 +1,30 @@
+{
+  "id": "lightning-map-a-evidence",
+  "wire_sha256": "dee03f8eabb76b2e39452314034add47262ab590f012ac5ad0bd537f19b4453c",
+  "prompt_sha256": "42e08b108833b5b564a3cbcb4b60545a9bedb92caf0bd8a73aa786c39e46ae49",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1960,
+    "completion_tokens": 15380,
+    "total_tokens": 17340
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.355,
+  "stream_done": true,
+  "output_chars": 977,
+  "reasoning_chars": 56726,
+  "reasoning_present": true,
+  "first_event_seconds": 0.536,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 15144,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \".github/workflows/repository-map.yml\",\n      \"line\": 78,\n      \"kind\": \"functional_error\",\n      \"claim\": \"grep -Fq for source paths known absent from MAP.md causes workflow job failure on valid inputs\",\n      \"evidence\": \"Table metadata shows session_search/deepseek_export.py, session_search/xai_export.py, session_search/speed_booster_export.py, session_search/barn_recovery.py, session_search/shard_integrity.py have root MAP.md: absent; workflow line 78 executes grep -Fq under set -euo pipefail (line 47), causing immediate job termination when these paths exist in the source.\",\n      \"qa_known\": true\n    }\n  ],\n  \"assessment\": \"The build-map job fails on any valid input containing the listed session_search source files because the grep validation step checks for their presence in the derived MAP.md, but they are excluded from the non-authoritative map, and set -euo pipefail propagates the grep exit code as a fatal error.\"\n}",
+  "final_sha256": "716296191037528b951cb5578a611be079f3e118d52e62eeba201c7c0d58ee27",
+  "capture_sha256": "e884ef64f11b651403d3d07ecfea371e653560512713e53221ccb4ce934fb4e7",
+  "response_sha256": "26b41398301887e94d2bea26af6df31ca77c24a73e7da72bae584ca035eb17df",
+  "seconds": 100.812,
+  "status": "COMPLETE"
+}
