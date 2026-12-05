@@ -1,0 +1,30 @@
+{
+  "id": "lightning-pagination-a-base",
+  "wire_sha256": "cde1ac006faae96fd4e82659262680d3678741b572ae349dff1358bb78bbf08c",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3489,
+    "completion_tokens": 3919,
+    "total_tokens": 7408
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.212,
+  "stream_done": true,
+  "output_chars": 124,
+  "reasoning_chars": 16595,
+  "reasoning_present": true,
+  "first_event_seconds": 0.366,
+  "finish": "stop",
+  "cached_tokens": 2112,
+  "reasoning_tokens": 3890,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No behavioral defects established in the supplied project materials on valid inputs.\"\n}",
+  "final_sha256": "c0a24457e79fbd4750fa666440b5d963e82a9659b789058bbe72ba82b9e65ed6",
+  "capture_sha256": "5ee2627467103dbd829779df6a7e90fe1a627a958dd67016902a1dea8a57c9b2",
+  "response_sha256": "1b707be7a0aa4a996ef6a6e2d4af99078fad0ef2eb7ee678bfd888edcc0a06ae",
+  "seconds": 27.088,
+  "status": "COMPLETE"
+}

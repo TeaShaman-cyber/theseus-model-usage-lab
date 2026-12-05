@@ -269,6 +269,22 @@
   },
   {
     "id": "lightning-pagination-a-base",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 27.088,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3489,
+      "completion_tokens": 3919,
+      "total_tokens": 7408
+    },
+    "raw_bytes": 446428,
+    "gzip_bytes": 12400,
+    "reasoning_tokens": 3890
   }
 ]
