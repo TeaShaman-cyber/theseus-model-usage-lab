@@ -1,0 +1,30 @@
+{
+  "id": "super-map-a-base",
+  "wire_sha256": "836e6bc88531cd5809fef537e0c0deda88e397119cbbf6ed8d3f7d520715a486",
+  "prompt_sha256": "28fd09b25b546c501ebf10cd3756c0940dcb4b7ea99ccf3491fcaeae854c6fcb",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1485,
+    "completion_tokens": 8434,
+    "total_tokens": 9919
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.377,
+  "stream_done": true,
+  "output_chars": 550,
+  "reasoning_chars": 33342,
+  "reasoning_present": true,
+  "first_event_seconds": 0.527,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 8327,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defects found. The workflow correctly resolves SOURCE_SHA across push, pull_request, and workflow_dispatch events using the head SHA fallback, verifies checkout identity via git rev-parse, runs the pinned dekko generator, validates generated output presence and content expectations, confirms no tracked-file modifications after generating untracked artifacts, and uploads the repository map artifact. All branches, paths, env usage, and exit-status handling are consistent for valid inputs.\"}",
+  "final_sha256": "990405d3c8bc97acf4e6324cbb8ff9329c5596370a4bebe1ca6230eecb60688a",
+  "capture_sha256": "216b2c7ed36ed73577d482c0485dd79e9acef32e65ba95d25d42f3ccecd17cc7",
+  "response_sha256": "2d71c6243274bef754088672bbb3313a8799698a2e2764794a79c4e66d0bf290",
+  "seconds": 55.308,
+  "status": "COMPLETE"
+}
