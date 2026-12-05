@@ -101,7 +101,7 @@
   },
   {
     "id": "super-map-b-rule",
-    "state": "UNSTARTED"
+    "state": "DISPATCHED"
   },
   {
     "id": "super-pagination-b-base",
@@ -213,11 +213,27 @@
   },
   {
     "id": "lightning-pagination-b-rule",
-    "state": "UNSTARTED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 37.247,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3817,
+      "completion_tokens": 4427,
+      "total_tokens": 8244
+    },
+    "raw_bytes": 484206,
+    "gzip_bytes": 14041,
+    "reasoning_tokens": 4396
   },
   {
     "id": "lightning-map-b-base",
-    "state": "UNSTARTED"
+    "state": "DISPATCHED"
   },
   {
     "id": "lightning-pagination-a-base",
