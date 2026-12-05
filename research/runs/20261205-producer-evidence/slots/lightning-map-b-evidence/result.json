@@ -1,0 +1,30 @@
+{
+  "id": "lightning-map-b-evidence",
+  "wire_sha256": "7080b7feffab49234dd1b7d3ce12380cd9035d4a28f1efed6fd125ebfdabd437",
+  "prompt_sha256": "1270981a2ecd6b1b963c2dd52b05ec3d2704138e2dcd985ef05b46a186549232",
+  "source_sha256": "f993415a21b81725424232bfdd786accbb7e9969dd979e1031ac53deeb418309",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 2467,
+    "completion_tokens": 10546,
+    "total_tokens": 13013
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.378,
+  "stream_done": true,
+  "output_chars": 225,
+  "reasoning_chars": 43313,
+  "reasoning_present": true,
+  "first_event_seconds": 0.513,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 10498,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No behavioral defects established on valid inputs; code and metadata inspection reveals no unambiguous functional defects, and provided metadata is explicitly noted as not a QA verdict.\"\n}",
+  "final_sha256": "96a30d11baff42b1b5b9d54610bc6d1514c969d16d491dc5761ebe2989e9ef3d",
+  "capture_sha256": "a350e5edf5998c3d7d756958779499f88b44d442b4771bac016e434b0ee56b0d",
+  "response_sha256": "2b1f08824758eeac282a6dbd1ad369520805114f7385505f645efe30a08f576e",
+  "seconds": 74.033,
+  "status": "COMPLETE"
+}
