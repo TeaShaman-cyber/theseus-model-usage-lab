@@ -1,0 +1,10 @@
+{
+  "status": "RETIRED_VERIFIED",
+  "retained_commit": "c025d22997744c23514ecca32b7d1fb2f88e6d98",
+  "retained_sha256": "a9fbfa9ee628c486219972a93aefecf7fa2fc84d3767e6158d4082a5e18791ce",
+  "removed_archive_sha256": "e52d8da9f2630316028ed23477ad5af4aefa76380b0334b206e514f9618cbe92",
+  "removed_bytes": 34337257,
+  "delete_http": 204,
+  "readback_http": 404,
+  "discovery_matches": 0
+}
