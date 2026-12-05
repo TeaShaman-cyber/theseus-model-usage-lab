@@ -1,0 +1,30 @@
+{
+  "id": "lightning-crap-b-relation",
+  "wire_sha256": "debd464c815a02b7ca1c7c2b282bc630325dec994d5985a8c04348e71ebcecb3",
+  "prompt_sha256": "ca0ff276fbdb4658f369fb5d296a0b1d799522a202403bdcaa616eae86ffd792",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3773,
+    "completion_tokens": 7683,
+    "total_tokens": 11456
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.346,
+  "stream_done": true,
+  "output_chars": 530,
+  "reasoning_chars": 30704,
+  "reasoning_present": true,
+  "first_event_seconds": 0.554,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 7578,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects established. The project materials (run.sh, report.py, README.md) function correctly on valid inputs: coverage collection via branch=True config, LCOV parsing, Python/TypeScript file filtering, CRAP score calculation with proper UNKNOWN handling for missing coverage, and report generation all operate consistent with documented methodology. The metadata summary confirms 54 eligible files consumed with 0 unexpected unknowns across all language categories.\"\n}",
+  "final_sha256": "991c32eafdb4864d80a594e703221f02a1668dc34f60e8ba0aefeab8fed860ef",
+  "capture_sha256": "a93f180421f3a83a19311ab7740ac5c0b9080d13da0f25bec8dc27c1a9cde989",
+  "response_sha256": "b9e2f5d4ac2c31952fac11d16e34b5e7d533979531045d44b689ce0bf7eab1c1",
+  "seconds": 49.903,
+  "status": "COMPLETE"
+}
