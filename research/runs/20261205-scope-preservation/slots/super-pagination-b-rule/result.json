@@ -1,0 +1,30 @@
+{
+  "id": "super-pagination-b-rule",
+  "wire_sha256": "9901828737788166a92ea622918f836ab571315023a2cfc860ebb92555b21d53",
+  "prompt_sha256": "430d07e7d0189688961b652744b7c042721827ea78acf24865d0d5b1da4fd5f8",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3817,
+    "completion_tokens": 21930,
+    "total_tokens": 25747
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.519,
+  "stream_done": true,
+  "output_chars": 587,
+  "reasoning_chars": 85707,
+  "reasoning_present": true,
+  "first_event_seconds": 0.694,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 21803,
+  "final_content": "{\"findings\": [], \"assessment\": \"No behavioral defects found in the supplied materials on valid inputs. The codex review status tool correctly fetches all PR comments via paginated/slurped gh API, resolves the head commit SHA, normalizes both flat and paged comment lists, filters by the codex-connector login prefix, extracts review state from the HTML comment marker, matches by head SHA, and classifies as PENDING/FINDINGS/CLEAN/STALE with appropriate reasons. Identity, filtering, pagination, grouping, and exclusions are handled consistently across the shell and Python boundaries.\"}",
+  "final_sha256": "d12c112047225db42d4c4792ef8cfe84101095327df7d5c65096f432afe2e952",
+  "capture_sha256": "833e07db28a88b0db4b9f4fc219e458dd61f3f260c0212d69f534519342dc70c",
+  "response_sha256": "a05f9eae0e9eb5b5aac58cafbe09e5f13118919c0c01a0a2e60e3825143bdc76",
+  "seconds": 148.318,
+  "status": "COMPLETE"
+}

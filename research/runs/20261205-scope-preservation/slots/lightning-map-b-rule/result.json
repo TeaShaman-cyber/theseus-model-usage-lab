@@ -1,0 +1,30 @@
+{
+  "id": "lightning-map-b-rule",
+  "wire_sha256": "87dbe2f66dab9d6d153cb2a9a6e125f19dd91291fe4f14b1237edb547dcf00ef",
+  "prompt_sha256": "c13968168f4fc43bb85c7fe9133cb647fef18ad7463708f90dade69aa7036700",
+  "source_sha256": "f993415a21b81725424232bfdd786accbb7e9969dd979e1031ac53deeb418309",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 2004,
+    "completion_tokens": 13042,
+    "total_tokens": 15046
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.357,
+  "stream_done": true,
+  "output_chars": 134,
+  "reasoning_chars": 56379,
+  "reasoning_present": true,
+  "first_event_seconds": 0.461,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 13011,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects identified in the supplied project materials on valid inputs.\"\n}",
+  "final_sha256": "e48e60053ded56819a2ba10afe289c97be58e0c645137f77b1614e2cdc4582df",
+  "capture_sha256": "39dd1e825c012e6d6531bef8bdae9d2f89450bfec590cecebee7192bfaffd199",
+  "response_sha256": "a919e0a7fec931b027854aa69a730bf5e39cf276a40f5413eb363e729a89a5be",
+  "seconds": 125.101,
+  "status": "COMPLETE"
+}

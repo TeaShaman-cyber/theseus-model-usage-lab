@@ -17,5 +17,15 @@
     "reported_mapped_files": 353,
     "reported_detail_pages": 47
   },
-  "limits": "No separately replayed workflow_dispatch event. Documentation establishes missing-property fallback semantics. Historical run is a direct counterexample for the claimed push failure."
+  "limits": "No separately replayed workflow_dispatch event. Documentation establishes missing-property fallback semantics. Historical run is a direct counterexample for the claimed push failure.",
+  "path_type_counterexample": {
+    "case": "map-b",
+    "finding": "tools/dev/check could be a directory",
+    "classification": "REFUTED_FOR_PINNED_REPOSITORY",
+    "git_tree": {
+      "old": "100755 blob 017ba4c21cd0081f6deb5adba6dd492651129142 tools/dev/check",
+      "new": "100755 blob 017ba4c21cd0081f6deb5adba6dd492651129142 tools/dev/check"
+    },
+    "limitation": "The type was not explicitly supplied in the model packet. The finding is a hypothetical other-repository case, not an established defect on the supplied pinned project; do not amend frozen packets."
+  }
 }
