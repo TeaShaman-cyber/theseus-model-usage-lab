@@ -93,6 +93,22 @@
   },
   {
     "id": "lightning-crap-a-base",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 36.851,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3309,
+      "completion_tokens": 4501,
+      "total_tokens": 7810
+    },
+    "raw_bytes": 486163,
+    "gzip_bytes": 13651,
+    "reasoning_tokens": 4349
   }
 ]

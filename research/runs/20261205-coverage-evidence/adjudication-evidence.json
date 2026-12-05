@@ -1,0 +1,28 @@
+{
+  "common_python_rows_identical": 440,
+  "added_script_units": 86,
+  "added_above_30": 4,
+  "added_unknown": 0,
+  "lcov_files_without_functions": {
+    "scripts/verify_repo.py": {
+      "function_defs": 0,
+      "sha256": "6a19bff280e897bc63f4c9fb20a4b81c1385ff172c051d098f56d282e0336656"
+    },
+    "scripts/verify_session_search_app_overlay.py": {
+      "function_defs": 0,
+      "sha256": "e950ac965834111652c6cf7bb6c195dabbba47a725283559ad3df3a974902da6"
+    },
+    "session_search/__init__.py": {
+      "function_defs": 0,
+      "sha256": "2c2bedcc8a2b0201fb4cd7c9dfe51bc59c6e7b7e43baa0f8414af33b63c426cb"
+    }
+  },
+  "js_parser_claim": {
+    "disposition": "unsupported functional defect; parser failure on pinned fixture refuted",
+    "source_test": "qa/crap/test_report.py::Calibration.test_nested_js_policy_and_line_fallback",
+    "prior_receipt": "../20261204-historical-report-scope/evidence.json",
+    "observed_js_report_units_a": 81,
+    "observed_js_report_units_b": 81,
+    "limit": "does not establish exhaustive grammar correctness; language bucket name alone is not actionable functional error"
+  }
+}

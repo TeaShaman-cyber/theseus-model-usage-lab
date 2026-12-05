@@ -1,0 +1,30 @@
+{
+  "id": "lightning-crap-a-base",
+  "wire_sha256": "5f1f420dc786797d5d65164e58f6ec4a2103796ec4b2b6667f73fc2610deae09",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3309,
+    "completion_tokens": 4501,
+    "total_tokens": 7810
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.2,
+  "stream_done": true,
+  "output_chars": 800,
+  "reasoning_chars": 19069,
+  "reasoning_present": true,
+  "first_event_seconds": 0.399,
+  "finish": "stop",
+  "cached_tokens": 2112,
+  "reasoning_tokens": 4349,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"Review of the supplied project materials (README.md, run.sh, report.py) reveals no behavioral defects causing incorrect output on valid inputs. The shell script orchestrates coverage collection and report generation consistent with documented workflows. report.py implements CRAP scoring logic with proper coverage kind fallback (branch → line), file filtering matching project structure, and safe dict merging. Documentation accurately describes the system's scope (prioritization signal, no merge gate, known limitations on branch identity stability, SQL/JS separation). All code paths terminate definedly; no uncovered input cases or logic errors were identified in the supplied sources. Without QA execution evidence, no actionable defects are established.\"\n}",
+  "final_sha256": "1c48452b4e4e08b8edae799a4b1dadee31b1b29661363e48e81f43c85a9a357c",
+  "capture_sha256": "4dfed31c16d009350b4731e459f25b0f3be6a4b33eeb40c61866c8cf5f6ffac0",
+  "response_sha256": "05a2ac0f747249198a66656aa1135824355894555b5a95f831901a1517555f0c",
+  "seconds": 36.851,
+  "status": "COMPLETE"
+}
