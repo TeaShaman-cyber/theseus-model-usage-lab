@@ -249,10 +249,26 @@
   },
   {
     "id": "lightning-map-b-base",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 87.268,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 1934,
+      "completion_tokens": 11427,
+      "total_tokens": 13361
+    },
+    "raw_bytes": 1248277,
+    "gzip_bytes": 32692,
+    "reasoning_tokens": 11389
   },
   {
     "id": "lightning-pagination-a-base",
-    "state": "UNSTARTED"
+    "state": "DISPATCHED"
   }
 ]
