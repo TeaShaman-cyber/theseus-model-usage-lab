@@ -43,7 +43,7 @@ def revision_task(repo, base, head, *, max_diff_bytes):
             + diff.decode("utf-8"))
 
 
-def review_profile(port, *, output_cap, stream_idle_ms=620000):
+def review_profile(port, *, output_cap, stream_idle_ms=620000, model=None):
     """Reuse the pinned native adapter; restore its read-only search tools."""
     if type(port) is not int or not 1 <= port <= 65535:
         raise ValueError("invalid loopback port")
@@ -51,7 +51,7 @@ def review_profile(port, *, output_cap, stream_idle_ms=620000):
         raise ValueError("outside documented provider output range")
     if type(stream_idle_ms) is not int or stream_idle_ms <= 0:
         raise ValueError("invalid native idle timeout")
-    return ((ROOT / "live.patch.yml").read_text()
+    profile = ((ROOT / "live.patch.yml").read_text()
             .replace("streamIdleTimeoutMs: 620000", f"streamIdleTimeoutMs: {stream_idle_ms}")
             .replace("MOCK_PORT", str(port))
             .replace('- id: tool-fs-search\n  disabled: true\n', '')
@@ -60,6 +60,16 @@ def review_profile(port, *, output_cap, stream_idle_ms=620000):
                      'thinkingFormat: deepseek\n          supportsReasoningEffort: true')
             .replace('contextWindow: 262144', 'contextWindow: 1048576')
             .replace('maxTokens: 2048', f'maxTokens: {output_cap}'))
+    if model is None:
+        return profile
+    from repository_relay import KIMI_MODEL
+    if model != KIMI_MODEL or output_cap > 65536:
+        raise ValueError("unsupported explicit model profile")
+    return (profile.replace("deepseek-v4.1-flash-1017", KIMI_MODEL)
+            .replace("reasoning: low", "reasoning: high")
+            .replace("low: low", "high: high")
+            .replace("contextWindow: 1048576", "contextWindow: 262144")
+            .replace("thinkingFormat: deepseek", "supportsDeveloperRole: false\n          supportsStore: false"))
 
 
 def validate_finding(row, sources):

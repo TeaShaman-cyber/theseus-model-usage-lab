@@ -16,7 +16,7 @@ import threading
 from contextlib import nullcontext
 from unittest.mock import patch as mock_patch
 
-from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, nanogpt_messages
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, nanogpt_messages, KIMI_MODEL
 from repository_review import review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import check_result, serve
@@ -34,8 +34,9 @@ def call(index, cid, name, args):
 
 
 class Fixture:
-    def __init__(self, excluded):
+    def __init__(self, excluded, model=None):
         self.excluded = excluded
+        self.model = model
         self.count = 0
         self.errors = []
 
@@ -43,6 +44,11 @@ class Fixture:
         i = self.count
         self.count += 1
         messages = body["messages"]
+        if self.model is not None:
+            if body.get("model") != self.model or body.get("reasoning_effort") != "high" or "thinking" in body:
+                raise ValueError("Kimi wire profile mismatch")
+            if i and not any(m.get("reasoning_content")=="SYNTHETIC_KIMI_HISTORY" for m in messages if m["role"]=="assistant"):
+                raise ValueError("Kimi synthetic reasoning history missing")
         if MARKER in json.dumps(messages):
             raise ValueError("excluded fixture content delivered")
         if i == 0:
@@ -67,10 +73,15 @@ class Fixture:
             return {"content":json.dumps(FINAL)},"stop"
         else:
             raise ValueError("unexpected additional fixture request")
-        return {"tool_calls":calls},"tool_calls"
+        delta={"tool_calls":calls}
+        if self.model is not None:
+            delta["reasoning_content"]="SYNTHETIC_KIMI_HISTORY"
+        return delta,"tool_calls"
 
 
-def run(binary, *, projected=False, guard=True, transport_retry=False):
+def run(binary, *, projected=False, guard=True, transport_retry=False, model=None):
+    if model is not None and not (projected and guard and transport_retry):
+        raise ValueError("Kimi requires the complete qualified fixture")
     if transport_retry and not (projected and guard):
         raise ValueError("retry fixture requires projected guard")
     if not guard and not projected:
@@ -94,7 +105,7 @@ def run(binary, *, projected=False, guard=True, transport_retry=False):
         home.mkdir(mode=0o700)
         custody = root/"custody"
         custody.mkdir(mode=0o700)
-        mock = Fixture(excluded)
+        mock = Fixture(excluded, model)
         interrupted=[]
         repeated=[]
         def interrupt(raw):
@@ -113,14 +124,14 @@ def run(binary, *, projected=False, guard=True, transport_retry=False):
                          estimated_cost=0 if transport_retry else None,
                          interrupt=interrupt if transport_retry else None)
         budget = RepositoryBudget(rec,output_cap=65536,max_requests=4,
-                                  provider="nanogpt" if transport_retry else "deepinfra")
+                                  provider="nanogpt" if transport_retry else "deepinfra", model=model)
         relay = repository_server(budget,custody,mock_port=upstream.server_port,repo=repo if projected else scope,
                                   scope_feedback=projected,transport_retries=3 if transport_retry else 0)
         plugin = root/"repository_scope_guard.mjs"
         shutil.copyfile(Path(__file__).with_name(plugin.name),plugin)
         plugin.chmod(0o444)
         patch = root/"review.patch.yml"
-        profile=review_profile(relay.server_port,output_cap=65536)
+        profile=review_profile(relay.server_port,output_cap=65536,model=model)
         if guard:
             profile += "\n- insert:\n    - id: review-scope-feedback\n      name: "+json.dumps(str(plugin))+"\n"
         patch.write_text(profile)
@@ -242,4 +253,4 @@ def run(binary, *, projected=False, guard=True, transport_retry=False):
 
 
 if __name__=="__main__":
-    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:],transport_retry="--transport-retry" in sys.argv[2:]),sort_keys=True))
+    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:],transport_retry="--transport-retry" in sys.argv[2:],model=KIMI_MODEL if "--kimi" in sys.argv[2:] else None),sort_keys=True))

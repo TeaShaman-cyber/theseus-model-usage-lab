@@ -26,6 +26,7 @@ TOOLS = {"read", "grep", "glob"}
 NANO_HOST = "nanogpt.int.exe.xyz"
 NANO_PATH = "/api/v1/chat/completions"
 NANO_MODEL = "deepseek/deepseek-v4.1-flash-1017:thinking"
+KIMI_MODEL = "moonshotai/kimi-k2.7-code"
 
 
 def nano_subscription_usage():
@@ -68,7 +69,7 @@ def digest(data):
 
 class RepositoryBudget:
     def __init__(self, observer, *, output_cap, max_requests=None, estimated_usd_limit=None,
-                 provider="deepinfra"):
+                 provider="deepinfra", model=None):
         if type(output_cap) is not int or not 1 <= output_cap <= 393216:
             raise ValueError("outside documented provider output range")
         if max_requests is not None and (type(max_requests) is not int or max_requests < 1):
@@ -79,6 +80,10 @@ class RepositoryBudget:
             raise ValueError("invalid estimated spend limit")
         if provider not in {"deepinfra", "nanogpt"}:
             raise ValueError("unsupported repository provider")
+        if model is not None and (provider != "nanogpt" or model != KIMI_MODEL
+                                  or output_cap > 65536):
+            raise ValueError("unsupported explicit subscription model profile")
+        self.model = model
         self.provider = provider
         self.estimated_usd_limit = estimated_usd_limit
         self.stop_reason = None
@@ -91,18 +96,21 @@ class RepositoryBudget:
 
     def admit(self, body):
         names = [t["function"]["name"] for t in body.get("tools", [])]
-        if (self.failed or body.get("model") != MODEL or body.get("stream") is not True
+        native_model = self.model or MODEL
+        thinking_ok = (("thinking" not in body and body.get("reasoning_effort") == "high")
+                       if self.model == KIMI_MODEL else
+                       (body.get("thinking") == {"type":"enabled"} and body.get("reasoning_effort") == "low"))
+        if (self.failed or body.get("model") != native_model or body.get("stream") is not True
                 or type(body.get("max_tokens")) is not int
                 or not 1 <= body["max_tokens"] <= self.output_cap
-                or body.get("thinking") != {"type":"enabled"}
-                or body.get("reasoning_effort") != "low"
+                or not thinking_ok
                 or set(names) != TOOLS or len(names) != len(TOOLS)
                 or not isinstance(body.get("messages"), list)):
             raise ValueError("repository request outside configured profile")
         if self.max_requests is not None and len(self.requests) >= self.max_requests:
             raise ValueError("authorized request budget exhausted")
         self.check_estimated_spend()
-        row = {"provider":self.provider,"model":NANO_MODEL if self.provider == "nanogpt" else PROVIDER_MODEL,
+        row = {"provider":self.provider,"model":(self.model or NANO_MODEL) if self.provider == "nanogpt" else PROVIDER_MODEL,
                "tools":sorted(names),
                "max_tokens":body["max_tokens"],"http":None,"finish":None,"usage":None}
         self.requests.append(row)
@@ -194,7 +202,7 @@ class RepositoryHandler(ComparisonHandler):
             if feedback is not None:
                 body["messages"] = feedback.restore(body["messages"])
             if self.server.budget.provider == "nanogpt":
-                body["model"] = NANO_MODEL
+                body["model"] = getattr(self.server.budget, "model", None) or NANO_MODEL
                 body["messages"] = nanogpt_messages(body["messages"])
             wire = json.dumps(body).encode()
         return wire
