@@ -1,0 +1,41 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "request": {
+    "id": "lightning-map-a-base",
+    "case": "a",
+    "arm": "base",
+    "profile": "lightning",
+    "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+    "prompt_sha256": "28fd09b25b546c501ebf10cd3756c0940dcb4b7ea99ccf3491fcaeae854c6fcb",
+    "wire_sha256": "cced453f4a52241a2340492ff9f57a6acf875413215d8233c8ee241c31c445cb",
+    "wire": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "max_tokens": 32768,
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      },
+      "reasoning_budget": -1,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review ordinary functional correctness of the supplied project materials on valid inputs. Use the project documentation and source; report only actionable behavioral defects, not style. Return only JSON with findings (array of objects with file, integer line, kind, claim, evidence, qa_known boolean) and assessment (brief string). No QA evidence is provided. Use empty findings when no defect is established. No patches, tools or execution.\n\nProject materials:\n\nFile: .github/workflows/repository-map.yml\n0001 | name: repository-map\n0002 | \n0003 | on:\n0004 |   push:\n0005 |     branches:\n0006 |       - main\n0007 |   workflow_dispatch:\n0008 |   pull_request:\n0009 |     paths:\n0010 |       - .github/workflows/repository-map.yml\n0011 | \n0012 | permissions:\n0013 |   contents: read\n0014 | \n0015 | jobs:\n0016 |   build-map:\n0017 |     name: build-map\n0018 |     runs-on: ubuntu-latest\n0019 |     timeout-minutes: 5\n0020 |     env:\n0021 |       SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n0022 |     steps:\n0023 |       - name: Check out exact source\n0024 |         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n0025 |         with:\n0026 |           ref: ${{ env.SOURCE_SHA }}\n0027 |           fetch-depth: 1\n0028 |           persist-credentials: false\n0029 | \n0030 |       - name: Verify source identity\n0031 |         run: |\n0032 |           set -euo pipefail\n0033 |           observed=\"$(git rev-parse HEAD)\"\n0034 |           test \"$observed\" = \"$SOURCE_SHA\"\n0035 |           printf 'SOURCE_SHA=%s\\n' \"$SOURCE_SHA\"\n0036 | \n0037 |       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065\n0038 |         with:\n0039 |           python-version: \"3.11\"\n0040 | \n0041 |       - name: Install pinned map generator\n0042 |         run: python -m pip install --disable-pip-version-check --quiet \"dekko==1.9.0\"\n0043 | \n0044 |       - name: Build non-authoritative repository map\n0045 |         run: |\n0046 |           set -euo pipefail\n0047 | \n0048 |           dekko map\n0049 | \n0050 |           mkdir -p repository-map\n0051 |           # Surface source-owned operational navigation in the generated map.\n0052 |           # The map remains derived; the runbook and live telemetry are separate.\n0053 |           echo 'Operational diagnostics: start with Grafana Mimir + Tempo; see grafana/README.md (#109). Check live environment filters and shard/generation provenance before Neon/Arcade topology work; traces do not prove endpoint URLs.' > repository-map/SUMMARY.txt\n0054 |           echo >> repository-map/SUMMARY.txt\n0055 |           dekko summary >> repository-map/SUMMARY.txt\n0056 |           cp .dekko/MAP.md repository-map/MAP.md\n0057 |           cp .dekko/map.json repository-map/map.json\n0058 |           cp -R .dekko/map repository-map/map\n0059 |           git ls-files > repository-map/TRACKED_FILES.txt\n0060 | \n0061 |           {\n0062 |             printf 'source_sha=%s\\n' \"$SOURCE_SHA\"\n0063 |             printf 'generator=dekko==1.9.0\\n'\n0064 |             printf 'authority=derived-non-authoritative\\n'\n0065 |           } > repository-map/METADATA.txt\n0066 | \n0067 |           for path in \\\n0068 |             functions/router \\\n0069 |             functions/shard \\\n0070 |             session_search/corpus_store.py \\\n0071 |             session_search/chatgpt_export.py \\\n0072 |             session_search/deepseek_export.py \\\n0073 |             session_search/xai_export.py \\\n0074 |             session_search/speed_booster_export.py \\\n0075 |             session_search/barn_recovery.py \\\n0076 |             session_search/shard_integrity.py\n0077 |           do\n0078 |             grep -Fq \"$path\" repository-map/MAP.md\n0079 |           done\n0080 | \n0081 |           grep -Fqx 'tools/dev/check' repository-map/TRACKED_FILES.txt\n0082 | \n0083 |           test -s repository-map/SUMMARY.txt\n0084 |           test -s repository-map/MAP.md\n0085 |           test -s repository-map/map.json\n0086 | \n0087 |           # Generated outputs are untracked artifacts only; source state stays clean.\n0088 |           test -z \"$(git status --porcelain --untracked-files=no)\"\n0089 | \n0090 |       - name: Upload repository map\n0091 |         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n0092 |         with:\n0093 |           name: session-search-repository-map-${{ env.SOURCE_SHA }}\n0094 |           path: repository-map/\n0095 |           if-no-files-found: error\n0096 |           retention-days: 14"
+        }
+      ],
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "temperature": 1,
+      "top_p": 0.95,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "family": "map",
+  "revision": "6d7ba485cb8e6f773520c49874deabf044046bf0",
+  "file_sha256": {
+    ".github/workflows/repository-map.yml": "f2e0ee171475d4cac73ceea832d59f98b58d947d8394c3e15ac8969a02cd4f8d"
+  },
+  "prior_plan_sha256": "a34aff8d3c3d4452baaeada10096d136625bf395c45f0ebc361031edfe670f39"
+}

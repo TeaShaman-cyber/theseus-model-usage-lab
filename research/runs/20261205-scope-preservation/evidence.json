@@ -1,0 +1,23 @@
+{
+  "status": "DETERMINISTIC_REPLAY_PASS",
+  "pagination": {
+    "old_revision": "e7907962f9ce4754acf0f511f3a6ea7a6b5a5db1",
+    "new_revision": "35d927ce747838e65f111a7a962c0aefb4c3a9c9",
+    "comments": [
+      100,
+      1
+    ],
+    "old_status": "STALE",
+    "new_status": "FINDINGS",
+    "fixture": "Mocked gh API; old and new exact historical shell wrapper and classifier executed; first page stale summary plus 99 ordinary comments, second page exact-head findings."
+  },
+  "map": {
+    "old_revision": "6d7ba485cb8e6f773520c49874deabf044046bf0",
+    "new_revision": "89824d1d3282cb3f7c7ad84502538f2b6f0c7dc0",
+    "required_paths": 9,
+    "complete_paginated_old_exit": 1,
+    "complete_paginated_new_exit": 0,
+    "missing_required_path_new_exit": 1,
+    "fixture": "Exact original workflow grep loop, corrected verifier and controlled machine map + detail Markdown. Required-path coverage only, not whole repository."
+  }
+}

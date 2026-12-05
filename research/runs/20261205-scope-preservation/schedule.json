@@ -1,0 +1,153 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "super-pagination-a-base",
+      "model": "super",
+      "family": "pagination",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "f192dff498d641d6c36773329accd096c99c985899931a25a27f0e1b57d024d7",
+      "wire_sha256": "7c5f53b4a1f85727caaef5ac48f7eb2c86c7148cb2c560a7e918390982dee257"
+    },
+    {
+      "id": "super-map-b-base",
+      "model": "super",
+      "family": "map",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "30278cd61af6492cd4ba45628cddcd1efa34dcba8fac828c81a185544ba7616c",
+      "wire_sha256": "4b76daeed758c1ef9d8e225a2c3c3759e9d5a17eac57ff36928d526ff19813a3"
+    },
+    {
+      "id": "super-pagination-b-rule",
+      "model": "super",
+      "family": "pagination",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "4887dfa6e92d3a0a827ef71d26bc881a8d59d75a0331eeee2ad9ad51f265fea5",
+      "wire_sha256": "9901828737788166a92ea622918f836ab571315023a2cfc860ebb92555b21d53"
+    },
+    {
+      "id": "super-map-a-rule",
+      "model": "super",
+      "family": "map",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "e24e52ac38e822d6f055eeb60108f44d06be5bf3f3e52d77a3ad7dc0e9aa6159",
+      "wire_sha256": "c382a508b6b9ca4bc567e427717040342becee3c0cd8fdfc9397ebe6875b0598"
+    },
+    {
+      "id": "super-pagination-a-rule",
+      "model": "super",
+      "family": "pagination",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "9c3902b0b75e56e8cc10e62a7f307929b4a40669239461c54b4ab9a2d84ea56a",
+      "wire_sha256": "b425c395d77b93a8becb9d649966a47d7117688bf71bbdb431c7181bc35e5153"
+    },
+    {
+      "id": "super-map-b-rule",
+      "model": "super",
+      "family": "map",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "8d35b627f78e0139a4742a49d412fb15a6478ea5da45506319b288444dd4a8d9",
+      "wire_sha256": "940c498556cf3d5fe008fc4ac51f6696fd2f75443bdab86e11542bba85611afb"
+    },
+    {
+      "id": "super-pagination-b-base",
+      "model": "super",
+      "family": "pagination",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "5167cf5a34a294978459852016488cbf33e3d23d3de41093feac44a844d6072c",
+      "wire_sha256": "a8e282e73393f3a1827ebe226abfef33b32bc4e6798578499a2920fd48a7712f"
+    },
+    {
+      "id": "super-map-a-base",
+      "model": "super",
+      "family": "map",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "65782472d4e63460aad79f3dfa6d95da7e94e526227a837b3a1160a53aa1900d",
+      "wire_sha256": "836e6bc88531cd5809fef537e0c0deda88e397119cbbf6ed8d3f7d520715a486"
+    },
+    {
+      "id": "lightning-map-a-base",
+      "model": "lightning",
+      "family": "map",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "acb3e480eef603233961713aca31b3c01298c55c06e75fcd591eb27f7e0282b3",
+      "wire_sha256": "cced453f4a52241a2340492ff9f57a6acf875413215d8233c8ee241c31c445cb"
+    },
+    {
+      "id": "lightning-pagination-b-base",
+      "model": "lightning",
+      "family": "pagination",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "80dda975e14a022863e147363f544b08c6b4d498f9e39a7479e3c603deac4e3b",
+      "wire_sha256": "ffc27a1d8ba68fa7172b078f4924c4279c699673a4be91f8a86383e5db0dc769"
+    },
+    {
+      "id": "lightning-map-b-rule",
+      "model": "lightning",
+      "family": "map",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "1a0dd99f9b5aaf4bc07882a69da0e52449c916ee9f68b0db69d52e3495be6796",
+      "wire_sha256": "87dbe2f66dab9d6d153cb2a9a6e125f19dd91291fe4f14b1237edb547dcf00ef"
+    },
+    {
+      "id": "lightning-pagination-a-rule",
+      "model": "lightning",
+      "family": "pagination",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "72d85c5a41fb95b333b9d5ea56078959c1be523bf4cc0d17230aaa0b3b18c0f2",
+      "wire_sha256": "a14f1309c9ecd184142af78dd331b287748a557ad4d4174444584b604ff1df48"
+    },
+    {
+      "id": "lightning-map-a-rule",
+      "model": "lightning",
+      "family": "map",
+      "case": "a",
+      "arm": "rule",
+      "plan_sha256": "17b9e3d823a70fb974b5fe81b2337bab8998345e735d46b61c665fdacf11ff54",
+      "wire_sha256": "68c5574620ecb452199520fe998b088f7e7b699201acef507488fff3e7c872ad"
+    },
+    {
+      "id": "lightning-pagination-b-rule",
+      "model": "lightning",
+      "family": "pagination",
+      "case": "b",
+      "arm": "rule",
+      "plan_sha256": "c85ba310f60de9de6f0d6a89c9403821e42758a43beef65959be33a7681fdca4",
+      "wire_sha256": "da8d71d11a631732ed86ac528245f06028769ff93001df0f643dab660b4737de"
+    },
+    {
+      "id": "lightning-map-b-base",
+      "model": "lightning",
+      "family": "map",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "2d37f96d9c3704efe63727b9071d6b32e531e1ef97345da08986b84919cdd616",
+      "wire_sha256": "37912a92f31e02c9e517e2c0dee7f5ab0e76e5fc90f3c5a246f919c6ea4ac525"
+    },
+    {
+      "id": "lightning-pagination-a-base",
+      "model": "lightning",
+      "family": "pagination",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "ff1a83be9c0b5243c2fd8b837114dbff51f1c8906c740ed6783d2c7a54401b4b",
+      "wire_sha256": "cde1ac006faae96fd4e82659262680d3678741b572ae349dff1358bb78bbf08c"
+    }
+  ],
+  "max_attempts": 16,
+  "stop": "No retries; stop new admission on incomplete transport; one in flight per model; no paid fallback.",
+  "evaluator_evidence_sha256": "2f8dd028104e73f31376e87c7e3fa88e211d58dc8a1939a9877516ee17121ab7",
+  "limitation": "Two selected historical families from one repository; distinct mechanisms, not independent repositories. No evaluator fixtures or later regression tests supplied."
+}
