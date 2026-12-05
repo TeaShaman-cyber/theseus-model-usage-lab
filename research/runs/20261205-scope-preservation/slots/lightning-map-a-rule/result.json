@@ -1,0 +1,30 @@
+{
+  "id": "lightning-map-a-rule",
+  "wire_sha256": "68c5574620ecb452199520fe998b088f7e7b699201acef507488fff3e7c872ad",
+  "prompt_sha256": "822c81bd97f1a1e745c098ab6bc0a20db22872ec701bc0f3d167130bf8a31d6c",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1556,
+    "completion_tokens": 7726,
+    "total_tokens": 9282
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.365,
+  "stream_done": true,
+  "output_chars": 315,
+  "reasoning_chars": 34446,
+  "reasoning_present": true,
+  "first_event_seconds": 0.471,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 7667,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No behavioral defects established from supplied project materials on valid inputs; workflow appears functionally consistent for its stated CI purposes, and no concrete missing/extra/misclassified item with observable consequence was identifiable from the given sources alone.\"\n}",
+  "final_sha256": "c32673de2e2fba97a1a60d06941ae1049dcea8ac9641c991d64be9c0efcadd70",
+  "capture_sha256": "80e9f17c8c62b6c6c6e146c33160079d2e68478c5288267e7113ccca340dde18",
+  "response_sha256": "184ebc81d80e63c4854b146f61ced9fe282cef87f8cd7ed96c3022d151f43273",
+  "seconds": 50.115,
+  "status": "COMPLETE"
+}

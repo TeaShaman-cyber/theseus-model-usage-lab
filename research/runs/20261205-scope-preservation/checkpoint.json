@@ -81,7 +81,23 @@
   },
   {
     "id": "super-pagination-a-rule",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 38.871,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3559,
+      "completion_tokens": 5069,
+      "total_tokens": 8628
+    },
+    "raw_bytes": 466645,
+    "gzip_bytes": 16375,
+    "reasoning_tokens": 4751
   },
   {
     "id": "super-map-b-rule",
@@ -177,7 +193,23 @@
   },
   {
     "id": "lightning-map-a-rule",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 50.115,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 1556,
+      "completion_tokens": 7726,
+      "total_tokens": 9282
+    },
+    "raw_bytes": 878178,
+    "gzip_bytes": 24440,
+    "reasoning_tokens": 7667
   },
   {
     "id": "lightning-pagination-b-rule",

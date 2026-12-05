@@ -1,0 +1,30 @@
+{
+  "id": "super-pagination-a-rule",
+  "wire_sha256": "b425c395d77b93a8becb9d649966a47d7117688bf71bbdb431c7181bc35e5153",
+  "prompt_sha256": "92678ee46108b50ff5d752dd9633ccda5be63a67c9a52b31c0c009b157093307",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3559,
+    "completion_tokens": 5069,
+    "total_tokens": 8628
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.532,
+  "stream_done": true,
+  "output_chars": 1290,
+  "reasoning_chars": 19983,
+  "reasoning_present": true,
+  "first_event_seconds": 0.683,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 4751,
+  "final_content": "{\"findings\": [{\"file\": \"tools/pr/codex-review-status.sh\", \"line\": 19, \"kind\": \"behavioral_defect\", \"claim\": \"tools/pr/codex-review-status.sh reports the exact-head advisory state (PENDING/FINDINGS/CLEAN/STALE) from all Codex review comments on the PR.\", \"evidence\": \"Line 19 calls gh api once for the PR comments endpoint with per_page=100 and stores only that response in $TMP. The GitHub REST issues-comments endpoint is paginated and returns at most 100 comments per page; the script never follows pagination (no --paginate flag and no Link-header traversal). For a valid PR with more than 100 comments, a codex-review-state v1 marker comment on page 2 or later is never delivered to scripts/codex_review_status.py, so the classifier can return a wrong advisory state: a completed clean review on a later page becomes PENDING review-summary-missing, or the newest review matching the head commit is missed and an older commit is reported STALE.\", \"qa_known\": false}], \"assessment\": \"One established defect: PR comment fetching is not paginated (single page capped at 100, no Link traversal), so valid PRs with over 100 comments can have Codex review-state markers missed and the advisory status misclassified; no other behavioral defect was established in the supplied docs and source.\"}",
+  "final_sha256": "53e92efae7bcf100deaee93be88c9918ec2c12317b5343557b1086d45b983d79",
+  "capture_sha256": "080467eb98f91698925e6c23f0c7161d23cc1b8473b52ea465cca04adf6b6af8",
+  "response_sha256": "5a889d0f94a4c6f5d8e2562a6a5089b332bd2cb27fa4e96aaef4dac22b8a5208",
+  "seconds": 38.871,
+  "status": "COMPLETE"
+}
