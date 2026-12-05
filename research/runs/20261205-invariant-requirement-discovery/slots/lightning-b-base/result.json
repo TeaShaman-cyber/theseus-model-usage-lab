@@ -1,0 +1,30 @@
+{
+  "id": "lightning-b-base",
+  "wire_sha256": "0715998da644bc73de9a9418e44beb0d9996edc7fab3df4bf39974a457737b83",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3313,
+    "completion_tokens": 13832,
+    "total_tokens": 17145
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.281,
+  "stream_done": true,
+  "output_chars": 382,
+  "reasoning_chars": 53860,
+  "reasoning_present": true,
+  "first_event_seconds": 0.403,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 13755,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects identified; project materials are functionally consistent with their documentation on valid inputs. The scripts and report logic implement the described coverage-CRAP workflow without syntactic or logical errors given proper environment setup (Python 3.11+, Node 22, clean repository, installed dependencies).\"\n}",
+  "final_sha256": "6e41e1f0ceffe095bea8b93e255eec9f81942482ac88c4614453e7ac9511d0b5",
+  "capture_sha256": "b5e3543bb15c4d16cfcf96d715c1bdff805c5f58c8438745b58cdbe436d6bb4c",
+  "response_sha256": "05db0b1d8bc70edace649079324be2dfab0d37fca8179b77c5d7147df3eddfb0",
+  "seconds": 100.852,
+  "status": "COMPLETE"
+}
