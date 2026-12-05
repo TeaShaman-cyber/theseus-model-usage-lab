@@ -1,0 +1,50 @@
+[
+  {
+    "id": "super-crap-a-base",
+    "state": "DISPATCHED"
+  },
+  {
+    "id": "super-crap-b-evidence",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-crap-a-evidence",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-crap-b-base",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-crap-b-base",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 72.988,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3313,
+      "completion_tokens": 11030,
+      "total_tokens": 14343
+    },
+    "raw_bytes": 1172883,
+    "gzip_bytes": 30907,
+    "reasoning_tokens": 10986
+  },
+  {
+    "id": "lightning-crap-a-evidence",
+    "state": "DISPATCHED"
+  },
+  {
+    "id": "lightning-crap-b-evidence",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-crap-a-base",
+    "state": "UNSTARTED"
+  }
+]
