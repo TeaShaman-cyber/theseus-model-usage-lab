@@ -1,0 +1,114 @@
+[
+  {
+    "key": "deepseek-pro",
+    "id": "deepseek/deepseek-v4-pro-0813:thinking",
+    "reason": "DeepSeek current included pinned Pro GA, prior DeepSeek reviewer family",
+    "context_length": 1048576,
+    "max_output_tokens": 384000,
+    "description": "DeepSeek V4 Pro 0813 Thinking enables reasoning by default on the general-availability release of DeepSeek V4 Pro, built for coding, tool use, cybersecurity, automation, and long-horizon agent workflows. DeepSeek reports strong gains over the preview and scores above Opus 4.8 on Terminal Bench 2.1, Cybergym, DeepSWE, and AutomationBench. It supports a 1M-token context window."
+  },
+  {
+    "key": "deepseek-flash",
+    "id": "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "reason": "newer pinned Flash reasoning snapshot, efficient DeepSeek comparator",
+    "context_length": 1048576,
+    "max_output_tokens": 393216,
+    "description": "The October 17, 2026 snapshot of DeepSeek V4.1 Flash supports text and image input, tool calling, and optional reasoning with low, high, and max effort. It has a shared 1,048,576-token context window and supports up to 393,216 output tokens within the remaining context. Released under the MIT license."
+  },
+  {
+    "key": "nemotron-ultra",
+    "id": "nvidia/nemotron-3-ultra-550b-a55b:thinking",
+    "reason": "larger reasoning family than prior Super/Lightning; not the same checkpoint",
+    "context_length": 1000000,
+    "max_output_tokens": 65536,
+    "description": "Nvidia's Nemotron 3 Ultra 550B A55B model from the Nemotron 3 family. It uses a hybrid Mamba-Transformer MoE architecture. Provider-specific context limits vary, with the longest current route supporting up to 1M context. Thinking enabled."
+  },
+  {
+    "key": "glm",
+    "id": "z-ai/glm-5.4:thinking",
+    "reason": "latest numbered GLM reasoning model in catalog, complex engineering",
+    "context_length": 1048576,
+    "max_output_tokens": 131072,
+    "description": "Z.ai's GLM-5.4 with higher reasoning for harder long-horizon coding, autonomous agent workflows and complex engineering tasks. Accepts images and video."
+  },
+  {
+    "key": "kimi",
+    "id": "moonshotai/kimi-k2.7-code",
+    "reason": "coding-specialized forced reasoning, not selected merely because canary succeeded",
+    "context_length": 262144,
+    "max_output_tokens": 65536,
+    "description": "Kimi K2.7 Code is Moonshot AI's coding-focused agentic model built for long-horizon software engineering workflows. It supports native image input, tool calling, and forced thinking mode; instant/non-thinking mode is not supported."
+  },
+  {
+    "key": "minimax",
+    "id": "minimax/minimax-m4",
+    "reason": "current flagship, demanding engineering, reasoning always on",
+    "context_length": 1000000,
+    "max_output_tokens": 524288,
+    "description": "MiniMax M4 is MiniMax's flagship multimodal reasoning model for demanding agent work, complex software engineering and long-horizon tasks. It accepts text, images and video and produces text, with a 1,000,000-token context window and up to 524,288 output tokens within the remaining context. Thinking is always on, with low, medium, high, xhigh and max effort levels; max is the default. Thinking tokens count toward the output limit."
+  },
+  {
+    "key": "mimo",
+    "id": "xiaomi/mimo-v2.6-pro",
+    "reason": "current Xiaomi flagship, engineering and research",
+    "context_length": 1048576,
+    "max_output_tokens": 131072,
+    "description": "MiMo V2.6 Pro is Xiaomi's flagship native omnimodal model, built with 1.02T total parameters and 42B active parameters per token. It is designed for demanding coding, long-horizon agent workflows, visual tasks, research, and cybersecurity, with text, image, video, and audio understanding and a 1M-token context window."
+  },
+  {
+    "key": "qwen",
+    "id": "qwen/qwen3-coder",
+    "reason": "large coding-specialized 480B model; no reasoning alias required",
+    "context_length": 262000,
+    "max_output_tokens": 65536,
+    "description": "Qwen 3 Coder 480B, a 480 billion total parameter model with 35B active, and 160 total experts with 8 active. Performs similar to Claude 4 Sonnet in coding benchmarks, but does so at a much lower price."
+  },
+  {
+    "key": "devstral",
+    "id": "mistralai/devstral-2-123b-instruct-2512",
+    "reason": "pinned coding specialist, independent Mistral family",
+    "context_length": 262144,
+    "max_output_tokens": 65536,
+    "description": "Devstral 2 123B is a 123 billion parameter model from Mistral AI optimized for coding and development tasks. Features advanced reasoning capabilities for software engineering workflows."
+  },
+  {
+    "key": "ergo",
+    "id": "amazon/ergo-1.0",
+    "reason": "large software-engineering reasoning model, independent Amazon family",
+    "context_length": 1000000,
+    "max_output_tokens": 131072,
+    "description": "Amazon's open-weight agentic reasoning model for software engineering and long-running agent work: a mixture-of-experts transformer with 1.1 trillion total and 55 billion active parameters. Text in, text out, with a 1M-token context window, up to 131K output tokens, tool calling and structured outputs. Reasoning is always on, at low, medium, high, xhigh or max effort. The Amazon Ergo Open-Weights License and its Acceptable Use Policy apply: not intended for users under 18, and consequential decisions need human oversight."
+  },
+  {
+    "key": "hy4",
+    "id": "tencent/hy4-preview",
+    "reason": "large agentic coding model, preview status explicitly retained",
+    "context_length": 1048576,
+    "max_output_tokens": 64000,
+    "description": "Hy4 Preview is Tencent's 770B-parameter mixture-of-experts model with 49B active parameters. It is designed for coding agents, complex tool-use workflows, and productivity tasks, with a 1M-token context window and configurable reasoning effort."
+  },
+  {
+    "key": "longcat",
+    "id": "meituan/longcat-2.5-preview",
+    "reason": "latest listed independent LongCat coding preview",
+    "context_length": 1000000,
+    "max_output_tokens": 131072,
+    "description": "LongCat 2.5 Preview is Meituan's multimodal model for long-context analysis, coding, and agent workflows. It supports image input, tool calling, optional extended thinking, a 1M-token context window, and up to 128K output tokens."
+  },
+  {
+    "key": "stepfun",
+    "id": "stepfun/step-3.7-flash:thinking",
+    "reason": "efficient reasoning/coding comparator from another family",
+    "context_length": 262144,
+    "max_output_tokens": 256000,
+    "description": "Step 3.7 Flash Thinking is StepFun's high-efficiency multimodal MoE model with visible reasoning enabled for deeper agentic coding, long-context reasoning, tool use, and native image/video understanding."
+  },
+  {
+    "key": "nex",
+    "id": "nex-agi/nex-n2.5-pro",
+    "reason": "agentic coding and structured-output open model; catalog max output missing, description 235K",
+    "context_length": 262144,
+    "max_output_tokens": null,
+    "description": "Nex N2.5 Pro is an open-source multimodal agentic model for coding, tool use, and long-horizon workflows. It supports image input, structured output, configurable reasoning, a 262K-token context window, and up to 235K output tokens."
+  }
+]
