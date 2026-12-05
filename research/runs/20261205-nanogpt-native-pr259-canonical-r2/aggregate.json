@@ -1,0 +1,199 @@
+{
+  "all_turn_hashes_verified": true,
+  "cached_tokens": 486400,
+  "canonical_history_verified": true,
+  "complete_streams": 13,
+  "completion_tokens": 32666,
+  "coverage": "PARTIAL",
+  "exit_sha256": "cda853156aad7b7fa5db1375ca34496622c33848d2f7f82c374c1f5543ed4b67",
+  "export": {
+    "grafana": 200,
+    "langfuse": 200
+  },
+  "files": 14,
+  "finding_locations": [
+    {
+      "line": 67,
+      "path": "functions/grouping.mjs"
+    },
+    {
+      "line": 67,
+      "path": "functions/grouping.mjs"
+    }
+  ],
+  "harness": "9055ec663266d7af3465062f4c47d5a47ed2069f",
+  "identical_call_repeats": 0,
+  "invocation": "71964c52beae4582bc455847f197dc30",
+  "observed_lines": 2372,
+  "prompt_tokens": 522275,
+  "quota_delta": 522275,
+  "reasoning_tokens": 30218,
+  "receipt_sha256": "460ce2186dc8a4aab23836007ebe8ca4c6da29d383bae34449785c6e7b0066aa",
+  "reported_cost_sum": 0,
+  "requests": 13,
+  "seconds": 362.55851681000786,
+  "source_unchanged": true,
+  "status": "COMPLETED",
+  "target_lines": 1192,
+  "target_total": 1356,
+  "tool_facts": {
+    "correlated": true,
+    "tool_observed": 34,
+    "tool_requested": 34,
+    "tool_results": 34
+  },
+  "tools": {
+    "glob": 2,
+    "grep": 15,
+    "read": 17
+  },
+  "trace": "1bded45afb9bb174c1ed8f8a452f5979",
+  "trajectory": [
+    {
+      "elapsed": 4.382,
+      "files": 0,
+      "finish": "tool_calls",
+      "input": 6549,
+      "new_lines": 0,
+      "reasoning": 16,
+      "seconds": 2.018553806,
+      "target_lines": 0,
+      "turn": 1
+    },
+    {
+      "elapsed": 6.435,
+      "files": 3,
+      "finish": "tool_calls",
+      "input": 11924,
+      "new_lines": 468,
+      "reasoning": 39,
+      "seconds": 2.401579144,
+      "target_lines": 468,
+      "turn": 2
+    },
+    {
+      "elapsed": 9.07,
+      "files": 4,
+      "finish": "tool_calls",
+      "input": 21596,
+      "new_lines": 567,
+      "reasoning": 376,
+      "seconds": 8.370684853,
+      "target_lines": 1035,
+      "turn": 3
+    },
+    {
+      "elapsed": 17.642,
+      "files": 7,
+      "finish": "tool_calls",
+      "input": 27296,
+      "new_lines": 437,
+      "reasoning": 697,
+      "seconds": 14.692503167,
+      "target_lines": 1192,
+      "turn": 4
+    },
+    {
+      "elapsed": 32.548,
+      "files": 7,
+      "finish": "tool_calls",
+      "input": 31202,
+      "new_lines": 215,
+      "reasoning": 17,
+      "seconds": 2.449012905,
+      "target_lines": 1192,
+      "turn": 5
+    },
+    {
+      "elapsed": 36.773,
+      "files": 10,
+      "finish": "tool_calls",
+      "input": 35478,
+      "new_lines": 311,
+      "reasoning": 3854,
+      "seconds": 58.639018279,
+      "target_lines": 1192,
+      "turn": 6
+    },
+    {
+      "elapsed": 94.046,
+      "files": 10,
+      "finish": "tool_calls",
+      "input": 40028,
+      "new_lines": 0,
+      "reasoning": 3384,
+      "seconds": 37.551831088,
+      "target_lines": 1192,
+      "turn": 7
+    },
+    {
+      "elapsed": 131.115,
+      "files": 10,
+      "finish": "tool_calls",
+      "input": 43837,
+      "new_lines": 0,
+      "reasoning": 30,
+      "seconds": 1.986717131,
+      "target_lines": 1192,
+      "turn": 8
+    },
+    {
+      "elapsed": 133.009,
+      "files": 12,
+      "finish": "tool_calls",
+      "input": 46897,
+      "new_lines": 249,
+      "reasoning": 7964,
+      "seconds": 82.633173565,
+      "target_lines": 1192,
+      "turn": 9
+    },
+    {
+      "elapsed": 216.047,
+      "files": 13,
+      "finish": "tool_calls",
+      "input": 55960,
+      "new_lines": 40,
+      "reasoning": 5606,
+      "seconds": 56.326028917,
+      "target_lines": 1192,
+      "turn": 10
+    },
+    {
+      "elapsed": 272.215,
+      "files": 13,
+      "finish": "tool_calls",
+      "input": 62963,
+      "new_lines": 0,
+      "reasoning": 3187,
+      "seconds": 32.358209537,
+      "target_lines": 1192,
+      "turn": 11
+    },
+    {
+      "elapsed": 305.463,
+      "files": 14,
+      "finish": "tool_calls",
+      "input": 67820,
+      "new_lines": 85,
+      "reasoning": 2039,
+      "seconds": 28.460216554,
+      "target_lines": 1192,
+      "turn": 12
+    },
+    {
+      "elapsed": 333.526,
+      "files": 14,
+      "finish": "stop",
+      "input": 70725,
+      "new_lines": 0,
+      "reasoning": 3009,
+      "seconds": 31.225279955,
+      "target_lines": 1192,
+      "turn": 13
+    }
+  ],
+  "unknown_cost_turns": 0,
+  "unresolved_count": 4,
+  "wall_lifecycle_seconds": 365.267883461
+}
