@@ -279,9 +279,9 @@ def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None, 
     server.network_deadlines = deadlines or NetworkDeadlines(120,600,610)
     server.scope_feedback = None
     if scope_feedback:
-        if repo is None or mock_port is None:
+        if repo is None or (mock_port is None and budget.provider != "nanogpt"):
             server.server_close()
-            raise ValueError("scope feedback candidate requires a local synthetic provider")
+            raise ValueError("scope feedback requires a local fixture or explicit subscription research profile")
         from repository_scope_feedback import ScopeFeedback
         try:
             server.scope_feedback = ScopeFeedback(repo)

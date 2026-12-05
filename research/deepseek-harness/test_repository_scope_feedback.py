@@ -79,3 +79,22 @@ class ScopeFeedbackTests(unittest.TestCase):
             root=Path(directory)
             (root/DENIED_PATH).write_text("fixture")
             with self.assertRaises(ValueError):ScopeFeedback(root)
+
+    def test_explicit_subscription_research_profile_keeps_strict_default(self):
+        from repository_relay import RepositoryBudget, repository_server
+        from reviewer_telemetry import Recorder
+        from network_deadline import NetworkDeadlines
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)/"repo";root.mkdir()
+            custody=Path(directory)/"custody";custody.mkdir(mode=0o700)
+            budget=RepositoryBudget(Recorder(),output_cap=65536,provider="nanogpt")
+            args=dict(mock_port=None,repo=root,deadlines=NetworkDeadlines(120,1800,1920))
+            server=repository_server(budget,custody,**args)
+            try:self.assertIsNone(server.scope_feedback)
+            finally:server.server_close()
+            server=repository_server(budget,custody,scope_feedback=True,**args)
+            try:self.assertEqual(server.scope_feedback.root,root.resolve())
+            finally:server.server_close()
+            other=RepositoryBudget(Recorder(),output_cap=65536,estimated_usd_limit=.01)
+            with self.assertRaises(ValueError):
+                repository_server(other,custody,scope_feedback=True,**args)
