@@ -1,0 +1,66 @@
+{
+  "actual_billing": "UNKNOWN",
+  "anchors": [
+    273,
+    259,
+    161
+  ],
+  "cached_input_tokens": 256,
+  "custody_checks_passed": 4,
+  "dispatch_sha256": "f337509be9eb1d7feb77392aefe7d06eeb5acd00a990208b8edb87aed1fb9805",
+  "done": true,
+  "estimated_usd": 0.01883184464,
+  "final_content_sha256": "74f273ae367d29e6958e45cc5b858e2f13b5b2ca0d84dfc391ff55cb829acb42",
+  "final_receipt_sha256": "b16c48fe743e3b6becf699495083d722ad39677eb010629b867aafd859da200b",
+  "findings": [
+    {
+      "impact": "cache behavior; blocker not established",
+      "line": 273,
+      "mechanism": "absent-key invalidation removes unrelated cache entries",
+      "previously_observed": true,
+      "reproduced": true
+    },
+    {
+      "impact": "documented cache invalidation contract",
+      "line": 259,
+      "mechanism": "HTTP200 application error bypasses no-store invalidation and permits later 304 replay",
+      "previously_observed": true,
+      "reproduced": true
+    },
+    {
+      "impact": "direct function boundary; ordinary CLI uses integer arguments, production reachability not established",
+      "line": 161,
+      "mechanism": "nonfinite numeric ID escapes invoke as OverflowError",
+      "previously_observed": false,
+      "reproduced": true
+    }
+  ],
+  "finish": "stop",
+  "grafana_spans_verified": 4,
+  "http": 200,
+  "input_tokens": 7898,
+  "invocation_id": "0ef1920900274b73af21082d58de4c67",
+  "known_etag_targets_detected": 0,
+  "langfuse_observations_verified": 4,
+  "native_exit": 0,
+  "native_terminal": "completed",
+  "other_output_tokens": 447,
+  "output_tokens": 61504,
+  "prompt_sha256": "440ff9ae1f285e7a017cdaa4341cf45b70fa96b355b446ee4b0e77d668972858",
+  "reasoning_tokens": 61057,
+  "request_count": 1,
+  "response_bytes": 2386188,
+  "response_sha256": "7ac0f16dfe8f754bcefaed9919246c9517138cad1ae3d9b4580661fa92a51aee",
+  "retries": 0,
+  "run_id": "numbered-live-20261201",
+  "seconds": 538.323,
+  "service_result": "success",
+  "source_head": "c9a68ac0381215ecf681b99f991b4af500a94ea2",
+  "status": "COMPLETED",
+  "strict_acceptance_replayed": true,
+  "traces": {
+    "exit": "c557d114177a899ec9bced9cc867b9c0",
+    "review": "f3c7862af83d61726546c056d09cdd80",
+    "start": "265ef6f5e483e8e7d325920671b38c62"
+  }
+}

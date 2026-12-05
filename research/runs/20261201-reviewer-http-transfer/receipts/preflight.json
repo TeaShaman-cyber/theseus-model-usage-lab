@@ -1,0 +1,22 @@
+[
+  {
+    "arm": "http-a-old",
+    "keyless": "UNKNOWN",
+    "context_delivered": true
+  },
+  {
+    "arm": "http-a-new",
+    "keyless": "UNKNOWN",
+    "context_delivered": true
+  },
+  {
+    "arm": "http-b-old",
+    "keyless": "UNKNOWN",
+    "context_delivered": true
+  },
+  {
+    "arm": "http-b-new",
+    "keyless": "UNKNOWN",
+    "context_delivered": true
+  }
+]

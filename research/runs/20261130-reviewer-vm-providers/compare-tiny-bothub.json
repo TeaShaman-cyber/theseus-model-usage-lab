@@ -1,0 +1,30 @@
+{
+  "route": "bothub",
+  "case": "tiny",
+  "model": "deepseek-v4.1-flash-1017",
+  "requested": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "low"
+  },
+  "cap": 2048,
+  "prompt_sha256": "2e3338486e703f5e44e217b22aafa7e210fcbf3516b6bfa9d50d62b9f0f3874e",
+  "started_utc": "2026-11-30T17:32:58.643633+00:00",
+  "status": "COMPLETED",
+  "http": 200,
+  "response_provider": "Bothub",
+  "response_model": "deepseek/deepseek-v4.1-flash-1017",
+  "reasoning_chars": 116,
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 55,
+    "completion_tokens": 33,
+    "total_tokens": 88,
+    "cost": 2.805e-05
+  },
+  "reasoning_tokens": 28,
+  "final_chars": 12,
+  "correct": true,
+  "seconds": 17.546
+}

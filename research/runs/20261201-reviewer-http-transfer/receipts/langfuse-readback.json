@@ -1,0 +1,90 @@
+[
+  {
+    "arm": "http-a-new",
+    "http": 502,
+    "observations": [
+      {
+        "endTime": "2026-12-01T02:52:29.133Z",
+        "name": "reviewer.model",
+        "startTime": "2026-12-01T02:52:28.878Z",
+        "type": "GENERATION",
+        "usageDetails": {}
+      },
+      {
+        "endTime": "2026-12-01T02:52:29.636Z",
+        "name": "reviewer.bounded",
+        "startTime": "2026-12-01T02:52:24.885Z",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "trace_id": "c08e292c3994ea1258888923d7730c6e",
+    "usage": null
+  },
+  {
+    "arm": "http-a-old",
+    "http": 502,
+    "observations": [
+      {
+        "endTime": "2026-12-01T02:52:29.138Z",
+        "name": "reviewer.model",
+        "startTime": "2026-12-01T02:52:28.915Z",
+        "type": "GENERATION",
+        "usageDetails": {}
+      },
+      {
+        "endTime": "2026-12-01T02:52:29.645Z",
+        "name": "reviewer.bounded",
+        "startTime": "2026-12-01T02:52:24.866Z",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "trace_id": "0c20a083b2b29fa907f651ec03281ba2",
+    "usage": null
+  },
+  {
+    "arm": "http-b-new",
+    "http": 502,
+    "observations": [
+      {
+        "endTime": "2026-12-01T02:52:29.137Z",
+        "name": "reviewer.model",
+        "startTime": "2026-12-01T02:52:28.855Z",
+        "type": "GENERATION",
+        "usageDetails": {}
+      },
+      {
+        "endTime": "2026-12-01T02:52:29.639Z",
+        "name": "reviewer.bounded",
+        "startTime": "2026-12-01T02:52:24.880Z",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "trace_id": "27523e1b43d261fce030ad640ea87d45",
+    "usage": null
+  },
+  {
+    "arm": "http-b-old",
+    "http": 502,
+    "observations": [
+      {
+        "endTime": "2026-12-01T02:52:29.135Z",
+        "name": "reviewer.model",
+        "startTime": "2026-12-01T02:52:28.767Z",
+        "type": "GENERATION",
+        "usageDetails": {}
+      },
+      {
+        "endTime": "2026-12-01T02:52:29.637Z",
+        "name": "reviewer.bounded",
+        "startTime": "2026-12-01T02:52:24.896Z",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "trace_id": "2a042e30cbdd68ec9d332ba1a68b0ed0",
+    "usage": null
+  }
+]

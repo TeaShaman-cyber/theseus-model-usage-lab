@@ -1,0 +1,18 @@
+{
+  "base": "e41b562a59bf7a38954a896315760a9f66bfb473",
+  "candidate_edges": 98,
+  "file_closure_source_bytes": 37364,
+  "indexed_functions": 65,
+  "packet_bytes": 19950,
+  "packet_sha256": "2d320e1e68142371f82e33d434672a1f054633808dbab800c3d6097527c5a541",
+  "paid_calls": 0,
+  "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+  "seed_selection": "all functions in newly added target file; target chosen after historical review known",
+  "selected_files": 8,
+  "selected_source_bytes": 10606,
+  "selected_symbols": 11,
+  "selected_test_methods": 6,
+  "semantic_completeness": "UNKNOWN",
+  "unresolved_all": 575,
+  "unresolved_selected": 105
+}

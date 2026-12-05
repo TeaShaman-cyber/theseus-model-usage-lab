@@ -1,0 +1,1 @@
+{"experiment": "20261130-openrca-packet-low-8192", "model": "deepseek-v4.1-flash-1017", "cases": 2, "arms": ["plain", "packet"], "max_requests_total": 4, "max_output_per_request": 8192, "reasoning": "low", "retry": false}

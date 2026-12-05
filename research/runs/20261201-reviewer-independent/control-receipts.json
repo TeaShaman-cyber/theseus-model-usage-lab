@@ -1,0 +1,119 @@
+[
+  {
+    "exit": {
+      "dispatch_reserved": true,
+      "epoch_ns": 1796151339325954000,
+      "exit_code": "exited",
+      "exit_status": "0",
+      "invocation_id": "bce42f4e2bde42549ff650b4f57ebfb6",
+      "mode": "mock",
+      "observed_bytes": 236,
+      "review_status": "COMPLETED",
+      "review_trace_id": "8627765b1c8b777d4673fc843e2f1217",
+      "run_id": "independent-slow-20261201",
+      "service_result": "success",
+      "source_head": "726a8571a3a7da4cdd67f1e814edadfce4fd2c4c",
+      "stage": "exit"
+    },
+    "exit_telemetry": {
+      "export": {
+        "grafana": 200,
+        "langfuse": 200
+      },
+      "trace_id": "bf78f52ac5f13e2cce4ee50c05924b77"
+    },
+    "review": {
+      "custody_checks": {
+        "final_binding": true,
+        "final_content": true,
+        "marker_wire": true,
+        "stream": true
+      },
+      "mock_provider_calls": 1,
+      "seconds": 17.808,
+      "status": "COMPLETED"
+    },
+    "review_telemetry": {
+      "export": {
+        "grafana": 200,
+        "langfuse": 200
+      },
+      "facts": {
+        "budget_exhausted": 0,
+        "completed": true,
+        "correlated": true,
+        "incomplete_streams": 0,
+        "model_calls": 1,
+        "process_timeout": false,
+        "timeouts": 0,
+        "tool_errors": 0,
+        "tool_observed": 0,
+        "tool_requested": 0,
+        "tool_results": 0,
+        "transport_errors": 0,
+        "usage_unknown": 0
+      },
+      "scores": {
+        "completion_integrity": 1,
+        "tool_call_integrity": 1
+      },
+      "trace_id": "8627765b1c8b777d4673fc843e2f1217"
+    },
+    "start": {
+      "epoch_ns": 1796151319626806000,
+      "invocation_id": "bce42f4e2bde42549ff650b4f57ebfb6",
+      "mode": "mock",
+      "run_id": "independent-slow-20261201",
+      "source_head": "726a8571a3a7da4cdd67f1e814edadfce4fd2c4c",
+      "stage": "start"
+    },
+    "start_telemetry": {
+      "export": {
+        "grafana": 200,
+        "langfuse": 200
+      },
+      "trace_id": "ec8fc5257011f6d6a9a8e7ef9f829525"
+    }
+  },
+  {
+    "exit": {
+      "dispatch_reserved": true,
+      "epoch_ns": 1796151329562843600,
+      "exit_code": "killed",
+      "exit_status": "TERM",
+      "invocation_id": "e3d96cdc77fb4663ad3c93c32369263b",
+      "mode": "mock",
+      "observed_bytes": 22,
+      "review_status": "UNKNOWN",
+      "review_trace_id": null,
+      "run_id": "independent-timeout-20261201",
+      "service_result": "timeout",
+      "source_head": "726a8571a3a7da4cdd67f1e814edadfce4fd2c4c",
+      "stage": "exit"
+    },
+    "exit_telemetry": {
+      "export": {
+        "grafana": 200,
+        "langfuse": 200
+      },
+      "trace_id": "a13cdde4bf2a3a83ac933521d8b9c5b3"
+    },
+    "review": null,
+    "review_telemetry": null,
+    "start": {
+      "epoch_ns": 1796151320835271200,
+      "invocation_id": "e3d96cdc77fb4663ad3c93c32369263b",
+      "mode": "mock",
+      "run_id": "independent-timeout-20261201",
+      "source_head": "726a8571a3a7da4cdd67f1e814edadfce4fd2c4c",
+      "stage": "start"
+    },
+    "start_telemetry": {
+      "export": {
+        "grafana": 200,
+        "langfuse": 200
+      },
+      "trace_id": "d198f07f46bddd427da616213243fed4"
+    }
+  }
+]

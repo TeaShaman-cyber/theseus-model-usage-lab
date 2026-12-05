@@ -1,0 +1,11 @@
+{
+  "status": "INCOMPLETE",
+  "requests": [],
+  "model": "deepseek-v4.1-flash-1017",
+  "credential_separated": true,
+  "exit": 126,
+  "unchanged": true,
+  "event_types": [],
+  "tool_names": [],
+  "failure_class": "PermissionError"
+}

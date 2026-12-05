@@ -1,0 +1,7 @@
+{
+  "appendix_sha256": "4fc78fadac7822172dae483f4a3e14fcd6277fcb77e4cc0c4296418855ef2af3",
+  "baseline_bytes": 27229,
+  "baseline_sha256": "440ff9ae1f285e7a017cdaa4341cf45b70fa96b355b446ee4b0e77d668972858",
+  "candidate_bytes": 29477,
+  "candidate_sha256": "bf044b4587bd5da0c3a8e53447e106aa206ac1cda34b7ba1a2c26fa3f3069143"
+}

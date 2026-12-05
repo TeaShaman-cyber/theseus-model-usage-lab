@@ -1,0 +1,18 @@
+[
+  {
+    "case": "http-a",
+    "input_bytes": 23777,
+    "input_sha256": "6ba07d421e3533599e112bf877ff09511776f77d84854a9b870c5eda3c51d878",
+    "original": "9886e90ca3eba7a59f9397273dbe57b44186384c",
+    "segments": 5,
+    "target": "http_transport.py"
+  },
+  {
+    "case": "http-b",
+    "input_bytes": 18777,
+    "input_sha256": "03cd37fd29ada8424e3af45fc61db275f9863c4474d42590639b7b23f995b047",
+    "original": "64553b5ee6cc13b50510db59b592195e0924d925",
+    "segments": 4,
+    "target": "client.py"
+  }
+]

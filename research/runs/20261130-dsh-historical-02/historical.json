@@ -1,0 +1,197 @@
+[
+  {
+    "case": "a",
+    "arm": "plain",
+    "source_sha256": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2814,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 752,
+          "completion_tokens": 206,
+          "total_tokens": 958
+        }
+      }
+    ],
+    "trace": {},
+    "review": {
+      "verdict": "BUG",
+      "findings": [
+        {
+          "line": 26,
+          "trigger": "push event to main/research branch where github.event.before is a valid non-zero commit, or workflow_dispatch event where github.event.before is absent/empty",
+          "expected": "Native specification validation and exact diff coverage must run for pull_request, push and workflow_dispatch",
+          "observed": "On push, SPECD_DIFF_BASE is set to github.event.before, which on push is the previous tip of the pushed branch, not origin/main; check-diff.py therefore measures diff against the wrong base instead of origin/main. On workflow_dispatch, github.event.before is empty, so SPECD_DIFF_BASE is empty/not '0000...', the zero-SHA fallback does not trigger, and the 'if [ -n \"${SPECD_DIFF_BASE:-}\" ]' guard in specd-check skips check-diff.py entirely, so exact diff coverage does not run."
+        }
+      ]
+    },
+    "reads": [],
+    "seconds": 4.096
+  },
+  {
+    "case": "b",
+    "arm": "harness",
+    "source_sha256": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 4285,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 1107,
+          "completion_tokens": 79,
+          "total_tokens": 1186
+        },
+        "transport_error": true
+      }
+    ],
+    "trace": {
+      "exit": 1,
+      "events": [],
+      "terminal_kind": "error"
+    },
+    "failure_class": "ValueError",
+    "seconds": 4.636
+  },
+  {
+    "case": "b",
+    "arm": "plain",
+    "source_sha256": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2877,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 773,
+          "completion_tokens": 455,
+          "total_tokens": 1228
+        }
+      }
+    ],
+    "trace": {},
+    "failure_class": "ValueError",
+    "seconds": 5.851
+  },
+  {
+    "case": "a",
+    "arm": "harness",
+    "source_sha256": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 4285,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 1108,
+          "completion_tokens": 74,
+          "total_tokens": 1182
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "glob",
+          "grep",
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 7260,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 2016,
+          "completion_tokens": 550,
+          "total_tokens": 2566
+        }
+      }
+    ],
+    "trace": {
+      "exit": 0,
+      "events": [
+        {
+          "tool": "read",
+          "file": "reviewer-qa.yml",
+          "status": "completed",
+          "matched": true
+        },
+        {
+          "tool": "read",
+          "file": "specd-check",
+          "status": "completed",
+          "matched": true
+        }
+      ],
+      "terminal_kind": "completed"
+    },
+    "review": {
+      "verdict": "BUG",
+      "findings": [
+        {
+          "line": 29,
+          "trigger": "A push event to a branch other than no branches where github.event.before is a non-zero SHA, e.g. pushing an amended commit or a force-push whose old tip still exists in the fetched history, with no pull_request carrying base.sha.",
+          "expected": "Push runs should still do exact diff coverage against a valid base as the contract requires; for push events no pull_request context exists, so the base should come from git merge-base HEAD origin/main (or the equivalent).",
+          "observed": "SPECD_DIFF_BASE is github.event.pull_request.base.sha || github.event.before, which for push resolves to the non-zero event.before SHA. The fallback to git merge-base HEAD origin/main at line 32 runs only when the value is all zeros (a new/zeroed branch), so ordinary push runs feed a possibly stale or unrelated commit into check-diff.py instead of the merge-base. Exact diff coverage can then be computed against the wrong base or fail outright."
+        },
+        {
+          "line": 31,
+          "trigger": "workflow_dispatch run on any ref (or a push whose before is all zeros, e.g. a newly created branch).",
+          "expected": "For workflow_dispatch there is no pull_request and github.event.before is empty, so SPECD_DIFF_BASE should be the valid git merge-base HEAD origin/main and exact diff coverage should run.",
+          "observed": "On workflow_dispatch, github.event.before is empty, so SPECD_DIFF_BASE is '' and not the 40-zero string; the zero check at line 31 does not match it, and line 13 of specd-check skips check-diff.py entirely because ${SPECD_DIFF_BASE:-} is empty. The trigger therefore produces neither the merge-base fallback nor diff coverage, so the exact diff coverage that the contract requires does not run."
+        },
+        {
+          "line": 29,
+          "trigger": "A pull_request event from a forked repository, where github.event.pull_request.base.sha is the base repo branch tip.",
+          "expected": "The diff base used for coverage should be the merge-base of HEAD (the PR head) with origin/main, as the contract guarantees it is available, so only the PR's own changes are covered.",
+          "observed": "The base is taken directly as pull_request.base.sha (the base branch tip) rather than through git merge-base HEAD origin/main, so check-diff.py diffs HEAD against the current base tip. That can include changes from other merged PRs relative to the actual fork point, so the covered diff differs from the contractually defined merge-base diff."
+        }
+      ]
+    },
+    "reads": [
+      "reviewer-qa.yml",
+      "specd-check"
+    ],
+    "seconds": 9.888
+  }
+]

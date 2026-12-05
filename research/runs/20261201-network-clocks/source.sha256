@@ -1,0 +1,5 @@
+be467f6ac637b9c366c59b240a21731cf6ff131b2c10a94dea8d4e2b8c3e3404  ../20261201-network-deadline/candidate.py
+fba5308921f3aa617b371c8861ebc077b95286a4cfa053f6e2ef834171e56935  ../../deepseek-harness/stream_evidence.py
+f299ec24d91bce1d8967f8896d61b3d9916caf91522671f2f7ea70f39db1e408  ../../deepseek-harness/wire_debug.py
+ea7310444cb9adc10672a4e6f3157fc294ef242817831512c585da0460aa3cd2  ../../deepseek-harness/native_comparison.py
+2a07d9bcadf5ab32b0fd73ff7c639bff3a51a6c91f5177bef10ae85976d448fb  ../../deepseek-harness/live.py

@@ -1,0 +1,496 @@
+{
+  "audit.json": [
+    {
+      "turn": 1,
+      "reported": 6549,
+      "as_sent": 6549,
+      "normalized": 6549,
+      "history_chars": 0,
+      "request_sha256": "cf044abb5e78376f6a19a10d1a0e4a2b7ce3dec2f0493874541dcadae3e0dd88"
+    },
+    {
+      "turn": 2,
+      "reported": 9722,
+      "as_sent": 9722,
+      "normalized": 9733,
+      "history_chars": 57,
+      "request_sha256": "fdac7f41cc3fb383d6c3eb76765a543884607cb6e2cc1e3126ddb7918e4b1dc8"
+    },
+    {
+      "turn": 3,
+      "reported": 14449,
+      "as_sent": 14449,
+      "normalized": 14499,
+      "history_chars": 223,
+      "request_sha256": "c42f1a308e3ed179bccea43fa545735fe9171de2471791e2b60980357477a84c"
+    },
+    {
+      "turn": 4,
+      "reported": 19209,
+      "as_sent": 19209,
+      "normalized": 20108,
+      "history_chars": 3866,
+      "request_sha256": "4aecc6c142951d89c721340a3850fd2a5f9c417a21a937a68e71f36d21cc1a91"
+    },
+    {
+      "turn": 5,
+      "reported": 26485,
+      "as_sent": 26485,
+      "normalized": 28952,
+      "history_chars": 10641,
+      "request_sha256": "a1df3887dbbb1308aa379c441ea7b3b179c2bf145bf44764c9bc1580240b6f08"
+    },
+    {
+      "turn": 6,
+      "reported": 27467,
+      "as_sent": 27467,
+      "normalized": 32335,
+      "history_chars": 21186,
+      "request_sha256": "c402baa650e3854d476bc6d12333ca8d2a76004848ad5ef3fc23007024af1914"
+    },
+    {
+      "turn": 7,
+      "reported": 28372,
+      "as_sent": 28372,
+      "normalized": 36206,
+      "history_chars": 33504,
+      "request_sha256": "e85e2835a5af48390b101233e78d7015f7aa32c7c0a85d3a5a8a23684f84b344"
+    },
+    {
+      "turn": 8,
+      "reported": 31047,
+      "as_sent": 31047,
+      "normalized": 40826,
+      "history_chars": 41855,
+      "request_sha256": "ba6752fe485f8718af492a1d93ad7eb5b0ad6f865484ec04a39a8014ec54540c"
+    },
+    {
+      "turn": 9,
+      "reported": 31762,
+      "as_sent": 31762,
+      "normalized": 45214,
+      "history_chars": 57502,
+      "request_sha256": "c1e6d94cf5d9725693192d6687e57b5e6c5eb6543bb8639bc552da21c4477ce0"
+    },
+    {
+      "turn": 10,
+      "reported": 33002,
+      "as_sent": 33002,
+      "normalized": 51647,
+      "history_chars": 79715,
+      "request_sha256": "a7721977dfd34c50799d55966755051193592f4779880f2bfa65b9a6b9f8858c"
+    },
+    {
+      "turn": 11,
+      "reported": 33850,
+      "as_sent": 33850,
+      "normalized": 56001,
+      "history_chars": 95452,
+      "request_sha256": "a50bb53951f3b3b3baa88b4d9e18641047848e263e6131a91f4f45666bac355b"
+    },
+    {
+      "turn": 12,
+      "reported": 35347,
+      "as_sent": 35347,
+      "normalized": 61107,
+      "history_chars": 111076,
+      "request_sha256": "062a2fdd4d12807f6d60e40614523aff79cbbd865dd7af1611331693654f670c"
+    },
+    {
+      "turn": 13,
+      "reported": 35570,
+      "as_sent": 35570,
+      "normalized": 94098,
+      "history_chars": 251348,
+      "request_sha256": "c2a8472a9c32e67a9541ad4c2be19172547f5cf50113cbcbd91c41250ce150b9"
+    },
+    {
+      "turn": 14,
+      "reported": 36724,
+      "as_sent": 36724,
+      "normalized": 102319,
+      "history_chars": 281370,
+      "request_sha256": "e02936f0f83f04d1ebe0e6f0443fba9cac10b56df3c667c550a04785cd813ada"
+    },
+    {
+      "turn": 15,
+      "reported": 38311,
+      "as_sent": 38311,
+      "normalized": 108962,
+      "history_chars": 302927,
+      "request_sha256": "b9eac8551f761932b4907ff5284672b13144ab630cc14018851ba378a00de748"
+    },
+    {
+      "turn": 16,
+      "reported": 40530,
+      "as_sent": 40530,
+      "normalized": 116011,
+      "history_chars": 323551,
+      "request_sha256": "71bf3e82aa483e0766c3effef29cd0eaad6fa52ced1617e58d6784098a89b69a"
+    },
+    {
+      "turn": 17,
+      "reported": 43147,
+      "as_sent": 43147,
+      "normalized": 129700,
+      "history_chars": 370221,
+      "request_sha256": "3d9ee4a4713edfebcbc5870a97657173d0c878514d60a5664ea6abf48f2d83aa"
+    },
+    {
+      "turn": 18,
+      "reported": 43844,
+      "as_sent": 43844,
+      "normalized": 137134,
+      "history_chars": 398857,
+      "request_sha256": "0e077129872e2c11e0d087804d67724afad4b9ef45dc5d4837f57ae96434afd9"
+    },
+    {
+      "turn": 19,
+      "reported": 47090,
+      "as_sent": 47090,
+      "normalized": 147104,
+      "history_chars": 425796,
+      "request_sha256": "b19d9503f2ada9fc5508f09a935d1c65f80f38d99d744b493b962db2c548e297"
+    },
+    {
+      "turn": 20,
+      "reported": 48152,
+      "as_sent": 48152,
+      "normalized": 180934,
+      "history_chars": 564875,
+      "request_sha256": "809369f73289b5be356867ceb9b5c33aac026f0e3ba848c601d065926144cd28"
+    },
+    {
+      "turn": 21,
+      "reported": 48258,
+      "as_sent": 48258,
+      "normalized": 203509,
+      "history_chars": 660082,
+      "request_sha256": "bb84690a7c252ca0cd4195846a9b146ba50d069156be3612ecb01ccd16e32d5c"
+    },
+    {
+      "turn": 22,
+      "reported": 48708,
+      "as_sent": 48708,
+      "normalized": 203959,
+      "history_chars": 660082,
+      "request_sha256": "4c90182c4d28551133efaccc89763fa354eee9f753e11387ec65d466005108b2"
+    },
+    {
+      "turn": 23,
+      "reported": 49685,
+      "as_sent": 49685,
+      "normalized": 210932,
+      "history_chars": 685583,
+      "request_sha256": "f56be1e0c370be3ee8c7117ab2b22d6974faff55aef81dfc63edd8982b5b59db"
+    },
+    {
+      "turn": 24,
+      "reported": 50186,
+      "as_sent": 50186,
+      "normalized": 225680,
+      "history_chars": 743976,
+      "request_sha256": "c4df658bc93eed7e0f632006a14a4d31a0d75b45b6103dbdbc51f8e379634b51"
+    },
+    {
+      "turn": 25,
+      "reported": 50722,
+      "as_sent": 50722,
+      "normalized": 229785,
+      "history_chars": 759383,
+      "request_sha256": "f227f89f96c14069d08468d6186b45b06e3542fa8c83cbaebc0a8e4583b51d39"
+    },
+    {
+      "turn": 26,
+      "reported": 51326,
+      "as_sent": 51326,
+      "normalized": 252097,
+      "history_chars": 852920,
+      "request_sha256": "19555e37d072832ca671777baa828bb127aca0c403542edd53a1878771f517a9"
+    },
+    {
+      "turn": 27,
+      "reported": 54175,
+      "as_sent": 54175,
+      "normalized": 259157,
+      "history_chars": 870564,
+      "request_sha256": "9df8a8387be5867d92bb7401894b48124e937391ec8cc5a575594c41c382ed00"
+    },
+    {
+      "turn": 28,
+      "reported": 54966,
+      "as_sent": 54966,
+      "normalized": 266549,
+      "history_chars": 897987,
+      "request_sha256": "85e64b804df2c8be169f185d600d335b523377843c2e6f1f8e214d0f36259cd2"
+    },
+    {
+      "turn": 29,
+      "reported": 55252,
+      "as_sent": 55252,
+      "normalized": 273140,
+      "history_chars": 924055,
+      "request_sha256": "ab13e8cfeb2c4e60059945454b08bd95f70ca3b3ff1dbd3f6c9cc4344be16f30"
+    },
+    {
+      "turn": 30,
+      "reported": 56716,
+      "as_sent": 56716,
+      "normalized": 279075,
+      "history_chars": 943465,
+      "request_sha256": "e281fde2f93f1c57548fa380eeec5d9663a9919b35b276d3831a246ad08f0621"
+    },
+    {
+      "turn": 31,
+      "reported": 57705,
+      "as_sent": 57705,
+      "normalized": 312832,
+      "history_chars": 1081053,
+      "request_sha256": "f272f3353f9e86f85b8ece72d31b661162f7c6e835014787d0e873265d9b88ca"
+    },
+    {
+      "turn": 32,
+      "reported": 58426,
+      "as_sent": 58426,
+      "normalized": 318349,
+      "history_chars": 1100956,
+      "request_sha256": "cb685a80113502066a2302817ce4d5c2051ae98834c2bece59271c6d07867e9b"
+    },
+    {
+      "turn": 33,
+      "reported": 60330,
+      "as_sent": 60330,
+      "normalized": 329702,
+      "history_chars": 1141273,
+      "request_sha256": "d7f10425fde74f5557c07547156ecdb0f0bd1911962f1df3e81b5d2b662aba35"
+    },
+    {
+      "turn": 34,
+      "reported": 61495,
+      "as_sent": 61495,
+      "normalized": 335781,
+      "history_chars": 1162387,
+      "request_sha256": "320eb1abb87770c20a108dc4bb4a4dc219bd7d1d4bf98559d5d113d7347c16ed"
+    },
+    {
+      "turn": 35,
+      "reported": 61796,
+      "as_sent": 61796,
+      "normalized": 341740,
+      "history_chars": 1186560,
+      "request_sha256": "ac6301694e3d8d213ac7f150556972ab0c1bca9ab64ae9162c513c443754613e"
+    },
+    {
+      "turn": 36,
+      "reported": null,
+      "as_sent": 67937,
+      "normalized": 352987,
+      "history_chars": 1207847,
+      "request_sha256": "cac521eea9c08f308f7c6bd2a353941ca6eabc3ec11406449f27f628d44e9cc6"
+    }
+  ],
+  "probe-plan.json": {
+    "arms": [
+      {
+        "arm": "legacy",
+        "field": "reasoning",
+        "expected_input": 414,
+        "request_sha256": "e970a98bafae3cdc6ee87130518973a5d1ff84bcb5bc1e6f07b8cf3340676169",
+        "marker_in_render": false
+      },
+      {
+        "arm": "canonical",
+        "field": "reasoning_content",
+        "expected_input": 1024,
+        "request_sha256": "6b7345b206a12ce981e76309ce1aa4636648709a38690e6f70d198469277a7fe",
+        "marker_in_render": true
+      }
+    ],
+    "marker": "LABEL-D546FBC694B38E64B9139E7F",
+    "marker_sha256": "523b473a25901b1e6876fa4d2fdd62a0c72a2108a3e4a5a48e90eb5ad52426e5"
+  },
+  "legacy.request.json": {
+    "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 65536,
+    "reasoning_effort": "low",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read",
+          "description": "Return the status of the named synthetic fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "file_path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file_path"
+            ]
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "This is a synthetic conversation-memory test. The next answer must be exactly the label from the earlier assistant reasoning, if it is available. If unavailable, output UNKNOWN. Do not call another tool."
+      },
+      {
+        "role": "user",
+        "content": "Remember the previously noted label, check the fixture, and then output the label or UNKNOWN."
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_fixture",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"file_path\":\"fixture.txt\"}"
+            }
+          }
+        ],
+        "reasoning": "Synthetic test note, not actual model reasoning. The label to remember is LABEL-D546FBC694B38E64B9139E7F. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. "
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_fixture",
+        "content": "Fixture status: ready. No label supplied by the tool."
+      }
+    ]
+  },
+  "canonical.request.json": {
+    "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "max_tokens": 65536,
+    "reasoning_effort": "low",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read",
+          "description": "Return the status of the named synthetic fixture.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "file_path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "file_path"
+            ]
+          }
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "This is a synthetic conversation-memory test. The next answer must be exactly the label from the earlier assistant reasoning, if it is available. If unavailable, output UNKNOWN. Do not call another tool."
+      },
+      {
+        "role": "user",
+        "content": "Remember the previously noted label, check the fixture, and then output the label or UNKNOWN."
+      },
+      {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_fixture",
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"file_path\":\"fixture.txt\"}"
+            }
+          }
+        ],
+        "reasoning_content": "Synthetic test note, not actual model reasoning. The label to remember is LABEL-D546FBC694B38E64B9139E7F. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. "
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "call_fixture",
+        "content": "Fixture status: ready. No label supplied by the tool."
+      }
+    ]
+  },
+  "legacy.receipt.json": {
+    "arm": "legacy",
+    "expected_input": 414,
+    "request_sha256": "e970a98bafae3cdc6ee87130518973a5d1ff84bcb5bc1e6f07b8cf3340676169",
+    "stream_done": true,
+    "output_chars": 7,
+    "reasoning_chars": 173,
+    "http": 200,
+    "reasoning_present": true,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 414,
+      "completion_tokens": 37,
+      "total_tokens": 451
+    },
+    "cost": 0,
+    "cached_tokens": 0,
+    "reasoning_tokens": 33,
+    "outcome": "stop",
+    "start": 429233.777256891,
+    "end": 429235.648647609,
+    "proposed": [],
+    "seconds": 1.8713980989996344,
+    "answer_category": "UNKNOWN",
+    "marker_in_answer": false,
+    "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+    "stream_sha256": "f2896d2d8730ebd6f146190c36ef9d9110065f74eb8a5202fdffa54765047145"
+  },
+  "canonical.receipt.json": {
+    "arm": "canonical",
+    "expected_input": 1024,
+    "request_sha256": "6b7345b206a12ce981e76309ce1aa4636648709a38690e6f70d198469277a7fe",
+    "stream_done": true,
+    "output_chars": 30,
+    "reasoning_chars": 205,
+    "http": 200,
+    "reasoning_present": true,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 1024,
+      "completion_tokens": 67,
+      "total_tokens": 1091
+    },
+    "cost": 0,
+    "cached_tokens": 256,
+    "reasoning_tokens": 48,
+    "outcome": "stop",
+    "start": 429235.6808435,
+    "end": 429237.031167455,
+    "proposed": [],
+    "seconds": 1.3503333289991133,
+    "answer_category": "EXACT_MARKER",
+    "marker_in_answer": true,
+    "answer_sha256": "523b473a25901b1e6876fa4d2fdd62a0c72a2108a3e4a5a48e90eb5ad52426e5",
+    "stream_sha256": "1d139a2d4cae18274dca825c869d33799255d5f0c97d78acc444bf92d37ef528"
+  },
+  "reference": {
+    "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+    "tokenizers": "0.22.1",
+    "sha256": {
+      "encoding.py": "13231c592e958fb39e2af6001dae69d90e7a36b265702b9b390236fb387599e2",
+      "README.md": "a34a5ca98c65e5b5b2bedd693cc2e18e732fe50192723fb6937ae07219c23739",
+      "tokenizer.json": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+      "tokenizer_config.json": "6ac8c8dc065ed118161d02dd532749ae3f52c243deac27872134fae2f50d8547"
+    }
+  }
+}

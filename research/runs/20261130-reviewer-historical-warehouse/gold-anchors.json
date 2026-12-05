@@ -1,0 +1,50 @@
+[
+  {
+    "created_at": "2026-11-29T23:26:07Z",
+    "finding": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Reject fractional fixed-budget card counts**\n\nWhen an archived budget receipt contains a fractional card count, these ordering checks accept it because Python comparisons do not enforce integral types. For example, changing the 2020_05_31 row 47 retrospective M/1024 count from 2 to 2.5 still satisfies every assertion, and `verify()` emits 102.5 in the aggregate, so a matching aggregate update certifies impossible half-card evidence. Require exact integer types for `cards` and the other count fields before aggregation.\n\nUseful? React with \ud83d\udc4d\u00a0/ \ud83d\udc4e.\n\n<!-- codex-code-review-finding:v1 -->",
+    "id": 4733683518,
+    "lane": "gold",
+    "line": 32,
+    "path": "research/openrca/verify_budget.py",
+    "posthog_match": true,
+    "pr": 138,
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/138#discussion_r4733683518"
+  },
+  {
+    "created_at": "2026-11-29T23:26:07Z",
+    "finding": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Reject Boolean trace durations**\n\nWhen a trace receipt encodes `seconds` as a JSON Boolean, both `math.isfinite(True)` and `True >= 0` succeed because `bool` is an `int` subclass in Python. Changing the 2020_04_11 duration to `true` and updating `sum_seconds` to the recomputed value therefore lets this verifier certify nonnumeric elapsed-time evidence; require `type(d['seconds']) in (int, float)` as the metric verifier does.\n\nUseful? React with \ud83d\udc4d\u00a0/ \ud83d\udc4e.\n\n<!-- codex-code-review-finding:v1 -->",
+    "id": 4733683528,
+    "lane": "gold",
+    "line": 60,
+    "path": "research/openrca/verify_trace.py",
+    "posthog_match": true,
+    "pr": 138,
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/138#discussion_r4733683528"
+  },
+  {
+    "created_at": "2026-11-29T23:26:07Z",
+    "finding": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Validate the archived series count**\n\nWhen a daily metric receipt's `series` value is corrupted, this verifier still succeeds because it validates only the derived `metric_values` and never reads `d['series']`; changing 2020_04_11 from 2060 to -1 requires no aggregate change and leaves every subsequent trace, budget, and token verifier unaffected. Since the field is retained as execution-volume evidence, require a nonnegative integer and bind it to a pinned per-day value or aggregate so updating `SHA256SUMS` alone cannot certify arbitrary content.\n\nUseful? React with \ud83d\udc4d\u00a0/ \ud83d\udc4e.\n\n<!-- codex-code-review-finding:v1 -->",
+    "id": 4733683524,
+    "lane": "gold",
+    "line": 55,
+    "path": "research/runs/20261129-openrca-telecom/verify.py",
+    "posthog_match": true,
+    "pr": 138,
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/138#discussion_r4733683524"
+  },
+  {
+    "created_at": "2026-11-28T00:02:09Z",
+    "finding": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Check for a successor before reporting a pending plan**\n\nWhen an ordinary batch advances a predecessor that had a staged plan, the append-only plan row remains. A later no-work acknowledgement against that old predecessor therefore returns `PENDING` here before `append` checks the existing competing child, even though this acknowledgement can never succeed and the verification contract requires a competing child to conflict (`specs/ledger/postgres-storage/verify.md:170-173`). Check for an existing successor before classifying the request from its staged plans so callers receive the terminal `CONFLICT` disposition.\n\nAGENTS.md reference: [src/dreaming/AGENTS.md:L5-L8](https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/03749e09916d1e2526341e55f57a203194bb228b/src/dreaming/AGENTS.md#L5-L8)\n\nUseful? React with \ud83d\udc4d\u00a0/ \ud83d\udc4e.\n\n<!-- codex-code-review-finding:v1 -->",
+    "id": 4724513745,
+    "lane": "gold",
+    "line": 440,
+    "path": "src/dreaming/source-batch-postgres.ts",
+    "posthog_match": true,
+    "pr": 123,
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/123#discussion_r4724513745"
+  }
+]

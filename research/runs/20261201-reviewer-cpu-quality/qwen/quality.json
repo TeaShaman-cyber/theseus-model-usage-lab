@@ -1,0 +1,420 @@
+{
+  "rows": [
+    {
+      "accepted": false,
+      "arm": "direct",
+      "case": "a",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "message_chars": [
+        6368
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "99716238567506eb862ba2df853aca9ee30e1ea726686fc56cf488af4c0333a5",
+      "raw": "```json\n{\n  \"completeness\": \"UNKNOWN\",\n  \"qa_coverage\": \"UNKNOWN\",\n  \"segments\": [\n    {\n      \"end\": 119,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 1,\n      \"text\": \"validate_curve(arm['full'])\\nassert set(arm['curve'])=={str(k) for k in KS}\\n\"\n    },\n    {\n      \"end\": 129,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 1,\n      \"text\": \"assert set(arm['curve'])=={str(k) for k in KS}\\n\"\n    },\n    {\n      \"end\": 139,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 1,\n      \"text\": \"assert set(arm['curve'])=={str(k) for k in KS}\\n\"\n    },\n    {\n      \"end\": 149,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 1,\n      \"text\": \"assert set(arm['curve'])=={str(k) for k in KS}\\n\"\n    },\n    {\n      \"end\": 159,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 1,\n      \"text\": \"assert set(arm['curve'])=={str(k) for k in KS}\\n\"\n    },\n    {\n      \"end\": 169,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26\",\n      \"start\": 1,\n      \"text\": \"assert set(arm['curve'])=={str(k) for k in KS}\\n\"\n    },\n    {\n      \"end\": ",
+      "rejection": "incomplete",
+      "request": {
+        "cached_tokens": 0,
+        "capture_status": "NOT_SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "length",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "budget_exhausted",
+        "output_chars": 1553,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 6692,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 768,
+          "prompt_tokens": 1739,
+          "total_tokens": 2507
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "ca76313b0e8589c872f0eb9cf7d591fda2c462bd7b17405e880727a4fa6d6d3b",
+      "seconds": 32.963,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "trace": {},
+      "transport_complete": false,
+      "verdict": null,
+      "wire_bytes": 192511,
+      "wire_exact": true,
+      "wire_sha256": "8b20942391807bbee7f2620b5dca436d09301c4276df99adb738a6ff6ef653fc"
+    },
+    {
+      "accepted": false,
+      "arm": "native",
+      "case": "b",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 39,
+      "final_chars": 232,
+      "final_sha_matches": true,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        6406,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "16706df2a1307e4a3cf5439e668ccd8a3c19b5587f00fec8276f30d0742b99c3",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "The verifier is functioning as intended. It aggregates daily trace receipts, checking exact parity with frozen metric arm, and validates numeric measurements and receipt integrity. It rejects malformed evidence before certification.",
+      "rejection": "JSONDecodeError",
+      "request": {
+        "cached_tokens": 5,
+        "capture_sha256": "e9f3a6bf6c3f2760fac44cb05ad49ca5119ce7fd0ba9f3fcfb9c39345eec6e83",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 232,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 7573,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 1890,
+          "total_tokens": 1927
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "bbe9eaad0ddbfc5be7d8e7ccdd376f60518c06ae3f0d6f90c5abee4910e29363",
+      "request_sha_matches": true,
+      "seconds": 16.748,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "verdict": null,
+      "wire_bytes": 10217,
+      "wire_exact": true,
+      "wire_sha256": "e3dd5b6a5e958779a6d6233885cf69e61bd97f23442ec61a179a02e8eb71d977",
+      "wire_sha_matches": true
+    },
+    {
+      "accepted": false,
+      "arm": "numbered",
+      "case": "a",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 22,
+      "final_chars": 98,
+      "final_sha_matches": true,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        7149,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "cf8e6e879d6f3dbb1d1b8c2c322b972f47f1ebb01249b9cedc57cc067a1a2bfb",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "The verifier is functioning as intended. It is not possible to identify any defects in the target.",
+      "rejection": "JSONDecodeError",
+      "request": {
+        "cached_tokens": 354,
+        "capture_sha256": "dfbce1d9bf8cbcdbe541f070e2e3959d168a491b68369bfd6a21688348f1a8f7",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 98,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 8317,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 2322,
+          "total_tokens": 2342
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "ea5c93226f65d075783bbae635fff4e93ca4e20c0e41c9105d620ed256da773b",
+      "request_sha_matches": true,
+      "seconds": 17.532,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "verdict": null,
+      "wire_bytes": 5888,
+      "wire_exact": true,
+      "wire_sha256": "f3506e9a462d316fd3a787a3c6c2c8879787f094485d61015eb7fe7f2cc03318",
+      "wire_sha_matches": true
+    },
+    {
+      "accepted": false,
+      "arm": "direct",
+      "case": "b",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "message_chars": [
+        6406
+      ],
+      "message_roles": [
+        "user"
+      ],
+      "prompt_sha256": "16706df2a1307e4a3cf5439e668ccd8a3c19b5587f00fec8276f30d0742b99c3",
+      "raw": "BUG\n{\n  \"completeness\": \"P0\",\n  \"qa_coverage\": \"P0\",\n  \"segments\": [\n    {\n      \"end\": 109,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 1,\n      \"text\": \"validate_curve is defined with a type parameter, but it is not used in the function definition.\"\n    },\n    {\n      \"end\": 119,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 119,\n      \"text\": \"validate_curve is defined with a type parameter, but it is not used in the function definition.\"\n    },\n    {\n      \"end\": 129,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 129,\n      \"text\": \"validate_curve is defined with a type parameter, but it is not used in the function definition.\"\n    },\n    {\n      \"end\": 139,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 139,\n      \"text\": \"validate_curve is defined with a type parameter, but it is not used in the function definition.\"\n    },\n    {\n      \"end\": 149,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 149,\n      \"text\": \"validate_curve is defined with a type parameter, but it is not used in the function definition.\"\n    },\n    {\n      \"end\": 159,\n      \"path\": \"validate_curve\",\n      \"source_sha256\": \"d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d\",\n      \"start\": 159,\n      \"text\": \"validate_curve is defined with a type parameter, but it is not used in the function definition.\"\n    },\n    {\n      \"end",
+      "rejection": "incomplete",
+      "request": {
+        "cached_tokens": 5,
+        "capture_status": "NOT_SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "length",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "budget_exhausted",
+        "output_chars": 1799,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 6730,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 768,
+          "prompt_tokens": 1750,
+          "total_tokens": 2518
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "66c05601e8966123ad31207457f89e9bb511950f26aaae33103839f2da965165",
+      "seconds": 32.721,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "trace": {},
+      "transport_complete": false,
+      "verdict": null,
+      "wire_bytes": 192750,
+      "wire_exact": true,
+      "wire_sha256": "65a25a8dcb42f3b832d860f733f52d60430b54b7bb03bb57c5913062f1424a7c"
+    },
+    {
+      "accepted": false,
+      "arm": "native",
+      "case": "a",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 39,
+      "final_chars": 232,
+      "final_sha_matches": true,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        6368,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "99716238567506eb862ba2df853aca9ee30e1ea726686fc56cf488af4c0333a5",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "The verifier is functioning as intended. It aggregates daily trace receipts, checking exact parity with frozen metric arm, and validates numeric measurements and receipt integrity. It rejects malformed evidence before certification.",
+      "rejection": "JSONDecodeError",
+      "request": {
+        "cached_tokens": 5,
+        "capture_sha256": "8d1af11ad471b455bc95407929bb74168040dd8a41931b97fa1b82eb48c1a6b4",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 232,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 7535,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 1881,
+          "total_tokens": 1918
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "abdc402e444eeefeba485f1e39791bd3d87c35da005139c50ecf4ed271a2979a",
+      "request_sha_matches": true,
+      "seconds": 17.028,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "verdict": null,
+      "wire_bytes": 10216,
+      "wire_exact": true,
+      "wire_sha256": "723b989a101133f62ff92349dd143ef264e02e64f531b16891d9e0261ecc1db9",
+      "wire_sha_matches": true
+    },
+    {
+      "accepted": false,
+      "arm": "numbered",
+      "case": "b",
+      "controls": {
+        "max_tokens": 768,
+        "model": "local-review-cpu",
+        "seed": 42,
+        "stream": true,
+        "temperature": 0
+      },
+      "error": null,
+      "events": 35,
+      "final_chars": 211,
+      "final_sha_matches": true,
+      "journal_sha_matches": true,
+      "message_chars": [
+        119,
+        7187,
+        623
+      ],
+      "message_roles": [
+        "system",
+        "user",
+        "user"
+      ],
+      "prompt_sha256": "d34d030d4bafe234766a44fffd0cf60390b6e94f29a162587ced15106a7afffe",
+      "provider_to_journal_exact": true,
+      "provider_to_native_exact": true,
+      "raw": "The verifier is functioning as intended. It aggregates daily JSON evidence, preserves metric-arm parity, validates numeric measurements and receipt integrity, and rejects malformed evidence before certification.",
+      "rejection": "JSONDecodeError",
+      "request": {
+        "cached_tokens": 354,
+        "capture_sha256": "d6d7f3f9d375855228f7f44e8f16da611c74250ef9c0291c0d1b6fc0c1aa3085",
+        "capture_status": "SAVED",
+        "downstream_delivery": "WRITTEN",
+        "finish": "stop",
+        "http": 200,
+        "max_tokens": 2048,
+        "model": "local-review-cpu",
+        "outcome": "stop",
+        "output_chars": 211,
+        "provider": "local-cpu",
+        "reasoning_chars": 0,
+        "reasoning_effort": null,
+        "request_bytes": 8355,
+        "stream_done": true,
+        "thinking": {
+          "type": "disabled"
+        },
+        "tools": [],
+        "usage": {
+          "completion_tokens": 33,
+          "prompt_tokens": 2335,
+          "total_tokens": 2368
+        },
+        "wire_capture_status": "SAVED"
+      },
+      "request_count": 1,
+      "request_sha256": "70f41febeab3931780515f5ec358fc26eca805764a3c32a3b43839a9c38f62d6",
+      "request_sha_matches": true,
+      "seconds": 18.045,
+      "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+      "trace": {
+        "events": [],
+        "exit": 0,
+        "terminal_kind": "completed"
+      },
+      "transport_complete": true,
+      "verdict": null,
+      "wire_bytes": 9203,
+      "wire_exact": true,
+      "wire_sha256": "aa6f03e5bd584dd9976decfb874c5bd27ae5a999c712ffaa0bc116cd173fbb01",
+      "wire_sha_matches": true
+    }
+  ]
+}

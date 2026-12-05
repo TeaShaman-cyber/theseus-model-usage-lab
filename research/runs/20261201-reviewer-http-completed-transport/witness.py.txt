@@ -1,0 +1,17 @@
+import json,pathlib,tempfile,socket
+from email.message import Message
+from types import SimpleNamespace
+import http_transport as h
+socket.socket.connect=lambda *a,**k: (_ for _ in ()).throw(RuntimeError('network disabled'))
+def invoke(cache,id,data,headers,status=200,**kwargs):
+ return h.invoke('read','read_post',{'post_id':id},cache_path=cache,requester=lambda *a,**k:SimpleNamespace(data=data,headers=headers,status=status),**kwargs)
+results={}
+with tempfile.TemporaryDirectory() as d:
+ p=pathlib.Path(d)/'cache.json';assert invoke(p,6108,{'post':{'id':6108}}, {'ETag':'"v1"'})['cache_status']=='STORED'
+ before=len(json.loads(p.read_text())['entries']); r=invoke(p,6109,{'post':{'id':6109}},{'Cache-Control':'no-store'},if_none_match='"v2"');results['absent_key_invalidates_other']={'before':before,'after':len(json.loads(p.read_text())['entries']) if p.exists() else 0,'status':r['cache_status']}
+with tempfile.TemporaryDirectory() as d:
+ p=pathlib.Path(d)/'cache.json';assert invoke(p,6108,{'post':{'id':6108}}, {'ETag':'"v1"'})['cache_status']=='STORED'
+ r=invoke(p,6108,{'error':'fixture'},{'Cache-Control':'no-store'});after=p.exists();r2=invoke(p,6108,None,{'ETag':'"v1"'},304);results['error_200_retains_cache']={'status':r['status'],'retained':after,'subsequent_304':r2.get('cache_status')}
+with tempfile.TemporaryDirectory() as d:
+ p=pathlib.Path(d)/'cache.json';headers=Message();headers['Cache-Control']='public';headers['Cache-Control']='no-store';headers['ETag']='"v1"';r=invoke(p,6108,{'post':{'id':6108}},headers);results['duplicate_cache_control']={'headers':headers.get_all('Cache-Control'),'cache_status':r.get('cache_status'),'persisted':p.exists()}
+print(json.dumps(results,sort_keys=True))

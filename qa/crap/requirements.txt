@@ -1,0 +1,4 @@
+# Wheel hashes for Linux x86_64 / CPython 3.11.
+coverage==7.13.5 --hash=sha256:ec10e2a42b41c923c2209b846126c6582db5e43a33157e9870ba9fb70dc7854b
+tree-sitter==0.27.0 --hash=sha256:5fd60905d44b4aeb4c8e60ebdc60afba0eb5023cfc826b8c0a60ddc40e75225f
+tree-sitter-language-pack==1.28.0 --hash=sha256:e0339cb878dcf65cc62f5accc904cfaf21413228a26868503d20962c7bdb532c

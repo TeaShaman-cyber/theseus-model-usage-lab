@@ -1,0 +1,28 @@
+{
+  "cap": 128,
+  "limit": 3,
+  "tasks": [
+    {
+      "role": "guard-type",
+      "sha256": "2e774d916739c958aa2a30b30be6b7b9764bde6390cfb94048dbe903d471e183"
+    },
+    {
+      "role": "guard-kind",
+      "sha256": "e228bfa0a1e81a19b1c86f7f01e7b3bf38ec8a041c5529411aed52ec9f13419c"
+    },
+    {
+      "role": "conflict",
+      "sha256": "78160ff77b34a78b1a7c16b6394ac6eff5c6b707511baf196f76998bf262e43f"
+    },
+    {
+      "role": "ackable",
+      "sha256": "dfb7856628a269e003b2ad55efc171b7fdaa0e4364cd57ef6d915d39a80c637e"
+    }
+  ],
+  "tools": [
+    "mcp__evidence__catalog",
+    "mcp__evidence__impact",
+    "mcp__evidence__read",
+    "mcp__evidence__search"
+  ]
+}

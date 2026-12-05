@@ -1,0 +1,66 @@
+[
+  {
+    "trace_id": "20aa1b2011a3dcfd8cc7737acce73d2b",
+    "arm": "file",
+    "observations": [
+      {
+        "name": "reviewer.model",
+        "type": "GENERATION",
+        "usageDetails": {
+          "input": 640,
+          "output": 57,
+          "total": 697
+        }
+      },
+      {
+        "name": "reviewer.bounded",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.completion_integrity",
+        "value": false,
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": false,
+        "source": "EVAL"
+      }
+    ]
+  },
+  {
+    "trace_id": "39bbd105b82ece64815c68906eff1ce1",
+    "arm": "sql",
+    "observations": [
+      {
+        "name": "reviewer.model",
+        "type": "GENERATION",
+        "usageDetails": {
+          "input": 698,
+          "output": 60,
+          "total": 758
+        }
+      },
+      {
+        "name": "reviewer.bounded",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": false,
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.completion_integrity",
+        "value": false,
+        "source": "EVAL"
+      }
+    ]
+  }
+]

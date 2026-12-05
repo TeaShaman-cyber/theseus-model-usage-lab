@@ -1,0 +1,28 @@
+"""Execute only against a checked-out historical public client; no network."""
+import json
+import socket
+import http_transport as transport
+
+
+def deny_network(*args, **kwargs):
+    raise RuntimeError("network disabled")
+
+
+socket.socket.connect = deny_network
+for tool, field in (("read_post", "post_id"), ("read_comment", "comment_id")):
+    for label, value in (("positive_inf", float("inf")), ("negative_inf", float("-inf")),
+                         ("json_exponent", json.loads("1e999")), ("invalid_string", "invalid"),
+                         ("valid_integer", 1)):
+        calls = []
+
+        def request(*args, **kwargs):
+            calls.append(1)
+            return {"fixture": True}
+
+        try:
+            outcome = transport.invoke("read", tool, {field: value},
+                                       requester=request, cache_path=None)["status"]
+        except OverflowError:
+            outcome = "OverflowError"
+        print(json.dumps({"tool": tool, "input": label, "outcome": outcome,
+                          "request_count": len(calls)}, sort_keys=True))

@@ -1,0 +1,82 @@
+{
+  "arm": "sql",
+  "exit": 1,
+  "facts": {
+    "budget_exhausted": 0,
+    "completed": false,
+    "correlated": false,
+    "incomplete_streams": 0,
+    "model_calls": 1,
+    "process_timeout": false,
+    "timeouts": 0,
+    "tool_errors": 0,
+    "tool_observed": 0,
+    "tool_requested": 2,
+    "tool_results": 0,
+    "transport_errors": 1,
+    "usage_unknown": 0
+  },
+  "mock": false,
+  "requests": [
+    {
+      "cached_tokens": 0,
+      "estimated_cost": 8.604400000000002e-05,
+      "finish": "tool_calls",
+      "http": 200,
+      "max_tokens": 2048,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 6,
+      "outcome": "transport_error",
+      "output_chars": 0,
+      "provider": "deepinfra",
+      "reasoning_chars": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 2402,
+      "stream_done": true,
+      "tool_policy_rejection": "one_tool_per_turn",
+      "tools": [
+        "mcp__evidence__catalog",
+        "mcp__evidence__read",
+        "mcp__evidence__search"
+      ],
+      "transport_error": true,
+      "transport_error_class": "ToolPolicyError",
+      "usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 698,
+        "total_tokens": 758
+      }
+    }
+  ],
+  "seconds": 2.958,
+  "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+  "status": "INCOMPLETE",
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": false,
+      "correlated": false,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 2,
+      "tool_results": 0,
+      "transport_errors": 1,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 0,
+      "tool_call_integrity": 0
+    },
+    "trace_id": "39bbd105b82ece64815c68906eff1ce1"
+  },
+  "unchanged": true,
+  "validation_error": "ValueError"
+}

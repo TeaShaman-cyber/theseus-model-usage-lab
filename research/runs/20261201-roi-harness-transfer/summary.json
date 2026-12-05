@@ -1,0 +1,131 @@
+{
+  "models": {
+    "granite": {
+      "direct": {
+        "detected": 2,
+        "detected_roles": [
+          "guard-type",
+          "guard-kind"
+        ],
+        "input": 4073,
+        "output": 156,
+        "seconds": 123.128,
+        "seeded": 1,
+        "valid": 4,
+        "witnesses": 3
+      },
+      "native": {
+        "detected": 2,
+        "detected_roles": [
+          "guard-type",
+          "guard-kind"
+        ],
+        "input": 7525,
+        "output": 244,
+        "seconds": 256.282,
+        "seeded": 1,
+        "valid": 3,
+        "witnesses": 2
+      }
+    },
+    "phi3": {
+      "direct": {
+        "detected": 0,
+        "detected_roles": [],
+        "input": 4402,
+        "output": 512,
+        "seconds": 143.944,
+        "seeded": 0,
+        "valid": 0,
+        "witnesses": 0
+      },
+      "native": {
+        "detected": 1,
+        "detected_roles": [
+          "guard-type"
+        ],
+        "input": 8441,
+        "output": 440,
+        "seconds": 226.624,
+        "seeded": 1,
+        "valid": 1,
+        "witnesses": 2
+      }
+    },
+    "phi4": {
+      "direct": {
+        "detected": 2,
+        "detected_roles": [
+          "guard-type",
+          "conflict"
+        ],
+        "input": 3450,
+        "output": 75,
+        "seconds": 47.956,
+        "seeded": 1,
+        "valid": 4,
+        "witnesses": 4
+      },
+      "native": {
+        "detected": 1,
+        "detected_roles": [
+          "guard-type"
+        ],
+        "input": 6386,
+        "output": 42,
+        "seconds": 89.909,
+        "seeded": 1,
+        "valid": 4,
+        "witnesses": 2
+      }
+    },
+    "qwen": {
+      "direct": {
+        "detected": 1,
+        "detected_roles": [
+          "guard-kind"
+        ],
+        "input": 3526,
+        "output": 224,
+        "seconds": 21.552,
+        "seeded": 0,
+        "valid": 3,
+        "witnesses": 1
+      },
+      "native": {
+        "detected": 0,
+        "detected_roles": [],
+        "input": 6519,
+        "output": 184,
+        "seconds": 41.146,
+        "seeded": 0,
+        "valid": 4,
+        "witnesses": 0
+      }
+    },
+    "smol": {
+      "direct": {
+        "detected": 0,
+        "detected_roles": [],
+        "input": 4041,
+        "output": 16,
+        "seconds": 24.752,
+        "seeded": 0,
+        "valid": 4,
+        "witnesses": 0
+      },
+      "native": {
+        "detected": 0,
+        "detected_roles": [],
+        "input": 7760,
+        "output": 67,
+        "seconds": 67.761,
+        "seeded": 0,
+        "valid": 4,
+        "witnesses": 0
+      }
+    }
+  },
+  "prior_output_matches": 17,
+  "run": 46585507781
+}

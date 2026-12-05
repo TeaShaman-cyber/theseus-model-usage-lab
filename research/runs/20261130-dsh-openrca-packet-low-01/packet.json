@@ -1,0 +1,125 @@
+[
+  {
+    "case": "a",
+    "arm": "plain",
+    "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "low",
+        "request_bytes": 6012,
+        "http": 200,
+        "finish": "length",
+        "usage": {
+          "prompt_tokens": 1705,
+          "completion_tokens": 2048,
+          "total_tokens": 3753
+        },
+        "reasoning_present": true,
+        "reasoning_chars": 8719,
+        "reasoning_tokens": 2048
+      }
+    ],
+    "trace": {},
+    "requested_reasoning": "low",
+    "failure_class": "ReviewValidationError",
+    "review_rejection": "incomplete",
+    "seconds": 14.512
+  },
+  {
+    "case": "b",
+    "arm": "packet",
+    "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "low",
+        "request_bytes": 6893,
+        "http": 200,
+        "finish": null,
+        "usage": null,
+        "reasoning_present": true,
+        "reasoning_chars": 576,
+        "transport_error": true
+      }
+    ],
+    "trace": {
+      "exit": 1,
+      "events": [],
+      "terminal_kind": "error"
+    },
+    "requested_reasoning": "low",
+    "failure_class": "ValueError",
+    "seconds": 94.24
+  },
+  {
+    "case": "b",
+    "arm": "plain",
+    "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "low",
+        "request_bytes": 6050,
+        "http": null,
+        "finish": null,
+        "usage": null,
+        "transport_error": true
+      }
+    ],
+    "trace": {},
+    "requested_reasoning": "low",
+    "failure_class": "ValueError",
+    "seconds": 26.323
+  },
+  {
+    "case": "a",
+    "arm": "packet",
+    "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "low",
+        "request_bytes": 6855,
+        "http": 200,
+        "finish": "length",
+        "usage": {
+          "prompt_tokens": 1868,
+          "completion_tokens": 2048,
+          "total_tokens": 3916
+        },
+        "reasoning_present": true,
+        "reasoning_chars": 8014,
+        "reasoning_tokens": 2048
+      }
+    ],
+    "trace": {
+      "exit": 1,
+      "events": [],
+      "terminal_kind": "max-tokens"
+    },
+    "requested_reasoning": "low",
+    "failure_class": "ValueError",
+    "seconds": 17.724
+  }
+]

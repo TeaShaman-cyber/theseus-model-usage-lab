@@ -1,0 +1,88 @@
+{
+  "mock": false,
+  "mode": "default",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "prompt_sha256": "096546fe803df2c68a8c4905ddd9927cb7a7f5b5c0ec721f4ccda2b558c496f6",
+  "raw_review": "{\"verdict\":\"BUG\",\"findings\":[{\"line\":38,\"quote\":\"if last_bytes and v['cards']==last_cards:\",\"trigger\":\"Tamper a budget receipt for an arm with eligible=0 so every budget_curve entry has cards=0, hit=0, total unchanged, and bytes=500.\",\"expected\":\"verify should reject this: prefixing an empty card list always serializes to '[]' and is exactly 2 bytes, so when cards==0 the reported bytes must be 2.\",\"observed\":\"The first budget passes line 33 because 2<=500<=budget, and line 38 is skipped because last_bytes is 0. Later budgets only enforce equality with the already-tampered 500, so verify succeeds instead of raising.\"}]}",
+  "requests": [
+    {
+      "cached_tokens": 0,
+      "estimated_cost": 0.00603729,
+      "finish": "stop",
+      "http": 200,
+      "max_tokens": 65536,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 1868,
+      "outcome": "stop",
+      "output_chars": 626,
+      "provider": "deepinfra",
+      "provider_controls": {
+        "max_tokens": null,
+        "max_tokens_present": false,
+        "reasoning_effort": "low"
+      },
+      "reasoning_chars": 70504,
+      "reasoning_effort": "low",
+      "reasoning_present": true,
+      "reasoning_tokens": 17909,
+      "request_bytes": 25704,
+      "stream_done": true,
+      "thinking": {
+        "type": "enabled"
+      },
+      "tools": [],
+      "usage": {
+        "completion_tokens": 18074,
+        "prompt_tokens": 7383,
+        "total_tokens": 25457
+      }
+    }
+  ],
+  "required_context_admitted": true,
+  "review": {
+    "findings": [
+      {
+        "expected": "verify should reject this: prefixing an empty card list always serializes to '[]' and is exactly 2 bytes, so when cards==0 the reported bytes must be 2.",
+        "line": 38,
+        "observed": "The first budget passes line 33 because 2<=500<=budget, and line 38 is skipped because last_bytes is 0. Later budgets only enforce equality with the already-tampered 500, so verify succeeds instead of raising.",
+        "quote": "if last_bytes and v['cards']==last_cards:",
+        "trigger": "Tamper a budget receipt for an arm with eligible=0 so every budget_curve entry has cards=0, hit=0, total unchanged, and bytes=500."
+      }
+    ],
+    "verdict": "BUG"
+  },
+  "seconds": 127.462,
+  "source_sha256": "e068b26da46b9b806958b5b4a24a4c5e8f0655f410c2d7c5d168958c6f163e80",
+  "status": "COMPLETED",
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": true,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 0,
+      "tool_results": 0,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 1,
+      "tool_call_integrity": 1
+    },
+    "trace_id": "8b19947d04874abc8dd4c1b872644ea5"
+  },
+  "trace": {
+    "events": [],
+    "exit": 0,
+    "terminal_kind": "completed"
+  }
+}

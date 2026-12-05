@@ -1,0 +1,537 @@
+{
+  "artifact_ids": [
+    15273314013,
+    15275544474
+  ],
+  "classification": "artificial mutation candidates, not real historical defects; matched by exact mutator/location/replacement; no independent replay in this step",
+  "rows": [
+    {
+      "final_id": "0",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 47,
+          "line": 6
+        },
+        "start": {
+          "column": 31,
+          "line": 6
+        }
+      },
+      "mutator": "Regex",
+      "original_id": "0",
+      "original_status": "Survived",
+      "replacement": "/[0-9a-f]{64}$/"
+    },
+    {
+      "final_id": "1",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 47,
+          "line": 6
+        },
+        "start": {
+          "column": 31,
+          "line": 6
+        }
+      },
+      "mutator": "Regex",
+      "original_id": "1",
+      "original_status": "Survived",
+      "replacement": "/^[0-9a-f]{64}/"
+    },
+    {
+      "final_id": "8",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 51,
+          "line": 8
+        },
+        "start": {
+          "column": 32,
+          "line": 8
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "8",
+      "original_status": "Survived",
+      "replacement": "true"
+    },
+    {
+      "final_id": "10",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 51,
+          "line": 8
+        },
+        "start": {
+          "column": 32,
+          "line": 8
+        }
+      },
+      "mutator": "EqualityOperator",
+      "original_id": "10",
+      "original_status": "Survived",
+      "replacement": "s.trim().length >= 0"
+    },
+    {
+      "final_id": "12",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 40,
+          "line": 8
+        },
+        "start": {
+          "column": 32,
+          "line": 8
+        }
+      },
+      "mutator": "MethodExpression",
+      "original_id": "12",
+      "original_status": "Survived",
+      "replacement": "s"
+    },
+    {
+      "final_id": "22",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 82,
+          "line": 13
+        },
+        "start": {
+          "column": 72,
+          "line": 13
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "22",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "55",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 48,
+          "line": 73
+        },
+        "start": {
+          "column": 7,
+          "line": 73
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "55",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "57",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 47,
+          "line": 73
+        },
+        "start": {
+          "column": 35,
+          "line": 73
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "57",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "59",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 74,
+          "line": 73
+        },
+        "start": {
+          "column": 55,
+          "line": 73
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "59",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "68",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 118,
+          "line": 75
+        },
+        "start": {
+          "column": 16,
+          "line": 75
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "68",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "71",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 28,
+          "line": 76
+        },
+        "start": {
+          "column": 17,
+          "line": 76
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "71",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "114",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 71,
+          "line": 85
+        },
+        "start": {
+          "column": 45,
+          "line": 85
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "114",
+      "original_status": "Survived",
+      "replacement": "true"
+    },
+    {
+      "final_id": "124",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 108,
+          "line": 86
+        },
+        "start": {
+          "column": 79,
+          "line": 86
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "124",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "159",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 56,
+          "line": 104
+        },
+        "start": {
+          "column": 7,
+          "line": 104
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "159",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "162",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 56,
+          "line": 104
+        },
+        "start": {
+          "column": 36,
+          "line": 104
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "162",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "169",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 114,
+          "line": 104
+        },
+        "start": {
+          "column": 101,
+          "line": 104
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "169",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "227",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 117
+        },
+        "start": {
+          "column": 41,
+          "line": 117
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "227",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "230",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 80,
+          "line": 117
+        },
+        "start": {
+          "column": 41,
+          "line": 117
+        }
+      },
+      "mutator": "LogicalOperator",
+      "original_id": "230",
+      "original_status": "Survived",
+      "replacement": "final || selected.messages.length === 0"
+    },
+    {
+      "final_id": "231",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 80,
+          "line": 117
+        },
+        "start": {
+          "column": 50,
+          "line": 117
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "231",
+      "original_status": "Survived",
+      "replacement": "true"
+    },
+    {
+      "final_id": "232",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 80,
+          "line": 117
+        },
+        "start": {
+          "column": 50,
+          "line": 117
+        }
+      },
+      "mutator": "EqualityOperator",
+      "original_id": "232",
+      "original_status": "Survived",
+      "replacement": "selected.messages.length !== 0"
+    },
+    {
+      "final_id": "233",
+      "final_status": "Survived",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 117
+        },
+        "start": {
+          "column": 84,
+          "line": 117
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "233",
+      "original_status": "Survived",
+      "replacement": "true"
+    },
+    {
+      "final_id": "234",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 91,
+          "line": 117
+        },
+        "start": {
+          "column": 84,
+          "line": 117
+        }
+      },
+      "mutator": "EqualityOperator",
+      "original_id": "234",
+      "original_status": "Survived",
+      "replacement": "p !== 0"
+    },
+    {
+      "final_id": "315",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 90,
+          "line": 135
+        },
+        "start": {
+          "column": 77,
+          "line": 135
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "315",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "318",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 24,
+          "line": 136
+        },
+        "start": {
+          "column": 13,
+          "line": 136
+        }
+      },
+      "mutator": "MethodExpression",
+      "original_id": "318",
+      "original_status": "Survived",
+      "replacement": "text"
+    },
+    {
+      "final_id": "327",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 44,
+          "line": 143
+        },
+        "start": {
+          "column": 18,
+          "line": 143
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "327",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "331",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 69,
+          "line": 143
+        },
+        "start": {
+          "column": 51,
+          "line": 143
+        }
+      },
+      "mutator": "StringLiteral",
+      "original_id": "331",
+      "original_status": "Survived",
+      "replacement": "\"\""
+    },
+    {
+      "final_id": "346",
+      "final_status": "Survived",
+      "location": {
+        "end": {
+          "column": 90,
+          "line": 146
+        },
+        "start": {
+          "column": 71,
+          "line": 146
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "346",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "348",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 147
+        },
+        "start": {
+          "column": 12,
+          "line": 147
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "348",
+      "original_status": "Survived",
+      "replacement": "false"
+    },
+    {
+      "final_id": "378",
+      "final_status": "Killed",
+      "location": {
+        "end": {
+          "column": 53,
+          "line": 152
+        },
+        "start": {
+          "column": 12,
+          "line": 152
+        }
+      },
+      "mutator": "ConditionalExpression",
+      "original_id": "378",
+      "original_status": "Survived",
+      "replacement": "false"
+    }
+  ],
+  "source_path": "src/dreaming/verified-session-work.ts",
+  "source_revisions": [
+    "f335cdf1e72f988d013af47fca4150ba952e96a8",
+    "d361aa6e2e987b42996e5ec5f89e0bfc639eb1af"
+  ],
+  "source_sha256": "e17a12d020235ca9006564539ff73db826f735719d41b1df79ac516602cec088"
+}

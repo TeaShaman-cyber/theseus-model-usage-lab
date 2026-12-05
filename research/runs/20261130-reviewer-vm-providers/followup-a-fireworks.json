@@ -1,0 +1,27 @@
+{
+  "route": "fireworks",
+  "case": "a",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "requested": {
+    "reasoning": {
+      "effort": "low"
+    },
+    "provider": {
+      "only": [
+        "fireworks"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true
+    }
+  },
+  "cap": 8192,
+  "prompt_sha256": "a6ee7fb44da1385e83f3233f0402b27fcbe9406228c974ed57f9b180565105cb",
+  "started_utc": "2026-11-30T17:35:34.377927+00:00",
+  "status": "INCOMPLETE",
+  "http": 200,
+  "response_provider": "Fireworks",
+  "response_model": "deepseek/deepseek-v4.1-flash-1017",
+  "reasoning_chars": 20984,
+  "error_class": "TimeoutError",
+  "seconds": 40.877
+}

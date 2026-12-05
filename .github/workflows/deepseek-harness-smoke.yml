@@ -1,0 +1,118 @@
+name: DeepSeek Harness keyless smoke
+on:
+  push:
+    branches: [research/30-native-deepseek-harness]
+    paths: ['research/deepseek-harness/**', 'qa/crap/**', 'qa/install-duckdb.sh', '.github/workflows/deepseek-harness-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.20.0'
+      - name: Install pinned DuckDB CLI
+        run: sh qa/install-duckdb.sh
+      - name: Validate fixture contracts
+        run: python3 -B -m unittest discover -s research/deepseek-harness -p 'test_*.py'
+      - name: Install exact published harness
+        working-directory: research/deepseek-harness
+        run: |
+          set -eu
+          mkdir -p ci-smoke-receipt
+          node --version > "ci-smoke-receipt/node.txt"
+          npm --version > "ci-smoke-receipt/npm.txt"
+          test -f package-lock.json
+          node -e 'const p=require("./package-lock.json").packages["node_modules/@deepseek-ai/dsh"];if(p.version!=="0.2.2-rc.5"||p.integrity!=="sha512-cNbp12tLYLUTXaVli7zwwMjzmmEVCD1PRldg4oKtXM4+lFYckcaliMS2PU/FoThB4iAN/fKOSID0nrtRZU4Gjw==")process.exit(1)'
+          cp package-lock.json "ci-smoke-receipt/package-lock.json"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native headless tool-loop, no provider credentials
+        run: |
+          set -eu
+          python3 -B research/deepseek-harness/smoke.py research/deepseek-harness/node_modules/.bin/dsh
+      - name: Historical read-only tool loop, no paid requests
+        run: |
+          set -eu
+          runtime=$(mktemp -d /tmp/theseus-dsh-keyless.XXXXXX)
+          chmod 755 "$runtime"
+          cp -a research/deepseek-harness/node_modules "$runtime/"
+          chmod -R a+rX "$runtime"
+          binary=$(readlink -f "$runtime/node_modules/.bin/dsh")
+          sudo -n -u nobody -- test -x "$binary"
+          python3 -B research/deepseek-harness/historical_keyless.py "$binary"
+          python3 -B research/deepseek-harness/packet_keyless.py "$binary"
+          python3 -B research/deepseek-harness/bounded_keyless.py "$binary"
+          python3 -B research/deepseek-harness/workspace_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/evidence-lines.txt
+          python3 -B research/deepseek-harness/graph_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/evidence-graph.json
+          python3 -B research/deepseek-harness/roi_tools_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/roi-tools.json
+          python3 -B research/deepseek-harness/historical_impact_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/evidence-historical.json
+          python3 -B research/deepseek-harness/mandatory_context.py "$binary" > research/deepseek-harness/ci-smoke-receipt/mandatory-context.json
+          python3 -B research/deepseek-harness/repository_review_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/repository-review.json
+          node --test research/deepseek-harness/test_repository_scope_guard.mjs
+          python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected > research/deepseek-harness/ci-smoke-receipt/repository-scope-feedback.json
+          python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --no-guard > research/deepseek-harness/ci-smoke-receipt/repository-scope-negative.json
+          python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry > research/deepseek-harness/ci-smoke-receipt/repository-transport-retry.json
+          python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry --kimi > research/deepseek-harness/ci-smoke-receipt/repository-kimi-profile.json
+          python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry --mimo > research/deepseek-harness/ci-smoke-receipt/repository-mimo-profile.json
+          python3 -B research/deepseek-harness/repository_final_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/repository-final-repair.json
+      - name: Probe existing private provider route without a key
+        if: always()
+        run: |
+          mkdir -p research/deepseek-harness/ci-smoke-receipt
+          # Only catalog GET, no inference, no credentials. No public tunnel.
+          if curl --silent --show-error --connect-timeout 5 --max-time 10 --output /dev/null --write-out '%{http_code}\n' https://bothub-api.int.exe.xyz/v1/models > "research/deepseek-harness/ci-smoke-receipt/provider-http.txt" 2> "research/deepseek-harness/ci-smoke-receipt/provider-error.txt"; then
+            printf '%s\n' REACHABLE_HTTP_STATUS_ONLY > "research/deepseek-harness/ci-smoke-receipt/provider-route.txt"
+          else
+            printf '%s\n' BLOCKED_ROUTE > "research/deepseek-harness/ci-smoke-receipt/provider-route.txt"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dsh-keyless-receipt
+          path: research/deepseek-harness/ci-smoke-receipt
+          retention-days: 7
+          if-no-files-found: error
+
+  crap-advisory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.20.0'
+      - run: |
+          python -m pip install --only-binary=:all: --require-hashes -r qa/crap/requirements.txt
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: unclebob/crapper
+          ref: fdd0c01387e4211c74b23c2cdd11c06d90883838
+          path: .qa-tools/crapper
+          persist-credentials: false
+      - name: Install pinned DuckDB CLI
+        run: sh qa/install-duckdb.sh
+      - name: Measure with exact Crapper source (no package build)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.qa-tools/crapper/src
+        run: |
+          test "$(git -C .qa-tools/crapper rev-parse HEAD)" = fdd0c01387e4211c74b23c2cdd11c06d90883838
+          qa/crap/run.sh "$RUNNER_TEMP/reviewer-crap"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewer-crap-${{ github.sha }}
+          path: ${{ runner.temp }}/reviewer-crap/
+          retention-days: 14
+          if-no-files-found: warn

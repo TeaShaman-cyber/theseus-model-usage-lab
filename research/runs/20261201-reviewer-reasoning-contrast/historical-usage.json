@@ -1,0 +1,55 @@
+{
+  "window": {
+    "from": "2026-11-01T00:00:00Z",
+    "to": "2026-11-15T00:00:00Z"
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "langfuse": {
+    "view": "observations",
+    "filters": {
+      "type": "GENERATION",
+      "name": "api.deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "providedModelName": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    "usageType": "output_reasoning_tokens",
+    "count": 4135,
+    "sum": 1317109,
+    "max": 5802,
+    "p95": 864.3,
+    "output_counter_count": 4858,
+    "other_names_not_summed": true
+  },
+  "tempo": {
+    "resource_service_name": "hermes-agent",
+    "span_name": "api.deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "paired_samples": [
+      {
+        "reasoning": 4225,
+        "output": 4510
+      },
+      {
+        "reasoning": 5802,
+        "output": 6338
+      },
+      {
+        "reasoning": 3448,
+        "output": 3450
+      },
+      {
+        "reasoning": 3396,
+        "output": 3398
+      }
+    ],
+    "selection": "two traces with API spans >=4000 reasoning; not random sample"
+  },
+  "mimir": {
+    "query": "metric name regex .*(reasoning|hermes|gen_ai).*",
+    "result": "no matching series in queried historical window; not proof of no data"
+  },
+  "off_finding": {
+    "actual_line": 36,
+    "reported_line": 35,
+    "prefix_contract_checks": 1800,
+    "independent_check": "exact budget.py prefix/encoded_size, random seed 20261201; positive threshold equivalence across 100 lists, six prefix sizes, three budget thresholds"
+  }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "case": "a",
+    "arm": "plain",
+    "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 5986,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1679,
+          "completion_tokens": 492,
+          "total_tokens": 2171
+        }
+      }
+    ],
+    "trace": {},
+    "failure_class": "ReviewValidationError",
+    "review_rejection": "json",
+    "seconds": 6.38
+  },
+  {
+    "case": "b",
+    "arm": "packet",
+    "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 6867,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1853,
+          "completion_tokens": 435,
+          "total_tokens": 2288
+        }
+      }
+    ],
+    "trace": {
+      "exit": 0,
+      "events": [],
+      "terminal_kind": "completed"
+    },
+    "failure_class": "ReviewValidationError",
+    "review_rejection": "anchor",
+    "seconds": 7.555
+  },
+  {
+    "case": "b",
+    "arm": "plain",
+    "source_sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 6024,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1691,
+          "completion_tokens": 441,
+          "total_tokens": 2132
+        }
+      }
+    ],
+    "trace": {},
+    "review": {
+      "verdict": "BUG",
+      "findings": [
+        {
+          "line": 52,
+          "quote": "validate_curve(a,m['full']['total'])",
+          "trigger": "A non-M arm (e.g. T, D, MT, MTD) whose full.total differs from the M arm's full.total for the same row/mode.",
+          "expected": "Each arm's curve should be validated against its own full.total, so validate_curve(a, a['full']['total']) or equivalent.",
+          "observed": "validate_curve is called with m['full']['total'] (the M arm's total) for every arm; inside point(), assert type(p['total']) is int and p['total']==total then fails for any non-M arm whose full.total != M's full.total, even though such an arm is internally consistent."
+        },
+        {
+          "line": 61,
+          "quote": "assert sorted(r['row_id'] for _,r in rows)==list(range(51))",
+          "trigger": "DAYS has a total number of rows across all days not exactly 51, or row_id values use a different indexing (e.g. 1-based or day-scoped).",
+          "expected": "The row-id completeness check should be derived from DAYS/expected row count rather than a hardcoded 51.",
+          "observed": "Hardcoded 51 means the verifier rejects valid evidence whose total row count differs from 51, and would silently accept a wrong count if the manifest implies a different total; also row_id range is assumed exactly 0..50."
+        },
+        {
+          "line": 56,
+          "quote": "for k in counts:",
+          "trigger": "A day's span_counts contains an extra key not in {'valid','invalid','jdbc_target'}, or is missing one of them.",
+          "expected": "Reject malformed span_counts that contain unexpected or missing keys, since only typed non-negative int checks are applied to keys present in counts.",
+          "observed": "The loop iterates over counts' keys, so d['span_counts'] keys not in counts are never validated/accumulated (extra keys silently ignored), and a missing key raises KeyError only incidentally; malformed evidence with extra span-count fields passes validation instead of being rejected."
+        }
+      ]
+    },
+    "seconds": 5.326
+  },
+  {
+    "case": "a",
+    "arm": "packet",
+    "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 6829,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1843,
+          "completion_tokens": 482,
+          "total_tokens": 2325
+        }
+      }
+    ],
+    "trace": {
+      "exit": 0,
+      "events": [],
+      "terminal_kind": "completed"
+    },
+    "review": {
+      "verdict": "BUG",
+      "findings": [
+        {
+          "line": 48,
+          "quote": "assert m['full']==o['arms'][mode]['full']",
+          "trigger": "A day's current receipt has the same metric-arm M curve, totals, hits and bytes as the baseline, but its `full` point stores the same numeric values with a different JSON scalar type (e.g., `hit` as 1.0 instead of 1, or `all` as 0/1 instead of bool). Dict equality compares types, so the comparison fails even though the values match.",
+          "expected": "`validate_curve` type checks show these are valid measurements, and the receipt should be accepted because the numeric values match the baseline.",
+          "observed": "The assert raises AssertionError and rejects a well-formed receipt whose `full` point differs from the baseline only in scalar type."
+        },
+        {
+          "line": 47,
+          "quote": "assert m['eligible']==o['arms'][mode]['eligible']",
+          "trigger": "The current M arm's `eligible` is a valid integer value equal to the baseline but a different JSON scalar type (e.g., `0.0` vs `0`, or `true` vs `1`).",
+          "expected": "`validate_curve` checks `type(eligible) is int`, so a float is malformed and should be rejected by that type check, not accepted by a loose equality. A bool should not pass as an integer count.",
+          "observed": "Python's `==` treats `0.0 == 0` and `True == 1` as equal, so the parity check passes a type-mismatched eligible value that never gets a strict type check against the baseline. This lets malformed evidence through parity."
+        },
+        {
+          "line": 41,
+          "quote": "previous={x['path']:x['sha256'] for x in old['files']}",
+          "trigger": "The baseline day file lists the same path twice with different sha256 values (last one wins in the dict). A current file matching either digest is accepted, so the baseline integrity pin is ambiguous.",
+          "expected": "Duplicate baseline paths should be rejected as malformed evidence before certification, and every current digest must match a unique pinned digest.",
+          "observed": "Duplicates collapse silently in the dict comprehension, and line 42 accepts a current `sha256` equal to any of the duplicated baseline entries."
+        }
+      ]
+    },
+    "seconds": 7.923
+  }
+]

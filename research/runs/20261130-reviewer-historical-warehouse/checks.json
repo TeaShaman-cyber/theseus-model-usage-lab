@@ -1,0 +1,247 @@
+[
+  {
+    "completed_at": "2026-11-28T00:03:26Z",
+    "conclusion": "success",
+    "name": "mutation feedback (observability)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045258"
+  },
+  {
+    "completed_at": "2026-11-28T00:06:26Z",
+    "conclusion": "success",
+    "name": "mutation feedback (pilot0-1)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045225"
+  },
+  {
+    "completed_at": "2026-11-28T00:06:42Z",
+    "conclusion": "success",
+    "name": "mutation feedback (source-batch-fixed)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045211"
+  },
+  {
+    "completed_at": "2026-11-28T00:11:32Z",
+    "conclusion": "success",
+    "name": "mutation feedback (pilot2)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045202"
+  },
+  {
+    "completed_at": "2026-11-28T00:01:43Z",
+    "conclusion": "success",
+    "name": "mutation feedback (critique)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045201"
+  },
+  {
+    "completed_at": "2026-11-28T00:08:40Z",
+    "conclusion": "success",
+    "name": "mutation feedback (source-batch-pooled)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045196"
+  },
+  {
+    "completed_at": "2026-11-27T23:59:19Z",
+    "conclusion": "success",
+    "name": "mutation feedback (source-cycle)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045194"
+  },
+  {
+    "completed_at": "2026-11-28T00:12:58Z",
+    "conclusion": "success",
+    "name": "mutation feedback (ledger-postgres)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045187"
+  },
+  {
+    "completed_at": "2026-11-28T00:11:37Z",
+    "conclusion": "success",
+    "name": "mutation feedback (ledger-core)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045186"
+  },
+  {
+    "completed_at": "2026-11-28T00:00:23Z",
+    "conclusion": "success",
+    "name": "mutation feedback (critique-live)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045185"
+  },
+  {
+    "completed_at": "2026-11-28T00:07:53Z",
+    "conclusion": "success",
+    "name": "mutation feedback (serializer)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045183"
+  },
+  {
+    "completed_at": "2026-11-28T00:09:59Z",
+    "conclusion": "success",
+    "name": "mutation feedback (checkpoint)",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140793045178"
+  },
+  {
+    "completed_at": "2026-11-27T23:58:24Z",
+    "conclusion": "success",
+    "name": "review-gate",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184256/job/140793005577"
+  },
+  {
+    "completed_at": "2026-11-27T23:56:16Z",
+    "conclusion": "success",
+    "name": "classify",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184256/job/140792979812"
+  },
+  {
+    "completed_at": "2026-11-27T23:57:37Z",
+    "conclusion": "success",
+    "name": "verify",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184299/job/140792977689"
+  },
+  {
+    "completed_at": "2026-11-27T23:56:25Z",
+    "conclusion": "success",
+    "name": "plan",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184308/job/140792977601"
+  },
+  {
+    "completed_at": "2026-11-27T23:56:46Z",
+    "conclusion": "success",
+    "name": "heavy-postgres",
+    "revision": "03749e09916d1e2526341e55f57a203194bb228b",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46085184233/job/140792977415"
+  },
+  {
+    "completed_at": "2026-11-29T23:25:12Z",
+    "conclusion": "success",
+    "name": "SonarCloud",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/runs/141535888353"
+  },
+  {
+    "completed_at": "2026-11-29T23:25:03Z",
+    "conclusion": "success",
+    "name": "SonarCloud Code Analysis",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://sonarcloud.io/dashboard?id=TeaShaman-cyber_theseus-dreaming-worker&pullRequest=138"
+  },
+  {
+    "completed_at": "2026-11-29T23:37:36Z",
+    "conclusion": "success",
+    "name": "review-gate",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322581591/job/141535821822"
+  },
+  {
+    "completed_at": "2026-11-29T23:25:08Z",
+    "conclusion": "success",
+    "name": "sonar-advisory",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322582569/job/141534296793"
+  },
+  {
+    "completed_at": "2026-11-29T23:24:50Z",
+    "conclusion": "success",
+    "name": "classify",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322581591/job/141533914787"
+  },
+  {
+    "completed_at": "2026-11-29T23:19:38Z",
+    "conclusion": "success",
+    "name": "quality-report",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322582569/job/141533914754"
+  },
+  {
+    "completed_at": "2026-11-29T23:26:22Z",
+    "conclusion": "success",
+    "name": "verify",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322582533/job/141533914677"
+  },
+  {
+    "completed_at": "2026-11-29T23:54:25Z",
+    "conclusion": "success",
+    "name": "day (2020_05_30)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901655"
+  },
+  {
+    "completed_at": "2026-11-29T23:29:52Z",
+    "conclusion": "success",
+    "name": "day (2020_05_23)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901614"
+  },
+  {
+    "completed_at": "2026-11-29T23:50:58Z",
+    "conclusion": "success",
+    "name": "day (2020_05_27)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901609"
+  },
+  {
+    "completed_at": "2026-11-29T23:30:19Z",
+    "conclusion": "success",
+    "name": "day (2020_05_22)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901600"
+  },
+  {
+    "completed_at": "2026-11-29T23:29:13Z",
+    "conclusion": "success",
+    "name": "day (2020_04_11)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901578"
+  },
+  {
+    "completed_at": "2026-11-29T23:51:38Z",
+    "conclusion": "success",
+    "name": "day (2020_05_28)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901540"
+  },
+  {
+    "completed_at": "2026-11-29T23:55:18Z",
+    "conclusion": "success",
+    "name": "day (2020_05_31)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901523"
+  },
+  {
+    "completed_at": "2026-11-29T23:43:25Z",
+    "conclusion": "success",
+    "name": "day (2020_05_26)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901506"
+  },
+  {
+    "completed_at": "2026-11-29T23:54:00Z",
+    "conclusion": "success",
+    "name": "day (2020_05_29)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901470"
+  },
+  {
+    "completed_at": "2026-11-29T23:25:29Z",
+    "conclusion": "success",
+    "name": "day (2020_05_24)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901460"
+  },
+  {
+    "completed_at": "2026-11-29T23:37:03Z",
+    "conclusion": "success",
+    "name": "day (2020_05_25)",
+    "revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/46322578232/job/141533901301"
+  }
+]

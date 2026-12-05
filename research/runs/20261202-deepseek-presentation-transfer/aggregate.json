@@ -1,0 +1,222 @@
+{
+  "actual_debit": "not independently reconciled; provider estimates",
+  "adjudication": {
+    "json": {
+      "34": "behavior reproduced; additional baseline metadata requirement not established",
+      "59": "confirmed known Boolean seconds target",
+      "8": "refuted: eligible counts candidates, total counts gold labels"
+    },
+    "producer": {
+      "37": "Boolean size acceptance reproduced",
+      "59": "confirmed known target",
+      "61": "Boolean row ID acceptance reproduced; integral float representation requirement not established"
+    },
+    "text": {
+      "37": "Boolean size accepted, independently reproduced on a and b; strict rejection of numerically integral float not established",
+      "59": "confirmed known target",
+      "8": "refuted"
+    }
+  },
+  "independent_readback": "PASS: exact fixed requests, raw SSE and terminal usage, reservations, final journal hashes, strict source anchors; benign numeric witnesses replayed",
+  "nemotron_branch": "f55534f6fc995cfd4fe7150673e408361f09c164",
+  "new_paid_calls": 3,
+  "rows": [
+    {
+      "arm": "json",
+      "cached_tokens": 0,
+      "capture_sha256": "8c2e1c6a009b4ad23a7a751f210cbdad639903d65a3a10e0de90582bb5ea2b41",
+      "completed": true,
+      "dispatch_sha256": "b0bd90531e886011d1ea126391596d5161c2e404d83ef4882f556a16e31147f5",
+      "dispatch_status": "RESERVED",
+      "estimated_cost": 0.007604702000000001,
+      "final_sha256": "8a293671520007a92dbbe15fcff210e6e961d6b6dd26da1fe73a6b903f896f43",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "b6cae0e028818e2cb33ef9e0711e1c04e6ebfc4e5291a6fa118c2fc65539d9e4",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 2603,
+      "outcome": "stop",
+      "output_chars": 1373,
+      "prompt_sha256": "cf8e6e879d6f3dbb1d1b8c2c322b972f47f1ebb01249b9cedc57cc067a1a2bfb",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "Reject the arm because the eligible count cannot exceed total; validate eligible <= total.",
+              "line": 8,
+              "observed": "validate_curve only checks eligible is a nonnegative int. point() caps hits with min(total, eligible), so total=5, eligible=6 passes.",
+              "quote": "    assert type(eligible) is int and eligible>=0",
+              "trigger": "A row arm has eligible greater than the M arm's full.total, e.g. total=5 and eligible=6, with otherwise valid full/curve points."
+            },
+            {
+              "expected": "Reject the baseline because parity must be checked against the frozen metric arm for the same day/revision.",
+              "line": 34,
+              "observed": "Only d['day'] and d['revision'] are checked; old is loaded and used without validating old['day'] or old['revision'].",
+              "quote": "        assert d['day']==day and d['revision']==REV",
+              "trigger": "The baseline file at baseline/<day>.json contains a different day or revision than the current day/REV, while its files and M-arm rows match the current evidence."
+            },
+            {
+              "expected": "Reject boolean values as malformed because seconds must be a finite nonnegative number, not a JSON boolean.",
+              "line": 59,
+              "observed": "math.isfinite(True) is True and True >= 0, so the boolean passes and true adds 1 to sum_seconds.",
+              "quote": "        assert math.isfinite(d['seconds']) and d['seconds']>=0",
+              "trigger": "A daily JSON contains \"seconds\": true (or false)."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 99887,
+      "reasoning_present": true,
+      "reasoning_tokens": 24824,
+      "response_bytes": 983273,
+      "response_sha256": "19fa068dc4db575ea1e678e62ec0d3d1b22e3244f54e1c4d41cd68613d360f28",
+      "seconds": 198.445,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 25164,
+        "prompt_tokens": 2107,
+        "total_tokens": 27271
+      }
+    },
+    {
+      "arm": "text",
+      "cached_tokens": 384,
+      "capture_sha256": "c5eb62d01dcee6acb8ef8f8c0afdff76789cf4c145399b79c867b9627f297fee",
+      "completed": true,
+      "dispatch_sha256": "e8f558e238bf330e9f1ed72a100cb78aaf4d9cef7f74142a6189ae117fda71ca",
+      "dispatch_status": "RESERVED",
+      "estimated_cost": 0.00930152496,
+      "final_sha256": "96c51986b61ed359b218ee9e60c3aeb8bbd69b71e79ac1408e1f4202c2a04362",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "035720ff858dd75debe6c5f4b9fd59ebef26031a2b507886f14cca93cfb8115c",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 3198,
+      "outcome": "stop",
+      "output_chars": 1431,
+      "prompt_sha256": "c7aabc7a92f21f2305aef6f3305a1419b9a1df315cfed7509a0427e075f274ff",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "Reject the receipt because eligible is a subset count and cannot exceed total.",
+              "line": 8,
+              "observed": "validate_curve accepts the arm because eligible is only checked as nonnegative, so aggregate certifies an impossible metric arm.",
+              "quote": "    assert type(eligible) is int and eligible>=0",
+              "trigger": "A day's arm has full.total=1, eligible=2, full.hit=1, full.all=true, and curve cutoff k=1 has total=1, hit=1, all=true, bytes=2."
+            },
+            {
+              "expected": "Reject the evidence because seconds must be a JSON number, not a boolean.",
+              "line": 59,
+              "observed": "math.isfinite(True) and True>=0 are true, so the verifier accepts it and adds 1 to sum_seconds.",
+              "quote": "        assert math.isfinite(d['seconds']) and d['seconds']>=0",
+              "trigger": "A daily JSON object contains \"seconds\": true (or false) while all other fields are valid."
+            },
+            {
+              "expected": "Reject the evidence because byte sizes must be integers; do not accept bool/float values via Python equality.",
+              "line": 37,
+              "observed": "The size dict equality passes ({path: True} == {path: 1} or {path: 1.0} == {path: 1}), so the malformed size is certified and nbytes/download_bytes can become a float.",
+              "quote": "        assert {x['path']:x['size'] for x in d['files']}=={p:x['size'] for p,x in expected.items()}",
+              "trigger": "The trusted manifest expects a file size 1, and the daily evidence supplies that file's size as true or 1.0 with the correct sha256."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 120502,
+      "reasoning_present": true,
+      "reasoning_tokens": 30715,
+      "response_bytes": 1205482,
+      "response_sha256": "c4e9ae837ca648b4e2c1f7083a3dc00955189664d92d3d32c0ed23d227481aff",
+      "seconds": 237.387,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 31093,
+        "prompt_tokens": 2007,
+        "total_tokens": 33100
+      }
+    },
+    {
+      "arm": "producer",
+      "cached_tokens": 1920,
+      "capture_sha256": "34e8e2813a6aafee98025fe230ba3d2dac3da599db451aa0b3e9bd2f18aaf8c4",
+      "completed": true,
+      "dispatch_sha256": "7022a57f895d40152bfb930904e6fd460fde253a740517ce69705bef77aa2ceb",
+      "dispatch_status": "RESERVED",
+      "estimated_cost": 0.0082748848,
+      "final_sha256": "303906522553ddf7cb488f34f8255fe3f85d77662c534646195edfea37c88fdc",
+      "finish": "stop",
+      "http": 200,
+      "logical_id": "6422da44b9b3d459f7744c964633baa94a06d18f0e95104c80b7bb58a847a846",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 2852,
+      "outcome": "stop",
+      "output_chars": 1407,
+      "prompt_sha256": "494c4852427f8e31e1d3590677e35dd9803303df3a038cb3f790fbe1992a0a47",
+      "quality": {
+        "accepted": true,
+        "rejection": null,
+        "review": {
+          "findings": [
+            {
+              "expected": "Reject the evidence because file size must be an integer byte count, not a JSON float or boolean.",
+              "line": 37,
+              "observed": "The dict equality passes because 1.0 == 1 and True == 1; the digest is computed from the trusted expected entry, so the malformed size is accepted and nbytes sums it.",
+              "quote": "    assert {x['path']:x['size'] for x in d['files']}=={p:x['size'] for p,x in expected.items()}",
+              "trigger": "A daily JSON file entry uses a numerically equal non-integer size, e.g. \"size\": 1.0 (or true) where the trusted manifest size is 1."
+            },
+            {
+              "expected": "Reject the evidence because seconds must be a JSON number, not a boolean.",
+              "line": 59,
+              "observed": "math.isfinite(True) is True and True >= 0, so the boolean is accepted and added into sum_seconds.",
+              "quote": "    assert math.isfinite(d['seconds']) and d['seconds']>=0",
+              "trigger": "A day JSON contains \"seconds\": true (or false)."
+            },
+            {
+              "expected": "Reject the evidence because row_id must be an integer identifier in 0..50.",
+              "line": 61,
+              "observed": "The earlier row_id list equality and this sorted comparison both pass because 0.0 == 0 and false == 0, so certification succeeds with malformed row_id values.",
+              "quote": "    assert sorted(r['row_id'] for _,r in rows)==list(range(51))",
+              "trigger": "A row_id is emitted as a numerically equal non-integer, e.g. 0.0, or false for 0, while the baseline row_ids are integers."
+            }
+          ],
+          "verdict": "BUG"
+        },
+        "verdict": "BUG"
+      },
+      "reasoning_chars": 106410,
+      "reasoning_present": true,
+      "reasoning_tokens": 27625,
+      "response_bytes": 1074307,
+      "response_sha256": "e3e2bce6285e3135f26f186c0d47625cfcbc5e4907e0416752be2f92a3a19881",
+      "seconds": 216.717,
+      "source_sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26",
+      "stream_done": true,
+      "tools": [],
+      "usage": {
+        "completion_tokens": 27999,
+        "prompt_tokens": 2303,
+        "total_tokens": 30302
+      }
+    }
+  ],
+  "service_invocation": "ab83659172144403b6c2e3e6a80f82d3",
+  "service_terminal": "inactive/dead exit0",
+  "source_commit": "50629276ec233a18e52c18ac5561ac79c33c593b",
+  "tests": {
+    "primary": 155,
+    "reviewer": 155
+  },
+  "total_estimated_usd": 0.02518111176
+}

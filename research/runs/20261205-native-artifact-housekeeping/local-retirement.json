@@ -1,0 +1,10 @@
+{
+  "status": "LOCAL_RETIRED_AFTER_REMOTE_VERIFICATION",
+  "retained_commit": "0a3c63b25b0a5838fc3b021ea24e46210a5ad52c",
+  "retained_sha256": "5e3e02516df2d880082c76ad4fa72e141fabc3d97362d5d4de851dc33f0f8f12",
+  "streams": 202,
+  "final_answers": 21,
+  "roots_absent": true,
+  "staging_absent": true,
+  "observed_reclaimed_bytes": 68063232
+}

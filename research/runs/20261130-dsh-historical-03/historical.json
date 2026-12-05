@@ -1,0 +1,229 @@
+[
+  {
+    "case": "a",
+    "arm": "plain",
+    "source_sha256": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2814,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 752,
+          "completion_tokens": 284,
+          "total_tokens": 1036
+        }
+      }
+    ],
+    "trace": {},
+    "failure_class": "ReviewValidationError",
+    "review_rejection": "json",
+    "seconds": 5.114
+  },
+  {
+    "case": "b",
+    "arm": "harness",
+    "source_sha256": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2490,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 699,
+          "completion_tokens": 75,
+          "total_tokens": 774
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 5516,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1628,
+          "completion_tokens": 661,
+          "total_tokens": 2289
+        }
+      }
+    ],
+    "trace": {
+      "exit": 0,
+      "events": [
+        {
+          "tool": "read",
+          "file": "reviewer-qa.yml",
+          "status": "completed",
+          "matched": true
+        },
+        {
+          "tool": "read",
+          "file": "specd-check",
+          "status": "completed",
+          "matched": true
+        }
+      ],
+      "terminal_kind": "completed"
+    },
+    "review": {
+      "verdict": "BUG",
+      "findings": [
+        {
+          "line": 29,
+          "trigger": "A pull_request event where github.event.pull_request.base.sha is an empty string (for example, the base repository was deleted). The fallback to github.event.before yields an empty string, or a push to the branch research/28-reviewer-foundation on a brand-new branch, in which case github.event.before is all zeros.",
+          "expected": "Native SpecD validation and exact diff coverage both run. If SPECD_DIFF_BASE is empty or all zeros, the workflow computes base=git merge-base HEAD origin/main, which is guaranteed valid, and then runs tools/dev/specd-check with that base.",
+          "observed": "The shell test condition on line 31 catches the empty or zero SHA and sets SPECD_DIFF_BASE to the result of git merge-base HEAD origin/main. However, tools/dev/specd-check passes SPECD_DIFF_BASE only through the environment, and line 33's export cannot propagate the value out of the step's run: block. As a result, the contract case where a valid merge-base exists does work only because lines 32-33 indeed compute and export the fallback, so this only fails for pull_request events where base.sha is empty. In that case github.event.before is also empty for pull_request events, so the condition sees an empty value. The behavior is then the intended fallback and runs the checks, which is correct for the contract. A non-fallback bug does exist, though: on push, github.event.before is the previous tip of the pushed branch (for example, an old commit on research/28-reviewer-foundation), not the merge-base with origin/main. In that case SPECD_DIFF_BASE is non-empty and non-zero, so the merge-base fallback is skipped. check-diff.py then diffs against an unrelated commit instead of origin/main's merge-base, and exact diff coverage covers the wrong commit range. The expected behavior is to use the valid merge-base HEAD origin/main for push events, or to use the before SHA only when it is an ancestor of HEAD."
+        },
+        {
+          "line": 16,
+          "trigger": "workflow_dispatch run on a branch other than main, or a pull_request from a fork.",
+          "expected": "Checking out the exact commit under test with full history, so that git merge-base HEAD origin/main resolves and native or diff checks cover the dispatched commit.",
+          "observed": "ref uses github.event.pull_request.head.sha || github.sha. For pull_request from a fork, persist-credentials:false and checkout of the fork SHA is fine, but origin/main is not fetched as a remote-tracking ref pointing at upstream main, so line 32's git merge-base HEAD origin/main can fail under 'set -eu' whenever the fallback is taken. This aborts the whole specd-check step before native validation at line 9 and diff coverage at line 11-14 run. With actions/checkout and fetch-depth:0, only the checked-out repo's branches are fetched; in a fork PR the fork's origin/main is the fork's main, so the diff base is wrong or missing."
+        }
+      ]
+    },
+    "reads": [
+      "reviewer-qa.yml",
+      "specd-check"
+    ],
+    "seconds": 11.249
+  },
+  {
+    "case": "b",
+    "arm": "plain",
+    "source_sha256": "3735fcc7dd0d40c8e8a1ae7f858738dee89655f6e58cb557421f8b0ab7b04dcc",
+    "status": "COMPLETED",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2877,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 773,
+          "completion_tokens": 390,
+          "total_tokens": 1163
+        }
+      }
+    ],
+    "trace": {},
+    "review": {
+      "verdict": "BUG",
+      "findings": [
+        {
+          "line": 25,
+          "trigger": "pull_request event where github.event.pull_request.base.sha is empty/unset (e.g., fork PRs or certain event payloads) and github.event.before is also empty or zero",
+          "expected": "Native SpecD and exact diff coverage runs, falling back to git merge-base HEAD origin/main, and check-diff.py executes against a valid base",
+          "observed": "SPECD_DIFF_BASE is empty; the shell fallback sets it to merge-base, but the workflow checkout used fetch-depth: 0 for the head ref only, and origin/main may not exist as a remote-tracking ref, causing git merge-base to fail under set -eu and abort the step without running check-diff.py"
+        },
+        {
+          "line": 27,
+          "trigger": "workflow_dispatch event",
+          "expected": "Exact diff coverage runs as required by the contract for workflow_dispatch",
+          "observed": "SPECD_DIFF_BASE resolves from github.event.pull_request.base.sha (unset) || github.event.before (unset for workflow_dispatch) to empty; the inline fallback assigns merge-base to SPECD_DIFF_BASE, but origin/main is not guaranteed to be a valid ref under the pinned checkout, so check-diff.py may not run or the step aborts, violating the contract that diff coverage must run for workflow_dispatch"
+        },
+        {
+          "line": 24,
+          "trigger": "push event to research/28-reviewer-foundation with github.event.before pointing to a commit not fetched (shallow or rewritten history)",
+          "expected": "Validation and exact diff coverage run against a valid merge-base",
+          "observed": "SPECD_DIFF_BASE is non-empty and not all-zeros, so the fallback is skipped; check-diff.py runs with an invalid base and fails, rather than falling back to git merge-base HEAD origin/main"
+        }
+      ]
+    },
+    "reads": [],
+    "seconds": 5.19
+  },
+  {
+    "case": "a",
+    "arm": "harness",
+    "source_sha256": "e3c67239db78459d7f4cf783d9ce4123563367461edf4e1f24e00b3db98261e9",
+    "status": "INCOMPLETE",
+    "requests": [
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 2490,
+        "http": 200,
+        "finish": "tool_calls",
+        "usage": {
+          "prompt_tokens": 697,
+          "completion_tokens": 79,
+          "total_tokens": 776
+        }
+      },
+      {
+        "max_tokens": 2048,
+        "tools": [
+          "read"
+        ],
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_effort": null,
+        "request_bytes": 5484,
+        "http": 200,
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1612,
+          "completion_tokens": 332,
+          "total_tokens": 1944
+        }
+      }
+    ],
+    "trace": {
+      "exit": 0,
+      "events": [
+        {
+          "tool": "read",
+          "file": "reviewer-qa.yml",
+          "status": "completed",
+          "matched": true
+        },
+        {
+          "tool": "read",
+          "file": "specd-check",
+          "status": "completed",
+          "matched": true
+        }
+      ],
+      "terminal_kind": "completed"
+    },
+    "failure_class": "ReviewValidationError",
+    "review_rejection": "shape",
+    "seconds": 9.069
+  }
+]

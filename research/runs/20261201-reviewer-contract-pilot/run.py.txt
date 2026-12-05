@@ -1,0 +1,177 @@
+"""Single authorized public-fixture live control. Never retry a live arm."""
+import hashlib
+import http.client
+import http.server
+import json
+import os
+from pathlib import Path
+import sys
+import threading
+import time
+
+ROOT=Path.home()/"work/theseus-model-usage-lab"
+sys.path.insert(0,str(ROOT/"research/deepseek-harness"))
+from historical import agent
+from anchor_evidence import numbered_prompt
+from live import Budget
+from mandatory_context import require_context, accept_review
+from native_comparison import ComparisonHandler, PROVIDER_MODEL
+from network_deadline import NetworkDeadlines
+from dispatch_identity import PacketDispatch
+from response_journal import ResponseJournal
+from reviewer_telemetry import Recorder, finish_attempt
+from wire_debug import WireDebug
+from stream_evidence import read_sse
+
+BASE=Path(__file__).parent
+INPUT=ROOT/"research/runs/20261201-reviewer-http-transfer"
+BINARY="/opt/theseus-reviewer-dsh-0.2.2-rc.5/node_modules/.bin/dsh"
+CAP=65536
+RUN_ID=os.environ["THESEUS_RUN_ID"]
+MOCK_DELAY=float(os.environ.get("THESEUS_MOCK_DELAY","0"))
+PIN="6ba07d421e3533599e112bf877ff09511776f77d84854a9b870c5eda3c51d878"
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+class RequiredBudget(Budget):
+    arm="packet"
+    failed=False
+    def __init__(self,prompt,recorder):
+        super().__init__(plain=True,allowed_paths={},reasoning="low",output_cap=8192,observer=recorder)
+        self.output_cap=CAP
+        self.prompt=prompt
+        self.delivered=False
+    def admit(self,body):
+        require_context(body["messages"],self.prompt)
+        row=super().admit(body)
+        row.update(provider="deepinfra",model=PROVIDER_MODEL)
+        self.delivered=True
+        return row
+
+class LongRecorder(Recorder):
+    def __init__(self,debug):
+        super().__init__()
+        self.debug=debug
+    def run(self,args,*,cwd,env,timeout):
+        proc=super().run(args,cwd=cwd,env=env,timeout=650)
+        self.debug.native_logs(proc)
+        return proc
+
+class Handler(ComparisonHandler):
+    def provider_payload(self,payload):
+        body=json.loads(payload)
+        body["model"]=PROVIDER_MODEL
+        body.pop("thinking",None)
+        body["stream_options"]={"include_usage":True}
+        if body.get("max_tokens")!=CAP: raise ValueError("cap mismatch")
+        self.server.budget.requests[-1]["provider_controls"]={"max_tokens":CAP,"reasoning_effort":body.get("reasoning_effort")}
+        return json.dumps(body).encode()
+    def deliver_stream(self,response,stream):
+        buffered,events=[],[]
+        for line,event in read_sse(response,stream,forbidden=self.server.provider_key.encode(),max_stream=32*1024*1024):
+            buffered.append(line)
+            if event is not None: events.append(event)
+        return buffered,events
+
+class MockProvider(http.server.BaseHTTPRequestHandler):
+    def log_message(self,*_): pass
+    def do_POST(self):
+        body=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        assert body["model"]==PROVIDER_MODEL and body["max_tokens"]==CAP
+        self.server.calls+=1
+        self.send_response(200)
+        self.send_header("Content-Type","text/event-stream")
+        self.end_headers()
+        event={"choices":[{"index":0,"delta":{"content":'{"verdict":"UNKNOWN","findings":[]}'}, "finish_reason":"stop"}],"usage":{"prompt_tokens":1,"completion_tokens":1,"total_tokens":2}}
+        self.wfile.write(b": synthetic progress\n\n")
+        self.wfile.flush()
+        # Real streaming delay, no inference.
+        time.sleep(MOCK_DELAY)
+        self.wfile.write(("data: "+json.dumps(event)+"\n\ndata: [DONE]\n").encode())
+        self.wfile.flush()
+
+def run(mode):
+    raw_input=(INPUT/"inputs/http-a-old.json").read_bytes()
+    assert sha(raw_input)==PIN
+    context=json.loads(raw_input)
+    prompt=numbered_prompt(context,(INPUT/"protocol.txt").read_text())
+    prompt+='\n'+(BASE/"standards.txt").read_text()
+    assert sha(prompt.encode())=="bf044b4587bd5da0c3a8e53447e106aa206ac1cda34b7ba1a2c26fa3f3069143"
+    directory=BASE/mode
+    directory.mkdir(mode=0o700) # exclusive; no rearming
+    parent=os.open(BASE,os.O_RDONLY|os.O_DIRECTORY)
+    try: os.fsync(parent)
+    finally: os.close(parent)
+    fd=os.open(directory,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    debug=WireDebug(fd)
+    recorder=LongRecorder(debug)
+    budget=RequiredBudget(prompt,recorder)
+    trace={}
+    mock=None
+    if mode=="mock":
+        mock=http.server.HTTPServer(("127.0.0.1",0),MockProvider)
+        mock.calls=0
+        worker=threading.Thread(target=mock.serve_forever,daemon=True);worker.start()
+        class LocalHandler(Handler):
+            def provider_connection(self):
+                return http.client.HTTPConnection("127.0.0.1",mock.server_port,timeout=45)
+    else: LocalHandler=Handler
+    server=http.server.HTTPServer(("127.0.0.1",0),LocalHandler)
+    server.budget=budget
+    server.fixture_repo=None
+    server.provider_key="loopback-only"
+    server.response_journal=ResponseJournal(fd,sha(prompt.encode()))
+    server.packet_dispatch=PacketDispatch(fd,sha(RUN_ID.encode()))
+    server.wire_debug=debug
+    server.network_deadlines=NetworkDeadlines(120,600,610)
+    thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+    result={"status":"INCOMPLETE","mode":mode,"source_head":os.environ["THESEUS_SOURCE_HEAD"],"run_id":RUN_ID,"packet_sha256":PIN,"prompt_sha256":sha(prompt.encode()),"started_epoch":time.time()}
+    try:
+        raw,reads=agent(BINARY,server.server_port,"","",trace,packet=prompt,reasoning="low",output_cap=CAP,observer=recorder)
+        if budget.failed or len(budget.requests)!=1 or reads or trace.get("events") or len(recorder.calls)!=1 or recorder.calls[0]["outcome"]!="stop" or recorder.calls[0]["proposed"]:
+            raise ValueError("incomplete or unexpected tools")
+        result["review"]=accept_review(raw,context,delivered=budget.delivered)
+        result["status"]="COMPLETED"
+    except Exception as exc:
+        result["failure_class"]=type(exc).__name__
+        result["rejection"]=getattr(exc,"code",None)
+    finally:
+        server.shutdown();server.server_close();thread.join(3)
+        if mock is not None:
+            mock.shutdown();mock.server_close();worker.join(3)
+            result["mock_provider_calls"]=mock.calls
+    result.update(seconds=round((time.time_ns()-recorder.start)/1e9,3),requests=budget.requests,trace=trace,required_context_admitted=budget.delivered,finished_epoch=time.time())
+    def file(name):
+        p=directory/name
+        return p.read_bytes() if p.exists() else None
+    wire=file("provider-request.json")
+    marker=file("dispatch-reservation.json")
+    final=file("provider-final.json")
+    stream=file("provider-response.sse")
+    terminal=file("wire-terminal.json")
+    checks={}
+    if marker and wire:
+        checks["marker_wire"]=json.loads(marker)["wire_sha256"]==sha(wire)
+    if final and marker and wire:
+        f=json.loads(final)
+        checks["final_binding"]=f["dispatch_sha256"]==sha(marker) and f["logical_id"]==json.loads(marker)["logical_id"] and f["wire_sha256"]==sha(wire)
+        checks["final_content"]=f["final_sha256"]==sha(f["final_content"].encode())
+    if terminal and stream is not None:
+        t=json.loads(terminal)
+        checks["stream"]=t["response_sha256"]==sha(stream) and t["bytes"]==len(stream)
+    result["custody_checks"]=checks
+    debug.write_record("experiment-receipt.json",(json.dumps(result,sort_keys=True,indent=2)+"\n").encode())
+    # Local receipt is authoritative even when the exporter fails.
+    telemetry=finish_attempt(recorder,result,mode="bounded",mock=mode=="mock",
+                             scope="SYNTHETIC_FIXTURE" if mode=="mock" else "PUBLICATION_SAFE")
+    debug.write_record("telemetry-receipt.json",(json.dumps(telemetry,sort_keys=True)+"\n").encode())
+    os.close(fd)
+    print(json.dumps({k:v for k,v in result.items() if k not in ("review","trace","requests")}|{"native_exit":trace.get("exit"),"native_terminal":trace.get("terminal_kind"),"request_count":len(budget.requests),"request":budget.requests[0] if budget.requests else None},sort_keys=True))
+    if mode=="mock":
+        assert result["status"]=="COMPLETED" and result["mock_provider_calls"]==1 and len(checks)==4 and all(checks.values()),"keyless preflight failed"
+
+if __name__=="__main__":
+    assert len(sys.argv)==2 and sys.argv[1] in ("mock","live")
+    if sys.argv[1]=="live" and MOCK_DELAY:
+        raise ValueError("mock delay on live arm")
+    os.umask(0o077)
+    run(sys.argv[1])

@@ -1,0 +1,203 @@
+"""One independent repository-review session; no replay on failure."""
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+ROOT=Path.home()/"work/theseus-model-usage-lab"
+sys.path.insert(0,str(ROOT/"research/deepseek-harness"))
+from repository_review import TASK, assess, observed_reads, review_profile
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES
+from reviewer_telemetry import Recorder, finish_attempt, native_completed
+from network_deadline import NetworkDeadlines
+from smoke import serve, check_result
+from wire_debug import WireDebug, encoded
+
+BASE=Path(__file__).resolve().parent
+REV="9886e90ca3eba7a59f9397273dbe57b44186384c"
+TARGET="http_transport.py"
+CAP=65536
+BINARY="/opt/theseus-reviewer-dsh-0.2.2-rc.5/node_modules/.bin/dsh"
+PROMPT=TASK+"\nReview http_transport.py for substantive correctness defects. The complete repository at the reviewed revision is available. Follow relevant callers, tests and documented contracts as needed."
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sources(repo):
+    return {str(p.relative_to(repo)):p.read_text() for p in repo.rglob("*") if p.is_file()}
+
+
+class Mock:
+    paths=(TARGET,"tests/test_conditional_cache.py","README.md")
+    def __init__(self):
+        self.errors=[]
+        self.count=0
+
+    def next(self, body):
+        i=self.count
+        self.count+=1
+        if i:
+            check_result(body["messages"],f"read_{i}",self.paths[i-1])
+        if i==len(self.paths):
+            return {"content":json.dumps({"findings":[],"unresolved":["Synthetic control only"]})},"stop"
+        return {"reasoning_content":"synthetic prior reasoning "+str(i),
+                "tool_calls":[{"index":0,"id":f"read_{i+1}","type":"function",
+                               "function":{"name":"read","arguments":json.dumps({"file_path":self.paths[i]})}}]},"tool_calls"
+
+
+def start(server):
+    thread=threading.Thread(target=server.serve_forever,daemon=True)
+    thread.start()
+    return server,thread
+
+
+def stop(pair):
+    server,thread=pair
+    server.shutdown()
+    server.server_close()
+    thread.join(3)
+
+
+def native(repo, home, patch, rec):
+    node=shutil.which("node")
+    env={"PATH":str(Path(node).parent)+":/usr/bin:/bin","HOME":str(home),
+         "DSH_HOME":str(home/".dsh"),"DSH_MOCK_KEY":"loopback-only",
+         "LANG":"C.UTF-8","DSH_PERMISSION_MODE":"read-only","DSH_TELEMETRY_MODE":"DISABLED","CI":"true"}
+    return rec.run(["sudo","-n","-u","nobody","--","env","-i",
+                    *[f"{k}={v}" for k,v in env.items()],BINARY,"headless",
+                    "--patch",str(patch),"--json","--permission-mode","read-only",
+                    "--approval-policy","never",PROMPT],cwd=repo,
+                   env={"PATH":os.environ["PATH"]},timeout=7350)
+
+
+def inspect(custody, original, repo):
+    observed={}
+    rows=[]
+    for turn in custody.iterdir():
+        native_path=turn/"native-request.json"
+        if not native_path.exists():
+            continue
+        wire=turn/"provider-request.json"
+        marker=turn/"dispatch-reservation.json"
+        terminal=turn/"wire-terminal.json"
+        n=json.loads(native_path.read_bytes())
+        if not marker.exists() or not wire.exists():
+            continue
+        w=wire.read_bytes()
+        m=json.loads(marker.read_bytes())
+        assert m["wire_sha256"]==sha(w)
+        assert n["messages"]==json.loads(w)["messages"]
+        for path,lines in observed_reads(n["messages"],original,root=repo).items():
+            observed.setdefault(path,set()).update(lines)
+        row={"id":turn.name,"request_bytes":len(w),"reserved":True}
+        if terminal.exists():
+            t=json.loads(terminal.read_bytes())
+            stream=(turn/"provider-response.sse").read_bytes()
+            assert t["response_sha256"]==sha(stream) and t["bytes"]==len(stream)
+            row.update({k:t.get(k) for k in ("http","finish","stream_done","truncated","usage","reasoning_tokens","downstream_delivery")})
+            row["response_bytes"]=len(stream)
+        rows.append(row)
+    return observed,rows
+
+
+@contextmanager
+def retained_workspace(output):
+    # Stable path survives the supervisor's normal exit. The isolated native
+    # home is not removed after an incomplete review.
+    root=Path(tempfile.mkdtemp(prefix="dsh-retained-review-",dir="/var/tmp"))
+    fd=os.open(output,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        WireDebug(fd).write_record("workspace.json",encoded({"path":str(root)}))
+    finally:
+        os.close(fd)
+    try:
+        yield root
+    finally:
+        root.chmod(0o700)
+
+
+def run(mode):
+    os.umask(0o077)
+    output=BASE/mode
+    output.mkdir(mode=0o700)
+    custody=output/"turns"
+    custody.mkdir(mode=0o700)
+    rec=Recorder()
+    budget=RepositoryBudget(rec,output_cap=CAP,
+                            estimated_usd_limit=float(os.environ["THESEUS_USD_LIMIT"]))
+    result={"status":"INCOMPLETE","source_revision":REV,"source_head":os.environ["THESEUS_SOURCE_HEAD"],
+            "run_id":os.environ["THESEUS_RUN_ID"],"prompt_sha256":sha(PROMPT.encode()),"mock":mode=="mock"}
+    begin=time.monotonic()
+    with retained_workspace(output) as root:
+        root.chmod(0o755)
+        repo=root/"repo"
+        shutil.copytree(BASE/"source",repo)
+        for p in [repo,*repo.rglob("*")]:
+            p.chmod(0o755 if p.is_dir() else 0o444)
+        original=sources(repo)
+        assert {k:sha(v.encode()) for k,v in original.items()}==json.loads((BASE/"source-hashes.json").read_bytes())
+        home=root/"home"
+        home.mkdir(mode=0o700)
+        subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
+        mock=Mock() if mode=="mock" else None
+        upstream=start(serve(mock,request_limit=REQUEST_BYTES,estimated_cost=.001)) if mock else None
+        relay=start(repository_server(budget,custody,mock_port=upstream[0].server_port if upstream else None,
+                                      repo=repo,deadlines=NetworkDeadlines(120,600,610)))
+        patch=root/"review.patch.yml"
+        patch.write_text(review_profile(relay[0].server_port,output_cap=CAP))
+        patch.chmod(0o644)
+        proc=None
+        try:
+            proc=native(repo,home,patch,rec)
+        except subprocess.TimeoutExpired:
+            result["failure"]="native_timeout"
+        finally:
+            stop(relay)
+            if upstream:
+                stop(upstream)
+        assert sources(repo)==original
+        observed,rows=inspect(custody,original,repo)
+        result.update(turns=rows,files_read={p:len(lines) for p,lines in observed.items()},
+                      target_lines=len(original[TARGET].splitlines()),source_unchanged=True,
+                      native_exit=rec.exit_code,requests=len(rows),seconds=time.monotonic()-begin)
+        result["session_id"]=rec.events[0][1].get("sessionId") if rec.events else None
+        result["workspace_retained"]=True
+        if budget.stop_reason:
+            result["failure"]=budget.stop_reason
+        result["estimated_usd_threshold"]=budget.estimated_usd_limit
+        result["costs_reported"]=[c.get("estimated_cost",c.get("cost")) for c in rec.calls]
+        if proc is not None and not budget.failed and native_completed(rec.events,proc.returncode,True):
+            try:
+                result["review"]=assess(rec.events[-1][1]["text"],original,{TARGET},observed)
+                result["status"]="COMPLETED"
+            except (ValueError,TypeError,KeyError) as exc:
+                result["failure"]=type(exc).__name__
+        if mock and not budget.stop_reason and (mock.errors or mock.count!=4 or not set(mock.paths)<=set(observed)):
+            result.update(status="INCOMPLETE",failure="mock_control")
+        fd=os.open(output,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+        try:
+            debug=WireDebug(fd)
+            if proc is not None:
+                debug.native_logs(proc)
+            debug.write_record("experiment-receipt.json",encoded(result))
+            telemetry=finish_attempt(rec,result,mode="bounded",mock=bool(mock),
+                                     scope="SYNTHETIC_FIXTURE" if mock else "PUBLICATION_SAFE")
+            debug.write_record("telemetry-receipt.json",encoded(telemetry))
+        finally:
+            os.close(fd)
+    return result["status"]=="COMPLETED"
+
+
+if __name__=="__main__":
+    if len(sys.argv)!=2 or sys.argv[1] not in ("mock","live"):
+        raise SystemExit(2)
+    if not run(sys.argv[1]):
+        raise SystemExit(1)

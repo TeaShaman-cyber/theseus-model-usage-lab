@@ -1,0 +1,77 @@
+{
+  "failure_class": "ReviewValidationError",
+  "mock": false,
+  "mode": "off",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "prompt_sha256": "5a2ef09732d99400a9ba23cb687bd4a1bc1bd94f8c198c955597830cb9587579",
+  "raw_review": "{\"verdict\":\"BUG\",\"findings\":[{\"line\":35,\"quote\":\"if point['bytes']<=budget:assert v['cards']>=min(k,arm['eligible'])\",\"trigger\":\"A row where the prior (old_arm) curve point at threshold k has bytes <= budget, but the newly recorded budget curve at that budget has cards < min(k, eligible), e.g. due to changed selection logic or a valid new run with fewer cards subject to the same budget.\",\"expected\":\"The verifier should not reject a newly added trace whose card counts differ from the prior curve-derived floor when the prior curve only constrains hits (bounds()), not cards. The KS-based cards floor is only guaranteed if the budget curve is a superset/prefix of the curve at k; otherwise this assert fires spuriously.\",\"observed\":\"assert v['cards']>=min(k,arm['eligible']) is a hard assertion tied to the old curve's byte threshold, causing verify() to raise AssertionError for legitimate changed traces; the size-change test only covers the last_hit/last_bytes consistency branch, not this cross-curve monotonicity invariant.\"}]}",
+  "rejection": "anchor",
+  "requests": [
+    {
+      "cached_tokens": 0,
+      "estimated_cost": 0.0006984459999999999,
+      "finish": "stop",
+      "http": 200,
+      "max_tokens": 2048,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "nullable_tool_calls": 29,
+      "outcome": "stop",
+      "output_chars": 1035,
+      "provider": "deepinfra",
+      "provider_controls": {
+        "max_tokens": 2048,
+        "max_tokens_present": true,
+        "reasoning_effort": "none"
+      },
+      "reasoning_chars": 0,
+      "reasoning_effort": null,
+      "reasoning_tokens": 0,
+      "request_bytes": 22386,
+      "stream_done": true,
+      "thinking": {
+        "type": "disabled"
+      },
+      "tools": [],
+      "usage": {
+        "completion_tokens": 239,
+        "prompt_tokens": 6410,
+        "total_tokens": 6649
+      }
+    }
+  ],
+  "required_context_admitted": true,
+  "seconds": 5.302,
+  "source_sha256": "2d320e1e68142371f82e33d434672a1f054633808dbab800c3d6097527c5a541",
+  "status": "INCOMPLETE",
+  "telemetry": {
+    "export": {
+      "grafana": 200,
+      "langfuse": 200
+    },
+    "facts": {
+      "budget_exhausted": 0,
+      "completed": false,
+      "correlated": true,
+      "incomplete_streams": 0,
+      "model_calls": 1,
+      "process_timeout": false,
+      "timeouts": 0,
+      "tool_errors": 0,
+      "tool_observed": 0,
+      "tool_requested": 0,
+      "tool_results": 0,
+      "transport_errors": 0,
+      "usage_unknown": 0
+    },
+    "scores": {
+      "completion_integrity": 0,
+      "tool_call_integrity": 1
+    },
+    "trace_id": "4a1457ca77620a0cc859ace1aa5a8d63"
+  },
+  "trace": {
+    "events": [],
+    "exit": 0,
+    "terminal_kind": "completed"
+  }
+}

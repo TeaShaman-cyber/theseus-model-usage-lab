@@ -1,0 +1,94 @@
+[
+  {
+    "trace_id": "0d8322c6ed1404a7911fca6735550004",
+    "arm": "file",
+    "observations": [
+      {
+        "name": "reviewer.model",
+        "type": "GENERATION",
+        "usageDetails": {
+          "input": 987,
+          "output": 158,
+          "total": 1145
+        }
+      },
+      {
+        "name": "read",
+        "type": "TOOL",
+        "usageDetails": {}
+      },
+      {
+        "name": "reviewer.model",
+        "type": "GENERATION",
+        "usageDetails": {
+          "input": 640,
+          "output": 57,
+          "total": 697
+        }
+      },
+      {
+        "name": "reviewer.bounded",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": true,
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.completion_integrity",
+        "value": true,
+        "source": "EVAL"
+      }
+    ]
+  },
+  {
+    "trace_id": "87641a9d59175cc280340ca2e93b54cc",
+    "arm": "sql",
+    "observations": [
+      {
+        "name": "reviewer.model",
+        "type": "GENERATION",
+        "usageDetails": {
+          "input": 790,
+          "output": 59,
+          "total": 849
+        }
+      },
+      {
+        "name": "unknown",
+        "type": "TOOL",
+        "usageDetails": {}
+      },
+      {
+        "name": "reviewer.model",
+        "type": "GENERATION",
+        "usageDetails": {
+          "input": 700,
+          "output": 28,
+          "total": 728
+        }
+      },
+      {
+        "name": "reviewer.bounded",
+        "type": "AGENT",
+        "usageDetails": {}
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": false,
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.completion_integrity",
+        "value": false,
+        "source": "EVAL"
+      }
+    ]
+  }
+]

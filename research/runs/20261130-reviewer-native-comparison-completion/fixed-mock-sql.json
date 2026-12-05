@@ -1,0 +1,107 @@
+{
+  "arm": "sql",
+  "exit": 0,
+  "facts": {
+    "budget_exhausted": 0,
+    "completed": true,
+    "correlated": true,
+    "incomplete_streams": 0,
+    "model_calls": 3,
+    "process_timeout": false,
+    "timeouts": 0,
+    "tool_errors": 0,
+    "tool_observed": 3,
+    "tool_requested": 3,
+    "tool_results": 3,
+    "transport_errors": 0,
+    "usage_unknown": 0
+  },
+  "mock": true,
+  "requests": [
+    {
+      "finish": "tool_calls",
+      "http": 200,
+      "max_tokens": 2048,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "outcome": "tool_calls",
+      "output_chars": 0,
+      "provider": "deepinfra",
+      "reasoning_chars": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 2559,
+      "stream_done": true,
+      "tools": [
+        "mcp__evidence__catalog",
+        "mcp__evidence__read",
+        "mcp__evidence__search"
+      ],
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10
+      }
+    },
+    {
+      "finish": "tool_calls",
+      "http": 200,
+      "max_tokens": 2048,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "outcome": "tool_calls",
+      "output_chars": 0,
+      "provider": "deepinfra",
+      "reasoning_chars": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 3815,
+      "stream_done": true,
+      "tools": [
+        "mcp__evidence__catalog",
+        "mcp__evidence__read",
+        "mcp__evidence__search"
+      ],
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10
+      }
+    },
+    {
+      "finish": "stop",
+      "http": 200,
+      "max_tokens": 2048,
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "outcome": "stop",
+      "output_chars": 144,
+      "provider": "deepinfra",
+      "reasoning_chars": 0,
+      "reasoning_tokens": 0,
+      "request_bytes": 4672,
+      "stream_done": true,
+      "tools": [
+        "mcp__evidence__catalog",
+        "mcp__evidence__read",
+        "mcp__evidence__search"
+      ],
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10
+      }
+    }
+  ],
+  "review": {
+    "line": 14,
+    "quote": "return isinstance(seconds, (int, float)) and math.isfinite(seconds) and seconds >= 0",
+    "trigger": true,
+    "verdict": "BUG"
+  },
+  "review_correct": true,
+  "seconds": 2.425,
+  "seen_lines": [
+    12,
+    13,
+    14,
+    15,
+    17,
+    22
+  ],
+  "source_sha256": "c1732dcd60ae4e448b37ee7d111443171db3d6a55ea4c8ef78d8eb88149436bb",
+  "status": "COMPLETED",
+  "unchanged": true
+}

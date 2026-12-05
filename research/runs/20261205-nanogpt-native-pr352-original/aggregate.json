@@ -1,0 +1,182 @@
+{
+  "all_turn_hashes_verified": true,
+  "cached_tokens": 258944,
+  "canonical_history_verified": true,
+  "complete_streams": 10,
+  "completion_tokens": 4908,
+  "coverage": "UNKNOWN",
+  "errors": [
+    {
+      "calls": [
+        {
+          "name": "glob",
+          "path": "/var/tmp/dsh-retained-review-4khr688g/repo",
+          "pattern": "**/coverage/lcovreport.py"
+        },
+        {
+          "name": "glob",
+          "path": "/var/tmp/dsh-retained-review-4khr688g/repo",
+          "pattern": "**/crapper/**/*.py"
+        },
+        {
+          "name": "glob",
+          "path": "/usr",
+          "pattern": "**/site-packages/coverage/*.py"
+        }
+      ],
+      "error": "ToolPolicyError",
+      "turn": 10
+    }
+  ],
+  "exit_sha256": "2ca97f0192b8546ac4b9434ed9b49820c5fca6f25646ef475f54c436c71c1068",
+  "export": {
+    "grafana": 200,
+    "langfuse": 200
+  },
+  "files": 19,
+  "harness": "6ac429f9e471ae117ed69d33bef9706ec08d34ac",
+  "invocation": "143d165febef4bd88e9604651ab64e25",
+  "observed_lines": 2208,
+  "prompt_tokens": 307502,
+  "quota_delta": 307502,
+  "reasoning_tokens": 2865,
+  "receipt_sha256": "1fbe5ba307013dd642eec82c101bb6170c98dfe996c4b3ea594e7fcdcc5875fd",
+  "reported_cost_sum": 0,
+  "requests": 10,
+  "seconds": 60.56438610597979,
+  "source_unchanged": true,
+  "status": "INCOMPLETE",
+  "target_lines": 648,
+  "target_total": 883,
+  "target_verdict": "UNSCORED_TOOL_POLICY_FAILURE",
+  "tool_facts": {
+    "correlated": false,
+    "tool_observed": 29,
+    "tool_requested": 32,
+    "tool_results": 29
+  },
+  "trace": "ec307dc111d4516e7cc0cc5706350478",
+  "trajectory": [
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 4.262,
+      "files": 0,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 14936,
+      "reasoning": 45,
+      "seconds": 2.412819549,
+      "target_lines": 0,
+      "turn": 1
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 6.599,
+      "files": 0,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 16435,
+      "reasoning": 18,
+      "seconds": 2.614073849,
+      "target_lines": 0,
+      "turn": 2
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 9.271,
+      "files": 5,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 21828,
+      "reasoning": 32,
+      "seconds": 3.002151534,
+      "target_lines": 319,
+      "turn": 3
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 12.61,
+      "files": 8,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 26296,
+      "reasoning": 156,
+      "seconds": 4.750636426,
+      "target_lines": 568,
+      "turn": 4
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 17.366,
+      "files": 9,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 28661,
+      "reasoning": 110,
+      "seconds": 4.237081778,
+      "target_lines": 644,
+      "turn": 5
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 21.81,
+      "files": 11,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 30338,
+      "reasoning": 23,
+      "seconds": 2.923418076,
+      "target_lines": 648,
+      "turn": 6
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 24.579,
+      "files": 15,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 38319,
+      "reasoning": 16,
+      "seconds": 1.908699003,
+      "target_lines": 648,
+      "turn": 7
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 26.764,
+      "files": 15,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 38789,
+      "reasoning": 585,
+      "seconds": 9.721089884,
+      "target_lines": 648,
+      "turn": 8
+    },
+    {
+      "downstream": "WRITTEN",
+      "elapsed": 36.18,
+      "files": 15,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 40172,
+      "reasoning": 11,
+      "seconds": 2.520146061,
+      "target_lines": 648,
+      "turn": 9
+    },
+    {
+      "downstream": "FAILED",
+      "elapsed": 39.431,
+      "files": 19,
+      "finish": "tool_calls",
+      "history_matches_accepted_prefix": true,
+      "input": 51728,
+      "reasoning": 1869,
+      "seconds": 23.518576319,
+      "target_lines": 648,
+      "turn": 10
+    }
+  ],
+  "unknown_cost_turns": 0
+}

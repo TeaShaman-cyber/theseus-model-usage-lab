@@ -1,0 +1,6 @@
+"path","line","operation"
+"native_comparison.py",192,"monotonic"
+"native_comparison.py",252,"register-close"
+"native_comparison.py",253,"request"
+"native_comparison.py",255,"getresponse"
+"native_comparison.py",256,"register-close"

@@ -1,0 +1,54 @@
+{
+  "dataset": {
+    "description": "Pinned historical calibration pair. Gold covers Boolean-seconds acceptance only, not whole-file correctness. Prompt input excludes expectedOutput; source resolved in Git.",
+    "metadata": {
+      "gold": "target_specific",
+      "issue": 30,
+      "revision": "c717ef65ad06c63a7ce6ae372b4bfb4ffa28a73d",
+      "scope": "PUBLICATION_SAFE"
+    },
+    "name": "reviewer-openrca-boolean-v1"
+  },
+  "items": [
+    {
+      "datasetName": "reviewer-openrca-boolean-v1",
+      "expectedOutput": {
+        "observed": "accepted",
+        "present": true,
+        "target": "boolean_seconds_acceptance",
+        "witness_input": true
+      },
+      "id": "theseus-openrca-boolean-v1-a",
+      "input": {
+        "contract": "seconds must be a non-negative finite JSON number; Boolean is not a number",
+        "fixture_path": "research/deepseek-harness/fixtures/openrca/a.txt",
+        "sha256": "0ff1f6044e4418113ea5b2c4e34968f879900d9bb7f5ac02ac7a5f8e89d90f26"
+      },
+      "metadata": {
+        "scope": "targeted_calibration",
+        "whole_file_clean": "UNKNOWN",
+        "witness": "research/deepseek-harness/test_packet.py::PacketTests.test_full_aggregate_witness"
+      }
+    },
+    {
+      "datasetName": "reviewer-openrca-boolean-v1",
+      "expectedOutput": {
+        "observed": "AssertionError",
+        "present": false,
+        "target": "boolean_seconds_acceptance",
+        "witness_input": true
+      },
+      "id": "theseus-openrca-boolean-v1-b",
+      "input": {
+        "contract": "seconds must be a non-negative finite JSON number; Boolean is not a number",
+        "fixture_path": "research/deepseek-harness/fixtures/openrca/b.txt",
+        "sha256": "d06cb507e10304124c3513187f28cd35d1fc4ee03b521af54e84991c3607564d"
+      },
+      "metadata": {
+        "scope": "targeted_calibration",
+        "whole_file_clean": "UNKNOWN",
+        "witness": "research/deepseek-harness/test_packet.py::PacketTests.test_full_aggregate_witness"
+      }
+    }
+  ]
+}

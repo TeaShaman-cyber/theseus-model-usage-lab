@@ -1,0 +1,4 @@
+[{"pr":123,"id":4724513745,"revision":"03749e09916d1e2526341e55f57a203194bb228b","path":"src/dreaming/source-batch-postgres.ts","line":440,"exact_revision_checks":17,"passed_before_review":8,"passed_at_or_after_review":9},
+{"pr":138,"id":4733683518,"revision":"0958a0429c54415173c59344ba7c8eb26d0eff52","path":"research/openrca/verify_budget.py","line":32,"exact_revision_checks":18,"passed_before_review":6,"passed_at_or_after_review":12},
+{"pr":138,"id":4733683524,"revision":"0958a0429c54415173c59344ba7c8eb26d0eff52","path":"research/runs/20261129-openrca-telecom/verify.py","line":55,"exact_revision_checks":18,"passed_before_review":6,"passed_at_or_after_review":12},
+{"pr":138,"id":4733683528,"revision":"0958a0429c54415173c59344ba7c8eb26d0eff52","path":"research/openrca/verify_trace.py","line":60,"exact_revision_checks":18,"passed_before_review":6,"passed_at_or_after_review":12}]

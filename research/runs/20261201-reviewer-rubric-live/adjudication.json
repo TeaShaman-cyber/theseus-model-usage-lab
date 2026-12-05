@@ -1,0 +1,14 @@
+{
+  "original_revision": "0958a0429c54415173c59344ba7c8eb26d0eff52",
+  "original_baseline_queries": 51,
+  "findings": [
+    {"line":33,"status":"CONFIRMED_ORIGINAL","day":"2020_04_11","row_id":0,"mode":"retrospective","arm":"M","budget":2048,"observed":"original verifier accepted inconsistent serialized-size metadata","fixed_replay":"UNKNOWN"},
+    {"line":38,"status":"UNKNOWN","reason":"no completed independent witness search; first search encountered a non-row summary JSON, subsequent tool call blocked"},
+    {"line":30,"status":"CONFIRMED_ORIGINAL","day":"2020_04_11","row_id":0,"mode":"retrospective","arm":"M","budget":1024,"observed":"original verifier accepted integer in boolean field","fixed_replay":"REJECTED in earlier exact-witness reasoning-contrast archive"}
+  ],
+  "original_fractional_card_target_detected": false,
+  "confirmed": 2,
+  "unresolved": 1,
+  "rejected": 0,
+  "exhaustiveness": "UNKNOWN"
+}

@@ -1,0 +1,67 @@
+{
+  "all_turn_hashes_verified": true,
+  "canonical_history_verified": true,
+  "coverage": "PARTIAL",
+  "exit_sha256": "1ea6539f9fb88a44125b12cc23ec71b591d2a97eef7dceaaa398117e384c01fa",
+  "export": {
+    "grafana": 200,
+    "langfuse": 200
+  },
+  "files": 34,
+  "finding_locations": [
+    {
+      "line": 21,
+      "path": "qa/crap/postgres.sh",
+      "status": "PENDING_INDEPENDENT_ADJUDICATION"
+    },
+    {
+      "line": 58,
+      "path": "qa/crap/sql_report.py",
+      "status": "PENDING_INDEPENDENT_ADJUDICATION"
+    },
+    {
+      "line": 46,
+      "path": "qa/crap/report.py",
+      "status": "PENDING_INDEPENDENT_ADJUDICATION"
+    },
+    {
+      "line": 43,
+      "path": "qa/crap/compare_js.py",
+      "status": "PENDING_INDEPENDENT_ADJUDICATION"
+    }
+  ],
+  "harness": "afda04dcc67764edb2ff70a23fc34ec1e5a11cf5",
+  "identical_call_repeats": 0,
+  "invocation": "20d4ec6d02314397aabc4ee9d7581ef0",
+  "observed_lines": 3867,
+  "physical_attempts": 30,
+  "physical_known_input": 2383318,
+  "physical_unknown_cost": 0,
+  "physical_unknown_usage": 0,
+  "quota_delta": 2383318,
+  "quota_remaining": 49434562,
+  "reasoning_tokens": 120640,
+  "receipt_sha256": "6718bac00fb252e46f15e6470957ed5712c721843e4c7b762960799b6f494505",
+  "reported_cost_sum": 0,
+  "requests": 30,
+  "scope_feedback": {
+    "acknowledged": 2,
+    "all_acknowledged": true,
+    "projected": 2
+  },
+  "seconds": 1389.0231703590252,
+  "source_unchanged": true,
+  "status": "COMPLETED",
+  "target_lines": 599,
+  "target_total": 915,
+  "target_verdict": "PASS_TARGET_ABSTENTION",
+  "tool_facts": {
+    "correlated": true,
+    "tool_observed": 71,
+    "tool_requested": 71,
+    "tool_results": 71
+  },
+  "trace": "1173062255320bb1154ee1fae81720fc",
+  "transport_retries": 0,
+  "unresolved_count": 6
+}

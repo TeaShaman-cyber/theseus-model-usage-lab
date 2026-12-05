@@ -1,0 +1,69 @@
+{
+  "all_turn_hashes_verified": true,
+  "cached_tokens": 1487872,
+  "canonical_history_verified": true,
+  "complete_streams": 25,
+  "completion_tokens": 63330,
+  "coverage": "UNKNOWN",
+  "denials": [
+    {
+      "tools": [
+        "glob",
+        "glob"
+      ],
+      "turn": 10
+    }
+  ],
+  "errors": [
+    {
+      "error": "IncompleteRead",
+      "http": 200,
+      "network_timeout_kind": null,
+      "response_bytes": 289637,
+      "seconds": 252.331466298,
+      "stream_done": false,
+      "turn": 26
+    }
+  ],
+  "exit_sha256": "f4046c8b76de8a928aada3e435e04ade375897e77a4966894a94bbb8a34b686d",
+  "export": {
+    "grafana": 200,
+    "langfuse": 200
+  },
+  "files": 35,
+  "harness": "bc05c45e3ba98a67c5bdf0d19a83a9d4ec5aade4",
+  "identical_call_repeats": 0,
+  "invocation": "6b9cc4d270cb479c9d344abcf41fbc77",
+  "observed_lines": 4116,
+  "prompt_tokens": 1548052,
+  "quota_delta": 1548052,
+  "reasoning_tokens": 60573,
+  "receipt_sha256": "c7157d5786d998d948fa09649abe602c3e8c6a09ec94dc6ec4cff83d004992c7",
+  "recovery_verdict": "PASS",
+  "reported_cost_sum": 0,
+  "requests": 26,
+  "scope_feedback": {
+    "acknowledged": 2,
+    "all_acknowledged": true,
+    "projected": 2
+  },
+  "seconds": 893.5985751010012,
+  "source_unchanged": true,
+  "status": "INCOMPLETE",
+  "target_lines": 358,
+  "target_total": 883,
+  "target_verdict": "UNSCORED_TRANSPORT_FAILURE",
+  "tool_facts": {
+    "correlated": true,
+    "tool_observed": 61,
+    "tool_requested": 61,
+    "tool_results": 61
+  },
+  "tools": {
+    "glob": 15,
+    "grep": 10,
+    "read": 36
+  },
+  "trace": "533b1dd6f45df015ab3a8dbc5ce0c419",
+  "unknown_cost_turns": 1
+}

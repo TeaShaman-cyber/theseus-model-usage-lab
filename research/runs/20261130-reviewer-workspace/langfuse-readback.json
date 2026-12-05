@@ -1,0 +1,76 @@
+[
+  {
+    "trace_id": "37ca67fa600a162c16762aef87acb612",
+    "observations": [
+      {
+        "id": "d3c88cc0791f1b72",
+        "type": "GENERATION",
+        "name": "reviewer.model",
+        "parentObservationId": "0a4b2aace95f8d27",
+        "usageDetails": {
+          "input": 1635,
+          "output": 204,
+          "total": 1839
+        }
+      },
+      {
+        "id": "0a4b2aace95f8d27",
+        "type": "CHAIN",
+        "name": "reviewer.direct",
+        "parentObservationId": null,
+        "usageDetails": {}
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.completion_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      }
+    ]
+  },
+  {
+    "trace_id": "8b772b6d2611dc52f0a3bdc7634a9b15",
+    "observations": [
+      {
+        "id": "8c9aac60d3e40e65",
+        "type": "CHAIN",
+        "name": "reviewer.direct",
+        "parentObservationId": null,
+        "usageDetails": {}
+      },
+      {
+        "id": "5a4232d1c0d1d2f6",
+        "type": "GENERATION",
+        "name": "reviewer.model",
+        "parentObservationId": "8c9aac60d3e40e65",
+        "usageDetails": {
+          "input": 253,
+          "output": 150,
+          "total": 403
+        }
+      }
+    ],
+    "scores": [
+      {
+        "name": "reviewer.completion_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      },
+      {
+        "name": "reviewer.tool_call_integrity",
+        "value": true,
+        "dataType": "BOOLEAN",
+        "source": "EVAL"
+      }
+    ]
+  }
+]

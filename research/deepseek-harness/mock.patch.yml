@@ -1,0 +1,58 @@
+# No real provider credentials, no external inference endpoint.
+- id: llm-deepseek
+  disabled: true
+- id: llm-pi-ai
+  config:
+    providers:
+      review-mock:
+        api: openai-completions
+        baseURL: http://127.0.0.1:MOCK_PORT/v1
+        apiKeyEnv: DSH_MOCK_KEY
+        reasoning: low
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        compat:
+          thinkingFormat: deepseek
+        models:
+          - id: deepseek-v4.1-flash-1017
+            contextWindow: 262144
+            maxTokens: 256
+            reasoningEfforts:
+              off:
+              low: low
+- id: agent-default-model
+  config:
+    provider: review-mock
+    model: deepseek-v4.1-flash-1017
+- id: session-title-llm
+  disabled: true
+- id: tool-fs
+  config:
+    read: true
+    readImage: false
+    write: false
+    edit: false
+    applyPatch: false
+- id: tool-bash
+  config:
+    enableRunInBackground: false
+    promoteOnTimeout: false
+- id: tool-web
+  disabled: true
+- id: tool-plugin-manager
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: tool-goal
+  disabled: true

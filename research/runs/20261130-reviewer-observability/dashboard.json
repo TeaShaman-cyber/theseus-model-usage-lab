@@ -1,0 +1,425 @@
+{
+  "description": "Issue #30. Trace-derived metrics; no live inference data yet. Distinguish scripted controls from real model runs.",
+  "elements": {
+    "p1": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "query": {
+                    "datasource": {
+                      "name": "grafanacloud-traces"
+                    },
+                    "group": "tempo",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "filters": [],
+                      "metricsQueryType": "range",
+                      "query": "{ resource.service.name = \"theseus-deepseek-reviewer\" && span:name = \"reviewer.model\" && span.reviewer.mock = true } | count_over_time() by(span.reviewer.outcome)",
+                      "queryType": "traceql"
+                    },
+                    "version": ""
+                  },
+                  "refId": "A"
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Mock=true is scripted inference; live=false is actual provider. Unknown usage is excluded, not zero. Counts are per interval.",
+        "id": 1,
+        "links": [],
+        "title": "Mock \u2014 outcomes",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "unit": "short"
+              },
+              "overrides": []
+            },
+            "options": {}
+          },
+          "version": ""
+        }
+      }
+    },
+    "p2": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "query": {
+                    "datasource": {
+                      "name": "grafanacloud-traces"
+                    },
+                    "group": "tempo",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "filters": [],
+                      "metricsQueryType": "range",
+                      "query": "{ resource.service.name = \"theseus-deepseek-reviewer\" && span:name = \"reviewer.model\" && span.reviewer.mock = false } | count_over_time() by(span.reviewer.outcome)",
+                      "queryType": "traceql"
+                    },
+                    "version": ""
+                  },
+                  "refId": "A"
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Mock=true is scripted inference; live=false is actual provider. Unknown usage is excluded, not zero. Counts are per interval.",
+        "id": 2,
+        "links": [],
+        "title": "Live \u2014 outcomes",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "unit": "short"
+              },
+              "overrides": []
+            },
+            "options": {}
+          },
+          "version": ""
+        }
+      }
+    },
+    "p3": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "query": {
+                    "datasource": {
+                      "name": "grafanacloud-traces"
+                    },
+                    "group": "tempo",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "filters": [],
+                      "metricsQueryType": "range",
+                      "query": "{ resource.service.name = \"theseus-deepseek-reviewer\" && span.reviewer.completed != nil && span.reviewer.mock = true } | count_over_time() by(span.reviewer.completed)",
+                      "queryType": "traceql"
+                    },
+                    "version": ""
+                  },
+                  "refId": "A"
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Mock=true is scripted inference; live=false is actual provider. Unknown usage is excluded, not zero. Counts are per interval.",
+        "id": 3,
+        "links": [],
+        "title": "Mock \u2014 completion",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "unit": "short"
+              },
+              "overrides": []
+            },
+            "options": {}
+          },
+          "version": ""
+        }
+      }
+    },
+    "p4": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "query": {
+                    "datasource": {
+                      "name": "grafanacloud-traces"
+                    },
+                    "group": "tempo",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "filters": [],
+                      "metricsQueryType": "range",
+                      "query": "{ resource.service.name = \"theseus-deepseek-reviewer\" && span.reviewer.completed != nil && span.reviewer.mock = false } | count_over_time() by(span.reviewer.completed)",
+                      "queryType": "traceql"
+                    },
+                    "version": ""
+                  },
+                  "refId": "A"
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Mock=true is scripted inference; live=false is actual provider. Unknown usage is excluded, not zero. Counts are per interval.",
+        "id": 4,
+        "links": [],
+        "title": "Live \u2014 completion",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "unit": "short"
+              },
+              "overrides": []
+            },
+            "options": {}
+          },
+          "version": ""
+        }
+      }
+    },
+    "p5": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "query": {
+                    "datasource": {
+                      "name": "grafanacloud-traces"
+                    },
+                    "group": "tempo",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "filters": [],
+                      "metricsQueryType": "range",
+                      "query": "{ resource.service.name = \"theseus-deepseek-reviewer\" && span:name = \"reviewer.model\" && span.reviewer.reasoning_tokens != nil } | sum_over_time(span.reviewer.reasoning_tokens) by(span.reviewer.mock)",
+                      "queryType": "traceql"
+                    },
+                    "version": ""
+                  },
+                  "refId": "A"
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Mock=true is scripted inference; live=false is actual provider. Unknown usage is excluded, not zero. Counts are per interval.",
+        "id": 5,
+        "links": [],
+        "title": "Reasoning tokens (reported only)",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "unit": "short"
+              },
+              "overrides": []
+            },
+            "options": {}
+          },
+          "version": ""
+        }
+      }
+    },
+    "p6": {
+      "kind": "Panel",
+      "spec": {
+        "data": {
+          "kind": "QueryGroup",
+          "spec": {
+            "queries": [
+              {
+                "kind": "PanelQuery",
+                "spec": {
+                  "hidden": false,
+                  "query": {
+                    "datasource": {
+                      "name": "grafanacloud-traces"
+                    },
+                    "group": "tempo",
+                    "kind": "DataQuery",
+                    "spec": {
+                      "filters": [],
+                      "metricsQueryType": "range",
+                      "query": "{ resource.service.name = \"theseus-deepseek-reviewer\" && span:name = \"reviewer.model\" && span.reviewer.mock != nil } | avg_over_time(duration) by(span.reviewer.mock)",
+                      "queryType": "traceql"
+                    },
+                    "version": ""
+                  },
+                  "refId": "A"
+                }
+              }
+            ],
+            "queryOptions": {},
+            "transformations": []
+          }
+        },
+        "description": "Mock=true is scripted inference; live=false is actual provider. Unknown usage is excluded, not zero. Counts are per interval.",
+        "id": 6,
+        "links": [],
+        "title": "Model request latency",
+        "vizConfig": {
+          "group": "timeseries",
+          "kind": "VizConfig",
+          "spec": {
+            "fieldConfig": {
+              "defaults": {
+                "unit": "s"
+              },
+              "overrides": []
+            },
+            "options": {}
+          },
+          "version": ""
+        }
+      }
+    }
+  },
+  "layout": {
+    "kind": "GridLayout",
+    "spec": {
+      "items": [
+        {
+          "kind": "GridLayoutItem",
+          "spec": {
+            "element": {
+              "kind": "ElementReference",
+              "name": "p1"
+            },
+            "height": 8,
+            "width": 12,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "kind": "GridLayoutItem",
+          "spec": {
+            "element": {
+              "kind": "ElementReference",
+              "name": "p2"
+            },
+            "height": 8,
+            "width": 12,
+            "x": 12,
+            "y": 0
+          }
+        },
+        {
+          "kind": "GridLayoutItem",
+          "spec": {
+            "element": {
+              "kind": "ElementReference",
+              "name": "p3"
+            },
+            "height": 8,
+            "width": 12,
+            "x": 0,
+            "y": 8
+          }
+        },
+        {
+          "kind": "GridLayoutItem",
+          "spec": {
+            "element": {
+              "kind": "ElementReference",
+              "name": "p4"
+            },
+            "height": 8,
+            "width": 12,
+            "x": 12,
+            "y": 8
+          }
+        },
+        {
+          "kind": "GridLayoutItem",
+          "spec": {
+            "element": {
+              "kind": "ElementReference",
+              "name": "p5"
+            },
+            "height": 8,
+            "width": 12,
+            "x": 0,
+            "y": 16
+          }
+        },
+        {
+          "kind": "GridLayoutItem",
+          "spec": {
+            "element": {
+              "kind": "ElementReference",
+              "name": "p6"
+            },
+            "height": 8,
+            "width": 12,
+            "x": 12,
+            "y": 16
+          }
+        }
+      ]
+    }
+  },
+  "tags": [
+    "theseus",
+    "reviewer",
+    "research",
+    "tempo"
+  ],
+  "timeSettings": {
+    "autoRefresh": "",
+    "autoRefreshIntervals": null,
+    "fiscalYearStartMonth": 0,
+    "from": "now-3h",
+    "hideTimepicker": false,
+    "to": "now"
+  },
+  "title": "Theseus Reviewer Lab \u2014 trace diagnostics",
+  "uid": "theseus-reviewer-lab",
+  "variables": []
+}

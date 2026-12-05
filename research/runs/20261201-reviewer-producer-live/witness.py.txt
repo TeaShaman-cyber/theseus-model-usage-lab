@@ -1,0 +1,11 @@
+# Execute in research/openrca of a trusted disposable historical checkout.
+import json,pathlib,tempfile,shutil
+from verify_budget import verify
+r=pathlib.Path('../runs').resolve();src=r/'20261129-openrca-budget';trace=r/'20261129-openrca-trace';metric=r/'20261129-openrca-telecom'
+with tempfile.TemporaryDirectory() as t:
+ dst=pathlib.Path(t)/'budget';shutil.copytree(src,dst);baseline=verify(dst,trace,metric);p=dst/'2020_04_11.json';data=json.loads(p.read_bytes());a=next(x for x in data['rows'] if x['row_id']==0)['arms']['causal']['M'];assert a['eligible']==0;curve=a['budget_curve'];assert all(v['cards']==v['hit']==0 and v['bytes']==2 for v in curve.values())
+ for v in curve.values():v['bytes']=500
+ p.write_text(json.dumps(data))
+ try:verify(dst,trace,metric);status='ACCEPTED'
+ except (AssertionError,ValueError):status='REJECTED'
+ print(json.dumps({'baseline_queries':baseline['queries'],'status':status}))

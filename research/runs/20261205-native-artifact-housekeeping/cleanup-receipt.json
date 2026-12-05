@@ -1,0 +1,11 @@
+{
+  "status": "COMPACTED_VERIFIED",
+  "manifest_commit": "347e021a794c9b799238dc986dd87d5634d2f6ee",
+  "runs": 8,
+  "originals_absent": true,
+  "archives_verified": true,
+  "free_bytes_before": 12337651712,
+  "free_bytes_after": 12468531200,
+  "observed_reclaimed_bytes": 130879488,
+  "retention": "Local archive; no independent remote backup. Keep pending retention/recovery disposition."
+}

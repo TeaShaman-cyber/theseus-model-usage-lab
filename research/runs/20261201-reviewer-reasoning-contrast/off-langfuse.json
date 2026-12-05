@@ -1,0 +1,31 @@
+{
+  "observations": [
+    {
+      "name": "reviewer.model",
+      "type": "GENERATION",
+      "usageDetails": {
+        "input": 6410,
+        "output": 239,
+        "total": 6649
+      }
+    },
+    {
+      "name": "reviewer.bounded",
+      "type": "AGENT",
+      "usageDetails": {}
+    }
+  ],
+  "scores": [
+    {
+      "name": "reviewer.completion_integrity",
+      "source": "EVAL",
+      "value": false
+    },
+    {
+      "name": "reviewer.tool_call_integrity",
+      "source": "EVAL",
+      "value": true
+    }
+  ],
+  "trace_id": "4a1457ca77620a0cc859ace1aa5a8d63"
+}
