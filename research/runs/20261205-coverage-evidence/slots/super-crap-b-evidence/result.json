@@ -1,0 +1,30 @@
+{
+  "id": "super-crap-b-evidence",
+  "wire_sha256": "d318ad5eea40f3e888a23dd639cdc4a95718c709fcb4c9e33f1171ed5c556486",
+  "prompt_sha256": "462066517e543f282e52f3eb2324e59cf5e1dff352a013eb8f3b70b71191833d",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3573,
+    "completion_tokens": 17405,
+    "total_tokens": 20978
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.349,
+  "stream_done": true,
+  "output_chars": 264,
+  "reasoning_chars": 69604,
+  "reasoning_present": true,
+  "first_event_seconds": 0.595,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 17352,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect established on valid inputs; the report pipeline is internally consistent and the reviewed revision produced complete per-unit CRAP rows (zero unknown units) across Python and TypeScript/JavaScript.\"}",
+  "final_sha256": "a30f38a390ad3dfb880cfd5967909f807ee7b7158e52a6694ed77aa7a9fd20d4",
+  "capture_sha256": "3c3f664f8d2ed399932a70667165312d5787deb06d731c52247ec93061e762e6",
+  "response_sha256": "140dc193e4fb3c4684831159b46836f6324e54e0270a02b0fc7378af962058b0",
+  "seconds": 154.306,
+  "status": "COMPLETE"
+}
