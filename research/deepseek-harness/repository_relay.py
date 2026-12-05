@@ -27,6 +27,7 @@ NANO_HOST = "nanogpt.int.exe.xyz"
 NANO_PATH = "/api/v1/chat/completions"
 NANO_MODEL = "deepseek/deepseek-v4.1-flash-1017:thinking"
 KIMI_MODEL = "moonshotai/kimi-k2.7-code"
+MIMO_MODEL = "xiaomi/mimo-v2.6-pro"
 
 
 def nano_subscription_usage():
@@ -80,7 +81,7 @@ class RepositoryBudget:
             raise ValueError("invalid estimated spend limit")
         if provider not in {"deepinfra", "nanogpt"}:
             raise ValueError("unsupported repository provider")
-        if model is not None and (provider != "nanogpt" or model != KIMI_MODEL
+        if model is not None and (provider != "nanogpt" or model not in (KIMI_MODEL, MIMO_MODEL)
                                   or output_cap > 65536):
             raise ValueError("unsupported explicit subscription model profile")
         self.model = model
@@ -98,7 +99,7 @@ class RepositoryBudget:
         names = [t["function"]["name"] for t in body.get("tools", [])]
         native_model = self.model or MODEL
         thinking_ok = (("thinking" not in body and body.get("reasoning_effort") == "high")
-                       if self.model == KIMI_MODEL else
+                       if self.model in (KIMI_MODEL, MIMO_MODEL) else
                        (body.get("thinking") == {"type":"enabled"} and body.get("reasoning_effort") == "low"))
         if (self.failed or body.get("model") != native_model or body.get("stream") is not True
                 or type(body.get("max_tokens")) is not int
@@ -204,6 +205,8 @@ class RepositoryHandler(ComparisonHandler):
             if self.server.budget.provider == "nanogpt":
                 body["model"] = getattr(self.server.budget, "model", None) or NANO_MODEL
                 body["messages"] = nanogpt_messages(body["messages"])
+                if body["model"] == MIMO_MODEL:
+                    body["parallel_tool_calls"] = False
             wire = json.dumps(body).encode()
         return wire
 

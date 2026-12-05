@@ -16,7 +16,7 @@ import threading
 from contextlib import nullcontext
 from unittest.mock import patch as mock_patch
 
-from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, nanogpt_messages, KIMI_MODEL
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, nanogpt_messages, KIMI_MODEL, MIMO_MODEL
 from repository_review import review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import check_result, serve
@@ -46,7 +46,9 @@ class Fixture:
         messages = body["messages"]
         if self.model is not None:
             if body.get("model") != self.model or body.get("reasoning_effort") != "high" or "thinking" in body:
-                raise ValueError("Kimi wire profile mismatch")
+                raise ValueError("explicit model wire profile mismatch")
+            if self.model == MIMO_MODEL and body.get("parallel_tool_calls") is not False:
+                raise ValueError("MiMo serial tool profile mismatch")
             if i and not any(m.get("reasoning_content")=="SYNTHETIC_KIMI_HISTORY" for m in messages if m["role"]=="assistant"):
                 raise ValueError("Kimi synthetic reasoning history missing")
         if MARKER in json.dumps(messages):
@@ -253,4 +255,4 @@ def run(binary, *, projected=False, guard=True, transport_retry=False, model=Non
 
 
 if __name__=="__main__":
-    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:],transport_retry="--transport-retry" in sys.argv[2:],model=KIMI_MODEL if "--kimi" in sys.argv[2:] else None),sort_keys=True))
+    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:],transport_retry="--transport-retry" in sys.argv[2:],model=KIMI_MODEL if "--kimi" in sys.argv[2:] else MIMO_MODEL if "--mimo" in sys.argv[2:] else None),sort_keys=True))
