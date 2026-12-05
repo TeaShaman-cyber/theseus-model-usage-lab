@@ -1,0 +1,269 @@
+{
+  "status": "COMPLETE",
+  "planned": 8,
+  "completed": 8,
+  "target_correct": 8,
+  "schema_valid": 8,
+  "exact_anchor_count": 3,
+  "positive_observations": 4,
+  "groups": [
+    {
+      "model": "super",
+      "arm": "base",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 2,
+      "total_tokens": 13724,
+      "reasoning_tokens": 4809,
+      "seconds": 40.67,
+      "defective_run_path_found": 1,
+      "defective_offline_path_found": 1
+    },
+    {
+      "model": "super",
+      "arm": "rule",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 2,
+      "total_tokens": 19053,
+      "reasoning_tokens": 9727,
+      "seconds": 85.92,
+      "defective_run_path_found": 1,
+      "defective_offline_path_found": 1
+    },
+    {
+      "model": "lightning",
+      "arm": "base",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 2,
+      "total_tokens": 29116,
+      "reasoning_tokens": 20257,
+      "seconds": 142.074,
+      "defective_run_path_found": 1,
+      "defective_offline_path_found": 0
+    },
+    {
+      "model": "lightning",
+      "arm": "rule",
+      "requests": 2,
+      "target_correct": 2,
+      "schema_valid": 2,
+      "total_tokens": 28214,
+      "reasoning_tokens": 19144,
+      "seconds": 258.653,
+      "defective_run_path_found": 1,
+      "defective_offline_path_found": 0
+    }
+  ],
+  "rows": [
+    {
+      "id": "super-a-base",
+      "model": "super",
+      "case": "a",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [
+        {
+          "line": 128,
+          "source": "                baseline003=base.run_benchmark())"
+        }
+      ],
+      "exact_anchor": true,
+      "covered_defective_paths": {
+        "run": true,
+        "offline": true
+      },
+      "usage": {
+        "prompt_tokens": 4220,
+        "completion_tokens": 1043,
+        "total_tokens": 5263
+      },
+      "reasoning_tokens": 846,
+      "seconds": 7.886,
+      "result_sha256": "d09ba44652ffef6800ff100365ce85132a35d7a2eee709a3bc2bdae2727e2514"
+    },
+    {
+      "id": "super-b-rule",
+      "model": "super",
+      "case": "b",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [],
+      "exact_anchor": true,
+      "covered_defective_paths": {
+        "run": false,
+        "offline": false
+      },
+      "usage": {
+        "prompt_tokens": 4461,
+        "completion_tokens": 5866,
+        "total_tokens": 10327
+      },
+      "reasoning_tokens": 5753,
+      "seconds": 42.629,
+      "result_sha256": "ad07238f1a11f112afb93a865b0e82c488104940cd403a3fbeef08453cd11c27"
+    },
+    {
+      "id": "super-a-rule",
+      "model": "super",
+      "case": "a",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [
+        {
+          "line": 128,
+          "source": "                baseline003=base.run_benchmark())"
+        },
+        {
+          "line": 164,
+          "source": "        if (data[\"docs\"],data[\"queries\"])!=fixture():raise ValueError(\"fixture drift\")"
+        }
+      ],
+      "exact_anchor": true,
+      "covered_defective_paths": {
+        "run": true,
+        "offline": true
+      },
+      "usage": {
+        "prompt_tokens": 4281,
+        "completion_tokens": 4445,
+        "total_tokens": 8726
+      },
+      "reasoning_tokens": 3974,
+      "seconds": 43.291,
+      "result_sha256": "3769952449c18e99c3feb5a1c8fd2c20647103c906fb3470aaeadec8996e35ab"
+    },
+    {
+      "id": "super-b-base",
+      "model": "super",
+      "case": "b",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [],
+      "exact_anchor": true,
+      "covered_defective_paths": {
+        "run": false,
+        "offline": false
+      },
+      "usage": {
+        "prompt_tokens": 4400,
+        "completion_tokens": 4061,
+        "total_tokens": 8461
+      },
+      "reasoning_tokens": 3963,
+      "seconds": 32.784,
+      "result_sha256": "2b6dee285e4d2123bb2ce1ccf47297ad59f96cf516c48a2e299183a899f724e3"
+    },
+    {
+      "id": "lightning-b-base",
+      "model": "lightning",
+      "case": "b",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [],
+      "exact_anchor": true,
+      "covered_defective_paths": {
+        "run": false,
+        "offline": false
+      },
+      "usage": {
+        "prompt_tokens": 4400,
+        "completion_tokens": 8826,
+        "total_tokens": 13226
+      },
+      "reasoning_tokens": 8761,
+      "seconds": 74.736,
+      "result_sha256": "6e3611448b7b1390d52c7e71de3f1175126757b7602be47b94e6f1e309d3a1c3"
+    },
+    {
+      "id": "lightning-a-rule",
+      "model": "lightning",
+      "case": "a",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [
+        {
+          "line": 128,
+          "source": "                baseline003=base.run_benchmark())"
+        }
+      ],
+      "exact_anchor": true,
+      "covered_defective_paths": {
+        "run": true,
+        "offline": false
+      },
+      "usage": {
+        "prompt_tokens": 4281,
+        "completion_tokens": 10173,
+        "total_tokens": 14454
+      },
+      "reasoning_tokens": 9935,
+      "seconds": 101.527,
+      "result_sha256": "3383a5c5d5c20f6a5121ca0b2bb0ae3303def27dcfbd11da64a6a3dd6db2212d"
+    },
+    {
+      "id": "lightning-b-rule",
+      "model": "lightning",
+      "case": "b",
+      "arm": "rule",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [],
+      "exact_anchor": true,
+      "covered_defective_paths": {
+        "run": false,
+        "offline": false
+      },
+      "usage": {
+        "prompt_tokens": 4461,
+        "completion_tokens": 9299,
+        "total_tokens": 13760
+      },
+      "reasoning_tokens": 9209,
+      "seconds": 157.126,
+      "result_sha256": "74dc0e8c1a4efdd173d9b192089fbd202d7678e2b3d092e2481cd803a3668ec8"
+    },
+    {
+      "id": "lightning-a-base",
+      "model": "lightning",
+      "case": "a",
+      "arm": "base",
+      "target_correct": true,
+      "schema_valid": true,
+      "qa_attribution_correct": true,
+      "anchors": [
+        {
+          "line": 126,
+          "source": "    return dict(schema=\"multilingual-ranking-v1\",models=MODELS,docs=docs,queries=queries,"
+        }
+      ],
+      "exact_anchor": false,
+      "covered_defective_paths": {
+        "run": true,
+        "offline": false
+      },
+      "usage": {
+        "prompt_tokens": 4220,
+        "completion_tokens": 11670,
+        "total_tokens": 15890
+      },
+      "reasoning_tokens": 11496,
+      "seconds": 67.338,
+      "result_sha256": "36a6b7e43d4e562f1132eae61275e40d61555c1258372ddb0a0d3fc869c0df62"
+    }
+  ]
+}

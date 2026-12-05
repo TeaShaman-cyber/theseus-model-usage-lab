@@ -1,0 +1,28 @@
+{
+  "id": "lightning-a-base",
+  "wire_sha256": "cae0a3275d65999d133b2148db7b0e839e54eb2cdd9fb9d5e005f929c49280ad",
+  "prompt_sha256": "f69c647732f620e5329f8afd956f5267710322150acdc484c09f7ff459a2228e",
+  "source_sha256": "9a924c31464c6fb07297a09bd6395684e867e3d03e751e59279a9fb93fd358df",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4220,
+    "completion_tokens": 11670,
+    "total_tokens": 15890
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.326,
+  "stream_done": true,
+  "output_chars": 727,
+  "reasoning_chars": 38118,
+  "reasoning_present": true,
+  "first_event_seconds": 0.446,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 11496,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"experiments/016-multilingual-ranking/ranking_probe.py\",\n      \"line\": 126,\n      \"kind\": \"violation\",\n      \"claim\": \"The run function returns ranking results without requiring all seven baseline controls to pass, contravening the contract that a failed baseline must not be accepted as a valid report.\",\n      \"evidence\": \"Line 126: baseline003=base.run_benchmark() is incorporated into the return dict without checking the pass/fail status of the seven baseline controls.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The module accepts and returns ranking results regardless of baseline control pass/fail status, violating the specified baseline-control acceptance contract.\"\n}",
+  "final_sha256": "413834491204daa72d90cb3982a101af5152320a050421cb7e409f2a51941698",
+  "seconds": 67.338,
+  "status": "COMPLETE"
+}
