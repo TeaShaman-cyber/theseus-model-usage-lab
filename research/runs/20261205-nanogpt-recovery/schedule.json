@@ -1,0 +1,148 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "longcat-pagination-b",
+      "model": "longcat",
+      "family": "pagination",
+      "case": "b",
+      "arm": "catalog-screen",
+      "plan_sha256": "5a29bdbb0bc4fea22f176058852b3f4e25797f622a07b1f356e53851161781c1",
+      "wire_sha256": "1d2607e2e68e77e77b4d767962fcbebcf986862cf304a0358f9bb8c09d4b6afc",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "nex-pagination-b",
+      "model": "nex",
+      "family": "pagination",
+      "case": "b",
+      "arm": "catalog-screen",
+      "plan_sha256": "edf806c0c84ef7bab79db697a1202f906ea4da4e29b0608eee9e3943f1e0520d",
+      "wire_sha256": "a3e7fb31893f72769caef09a692b05bb52e8acb362b0747f7e526fd0d2aa8869",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "longcat-pagination-a",
+      "model": "longcat",
+      "family": "pagination",
+      "case": "a",
+      "arm": "catalog-screen",
+      "plan_sha256": "222c80774ea6ea367f39b24cd08b55cfc43e6d934930e5d188687fdc72649a3c",
+      "wire_sha256": "588723e0013345c64b9e6560a35b18076df523e007cf06c4942e6c6cea75f4d3",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "nex-pagination-a",
+      "model": "nex",
+      "family": "pagination",
+      "case": "a",
+      "arm": "catalog-screen",
+      "plan_sha256": "0e78a23a1840e4b4b83c89876d0016ca1e93e0c2e85e78b465dbba4da13b599f",
+      "wire_sha256": "af99b1332c94582f430c91e319c7b5431013e34172b63c18f72f3d6f829e6730",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "kimi-pagination-a",
+      "model": "kimi",
+      "family": "pagination",
+      "case": "a",
+      "arm": "catalog-screen",
+      "plan_sha256": "24a95f6c8d9628970e16c92eca7b5433c8de5b4ebd6d69ff84d0d8dfd7381726",
+      "wire_sha256": "4a0b3f15190b0b56f58ce9263a2dbd35a5331d10086817025b0708b64c13ebe4",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "deepseek-pro-pagination-b",
+      "model": "deepseek-pro",
+      "family": "pagination",
+      "case": "b",
+      "arm": "catalog-screen",
+      "plan_sha256": "32bc815112ec0f93ab1b222dbc6d224eb0ffb20451a708ab4aefd8a11db0fe64",
+      "wire_sha256": "4ab543949927a1ce86a6c7bf313034dd8ebc09a4217c09ac9ad2f70f7a2a47c3",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "kimi-pagination-b",
+      "model": "kimi",
+      "family": "pagination",
+      "case": "b",
+      "arm": "catalog-screen",
+      "plan_sha256": "f6f970a0c80713f4ba48e9312331146c9fe75b40fcbb8bc6cea7b9fc9d01c6c5",
+      "wire_sha256": "5bf3d554c92fca5ef17f71c9524998d138c02b725b77c0ff263bd8f7bcc1b194",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "ergo-pagination-a",
+      "model": "ergo",
+      "family": "pagination",
+      "case": "a",
+      "arm": "catalog-screen",
+      "plan_sha256": "f5d652a4f43c04e90be5a796c29d5dafad824d2ced823805c211b2798a048bf1",
+      "wire_sha256": "e937b075640560f0515eb6d077d1ddfd82ca6b7def8fea465972efbb59ca66b3",
+      "prior_run": "20261205-nanogpt-screen"
+    },
+    {
+      "id": "minimax-crap-b",
+      "model": "minimax",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "49d9812e7525852da0270d4e7452d7e95111c75f1c792cebdae019d2a0c9beb5",
+      "wire_sha256": "9cb51aa29da5d3e2debf530f7f2be9e8adcde769297c0f394c4e73379f4465d0",
+      "prior_run": "20261205-nanogpt-crap"
+    },
+    {
+      "id": "deepseek-flash-crap-a",
+      "model": "deepseek-flash",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "c7e96e7eaa330d8db235592349af76062af1bb8fd23c33c9d0d9f69fd9cc7704",
+      "wire_sha256": "1aff84af4337544a15c3e0e1497eba932be830e4fa493328f4c0b228f4fb83b4",
+      "prior_run": "20261205-nanogpt-crap"
+    },
+    {
+      "id": "hy4-crap-b",
+      "model": "hy4",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "6fee78df298461099a104f121476be504ac8c11299bf469db519a707e4f943ee",
+      "wire_sha256": "1e62f7d4d6bf9696d8f63ba8bb4ad161280a9bb37840644b8f9dbd20a9727e24",
+      "prior_run": "20261205-nanogpt-crap"
+    },
+    {
+      "id": "mimo-crap-a",
+      "model": "mimo",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "f0f6c3be219a05d4a8639c17c5c95e559b17e568c7a1938c0727542f14c1215c",
+      "wire_sha256": "b59ae777f119734c5f054df8911f5cd1805b993fcde3a6486d7a2ca8d368310c",
+      "prior_run": "20261205-nanogpt-crap"
+    },
+    {
+      "id": "deepseek-flash-crap-b",
+      "model": "deepseek-flash",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "2af0398c3f475972bde6264d28bd747ffdab942f68f363fbc81c10d27d727e68",
+      "wire_sha256": "257f6b15d70b241dc7b2ab371e3fb4cc367798a136770d188fd53e6147ce5fd3",
+      "prior_run": "20261205-nanogpt-crap"
+    },
+    {
+      "id": "hy4-crap-a",
+      "model": "hy4",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "45339ff1a69371ad63ca827d10da4cb180f5099e29bc4423bd0049311abaad33",
+      "wire_sha256": "dbd533ecc7b13ad097e82c0f38c532b344586e82a8b9bba83cd3ad4f5a37410f",
+      "prior_run": "20261205-nanogpt-crap"
+    }
+  ],
+  "max_attempts": 14,
+  "max_concurrency": 6,
+  "stop": "One authorized reattempt per incomplete slot; no further automatic retries or paid fallback."
+}

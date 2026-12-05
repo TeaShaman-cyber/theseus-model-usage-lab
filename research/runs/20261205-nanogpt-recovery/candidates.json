@@ -1,0 +1,100 @@
+[
+  {
+    "id": "kimi-pagination-a",
+    "model": "moonshotai/kimi-k2.7-code",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "longcat-pagination-b",
+    "model": "meituan/longcat-2.5-preview",
+    "max_tokens": 65536,
+    "prior_http": 503,
+    "prior_reason": "http_error"
+  },
+  {
+    "id": "nex-pagination-b",
+    "model": "nex-agi/nex-n2.5-pro",
+    "max_tokens": 32768,
+    "prior_http": 503,
+    "prior_reason": "http_error"
+  },
+  {
+    "id": "deepseek-pro-pagination-b",
+    "model": "deepseek/deepseek-v4-pro-0813:thinking",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "kimi-pagination-b",
+    "model": "moonshotai/kimi-k2.7-code",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "ergo-pagination-a",
+    "model": "amazon/ergo-1.0",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "longcat-pagination-a",
+    "model": "meituan/longcat-2.5-preview",
+    "max_tokens": 65536,
+    "prior_http": 503,
+    "prior_reason": "http_error"
+  },
+  {
+    "id": "nex-pagination-a",
+    "model": "nex-agi/nex-n2.5-pro",
+    "max_tokens": 32768,
+    "prior_http": 503,
+    "prior_reason": "http_error"
+  },
+  {
+    "id": "minimax-crap-b",
+    "model": "minimax/minimax-m4",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "deepseek-flash-crap-a",
+    "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "hy4-crap-b",
+    "model": "tencent/hy4-preview",
+    "max_tokens": 64000,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "mimo-crap-a",
+    "model": "xiaomi/mimo-v2.6-pro",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "length"
+  },
+  {
+    "id": "deepseek-flash-crap-b",
+    "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "max_tokens": 65536,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  },
+  {
+    "id": "hy4-crap-a",
+    "model": "tencent/hy4-preview",
+    "max_tokens": 64000,
+    "prior_http": 200,
+    "prior_reason": "BODY_TIMEOUT"
+  }
+]
