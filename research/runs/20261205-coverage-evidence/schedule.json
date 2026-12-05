@@ -1,0 +1,80 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "super-crap-a-base",
+      "model": "super",
+      "family": "crap",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "77794f929cc1c8b26f656f66dbcfd56c146f52f3fc46a5db6cdcf85774654494",
+      "wire_sha256": "39229df6a6224f8f2481dce9b59c3413598704662c45677cb826e2abcf022184"
+    },
+    {
+      "id": "super-crap-b-evidence",
+      "model": "super",
+      "family": "crap",
+      "case": "b",
+      "arm": "evidence",
+      "plan_sha256": "3f2eee3755b93038264bb71071ecd5e8ad0457505312afc2f31a02d6772e0d9e",
+      "wire_sha256": "d318ad5eea40f3e888a23dd639cdc4a95718c709fcb4c9e33f1171ed5c556486"
+    },
+    {
+      "id": "super-crap-a-evidence",
+      "model": "super",
+      "family": "crap",
+      "case": "a",
+      "arm": "evidence",
+      "plan_sha256": "dce85a1537320fed34c8bffa4524af1c80edbd5782a471ac7d23777a77ae6442",
+      "wire_sha256": "4affeac0fd1899931a81d952e10aa01a8c427293649854a136a794ba44ee2cd2"
+    },
+    {
+      "id": "super-crap-b-base",
+      "model": "super",
+      "family": "crap",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "bc0055525dd6bdd1f4f4f362f83257bcd9cddd66e63350bc3a80da79354d10d3",
+      "wire_sha256": "58d8292837f1882c4db6e1e98d6efa77709a68e799a438a17dad46e783497464"
+    },
+    {
+      "id": "lightning-crap-b-base",
+      "model": "lightning",
+      "family": "crap",
+      "case": "b",
+      "arm": "base",
+      "plan_sha256": "9d918121d24c019deece6a883221c6cd1b454f3b1d8e5289df853f4ae14a1177",
+      "wire_sha256": "0715998da644bc73de9a9418e44beb0d9996edc7fab3df4bf39974a457737b83"
+    },
+    {
+      "id": "lightning-crap-a-evidence",
+      "model": "lightning",
+      "family": "crap",
+      "case": "a",
+      "arm": "evidence",
+      "plan_sha256": "fa74413fd31e6770d95cec391beea09cb90146623bb0f7653a39c1cbf15c041e",
+      "wire_sha256": "666565308a64cdc4637486a559ad9800e9f20949530fac4c4724078bcbacd65c"
+    },
+    {
+      "id": "lightning-crap-b-evidence",
+      "model": "lightning",
+      "family": "crap",
+      "case": "b",
+      "arm": "evidence",
+      "plan_sha256": "921080ccda109866952c03f9733b3739ae41204ee6b0f2678a1eeb7d533c1c87",
+      "wire_sha256": "681a405a4fac311d2f94ea2f2be035a7962054230e3bb8c62ecb8b129fbbe90d"
+    },
+    {
+      "id": "lightning-crap-a-base",
+      "model": "lightning",
+      "family": "crap",
+      "case": "a",
+      "arm": "base",
+      "plan_sha256": "750edf4cd688aafe54eaacbbfb7fbdc569eaff6b2cd332a1c59109bdd2ac920e",
+      "wire_sha256": "5f1f420dc786797d5d65164e58f6ec4a2103796ec4b2b6667f73fc2610deae09"
+    }
+  ],
+  "max_attempts": 8,
+  "stop": "No retries, stop on incomplete transport or nonzero reported cost, one in flight per model, no paid fallback.",
+  "limitation": "Selected second historical family, two revisions, one sample per cell. Native CI observations are source-conditioned and do not supply a QA verdict. No later test contents, corrected README or historical review supplied."
+}

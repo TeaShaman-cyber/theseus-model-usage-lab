@@ -1,0 +1,59 @@
+{
+  "head": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+  "checkout": "271775c71ec4c583270e5d745d5a3559cf4cc56f",
+  "run": 46165172370,
+  "artifact": 15271601754,
+  "digest": "0a912f8190a9d049dd3e9619171f0e66063b772ffea4b2eb31576b7146ddaf64",
+  "source_revision": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+  "source_sha256": {
+    "qa/crap/README.md": "ff6eaaaaa3c8175fcf0840fb3d45d5449dcf1e1578c23a9798185010980929f9",
+    "qa/crap/run.sh": "80c8713d11a3d4d730e317e244ce8728075aa018d1bdbeff64baa9092d65e6bd",
+    "qa/crap/report.py": "cac3637fe5931a2b8472fed1a1d7f8d33e9082084ff89389eb2e99210c078b1f"
+  },
+  "member_sha256": {
+    "coverage.ini": "6c1cfbb38f86621ba462d5bd497de13f966b61d608d2d8bd82aab3d45250b1ee",
+    "python.lcov": "67536c389f367300f4d2b3b8d1542d022e05482eaeea9b1b2d8c77e27cffbc57",
+    "js.lcov": "976f217ac73650a8f8046e7e41b0d193c46317d134cccb88e03796fbbe416e2c",
+    "crap.json": "0f6f110f6fa6d2034c6d00f5a1ddd4bc36466df446535278e552cef4664efe8a"
+  },
+  "coverage_ini": "[run]\nbranch = True\nsource = session_search,scripts\npatch = subprocess\nparallel = True\n",
+  "schema": "session-search-crap-v1",
+  "rows": [
+    {
+      "language": "python",
+      "root": "scripts",
+      "tracked_source_files": 22,
+      "lcov_files": 22,
+      "report_files": 0,
+      "report_units": 0,
+      "unknown_units": 0
+    },
+    {
+      "language": "python",
+      "root": "session_search",
+      "tracked_source_files": 35,
+      "lcov_files": 35,
+      "report_files": 34,
+      "report_units": 440,
+      "unknown_units": 0
+    },
+    {
+      "language": "typescript",
+      "root": "functions",
+      "tracked_source_files": 15,
+      "lcov_files": 11,
+      "report_files": 11,
+      "report_units": 81,
+      "unknown_units": 0
+    },
+    {
+      "language": "typescript",
+      "root": "functions/tests",
+      "tracked_source_files": 14,
+      "lcov_files": 14,
+      "report_files": 0,
+      "report_units": 0,
+      "unknown_units": 0
+    }
+  ]
+}
