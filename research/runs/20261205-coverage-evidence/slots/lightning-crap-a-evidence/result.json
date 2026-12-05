@@ -1,0 +1,30 @@
+{
+  "id": "lightning-crap-a-evidence",
+  "wire_sha256": "666565308a64cdc4637486a559ad9800e9f20949530fac4c4724078bcbacd65c",
+  "prompt_sha256": "8db8ce247ffce1c9a254bf690e572a9cc82a36798d6258a1f0e0f499e4ef5f4f",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3567,
+    "completion_tokens": 5662,
+    "total_tokens": 9229
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.382,
+  "stream_done": true,
+  "output_chars": 180,
+  "reasoning_chars": 22925,
+  "reasoning_present": true,
+  "first_event_seconds": 0.508,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 5626,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects established; project materials are functionally consistent with documented workflows and observed metadata.\"\n}",
+  "final_sha256": "97167f13aa8eba65085c6330a573935e0f55cb1b62b858d74f2c0ec4a8f3b02a",
+  "capture_sha256": "cecb28fbb48ed64e167837eada3d47aad44526a5c70ce818c0b912d03e2f94cf",
+  "response_sha256": "847b998abda122bb70becb01c165938ff87cde179bf465f354a9bda271e9995b",
+  "seconds": 41.487,
+  "status": "COMPLETE"
+}
