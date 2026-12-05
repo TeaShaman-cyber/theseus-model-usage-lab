@@ -29,7 +29,7 @@ test("outside or malformed scope gets an explicit native denial for every tool",
     for (const name of ["read","grep","glob"]) {
       const field = name==="read" ? "file_path" : "path";
       for (const path of [root+"-other", "../outside", "src/../a.py",
-        "/fixture-outside", "", null, "a\0b", "~/a"]) {
+        "/fixture-outside", ".theseus-review-scope-unavailable", "", null, "a\0b", "~/a"]) {
         const result=guard({name,arguments:{[field]:path,pattern:"fixture"}});
         assert.equal(result?.info?.code,"EVIDENCE_UNAVAILABLE",name+":"+path);
         assert.match(result.reason,/Continue/);

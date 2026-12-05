@@ -182,10 +182,14 @@ class RepositoryHandler(ComparisonHandler):
 
     def provider_payload(self, payload):
         wire = super().provider_payload(payload)
-        if self.server.budget.provider == "nanogpt":
+        feedback = getattr(self.server, "scope_feedback", None)
+        if feedback is not None or self.server.budget.provider == "nanogpt":
             body = json.loads(wire)
-            body["model"] = NANO_MODEL
-            body["messages"] = nanogpt_messages(body["messages"])
+            if feedback is not None:
+                body["messages"] = feedback.restore(body["messages"])
+            if self.server.budget.provider == "nanogpt":
+                body["model"] = NANO_MODEL
+                body["messages"] = nanogpt_messages(body["messages"])
             wire = json.dumps(body).encode()
         return wire
 
@@ -225,6 +229,19 @@ class RepositoryHandler(ComparisonHandler):
             buffered.append(line)
             if event is not None:
                 events.append(event)
+        feedback = getattr(self.server, "scope_feedback", None)
+        if feedback is not None and stream.done:
+            original = buffered
+            buffered, events, records = feedback.project(buffered, events)
+            if records:
+                data = b"".join(buffered)
+                if len(data) > MAX_RESPONSE or any(len(line)>REQUEST_BYTES for line in buffered):
+                    raise ToolPolicyError("scope_projection_size")
+                self.debug.write_record("native-delivery.sse", data)
+                self.debug.write_record("scope-projection.json", encoded({
+                    "schema":1,"original_sha256":digest(b"".join(original)),
+                    "delivered_sha256":digest(data),"denials":records}))
+                stream.row["scope_denials"] = len(records)
         return buffered,events
 
     def validate_response_proposals(self, events):
@@ -242,7 +259,7 @@ def validate_snapshot(root):
 
 
 
-def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None):
+def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None, scope_feedback=False):
     custody = custody.resolve(strict=True)
     info = custody.stat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
@@ -260,4 +277,15 @@ def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None):
     server.mock_port = mock_port
     server.provider_key = "loopback-only"
     server.network_deadlines = deadlines or NetworkDeadlines(120,600,610)
+    server.scope_feedback = None
+    if scope_feedback:
+        if repo is None or mock_port is None:
+            server.server_close()
+            raise ValueError("scope feedback candidate requires a local synthetic provider")
+        from repository_scope_feedback import ScopeFeedback
+        try:
+            server.scope_feedback = ScopeFeedback(repo)
+        except (OSError, ValueError):
+            server.server_close()
+            raise
     return server

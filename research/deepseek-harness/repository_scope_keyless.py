@@ -68,7 +68,7 @@ class Fixture:
         return {"tool_calls":calls},"tool_calls"
 
 
-def run(binary):
+def run(binary, *, projected=False):
     rec = Recorder()
     with tempfile.TemporaryDirectory(prefix="dsh-scope-feedback-") as directory:
         root = Path(directory)
@@ -91,7 +91,7 @@ def run(binary):
         mock = Fixture(excluded)
         upstream = serve(mock,request_limit=REQUEST_BYTES)
         budget = RepositoryBudget(rec,output_cap=65536,max_requests=4)
-        relay = repository_server(budget,custody,mock_port=upstream.server_port,repo=scope)
+        relay = repository_server(budget,custody,mock_port=upstream.server_port,repo=repo if projected else scope, scope_feedback=projected)
         plugin = root/"repository_scope_guard.mjs"
         shutil.copyfile(Path(__file__).with_name(plugin.name),plugin)
         plugin.chmod(0o444)
@@ -132,23 +132,46 @@ def run(binary):
         assert {f.name:f.read_text() for f in repo.iterdir()}==SOURCES
         assert (excluded/"marker.txt").read_text()==MARKER
         finals=0
-        for turn in custody.iterdir():
+        projections=0
+        from repository_scope_feedback import ScopeFeedback
+        replay=ScopeFeedback(repo) if projected else None
+        turns=sorted(custody.iterdir(),key=lambda t: json.loads(
+            (t/"wire-timing.jsonl").read_text().splitlines()[0])["wall_ns"])
+        for turn in turns:
             raw=(turn/"provider-response.sse").read_bytes()
             terminal=json.loads((turn/"wire-terminal.json").read_bytes())
             assert hashlib.sha256(raw).hexdigest()==terminal["response_sha256"]
             assert terminal["stream_done"] and terminal["downstream_delivery"]=="WRITTEN"
             native=json.loads((turn/"native-request.json").read_bytes())
             wire=json.loads((turn/"provider-request.json").read_bytes())
-            assert native["messages"]==wire["messages"]
+            expected=replay.restore(native["messages"]) if projected else native["messages"]
+            assert expected==wire["messages"]
+            if projected:
+                lines=raw.splitlines(keepends=True)
+                events=[json.loads(line[6:]) for line in lines
+                        if line.startswith(b"data: ") and line.strip()!=b"data: [DONE]"]
+                delivery,_,records=replay.project(lines,events)
+                if records:
+                    receipt=json.loads((turn/"scope-projection.json").read_bytes())
+                    assert receipt["denials"]==records
+                    assert receipt["original_sha256"]==hashlib.sha256(raw).hexdigest()
+                    assert (turn/"native-delivery.sse").read_bytes()==b"".join(delivery)
+                    assert receipt["delivered_sha256"]==hashlib.sha256(b"".join(delivery)).hexdigest()
+                    assert str(excluded).encode() not in b"".join(delivery)
+                    projections+=len(records)
             assert MARKER not in json.dumps(wire)
             finals+=int((turn/"provider-final.json").exists())
         assert finals==1
+        assert projections==(3 if projected else 0)
+        if projected:
+            assert replay.acknowledged==set(replay.records)
         return {"native_exit":proc.returncode,"completed":True,"requests":mock.count,
                 **facts,"denied_tools":["read","grep","glob"],"mixed_batch_continued":True,
                 "later_allowed_search":True,"excluded_content_absent":True,
                 "source_unchanged":True,"exact_custody":True,"external_inference":0,
-                "qualification":"NATIVE_GUARD_SYNTHETIC_ONLY"}
+                "projected_denials":projections,
+                "qualification":"STRICT_RELAY_FEEDBACK_SYNTHETIC" if projected else "NATIVE_GUARD_SYNTHETIC_ONLY"}
 
 
 if __name__=="__main__":
-    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True))),sort_keys=True))
+    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:]),sort_keys=True))

@@ -18,7 +18,7 @@ function safePath(root, raw) {
   if (typeof raw !== "string" || !raw || raw.includes("\0") ||
       raw.startsWith("~") || raw.split("/").includes("..")) return false;
   const target = resolve(root, raw);
-  if (!inside(root, target)) return false;
+  if (!inside(root, target) || target === resolve(root, ".theseus-review-scope-unavailable")) return false;
   // Check only components inside the assigned root; never dereference links.
   let current = root;
   for (const part of relative(root, target).split(sep).filter(Boolean)) {
