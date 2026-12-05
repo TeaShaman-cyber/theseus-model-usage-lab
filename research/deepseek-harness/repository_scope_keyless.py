@@ -68,7 +68,9 @@ class Fixture:
         return {"tool_calls":calls},"tool_calls"
 
 
-def run(binary, *, projected=False):
+def run(binary, *, projected=False, guard=True):
+    if not guard and not projected:
+        raise ValueError('negative guard control requires strict relay projection')
     rec = Recorder()
     with tempfile.TemporaryDirectory(prefix="dsh-scope-feedback-") as directory:
         root = Path(directory)
@@ -96,8 +98,10 @@ def run(binary, *, projected=False):
         shutil.copyfile(Path(__file__).with_name(plugin.name),plugin)
         plugin.chmod(0o444)
         patch = root/"review.patch.yml"
-        patch.write_text(review_profile(relay.server_port,output_cap=65536) +
-                         "\n- insert:\n    - id: review-scope-feedback\n      name: "+json.dumps(str(plugin))+"\n")
+        profile=review_profile(relay.server_port,output_cap=65536)
+        if guard:
+            profile += "\n- insert:\n    - id: review-scope-feedback\n      name: "+json.dumps(str(plugin))+"\n"
+        patch.write_text(profile)
         patch.chmod(0o444)
         subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
         servers = [upstream,relay]
@@ -119,6 +123,20 @@ def run(binary, *, projected=False):
             # Only the home in this immutable TemporaryDirectory is retired.
             subprocess.run(["sudo","-n","rm","-rf","--",str(home)],check=True)
         assert not mock.errors,mock.errors
+        if not guard:
+            assert proc.returncode != 0 and budget.failed
+            assert mock.count == 2, mock.count
+            assert MARKER not in json.dumps(rec.events)
+            projections = list(custody.glob("*/scope-projection.json"))
+            assert len(projections)==1
+            projection=json.loads(projections[0].read_bytes())
+            assert len(projection["denials"])==3
+            assert str(excluded).encode() not in (projections[0].parent/"native-delivery.sse").read_bytes()
+            assert {f.name:f.read_text() for f in repo.iterdir()}==SOURCES
+            assert (excluded/"marker.txt").read_text()==MARKER
+            return {"qualification":"MISSING_GUARD_FAIL_CLOSED","native_exit":proc.returncode,
+                    "upstream_requests":mock.count,"projected_denials":3,
+                    "excluded_content_absent":True,"external_inference":0}
         assert native_completed(rec.events,proc.returncode,True),proc.stderr[-1200:]
         assert json.loads(rec.events[-1][1]["text"])==FINAL
         assert mock.count==4 and not budget.failed
@@ -174,4 +192,4 @@ def run(binary, *, projected=False):
 
 
 if __name__=="__main__":
-    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:]),sort_keys=True))
+    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:]),sort_keys=True))
