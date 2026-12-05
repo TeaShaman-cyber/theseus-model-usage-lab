@@ -1,0 +1,53 @@
+{
+  "all_turn_hashes_verified": true,
+  "cached_tokens": 344832,
+  "canonical_history_verified": true,
+  "complete_streams": 11,
+  "completion_tokens": 3680,
+  "coverage": "UNKNOWN",
+  "errors": [
+    {
+      "calls": [
+        {
+          "name": "glob",
+          "path": "/"
+        },
+        {
+          "name": "glob",
+          "path": "/"
+        }
+      ],
+      "error": "ToolPolicyError",
+      "turn": 11
+    }
+  ],
+  "exit_sha256": "5af8480b1ea8a0ea0e41ad68e51c6cd13ca5e21d9c3a0c90bb9474d02ba768ff",
+  "export": {
+    "grafana": 200,
+    "langfuse": 200
+  },
+  "files": 20,
+  "harness": "3262d8e346f473913d53d4999301ae18658d04a2",
+  "invocation": "9cb3dab41f8d400ca4d8afebdd6bdc61",
+  "observed_lines": 2936,
+  "prompt_tokens": 402138,
+  "quota_delta": 402138,
+  "reasoning_tokens": 2141,
+  "receipt_sha256": "c47de41ddeb51e9f3956615537b53867b4788aeac8d64a188a82ac2612563c6c",
+  "reported_cost_sum": 0,
+  "requests": 11,
+  "seconds": 54.925673278048635,
+  "source_unchanged": true,
+  "status": "INCOMPLETE",
+  "target_lines": 460,
+  "target_total": 915,
+  "target_verdict": "UNSCORED_TOOL_POLICY_FAILURE",
+  "tool_facts": {
+    "correlated": false,
+    "tool_observed": 31,
+    "tool_requested": 33,
+    "tool_results": 31
+  },
+  "trace": "acc24a3deac4dc885762c861f8287292",
+  "unknown_cost_turns": 0
+}
