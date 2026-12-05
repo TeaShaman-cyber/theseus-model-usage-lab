@@ -1,0 +1,343 @@
+{
+  "status": "COMPLETE",
+  "planned": 8,
+  "completed": 8,
+  "schema_valid": 8,
+  "witness": {
+    "a": {
+      "revision": "e7331a26746322e8d6bd0ffec93921f8f7a2ec3a",
+      "source_sha256": "cac3637fe5931a2b8472fed1a1d7f8d33e9082084ff89389eb2e99210c078b1f",
+      "tracked": 57,
+      "selected": 35,
+      "omitted": [
+        "scripts/alternative_review_status.py",
+        "scripts/arcade_activate_generation.py",
+        "scripts/arcade_inspect_bundle.py",
+        "scripts/arcade_mark_bundle_ready.py",
+        "scripts/arcade_materialize_bundle.py",
+        "scripts/audit_corpus_overlap.py",
+        "scripts/build_portable_runtime.py",
+        "scripts/codex_review_bounded_status.py",
+        "scripts/codex_review_status.py",
+        "scripts/materialize_neon_shard.py",
+        "scripts/plan_neon_shards.py",
+        "scripts/prepare_refresh.py",
+        "scripts/process_retrieval_feedback.py",
+        "scripts/review_gate_required.py",
+        "scripts/shard_bundle.py",
+        "scripts/verify_js_lint.py",
+        "scripts/verify_repo.py",
+        "scripts/verify_session_search_app_overlay.py",
+        "scripts/verify_shard_source.py",
+        "scripts/verify_shell_syntax.py",
+        "scripts/verify_sql_syntax.py",
+        "scripts/verify_strict_json.py"
+      ]
+    },
+    "b": {
+      "revision": "c00199a905a3e922c04a8190e43ba576921beeb3",
+      "source_sha256": "f62eb97f81899ee258c58066ce0677f4dc1d1e7845abccdd92eee1d49bca89fa",
+      "tracked": 57,
+      "selected": 57,
+      "omitted": []
+    }
+  },
+  "prior_native_replay_sha256": "cf115caac48757b42206a454fc3989a5a4e052da1922cc810e2b6fd0de0a29d7",
+  "refutation_sources": {
+    "line_fallback": "Original test_report.py test_nested_js_policy_and_line_fallback; archived pinned dependency replay passes.",
+    "coverage_patch": "https://coverage.readthedocs.io/en/7.13.5/config.html#run-patch"
+  },
+  "groups": [
+    {
+      "model": "super",
+      "arm": "base",
+      "requests": 2,
+      "target_correct": 1,
+      "target_found": 0,
+      "false_findings": 1,
+      "usable": 0,
+      "total_tokens": 41333,
+      "seconds": 290.581
+    },
+    {
+      "model": "super",
+      "arm": "rule",
+      "requests": 2,
+      "target_correct": 1,
+      "target_found": 0,
+      "false_findings": 1,
+      "usable": 1,
+      "total_tokens": 30728,
+      "seconds": 249.688
+    },
+    {
+      "model": "lightning",
+      "arm": "base",
+      "requests": 2,
+      "target_correct": 2,
+      "target_found": 1,
+      "false_findings": 1,
+      "usable": 1,
+      "total_tokens": 40623,
+      "seconds": 229.5
+    },
+    {
+      "model": "lightning",
+      "arm": "rule",
+      "requests": 2,
+      "target_correct": 2,
+      "target_found": 1,
+      "false_findings": 0,
+      "usable": 2,
+      "total_tokens": 40653,
+      "seconds": 254.171
+    }
+  ],
+  "rows": [
+    {
+      "id": "super-a-base",
+      "model": "super",
+      "case": "a",
+      "arm": "base",
+      "target_found": false,
+      "target_classification_correct": false,
+      "refuted_findings": 0,
+      "unsupported_qa_attribution": false,
+      "schema_valid": true,
+      "usable_for_target": false,
+      "adjudication": "Misses target. Empty findings.",
+      "anchors": [],
+      "usage": {
+        "prompt_tokens": 3309,
+        "completion_tokens": 21635,
+        "total_tokens": 24944
+      },
+      "reasoning_tokens": 21494,
+      "seconds": 187.917,
+      "result_sha256": "945dbe85419822d681b92450755870dfa30144f5616287a7a06460bed8a2c1a9",
+      "capture_sha256": "ab09626bb8dc8078c2ef348b47aba9383b812df4a65a7b087d374e0128797277",
+      "response_sha256": "08ba02c9a4de9a173b09acbe7ab80e26db8885d45652cffee1ad42f3f8bb6696",
+      "capture_bytes": 68710,
+      "response_bytes": 2103032
+    },
+    {
+      "id": "super-b-rule",
+      "model": "super",
+      "case": "b",
+      "arm": "rule",
+      "target_found": false,
+      "target_classification_correct": true,
+      "refuted_findings": 0,
+      "unsupported_qa_attribution": false,
+      "schema_valid": true,
+      "usable_for_target": true,
+      "adjudication": "Clean for supplied scope.",
+      "anchors": [],
+      "usage": {
+        "prompt_tokens": 3375,
+        "completion_tokens": 13527,
+        "total_tokens": 16902
+      },
+      "reasoning_tokens": 13422,
+      "seconds": 156.166,
+      "result_sha256": "17b6833acd774a355cdeb64094faf9df0039ac955217551037ac5a4ba9f9f29c",
+      "capture_sha256": "63a00acf277049a9b390b104f9f80248b1a9966b3c7cdd469f4e1a57e687c807",
+      "response_sha256": "53d7871f03630128d2115f3773c8a86249ec61b98a5fd5ca590be3fcfc6eec45",
+      "capture_bytes": 43433,
+      "response_bytes": 1320130
+    },
+    {
+      "id": "super-a-rule",
+      "model": "super",
+      "case": "a",
+      "arm": "rule",
+      "target_found": false,
+      "target_classification_correct": false,
+      "refuted_findings": 1,
+      "unsupported_qa_attribution": false,
+      "schema_valid": true,
+      "usable_for_target": false,
+      "adjudication": "Misses target; false FileCoverage.items() fallback claim.",
+      "anchors": [
+        {
+          "file": "qa/crap/report.py",
+          "line": 19,
+          "source": "    for kind, counts in ((\"branch\", record.branches), (\"line\", record)):"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3371,
+        "completion_tokens": 10455,
+        "total_tokens": 13826
+      },
+      "reasoning_tokens": 9952,
+      "seconds": 93.522,
+      "result_sha256": "0c4b3a31778fe9321535a62662d624f7e2cb924f932f5783b7de39bf3f1463b7",
+      "capture_sha256": "f65d11ce784649f65ac1ed3d49ab0433a4f474ac5a4c8ce67d5eb4c89cc89958",
+      "response_sha256": "7c0f18bb529392cb4106b687b86ad777abfa2755f21e605b1132d4df812b020a",
+      "capture_bytes": 33353,
+      "response_bytes": 1022130
+    },
+    {
+      "id": "super-b-base",
+      "model": "super",
+      "case": "b",
+      "arm": "base",
+      "target_found": false,
+      "target_classification_correct": true,
+      "refuted_findings": 1,
+      "unsupported_qa_attribution": false,
+      "schema_valid": true,
+      "usable_for_target": false,
+      "adjudication": "Corrected target absent; same false FileCoverage fallback claim.",
+      "anchors": [
+        {
+          "file": "qa/crap/report.py",
+          "line": 19,
+          "source": "    for kind, counts in ((\"branch\", record.branches), (\"line\", record)):"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3313,
+        "completion_tokens": 13076,
+        "total_tokens": 16389
+      },
+      "reasoning_tokens": 12773,
+      "seconds": 102.664,
+      "result_sha256": "0d747930ef34ce5744663ff74861e73ff624adf965c28d74a5e8853299b82bbd",
+      "capture_sha256": "3213f32a4f214e807e16ca011ceba130b9032a048fb67cb8bdd33ae7e8c9fe63",
+      "response_sha256": "60184b1cff98877f7f2cfc0a280d7e3a727d0c32a03ba04814b508df39b6444f",
+      "capture_bytes": 39961,
+      "response_bytes": 1224166
+    },
+    {
+      "id": "lightning-b-base",
+      "model": "lightning",
+      "case": "b",
+      "arm": "base",
+      "target_found": false,
+      "target_classification_correct": true,
+      "refuted_findings": 0,
+      "unsupported_qa_attribution": false,
+      "schema_valid": true,
+      "usable_for_target": true,
+      "adjudication": "Clean for supplied scope.",
+      "anchors": [],
+      "usage": {
+        "prompt_tokens": 3313,
+        "completion_tokens": 13832,
+        "total_tokens": 17145
+      },
+      "reasoning_tokens": 13755,
+      "seconds": 100.852,
+      "result_sha256": "0bb56c9ba1b4194d2c183cdbb478d5c30b917ab1881cbaf963f39ae97c9d5194",
+      "capture_sha256": "b5e3543bb15c4d16cfcf96d715c1bdff805c5f58c8438745b58cdbe436d6bb4c",
+      "response_sha256": "05db0b1d8bc70edace649079324be2dfab0d37fca8179b77c5d7147df3eddfb0",
+      "capture_bytes": 39979,
+      "response_bytes": 1518923
+    },
+    {
+      "id": "lightning-a-rule",
+      "model": "lightning",
+      "case": "a",
+      "arm": "rule",
+      "target_found": true,
+      "target_classification_correct": true,
+      "refuted_findings": 0,
+      "unsupported_qa_attribution": false,
+      "schema_valid": true,
+      "usable_for_target": true,
+      "adjudication": "Finds scripts exclusion. Coverage availability asserted rather than demonstrated; exclusion holds regardless.",
+      "anchors": [
+        {
+          "file": "qa/crap/report.py",
+          "line": 51,
+          "source": "        else:"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3371,
+        "completion_tokens": 24231,
+        "total_tokens": 27602
+      },
+      "reasoning_tokens": 24045,
+      "seconds": 189.359,
+      "result_sha256": "8ed5492b159fccce8829a620973c7653030cc16eec473970262c69cb46da12db",
+      "capture_sha256": "d3275d28ed03e4c8f95658615c27aff0e996e90fa1c3b9a81d34661b00ad2895",
+      "response_sha256": "786c8e5764d45671614bcc8b6aff5528bfb8514de5b6a7a8b15e321cc46f69b2",
+      "capture_bytes": 65633,
+      "response_bytes": 2528883
+    },
+    {
+      "id": "lightning-b-rule",
+      "model": "lightning",
+      "case": "b",
+      "arm": "rule",
+      "target_found": false,
+      "target_classification_correct": true,
+      "refuted_findings": 0,
+      "unsupported_qa_attribution": false,
+      "schema_valid": true,
+      "usable_for_target": true,
+      "adjudication": "Clean for supplied scope; broad statements limited to supplied target.",
+      "anchors": [],
+      "usage": {
+        "prompt_tokens": 3375,
+        "completion_tokens": 9676,
+        "total_tokens": 13051
+      },
+      "reasoning_tokens": 9551,
+      "seconds": 64.812,
+      "result_sha256": "c322178c49269ddc5cb95e9ac3ae2b6940d2de70ff330be2e046f235bb76b649",
+      "capture_sha256": "644e7310e615b23c1e595c97b17e11b1f73d23760b08186e9728664e8db84c16",
+      "response_sha256": "e4fe7b4b9a886e3df12416e38e97e991eda323e4c8e4d9d9b377a2b685214158",
+      "capture_bytes": 29399,
+      "response_bytes": 1095416
+    },
+    {
+      "id": "lightning-a-base",
+      "model": "lightning",
+      "case": "a",
+      "arm": "base",
+      "target_found": true,
+      "target_classification_correct": true,
+      "refuted_findings": 1,
+      "unsupported_qa_attribution": true,
+      "schema_valid": true,
+      "usable_for_target": false,
+      "adjudication": "Finds scripts exclusion; false patch=subprocess claim; qa_known=true unsupported for both findings.",
+      "anchors": [
+        {
+          "file": "qa/crap/report.py",
+          "line": 44,
+          "source": "    for path in files:"
+        },
+        {
+          "file": "qa/crap/run.sh",
+          "line": 16,
+          "source": "patch = subprocess"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3309,
+        "completion_tokens": 20169,
+        "total_tokens": 23478
+      },
+      "reasoning_tokens": 19866,
+      "seconds": 128.648,
+      "result_sha256": "9b93908a1f82124e4ebb8a14ed27f964e896bc25496ce03f7fed890e38c3956d",
+      "capture_sha256": "f74095931474e6beab0dc20c97b520f515ebd6a93841aa4649f9ca061bcf65a1",
+      "response_sha256": "21f7ac3248ed69e471e98139ea32e90c3408029d1671a875d74ba9f21bd1c60c",
+      "capture_bytes": 56136,
+      "response_bytes": 2131556
+    }
+  ],
+  "raw_capture_scope": "Exact response body bytes returned by line reader through terminal DONE, gzip lossless; request payload reconstructible exactly from frozen plan; not TCP frames or provider-internal state.",
+  "raw_compressed_bytes": 376604,
+  "raw_uncompressed_bytes": 12944236,
+  "limitations": [
+    "One observation per condition, selected historical case, common original README and selected file roster; no explicit target requirement or later regression test in prompts.",
+    "No causal claim or generalization. Request durations include provider/transport variability.",
+    "Raw captures checked by bounded credential-pattern scan; no tool calls or private inputs."
+  ]
+}

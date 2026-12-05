@@ -1,0 +1,30 @@
+{
+  "id": "super-b-base",
+  "wire_sha256": "58d8292837f1882c4db6e1e98d6efa77709a68e799a438a17dad46e783497464",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3313,
+    "completion_tokens": 13076,
+    "total_tokens": 16389
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.519,
+  "stream_done": true,
+  "output_chars": 1328,
+  "reasoning_chars": 50388,
+  "reasoning_present": true,
+  "first_event_seconds": 0.685,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 12773,
+  "final_content": "{\"findings\": [{\"file\": \"qa/crap/report.py\", \"line\": 19, \"kind\": \"logic_error\", \"claim\": \"The line-coverage fallback scores from the whole coverage record instead of the record's line map, so functions that have a coverage record but no branch measurement points within their line span receive incorrect covered/total/CRAP values (and likely fail when the record object has no .items()).\", \"evidence\": \"Line 19 iterates (('branch', record.branches), ('line', record)) and then calls counts.items(). The branch arm correctly uses record.branches, but the line arm passes record itself rather than a line map such as record.lines. Since record.branches is used, record is an object; for any valid input that reaches the line fallback (a function's span contains coverage points but no branch points), the wrong structure is read.\", \"qa_known\": false}], \"assessment\": \"One actionable defect: qa/crap/report.py line 19 uses the entire coverage record for the line-coverage fallback instead of the line map, producing incorrect CRAP scores (and likely attribute errors) for functions without branch points in their range. run.sh and the rest of report.py implement the documented behavior (fresh output directory, clean tracked tree, branch-preferred scoring, advisory threshold 30) with no other functional defects on valid inputs.\"}",
+  "final_sha256": "9c9956a64510bbd70e157eb4632452482edd1975bffcca0c43c0711806f8b0fb",
+  "capture_sha256": "3213f32a4f214e807e16ca011ceba130b9032a048fb67cb8bdd33ae7e8c9fe63",
+  "response_sha256": "60184b1cff98877f7f2cfc0a280d7e3a727d0c32a03ba04814b508df39b6444f",
+  "seconds": 102.664,
+  "status": "COMPLETE"
+}
