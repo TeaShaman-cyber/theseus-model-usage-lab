@@ -9,7 +9,7 @@ import sys
 import tempfile
 import threading
 
-from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, NANO_MODEL
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, NANO_MODEL, nanogpt_messages
 from repository_review import assess, continuation, observed_reads, revision_task, review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import MODEL, check_result, git, serve
@@ -41,6 +41,7 @@ class Mock:
         self.case = case
         self.long_reasoning = long_reasoning
         self.provider_model = provider_model
+        self.reasoning_field = "reasoning" if provider_model == NANO_MODEL else "reasoning_content"
         self.provider_digests = []
         self.count = 0
         self.errors = []
@@ -80,7 +81,7 @@ class Mock:
             raise ValueError("unexpected native profile")
         self.count += 1
         if self.case != "explore" and index == 0:
-            return {"reasoning_content": THINKING+" early",
+            return {self.reasoning_field: THINKING+" early",
                     "content":json.dumps({"findings":[],"unresolved":[]})}, "stop"
         if self.case == "early":
             raise ValueError("unexpected early-case turn")
@@ -106,7 +107,7 @@ class Mock:
         if index == len(STEPS):
             return {"content":json.dumps({"findings":[FINDING],"unresolved":[]})}, "stop"
         tool,args,_ = STEPS[index]
-        return {"reasoning_content":self.reasoning(index),
+        return {self.reasoning_field:self.reasoning(index),
                 "tool_calls":[{"index":0,"id":f"review_{index+1}","type":"function",
                     "function":{"name":tool,"arguments":json.dumps(args)}}]}, "tool_calls"
 
@@ -260,11 +261,11 @@ def run(binary, case, *, through_relay=False, provider="deepinfra"):
         receipt = result(case, mock, rec, proc, unchanged, first_coverage, same_session)
         receipt.update(base=base, head=head, diff_assignment_delivered=True)
         if through_relay:
-            receipt.update(check_custody(custody,mock.provider_digests))
+            receipt.update(check_custody(custody,mock.provider_digests,provider=provider))
         return receipt
 
 
-def check_custody(custody, expected):
+def check_custody(custody, expected, *, provider="deepinfra"):
     delivered = []
     sizes = []
     finals = 0
@@ -279,7 +280,10 @@ def check_custody(custody, expected):
                 or terminal["bytes"] != len(response) or terminal["truncated"]
                 or not terminal["stream_done"] or terminal["downstream_delivery"] != "WRITTEN"):
             raise ValueError("turn custody mismatch")
-        if json.loads(native)["messages"] != json.loads(wire)["messages"]:
+        expected_messages = json.loads(native)["messages"]
+        if provider == "nanogpt":
+            expected_messages = nanogpt_messages(expected_messages)
+        if expected_messages != json.loads(wire)["messages"]:
             raise ValueError("history changed by relay")
         delivered.append(hashlib.sha256(encoded(json.loads(wire))).hexdigest())
         sizes.append(len(wire))

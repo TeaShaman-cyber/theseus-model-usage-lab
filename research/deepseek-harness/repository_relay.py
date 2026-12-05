@@ -47,6 +47,21 @@ def require_subscription(usage):
 
 
 
+def nanogpt_messages(messages):
+    """Preserve native reasoning history under DeepSeek's accepted wire field."""
+    result = []
+    for message in messages:
+        if message.get("role") == "assistant" and "reasoning" in message:
+            message = dict(message)
+            reasoning = message.pop("reasoning")
+            if ("reasoning_content" in message
+                    and message["reasoning_content"] != reasoning):
+                raise ValueError("conflicting assistant reasoning aliases")
+            message["reasoning_content"] = reasoning
+        result.append(message)
+    return result
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -170,6 +185,7 @@ class RepositoryHandler(ComparisonHandler):
         if self.server.budget.provider == "nanogpt":
             body = json.loads(wire)
             body["model"] = NANO_MODEL
+            body["messages"] = nanogpt_messages(body["messages"])
             wire = json.dumps(body).encode()
         return wire
 

@@ -153,3 +153,20 @@ rather than the inadequate 240s preflight cap. The existing session and
 service limits (7350s and 7500s) remain separate. The model's actual effort
 mapping and serving implementation are not established as equal to DeepInfra.
 No production promotion or second reviewer architecture is implied.
+
+### NanoGPT reasoning-history field compatibility
+
+The 2026-12-05 audit found a specific mismatch: NanoGPT returned
+`reasoning` deltas, native DSH preserved them under that name, but the
+official DeepSeek 1017 encoder reads `reasoning_content`. Across all 35
+usage-bearing historical turns, the reported input count matched the
+reference encoding that ignores `reasoning` exactly. A synthetic live
+control reproduced missing versus recalled history under the two names.
+See `../runs/20261205-nanogpt-encoding-audit/README.md`.
+
+Normalize the assistant field at the NanoGPT provider boundary only.
+Preserve the exact text and all other message fields; reject conflicting
+aliases rather than silently choose one. Continue to retain native and
+provider wire identities separately. Do not use the incomplete original
+run as evidence of intrinsic model quality, or claim the mapping explains
+all latency or backend variation.

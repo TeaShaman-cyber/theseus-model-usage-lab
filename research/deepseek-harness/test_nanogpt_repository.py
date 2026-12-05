@@ -1,5 +1,6 @@
 """Existing repository relay: subscription-only provider transfer."""
 from contextlib import closing
+from types import SimpleNamespace
 import http.client
 import json
 from pathlib import Path
@@ -8,7 +9,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from repository_relay import RepositoryBudget, repository_server
+from repository_relay import RepositoryBudget, RepositoryHandler, repository_server
 from repository_review import review_profile
 from reviewer_telemetry import Recorder
 from smoke import MODEL, serve
@@ -64,6 +65,14 @@ class NanoGPTRepositoryTests(unittest.TestCase):
                 t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
                 self.addCleanup(t.join,3);self.addCleanup(server.shutdown)
             body=request()
+            body["messages"] += [
+                {"role":"assistant","content":None,"reasoning":"synthetic retained note",
+                 "tool_calls":[{"id":"call_fixture","type":"function",
+                                "function":{"name":"read","arguments":'{"file_path":"fixture.txt"}'}}]},
+                {"role":"tool","tool_call_id":"call_fixture","content":"fixture status"},
+            ]
+            expected=json.loads(json.dumps(body["messages"]))
+            expected[1]["reasoning_content"]=expected[1].pop("reasoning")
             with patch("repository_relay.nano_subscription_usage",return_value=USAGE):
                 with closing(http.client.HTTPConnection("127.0.0.1",relay.server_port,timeout=10)) as c:
                     c.request("POST","/v1/chat/completions",json.dumps(body))
@@ -73,7 +82,8 @@ class NanoGPTRepositoryTests(unittest.TestCase):
             self.assertEqual(len(mock.requests),1)
             sent=mock.requests[0]
             self.assertEqual(sent["model"],MODEL_ID)
-            self.assertEqual(sent["messages"],body["messages"])
+            self.assertEqual(sent["messages"],expected)
+            self.assertIn("reasoning",body["messages"][1])
             self.assertEqual(sent["tools"],body["tools"])
             self.assertEqual(sent["reasoning_effort"],"low")
             self.assertNotIn("thinking",sent)
@@ -90,3 +100,33 @@ class NanoGPTRepositoryTests(unittest.TestCase):
             b.admit(request())
         self.assertEqual(len(b.requests),2)
         self.assertNotIn("cost",b.requests[0])
+
+    def test_existing_canonical_reasoning_is_unchanged(self):
+        handler=RepositoryHandler.__new__(RepositoryHandler)
+        handler.server=SimpleNamespace(budget=SimpleNamespace(provider="nanogpt"))
+        body=request()
+        body["messages"].append({"role":"assistant","content":"x","reasoning_content":"note"})
+        self.assertEqual(json.loads(handler.provider_payload(json.dumps(body)))["messages"],body["messages"])
+
+    def test_conflicting_reasoning_aliases_are_rejected(self):
+        handler=RepositoryHandler.__new__(RepositoryHandler)
+        handler.server=SimpleNamespace(budget=SimpleNamespace(provider="nanogpt"))
+        body=request()
+        body["messages"].append({"role":"assistant","reasoning":"a","reasoning_content":"b"})
+        with self.assertRaises(ValueError):
+            handler.provider_payload(json.dumps(body))
+
+    def test_identical_reasoning_aliases_are_deduplicated(self):
+        handler=RepositoryHandler.__new__(RepositoryHandler)
+        handler.server=SimpleNamespace(budget=SimpleNamespace(provider="nanogpt"))
+        body=request()
+        body["messages"].append({"role":"assistant","reasoning":"note","reasoning_content":"note"})
+        self.assertEqual(json.loads(handler.provider_payload(json.dumps(body)))["messages"][-1],
+                         {"role":"assistant","reasoning_content":"note"})
+
+    def test_deepinfra_history_is_not_changed(self):
+        handler=RepositoryHandler.__new__(RepositoryHandler)
+        handler.server=SimpleNamespace(budget=SimpleNamespace(provider="deepinfra"))
+        body=request()
+        body["messages"].append({"role":"assistant","reasoning":"note"})
+        self.assertEqual(json.loads(handler.provider_payload(json.dumps(body)))["messages"],body["messages"])
