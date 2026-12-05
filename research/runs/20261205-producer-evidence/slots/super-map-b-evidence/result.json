@@ -1,0 +1,30 @@
+{
+  "id": "super-map-b-evidence",
+  "wire_sha256": "f10d56e5f13b1d9265ba617a75d9c2b1ba834c1aeed1e6ebc9baa8d6a1612504",
+  "prompt_sha256": "1270981a2ecd6b1b963c2dd52b05ec3d2704138e2dcd985ef05b46a186549232",
+  "source_sha256": "f993415a21b81725424232bfdd786accbb7e9969dd979e1031ac53deeb418309",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 2467,
+    "completion_tokens": 10589,
+    "total_tokens": 13056
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.514,
+  "stream_done": true,
+  "output_chars": 584,
+  "reasoning_chars": 42938,
+  "reasoning_present": true,
+  "first_event_seconds": 0.665,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 10461,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect established. On the supplied revision every REQUIRED_PATH is present in map.json with error null (parsed) and appears in navigation via root MAP.md and/or detail Markdown pages, so verify_map passes; the checkout/source-identity check matches SOURCE_SHA, tools/dev/check is tracked and found by TRACKED_FILES.txt, and SUMMARY.txt, MAP.md, and map.json are non-empty. The root-MAP.md \\\"absent\\\" entries for several session_search files are not defects because the verification concatenates detail pages into navigation.\"}",
+  "final_sha256": "9605031b311693e9211d6be8a29ad473a34b9c02f356a4de59f94fac0dc3d4a8",
+  "capture_sha256": "b8324e5852fd974f3831097fcb94bd41a93122652db83bd3349f96ad63c0aa60",
+  "response_sha256": "84f3f3f4b19efc22bf77924e3f000fd2ff6fe2fe105853890475f63664614431",
+  "seconds": 76.08,
+  "status": "COMPLETE"
+}
