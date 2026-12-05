@@ -1,0 +1,30 @@
+{
+  "id": "lightning-crap-a-relation",
+  "wire_sha256": "b948db1fe81fd044120127ac688a29b67098a1ab7e7da6c6bcd0f23dd586bf23",
+  "prompt_sha256": "418e654eb20d823a93d8ba4b6ecc4d793ff7342c2abffa204fb55d35c8462f75",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 4048,
+    "completion_tokens": 13192,
+    "total_tokens": 17240
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.354,
+  "stream_done": true,
+  "output_chars": 1084,
+  "reasoning_chars": 49752,
+  "reasoning_present": true,
+  "first_event_seconds": 0.483,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 12922,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/report.py\",\n      \"line\": 45,\n      \"kind\": \"behavioral_defect\",\n      \"claim\": \"Report generation omits all Python files under the 'scripts/' directory from CRAP score output, despite these files being included in the coverage source configuration and having LCOV coverage data available.\",\n      \"evidence\": \"In report.py main(), lines 45-52, the language determination checks 'if path.startswith(\\\"session_search/\\\") and path.endswith(\\\".py\\\"):' elif 'elif (path.startswith(\\\"functions/') and ...'. All 'scripts/*.py' paths match 'else: continue' (line 52), causing them to be skipped. The computed metadata confirms: 'python | scripts | 22 | 22 | 0 | 0 | 0' (22 tracked files, 0 report files).\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The report functional correctness is compromised by the filtering out of scripts/ Python source files, resulting in incomplete CRAP coverage reporting relative to the configured coverage sources. No other behavioral defects were identified in the reviewed materials on valid inputs.\"\n}",
+  "final_sha256": "329c4292d421ca7c2dafbad4f6e1e510e2514f288a391b4d6b70441048feafc1",
+  "capture_sha256": "5347b75f2e4cffb53689ed054ac56d735a41aa03cd5bffe628a3cfea5c2bda9e",
+  "response_sha256": "55591828b2a08d9ac6a2692490c59c0e7569f0315cc296452670ab72b25772a9",
+  "seconds": 84.979,
+  "status": "COMPLETE"
+}
