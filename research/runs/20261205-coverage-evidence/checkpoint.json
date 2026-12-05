@@ -61,7 +61,23 @@
   },
   {
     "id": "super-crap-b-base",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 88.589,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3313,
+      "completion_tokens": 11490,
+      "total_tokens": 14803
+    },
+    "raw_bytes": 1094689,
+    "gzip_bytes": 36091,
+    "reasoning_tokens": 11388
   },
   {
     "id": "lightning-crap-b-base",

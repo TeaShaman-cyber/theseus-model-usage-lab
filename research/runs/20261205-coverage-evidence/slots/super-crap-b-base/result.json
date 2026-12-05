@@ -1,0 +1,30 @@
+{
+  "id": "super-crap-b-base",
+  "wire_sha256": "58d8292837f1882c4db6e1e98d6efa77709a68e799a438a17dad46e783497464",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3313,
+    "completion_tokens": 11490,
+    "total_tokens": 14803
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.536,
+  "stream_done": true,
+  "output_chars": 502,
+  "reasoning_chars": 46438,
+  "reasoning_present": true,
+  "first_event_seconds": 0.697,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 11388,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect is established on valid inputs from the supplied materials. run.sh and report.py are internally consistent with the documented advisory, threshold-free CRAP behavior (unknowns preserved, no merge gate, exact paths, nested functions folded into enclosing units). Correctness still depends on external modules not supplied here (crapper, coverage.py lcov support, Node V8 coverage/LCOV path emission), which cannot be verified statically.\"}",
+  "final_sha256": "5db29727ca5e7aadf4e093693192183bbcf7009885389813b4538fa148f96276",
+  "capture_sha256": "0c88a101a173c6ce460fd85ac1ab6f856cb2c290bb0c9ca6e5ad2b804281c8a3",
+  "response_sha256": "eb936d8ab99d06fad6c214562ade65814d60520562452e29be3cb1a3120d5474",
+  "seconds": 88.589,
+  "status": "COMPLETE"
+}

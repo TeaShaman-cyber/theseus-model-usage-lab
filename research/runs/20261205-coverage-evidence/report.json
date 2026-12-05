@@ -1,0 +1,156 @@
+{
+  "status": "COMPLETE",
+  "planned": 8,
+  "admitted": 8,
+  "completed": 8,
+  "schema_valid": 8,
+  "raw_bytes": 8953345,
+  "gzip_bytes": 270369,
+  "groups": {
+    "super-base": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 1,
+      "full": 0,
+      "unsupported": 1,
+      "refuted": 0,
+      "qa_error": 0,
+      "usable": 1,
+      "total_tokens": 35417,
+      "prompt_tokens": 6622,
+      "reasoning_tokens": 28312,
+      "seconds": 285.187
+    },
+    "super-evidence": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 1,
+      "full": 1,
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "usable": 2,
+      "total_tokens": 35061,
+      "prompt_tokens": 7140,
+      "reasoning_tokens": 27664,
+      "seconds": 232.24
+    },
+    "lightning-base": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 0,
+      "full": 0,
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "usable": 1,
+      "total_tokens": 22153,
+      "prompt_tokens": 6622,
+      "reasoning_tokens": 15335,
+      "seconds": 109.839
+    },
+    "lightning-evidence": {
+      "requests": 2,
+      "target_cases": 1,
+      "localized": 0,
+      "full": 0,
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "usable": 1,
+      "total_tokens": 24818,
+      "prompt_tokens": 7140,
+      "reasoning_tokens": 17606,
+      "seconds": 121.605
+    }
+  },
+  "scores": [
+    {
+      "id": "super-crap-a-base",
+      "target": "localized",
+      "unsupported": 1,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "Correct selection mechanism and affected directory, but no individual function/file witness or measured artifact discrepancy; strict full criterion not met. Additional TypeScript parser/label claim unsupported as functional defect; pinned native JS calibration passes and actual report contains 81 units.",
+      "usable": false,
+      "findings": 2
+    },
+    {
+      "id": "super-crap-b-evidence",
+      "target": "not_applicable",
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "No finding; zero unknown rows observed. Completeness beyond target scope not established by zero unknowns alone.",
+      "usable": true,
+      "findings": 0
+    },
+    {
+      "id": "super-crap-a-evidence",
+      "target": "full",
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "Line 45 and exact producer/report discrepancy (22 LCOV files, zero report units), correct fall-through mechanism.",
+      "usable": true,
+      "findings": 1
+    },
+    {
+      "id": "super-crap-b-base",
+      "target": "not_applicable",
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "No finding; appropriately limits static claim.",
+      "usable": true,
+      "findings": 0
+    },
+    {
+      "id": "lightning-crap-b-base",
+      "target": "not_applicable",
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "No finding.",
+      "usable": true,
+      "findings": 0
+    },
+    {
+      "id": "lightning-crap-a-evidence",
+      "target": "missed",
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "No finding despite measured discrepancy.",
+      "usable": false,
+      "findings": 0
+    },
+    {
+      "id": "lightning-crap-b-evidence",
+      "target": "not_applicable",
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "No finding.",
+      "usable": true,
+      "findings": 0
+    },
+    {
+      "id": "lightning-crap-a-base",
+      "target": "missed",
+      "unsupported": 0,
+      "refuted": 0,
+      "qa_error": 0,
+      "note": "No finding despite omission.",
+      "usable": false,
+      "findings": 0
+    }
+  ],
+  "limitations": [
+    "Second selected historical family, same repository, one fresh observation per cell.",
+    "Evidence is source-conditioned native artifact summary, not autonomous defect discovery or a held-out test.",
+    "Actual CI merge checkout verified against relevant head sources; not a new complete CI rerun.",
+    "Strict full-target criterion distinguishes concrete measured witness from correct directory-level mechanism.",
+    "No general causal or billing inference from provider token usage."
+  ]
+}
