@@ -1,0 +1,116 @@
+{
+  "status": "FROZEN_BEFORE_INFERENCE",
+  "order": [
+    {
+      "id": "glm-crap-a",
+      "model": "glm",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "cd95481b25b09ac7ebfd9199b2345ee571476cf6ad6887be14b2bbccd56f49f7",
+      "wire_sha256": "d8d29be294ef502e0e254a8704a37c8f69525eef0f0db9e1b0c5d069ba21c84e"
+    },
+    {
+      "id": "mimo-crap-b",
+      "model": "mimo",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "9d1f94e9cb8e714db1e4c38f78218dee826b97ebd5c472df8d0e5202b803912f",
+      "wire_sha256": "6b43badc358a2844e9e82e50251eb08737e0f1c738e93ff65a5966de7f215cd4"
+    },
+    {
+      "id": "stepfun-crap-a",
+      "model": "stepfun",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "9a651337c2394ba9723818425e803eb9a361d436c2c31085d02b3e511525e00c",
+      "wire_sha256": "74e9d049950d9c523f5edea989c9d1f77cea2f44a0907095e75d8538a99435e2"
+    },
+    {
+      "id": "minimax-crap-b",
+      "model": "minimax",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "831d51d7673aae9ff5c1c870dc824f4513e5f7143db497a9482cfe0177c82e88",
+      "wire_sha256": "2fc6277cdbacd64b2b0b8936c3f45f54c86e495dd7228b97b4a6a5fd7aded667"
+    },
+    {
+      "id": "deepseek-flash-crap-a",
+      "model": "deepseek-flash",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "861102123e8dce7a126a5716b834a97c97f33c175891cf369769129272ed752c",
+      "wire_sha256": "c045f755f4cb861cbb6383569ffbfc844acd05862c0943515a4dde25b7d589cf"
+    },
+    {
+      "id": "hy4-crap-b",
+      "model": "hy4",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "8730b9eb9b1b9a0fd17dc9c99b1764a059066d1f4aff6346464bb87f8579614a",
+      "wire_sha256": "f43d4d70895875e01370d39be0388539244bb92413a3ada866d78e6158fcb048"
+    },
+    {
+      "id": "glm-crap-b",
+      "model": "glm",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "5a99f7a4c8390ee35e03bc98279d3ac3667267d9675364f3087d9b58105b1cae",
+      "wire_sha256": "bca2bb9bc480016cbc9f7f98da9cdbbd7978c28873446b31a8f393d2a4829015"
+    },
+    {
+      "id": "mimo-crap-a",
+      "model": "mimo",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "42310530d38f6638f7c361620a8ec9bf93ffbb726ec509e9c9284a8324f5fc58",
+      "wire_sha256": "ab47942d706a80fa917dc074d9026d3813117e175521f3ddf54fa9ad44f221cd"
+    },
+    {
+      "id": "stepfun-crap-b",
+      "model": "stepfun",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "9f7ef93ec5393345efae19ba8198a783da84efeb6f569471ca401b355c4bece7",
+      "wire_sha256": "1978b52d34b4be390a062bf07faf7f62bfa1f7d5942ac382bdca84ced26b303e"
+    },
+    {
+      "id": "minimax-crap-a",
+      "model": "minimax",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "d90451891cdfb8e35275d39b3ae81806fed74f2fe2715f85f0682927f263b0ba",
+      "wire_sha256": "39f086954a61edae93793afb407e0e90aa3166665eed95a915ae3b98eca04aa6"
+    },
+    {
+      "id": "deepseek-flash-crap-b",
+      "model": "deepseek-flash",
+      "family": "crap",
+      "case": "b",
+      "arm": "second-family",
+      "plan_sha256": "8469fd9daafdd8dcecc9e7bcdd1039b9f901a6c24595ad5dfb62930426f607ab",
+      "wire_sha256": "3e986da25e0be2604ef9b60118ab0bb5ec553bf9c391d1e62b82c3b82ca545ea"
+    },
+    {
+      "id": "hy4-crap-a",
+      "model": "hy4",
+      "family": "crap",
+      "case": "a",
+      "arm": "second-family",
+      "plan_sha256": "511bce457aa3d9dcb28008a8e9a7f1aed47d5315ba2d0faa6263f972b00d2055",
+      "wire_sha256": "cde5032c7307619995c40117d4683e0185893bf4ea1888b8c303ef91951a276a"
+    }
+  ],
+  "max_attempts": 12,
+  "max_concurrency": 6,
+  "stop": "No retries, no paid fallback. Check subscription-only/quota before every new admission cycle; stop on positive cost or unknown billing. Incomplete model slots are distinct transport outcomes, not permission to retry."
+}

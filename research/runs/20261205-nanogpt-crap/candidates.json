@@ -1,0 +1,50 @@
+[
+  {
+    "key": "glm",
+    "id": "z-ai/glm-5.4:thinking",
+    "reason": "full target and completed pair; lowest pair tokens among target-detecting pairs",
+    "context_length": 1048576,
+    "max_output_tokens": 131072,
+    "description": "Z.ai's GLM-5.4 with higher reasoning for harder long-horizon coding, autonomous agent workflows and complex engineering tasks. Accepts images and video."
+  },
+  {
+    "key": "mimo",
+    "id": "xiaomi/mimo-v2.6-pro",
+    "reason": "full target and clean control; fastest strict clean pair",
+    "context_length": 1048576,
+    "max_output_tokens": 131072,
+    "description": "MiMo V2.6 Pro is Xiaomi's flagship native omnimodal model, built with 1.02T total parameters and 42B active parameters per token. It is designed for demanding coding, long-horizon agent workflows, visual tasks, research, and cybersecurity, with text, image, video, and audio understanding and a 1M-token context window."
+  },
+  {
+    "key": "stepfun",
+    "id": "stepfun/step-3.7-flash:thinking",
+    "reason": "full target and clean control",
+    "context_length": 262144,
+    "max_output_tokens": 256000,
+    "description": "Step 3.7 Flash Thinking is StepFun's high-efficiency multimodal MoE model with visible reasoning enabled for deeper agentic coding, long-context reasoning, tool use, and native image/video understanding."
+  },
+  {
+    "key": "minimax",
+    "id": "minimax/minimax-m4",
+    "reason": "full target and completed pair",
+    "context_length": 1000000,
+    "max_output_tokens": 524288,
+    "description": "MiniMax M4 is MiniMax's flagship multimodal reasoning model for demanding agent work, complex software engineering and long-horizon tasks. It accepts text, images and video and produces text, with a 1,000,000-token context window and up to 524,288 output tokens within the remaining context. Thinking is always on, with low, medium, high, xhigh and max effort levels; max is the default. Thinking tokens count toward the output limit."
+  },
+  {
+    "key": "deepseek-flash",
+    "id": "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "reason": "full target and completed pair",
+    "context_length": 1048576,
+    "max_output_tokens": 393216,
+    "description": "The October 17, 2026 snapshot of DeepSeek V4.1 Flash supports text and image input, tool calling, and optional reasoning with low, high, and max effort. It has a shared 1,048,576-token context window and supports up to 393,216 output tokens within the remaining context. Released under the MIT license."
+  },
+  {
+    "key": "hy4",
+    "id": "tencent/hy4-preview",
+    "reason": "full target and clean control",
+    "context_length": 1048576,
+    "max_output_tokens": 64000,
+    "description": "Hy4 Preview is Tencent's 770B-parameter mixture-of-experts model with 49B active parameters. It is designed for coding agents, complex tool-use workflows, and productivity tasks, with a 1M-token context window and configurable reasoning effort."
+  }
+]
