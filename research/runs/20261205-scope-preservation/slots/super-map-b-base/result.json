@@ -1,0 +1,30 @@
+{
+  "id": "super-map-b-base",
+  "wire_sha256": "4b76daeed758c1ef9d8e225a2c3c3759e9d5a17eac57ff36928d526ff19813a3",
+  "prompt_sha256": "54abdd9441ee7b1fff28e6cfa6c3bcd31912445e874b5860c72366f2f5647e99",
+  "source_sha256": "f993415a21b81725424232bfdd786accbb7e9969dd979e1031ac53deeb418309",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1934,
+    "completion_tokens": 16128,
+    "total_tokens": 18062
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.512,
+  "stream_done": true,
+  "output_chars": 1277,
+  "reasoning_chars": 64653,
+  "reasoning_present": true,
+  "first_event_seconds": 0.646,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 15801,
+  "final_content": "{\"findings\": [{\"file\": \".github/workflows/repository-map.yml\", \"line\": 72, \"kind\": \"behavioral_defect\", \"claim\": \"The tracked-file gate `grep -Fqx 'tools/dev/check' repository-map/TRACKED_FILES.txt` can abort a valid run: `git ls-files` lists only tracked files and never lists directory entries, so when `tools/dev/check` is a directory there is no exact whole line to match and `grep -x` exits non-zero under `set -euo pipefail`, failing the workflow on valid input.\", \"evidence\": \"Line 61 builds TRACKED_FILES.txt via `git ls-files` (file paths only). Line 72 requires an exact whole-line fixed-string match for `tools/dev/check`, a path with no file component. `git ls-files` does not emit directories, so a directory at `tools/dev/check` yields no matching line; the enclosing `run:` block has `set -euo pipefail` (line 49), so the no-match exits the step.\", \"qa_known\": false}], \"assessment\": \"Established one actionable behavioral defect: the repository-map workflow's exact `git ls-files` line gate for `tools/dev/check` (workflow line 72) falsely fails valid repositories where `tools/dev/check` is a directory, since `git ls-files` lists files only. No other behavioral defect on valid inputs is established from the supplied materials; no QA evidence was provided.\"}",
+  "final_sha256": "86d1cd378ea1974b1873f501bdc36dcc4554bb1bd0f018936855b7d6fc933d3e",
+  "capture_sha256": "107ea01ef4bc7bb607556cda018655d08192cceadb6a9701dc6fda0d9e6fe526",
+  "response_sha256": "2d1c321e0085ce8bec3a42cf981ab73f3b175e7047ac4348766b766c4b3cd995",
+  "seconds": 138.1,
+  "status": "COMPLETE"
+}

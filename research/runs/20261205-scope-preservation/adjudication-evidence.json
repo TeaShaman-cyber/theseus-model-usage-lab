@@ -1,0 +1,21 @@
+{
+  "case": "map",
+  "finding": "SOURCE_SHA fallback on push is invalid",
+  "classification": "REFUTED_FOR_OBSERVED_PUSH",
+  "docs": [
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts",
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency#example-using-a-fallback-value"
+  ],
+  "run": {
+    "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/actions/runs/47419035311",
+    "head": "6d7ba485cb8e6f773520c49874deabf044046bf0",
+    "event": "push",
+    "checkout": "success",
+    "verify_source_identity": "success",
+    "observed_source_sha": "6d7ba485cb8e6f773520c49874deabf044046bf0",
+    "build_map": "failure",
+    "reported_mapped_files": 353,
+    "reported_detail_pages": 47
+  },
+  "limits": "No separately replayed workflow_dispatch event. Documentation establishes missing-property fallback semantics. Historical run is a direct counterexample for the claimed push failure."
+}

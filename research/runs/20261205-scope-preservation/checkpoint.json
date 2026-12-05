@@ -21,11 +21,27 @@
   },
   {
     "id": "super-map-b-base",
-    "state": "UNSTARTED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 138.1,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 1934,
+      "completion_tokens": 16128,
+      "total_tokens": 18062
+    },
+    "raw_bytes": 1496001,
+    "gzip_bytes": 48792,
+    "reasoning_tokens": 15801
   },
   {
     "id": "super-pagination-b-rule",
-    "state": "UNSTARTED"
+    "state": "DISPATCHED"
   },
   {
     "id": "super-map-a-rule",
@@ -69,11 +85,27 @@
   },
   {
     "id": "lightning-pagination-b-base",
-    "state": "UNSTARTED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 53.729,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3747,
+      "completion_tokens": 6391,
+      "total_tokens": 10138
+    },
+    "raw_bytes": 685050,
+    "gzip_bytes": 18532,
+    "reasoning_tokens": 6342
   },
   {
     "id": "lightning-map-b-rule",
-    "state": "UNSTARTED"
+    "state": "DISPATCHED"
   },
   {
     "id": "lightning-pagination-a-rule",
