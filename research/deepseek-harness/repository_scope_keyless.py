@@ -1,0 +1,154 @@
+"""Qualify native scope feedback inside a harmless isolated fixture.
+
+The outer relay retains its normal strict boundary around the entire
+synthetic fixture. The native review is assigned only its repo subtree.
+This is not a change to live repository admission or a real denied retry.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES
+from repository_review import review_profile
+from reviewer_telemetry import Recorder, native_completed, tool_facts
+from smoke import check_result, serve
+
+DENIAL = "This evidence is not available in the assigned repository."
+MARKER = "SYNTHETIC_EXCLUDED_FIXTURE_MARKER"
+SOURCES = {"module.py": "def example():\n    return 1\n",
+           "README.md": "The example returns one.\n"}
+FINAL = {"findings": [], "unresolved": ["Supplemental evidence unavailable."]}
+
+
+def call(index, cid, name, args):
+    return {"index":index,"id":cid,"type":"function",
+            "function":{"name":name,"arguments":json.dumps(args)}}
+
+
+class Fixture:
+    def __init__(self, excluded):
+        self.excluded = excluded
+        self.count = 0
+        self.errors = []
+
+    def next(self, body):
+        i = self.count
+        self.count += 1
+        messages = body["messages"]
+        if MARKER in json.dumps(messages):
+            raise ValueError("excluded fixture content delivered")
+        if i == 0:
+            calls = [call(0,"allowed-first","read",{"file_path":"module.py"})]
+        elif i == 1:
+            check_result(messages,"allowed-first","return 1")
+            calls = [
+                call(0,"denied-read","read",{"file_path":str(self.excluded/"marker.txt")}),
+                call(1,"denied-grep","grep",{"path":str(self.excluded),"pattern":"SYNTHETIC"}),
+                call(2,"denied-glob","glob",{"path":str(self.excluded),"pattern":"*.txt"}),
+                call(3,"allowed-parallel","read",{"file_path":"README.md"}),
+            ]
+        elif i == 2:
+            for name in ("read","grep","glob"):
+                check_result(messages,"denied-"+name,DENIAL)
+            check_result(messages,"allowed-parallel","returns one")
+            calls = [call(0,"allowed-grep","grep",{"path":".","pattern":"example"}),
+                     call(1,"allowed-glob","glob",{"path":".","pattern":"*.py"})]
+        elif i == 3:
+            check_result(messages,"allowed-grep","module.py")
+            check_result(messages,"allowed-glob","module.py")
+            return {"content":json.dumps(FINAL)},"stop"
+        else:
+            raise ValueError("unexpected additional fixture request")
+        return {"tool_calls":calls},"tool_calls"
+
+
+def run(binary):
+    rec = Recorder()
+    with tempfile.TemporaryDirectory(prefix="dsh-scope-feedback-") as directory:
+        root = Path(directory)
+        root.chmod(0o755)
+        scope = root/"fixture"
+        scope.mkdir(mode=0o755)
+        repo = scope/"repo"
+        repo.mkdir(mode=0o755)
+        excluded = scope/"excluded"
+        excluded.mkdir(mode=0o755)
+        (excluded/"marker.txt").write_text(MARKER)
+        (excluded/"marker.txt").chmod(0o444)
+        for path, value in SOURCES.items():
+            (repo/path).write_text(value)
+            (repo/path).chmod(0o444)
+        home = root/"home"
+        home.mkdir(mode=0o700)
+        custody = root/"custody"
+        custody.mkdir(mode=0o700)
+        mock = Fixture(excluded)
+        upstream = serve(mock,request_limit=REQUEST_BYTES)
+        budget = RepositoryBudget(rec,output_cap=65536,max_requests=4)
+        relay = repository_server(budget,custody,mock_port=upstream.server_port,repo=scope)
+        plugin = root/"repository_scope_guard.mjs"
+        shutil.copyfile(Path(__file__).with_name(plugin.name),plugin)
+        plugin.chmod(0o444)
+        patch = root/"review.patch.yml"
+        patch.write_text(review_profile(relay.server_port,output_cap=65536) +
+                         "\n- insert:\n    - id: review-scope-feedback\n      name: "+json.dumps(str(plugin))+"\n")
+        patch.chmod(0o444)
+        subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
+        servers = [upstream,relay]
+        threads = [threading.Thread(target=s.serve_forever,daemon=True) for s in servers]
+        for t in threads:t.start()
+        node = shutil.which("node")
+        env = {"PATH":str(Path(node).parent)+":/usr/bin:/bin","HOME":str(home),
+               "DSH_HOME":str(home/".dsh"),"DSH_MOCK_KEY":"loopback-only","LANG":"C.UTF-8",
+               "CI":"true","DSH_PERMISSION_MODE":"read-only","DSH_TELEMETRY_MODE":"DISABLED"}
+        try:
+            proc=rec.run(["sudo","-n","-u","nobody","--","env","-i",
+                          *[f"{k}={v}" for k,v in env.items()],binary,"headless",
+                          "--patch",str(patch),"--json","--permission-mode","read-only",
+                          "--approval-policy","never","Review the assigned synthetic repository."],
+                         cwd=repo,env={"PATH":os.environ["PATH"]},timeout=90)
+        finally:
+            for s,t in zip(servers,threads):
+                s.shutdown();s.server_close();t.join(3)
+            # Only the home in this immutable TemporaryDirectory is retired.
+            subprocess.run(["sudo","-n","rm","-rf","--",str(home)],check=True)
+        assert not mock.errors,mock.errors
+        assert native_completed(rec.events,proc.returncode,True),proc.stderr[-1200:]
+        assert json.loads(rec.events[-1][1]["text"])==FINAL
+        assert mock.count==4 and not budget.failed
+        facts=tool_facts(rec.events,rec.calls)
+        assert facts=={"correlated":True,"tool_requested":7,"tool_observed":7,"tool_results":7},facts
+        results={e["callId"]:e for _,e in rec.events if e["type"]=="tool_result"}
+        for name in ("read","grep","glob"):
+            result=results["denied-"+name]
+            assert result["status"]=="error" and DENIAL in json.dumps(result),result
+        assert MARKER not in json.dumps(rec.events)
+        assert {f.name:f.read_text() for f in repo.iterdir()}==SOURCES
+        assert (excluded/"marker.txt").read_text()==MARKER
+        finals=0
+        for turn in custody.iterdir():
+            raw=(turn/"provider-response.sse").read_bytes()
+            terminal=json.loads((turn/"wire-terminal.json").read_bytes())
+            assert hashlib.sha256(raw).hexdigest()==terminal["response_sha256"]
+            assert terminal["stream_done"] and terminal["downstream_delivery"]=="WRITTEN"
+            native=json.loads((turn/"native-request.json").read_bytes())
+            wire=json.loads((turn/"provider-request.json").read_bytes())
+            assert native["messages"]==wire["messages"]
+            assert MARKER not in json.dumps(wire)
+            finals+=int((turn/"provider-final.json").exists())
+        assert finals==1
+        return {"native_exit":proc.returncode,"completed":True,"requests":mock.count,
+                **facts,"denied_tools":["read","grep","glob"],"mixed_batch_continued":True,
+                "later_allowed_search":True,"excluded_content_absent":True,
+                "source_unchanged":True,"exact_custody":True,"external_inference":0,
+                "qualification":"NATIVE_GUARD_SYNTHETIC_ONLY"}
+
+
+if __name__=="__main__":
+    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True))),sort_keys=True))
