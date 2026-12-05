@@ -198,8 +198,21 @@ def project(events, calls, start, end, exit_code, validated, release, *,
                  transport_errors=outcomes["transport_error"] + outcomes["http_error"],
                  usage_unknown=sum(not c.get("usage") for c in calls),
                  process_timeout=bool(process_timeout))
+    failed = [a for c in calls for a in c.get("failed_attempts", [])]
+    facts.update(physical_attempts=sum(c.get("transport_attempts", 1) for c in calls),
+                 transport_retries=sum(c.get("transport_retries", 0) for c in calls),
+                 retry_recovered_turns=sum(bool(c.get("transport_retries")) and
+                     c.get("downstream_delivery") == "WRITTEN" for c in calls),
+                 attempt_failures=len(failed),
+                 attempt_usage_unknown=sum(not a.get("usage") for a in failed))
     for call in calls:
         generation(tree, call, mock)
+        for attempt in call.get("failed_attempts", []):
+            # Separate physical failure metadata, not another logical generation.
+            tree.add("reviewer.transport_attempt", "span", attempt["start"], attempt["end"],
+                     {"reviewer.outcome": call_outcome(attempt),
+                      "reviewer.usage_known": bool(attempt.get("usage")),
+                      "reviewer.delivered": False}, False)
     facts["tool_errors"] = project_tools(tree, events, end)
     tree.add(REVIEWER_PREFIX + mode, "chain" if mode == "direct" else "agent",
              start, end, {OPERATION: "chat" if mode == "direct" else "invoke_agent",

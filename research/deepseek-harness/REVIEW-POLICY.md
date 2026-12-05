@@ -170,3 +170,22 @@ aliases rather than silently choose one. Continue to retain native and
 provider wire identities separately. Do not use the incomplete original
 run as evidence of intrinsic model quality, or claim the mapping explains
 all latency or backend variation.
+
+### Explicit transport retry candidate (2026-12-05, #30)
+
+Strict one-shot admission remains the default. Owner authorized a separate
+subscription research profile with at most three internal retries of a single
+logical turn. The existing relay keeps the exclusive history reservation.
+Only a fully buffered, validated response is delivered to DSH. A partial
+provider body with IncompleteRead or clean EOF before DONE can be retried on a
+fresh connection, after 1/2/4s delays and fresh authenticated subscription
+admission. The outgoing request bytes are unchanged. Each physical attempt
+retains its own request, dispatch marker, response, terminal and summary;
+the selected terminal attempt is linked into the ordinary logical receipt.
+Failed partial tool proposals are never dispatched or counted as native calls.
+No paid fallback, retry of parser/tool-policy/custody/downstream failure,
+or automatic replay of a consumed logical turn. Unknown attempt usage is
+not zero. Logical and physical attempt counts are separated in telemetry.
+The existing session/service deadlines still bound the run.
+HTTP 429/5xx, other exception classes and crash/session resumption are
+not yet qualified by this candidate. No production promotion implied.

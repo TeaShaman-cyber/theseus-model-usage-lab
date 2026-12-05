@@ -166,6 +166,12 @@ def validate_proposals(events, root):
 class RepositoryHandler(ComparisonHandler):
     request_limit = REQUEST_BYTES
 
+    def handle_review(self, resources):
+        if getattr(self.server, "transport_retries", 0):
+            from repository_transport_retry import handle_retry_review
+            return handle_retry_review(self, resources)
+        return super().handle_review(resources)
+
     def provider_connection(self):
         if self.server.mock_port is not None:
             return http.client.HTTPConnection("127.0.0.1", self.server.mock_port, timeout=45)
@@ -259,7 +265,10 @@ def validate_snapshot(root):
 
 
 
-def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None, scope_feedback=False):
+def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None, scope_feedback=False, transport_retries=0):
+    if (type(transport_retries) is not int or not 0 <= transport_retries <= 3
+            or (transport_retries and budget.provider != "nanogpt")):
+        raise ValueError("retry profile requires explicit subscription and 0..3 retries")
     custody = custody.resolve(strict=True)
     info = custody.stat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
@@ -278,6 +287,7 @@ def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None, 
     server.provider_key = "loopback-only"
     server.network_deadlines = deadlines or NetworkDeadlines(120,600,610)
     server.scope_feedback = None
+    server.transport_retries = transport_retries
     if scope_feedback:
         if repo is None or (mock_port is None and budget.provider != "nanogpt"):
             server.server_close()

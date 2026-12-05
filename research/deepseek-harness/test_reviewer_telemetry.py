@@ -101,3 +101,23 @@ assert.equal(score({...good,model_calls:0}),'false,true');
         self.assertIn("reviewer.downstream_delivery", serialized)
         self.assertNotIn("PRIVATE_RESPONSE", serialized)
         self.assertNotIn("PRIVATE_HASH", serialized)
+
+    def test_transport_attempts_do_not_duplicate_logical_tools_or_usage(self):
+        events,calls=self.fixture()
+        calls[0].update(transport_attempts=2,transport_retries=1,downstream_delivery="WRITTEN",
+            failed_attempts=[{"start":15,"end":18,"outcome":"transport_error",
+                              "transport_error_class":"IncompleteRead",
+                              "proposed":[("NEVER_EXPORT","read")],
+                              "usage":None,"downstream_delivery":"NOT_STARTED"}])
+        payload,facts=project(events,calls,10,100,0,True,"a"*40)
+        self.assertEqual(facts["model_calls"],2)
+        self.assertEqual(facts["physical_attempts"],3)
+        self.assertEqual(facts["transport_retries"],1)
+        self.assertEqual(facts["retry_recovered_turns"],1)
+        self.assertEqual(facts["attempt_failures"],1)
+        self.assertEqual(facts["attempt_usage_unknown"],1)
+        self.assertTrue(facts["correlated"])
+        self.assertTrue(facts["completed"])
+        spans=payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
+        self.assertEqual(sum(s["name"]=="reviewer.transport_attempt" for s in spans),1)
+        self.assertNotIn("NEVER_EXPORT",json.dumps(payload))

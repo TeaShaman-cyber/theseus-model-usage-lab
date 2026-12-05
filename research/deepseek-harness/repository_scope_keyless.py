@@ -13,8 +13,10 @@ import subprocess
 import sys
 import tempfile
 import threading
+from contextlib import nullcontext
+from unittest.mock import patch as mock_patch
 
-from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, nanogpt_messages
 from repository_review import review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import check_result, serve
@@ -68,7 +70,9 @@ class Fixture:
         return {"tool_calls":calls},"tool_calls"
 
 
-def run(binary, *, projected=False, guard=True):
+def run(binary, *, projected=False, guard=True, transport_retry=False):
+    if transport_retry and not (projected and guard):
+        raise ValueError("retry fixture requires projected guard")
     if not guard and not projected:
         raise ValueError('negative guard control requires strict relay projection')
     rec = Recorder()
@@ -91,9 +95,27 @@ def run(binary, *, projected=False, guard=True):
         custody = root/"custody"
         custody.mkdir(mode=0o700)
         mock = Fixture(excluded)
-        upstream = serve(mock,request_limit=REQUEST_BYTES)
-        budget = RepositoryBudget(rec,output_cap=65536,max_requests=4)
-        relay = repository_server(budget,custody,mock_port=upstream.server_port,repo=repo if projected else scope, scope_feedback=projected)
+        interrupted=[]
+        repeated=[]
+        def interrupt(raw):
+            if mock.count!=2:
+                return None
+            if interrupted:
+                repeated.append(raw)
+                if raw!=interrupted[0]:
+                    raise ValueError("retry changed the provider request")
+                return None
+            interrupted.append(raw)
+            delta={"content":"DISCARDED_SYNTHETIC_PARTIAL",
+                   "tool_calls":[call(0,"discarded-call","read",{"file_path":"module.py"})]}
+            return ("data: "+json.dumps({"choices":[{"index":0,"delta":delta}]})+"\n\n").encode()
+        upstream = serve(mock,request_limit=REQUEST_BYTES,
+                         estimated_cost=0 if transport_retry else None,
+                         interrupt=interrupt if transport_retry else None)
+        budget = RepositoryBudget(rec,output_cap=65536,max_requests=4,
+                                  provider="nanogpt" if transport_retry else "deepinfra")
+        relay = repository_server(budget,custody,mock_port=upstream.server_port,repo=repo if projected else scope,
+                                  scope_feedback=projected,transport_retries=3 if transport_retry else 0)
         plugin = root/"repository_scope_guard.mjs"
         shutil.copyfile(Path(__file__).with_name(plugin.name),plugin)
         plugin.chmod(0o444)
@@ -111,8 +133,13 @@ def run(binary, *, projected=False, guard=True):
         env = {"PATH":str(Path(node).parent)+":/usr/bin:/bin","HOME":str(home),
                "DSH_HOME":str(home/".dsh"),"DSH_MOCK_KEY":"loopback-only","LANG":"C.UTF-8",
                "CI":"true","DSH_PERMISSION_MODE":"read-only","DSH_TELEMETRY_MODE":"DISABLED"}
+        usage={"active":True,"allowOverage":False,"routing":{
+            "billingMode":"subscription_only","subscriptionRequestsPermitted":True,
+            "subscriptionQuotaAvailable":True,"paidSpendPolicyAllowsBalance":False,
+            "paidOverageEnabled":False}}
         try:
-            proc=rec.run(["sudo","-n","-u","nobody","--","env","-i",
+            with mock_patch("repository_relay.nano_subscription_usage",return_value=usage) if transport_retry else nullcontext():
+                proc=rec.run(["sudo","-n","-u","nobody","--","env","-i",
                           *[f"{k}={v}" for k,v in env.items()],binary,"headless",
                           "--patch",str(patch),"--json","--permission-mode","read-only",
                           "--approval-policy","never","Review the assigned synthetic repository."],
@@ -163,6 +190,7 @@ def run(binary, *, projected=False, guard=True):
             native=json.loads((turn/"native-request.json").read_bytes())
             wire=json.loads((turn/"provider-request.json").read_bytes())
             expected=replay.restore(native["messages"]) if projected else native["messages"]
+            if transport_retry:expected=nanogpt_messages(expected)
             assert expected==wire["messages"]
             if projected:
                 lines=raw.splitlines(keepends=True)
@@ -183,13 +211,35 @@ def run(binary, *, projected=False, guard=True):
         assert projections==(3 if projected else 0)
         if projected:
             assert replay.acknowledged==set(replay.records)
+        if transport_retry:
+            assert len(interrupted)==len(repeated)==1
+            assert interrupted==repeated
+            assert "DISCARDED_SYNTHETIC_PARTIAL" not in json.dumps(rec.events)
+            assert "discarded-call" not in json.dumps(rec.events)
+            assert len(rec.calls)==4
+            assert sum(c["transport_attempts"] for c in rec.calls)==5
+            assert rec.calls[2]["transport_retries"]==1
+            assert rec.calls[2]["failed_attempts"][0]["transport_error_class"]=="IncompleteRead"
+            for turn in turns:
+                selected=json.loads((turn/"attempt-selection.json").read_bytes())
+                attempts=sorted((turn/"attempts").iterdir())
+                assert selected["attempts"]==len(attempts)
+                assert selected["selected"]==attempts[-1].name
+                for attempt in attempts:
+                    terminal=json.loads((attempt/"wire-terminal.json").read_bytes())
+                    assert hashlib.sha256((attempt/"provider-response.sse").read_bytes()).hexdigest()==terminal["response_sha256"]
+                    assert (attempt/"provider-request.json").read_bytes()==(turn/"provider-request.json").read_bytes()
+                    if attempt!=attempts[-1]:
+                        assert not terminal["stream_done"] and terminal["downstream_delivery"]=="NOT_STARTED"
         return {"native_exit":proc.returncode,"completed":True,"requests":mock.count,
                 **facts,"denied_tools":["read","grep","glob"],"mixed_batch_continued":True,
                 "later_allowed_search":True,"excluded_content_absent":True,
                 "source_unchanged":True,"exact_custody":True,"external_inference":0,
                 "projected_denials":projections,
+                "physical_attempts":sum(c.get("transport_attempts",1) for c in rec.calls),
+                "transport_recovery_verified":transport_retry,
                 "qualification":"STRICT_RELAY_FEEDBACK_SYNTHETIC" if projected else "NATIVE_GUARD_SYNTHETIC_ONLY"}
 
 
 if __name__=="__main__":
-    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:]),sort_keys=True))
+    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:],transport_retry="--transport-retry" in sys.argv[2:]),sort_keys=True))

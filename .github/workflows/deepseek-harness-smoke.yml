@@ -57,6 +57,7 @@ jobs:
           node --test research/deepseek-harness/test_repository_scope_guard.mjs
           python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected > research/deepseek-harness/ci-smoke-receipt/repository-scope-feedback.json
           python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --no-guard > research/deepseek-harness/ci-smoke-receipt/repository-scope-negative.json
+          python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry > research/deepseek-harness/ci-smoke-receipt/repository-transport-retry.json
       - name: Probe existing private provider route without a key
         if: always()
         run: |
