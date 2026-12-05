@@ -1,0 +1,98 @@
+[
+  {
+    "id": "super-pagination-a-base",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 71.988,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3489,
+      "completion_tokens": 9369,
+      "total_tokens": 12858
+    },
+    "raw_bytes": 854204,
+    "gzip_bytes": 28954,
+    "reasoning_tokens": 9116
+  },
+  {
+    "id": "super-map-b-base",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-pagination-b-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-map-a-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-pagination-a-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-map-b-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-pagination-b-base",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "super-map-a-base",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-map-a-base",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 61.286,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 1485,
+      "completion_tokens": 8796,
+      "total_tokens": 10281
+    },
+    "raw_bytes": 972856,
+    "gzip_bytes": 24592,
+    "reasoning_tokens": 8623
+  },
+  {
+    "id": "lightning-pagination-b-base",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-map-b-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-pagination-a-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-map-a-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-pagination-b-rule",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-map-b-base",
+    "state": "UNSTARTED"
+  },
+  {
+    "id": "lightning-pagination-a-base",
+    "state": "UNSTARTED"
+  }
+]

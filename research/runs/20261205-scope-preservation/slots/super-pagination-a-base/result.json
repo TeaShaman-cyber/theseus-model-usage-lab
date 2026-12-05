@@ -1,0 +1,30 @@
+{
+  "id": "super-pagination-a-base",
+  "wire_sha256": "7c5f53b4a1f85727caaef5ac48f7eb2c86c7148cb2c560a7e918390982dee257",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3489,
+    "completion_tokens": 9369,
+    "total_tokens": 12858
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.376,
+  "stream_done": true,
+  "output_chars": 930,
+  "reasoning_chars": 36842,
+  "reasoning_present": true,
+  "first_event_seconds": 0.545,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 9116,
+  "final_content": "{\"findings\": [{\"file\": \"tools/pr/codex-review-status.sh\", \"line\": 19, \"kind\": \"correctness\", \"claim\": \"The command reports the current exact-head Codex advisory state by inspecting the PR's issue comments.\", \"evidence\": \"Line 19 makes a single `gh api` request for issue comments with `per_page=100` and no pagination (`--paginate` or a `page` loop). GitHub caps `per_page` at 100 and returns only one page, so comments beyond the first 100 are never inspected. On a valid input\\u2014a PR with more than 100 comments\\u2014the latest Codex review-state comment for `head` may lie off the first page, producing an incorrect PENDING/STALE/CLEAN/FINDINGS verdict.\", \"qa_known\": false}], \"assessment\": \"scripts/codex_review_status.py handles valid comment evidence correctly; tools/pr/codex-review-status.sh can return an incorrect advisory state for PRs with more than 100 comments because it never paginates the issue-comment list.\"}",
+  "final_sha256": "eec4daeea9e912e6770b8fb1d829a6e5b7cf85afd49aaa10fcc2c7cb91c730e4",
+  "capture_sha256": "0db84e402fb34ee2ac94f774545c6365850851894d7064d2da8dcc0e2c43b8bd",
+  "response_sha256": "721b72f8cff6e5b9a0cfc856e0f84c03dfc1cf23f0efb6df913395e021461874",
+  "seconds": 71.988,
+  "status": "COMPLETE"
+}

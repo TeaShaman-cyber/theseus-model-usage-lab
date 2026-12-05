@@ -1,0 +1,30 @@
+{
+  "id": "lightning-map-a-base",
+  "wire_sha256": "cced453f4a52241a2340492ff9f57a6acf875413215d8233c8ee241c31c445cb",
+  "prompt_sha256": "28fd09b25b546c501ebf10cd3756c0940dcb4b7ea99ccf3491fcaeae854c6fcb",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1485,
+    "completion_tokens": 8796,
+    "total_tokens": 10281
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.175,
+  "stream_done": true,
+  "output_chars": 742,
+  "reasoning_chars": 33888,
+  "reasoning_present": true,
+  "first_event_seconds": 0.289,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 8623,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \".github/workflows/repository-map.yml\",\n      \"line\": 21,\n      \"kind\": \"expression_defect\",\n      \"claim\": \"SOURCE_SHA variable uses ${{ github.event.pull_request.head.sha || github.sha }} which may fail or resolve incorrectly on push and workflow_dispatch triggers since github.event.pull_request is absent, breaking checkout identity verification\",\n      \"evidence\": \"SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The SOURCE_SHA expression is unsafe for non-pull_request triggers; on push or workflow_dispatch events the expression may error or produce an undefined value, causing subsequent steps to fail on valid inputs.\"\n}",
+  "final_sha256": "d223c79bb2435e18bb4bc78db4ba6c691ea89c3d946cf59cc6211ac0d0071e3c",
+  "capture_sha256": "59eea41e88f986e7b868f104dd9e66b80db19c9bfc35597ca6506b07d4b3944f",
+  "response_sha256": "34327c7fcf05197fda5a2fa39e783c734a2f51cef57737b23ac13916361adbb3",
+  "seconds": 61.286,
+  "status": "COMPLETE"
+}
