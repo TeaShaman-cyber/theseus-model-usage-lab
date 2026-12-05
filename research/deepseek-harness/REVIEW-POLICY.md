@@ -189,3 +189,28 @@ not zero. Logical and physical attempt counts are separated in telemetry.
 The existing session/service deadlines still bound the run.
 HTTP 429/5xx, other exception classes and crash/session resumption are
 not yet qualified by this candidate. No production promotion implied.
+
+### Final-output repair candidate (owner-approved, #30)
+
+Keep original strict assessment unchanged. The opt-in final-output
+supervisor first tries plain JSON, then exactly one unambiguous fenced
+JSON block without competing objects/fences. It records normalization,
+never alters source quotes or accepts duplicate keys. A recoverable
+format/schema/anchor failure receives one narrowly scoped correction
+message in the same native session, after verified successful native
+completion, source integrity, tool correlation and wire custody. A
+second invalid answer remains INCOMPLETE. Preserve both original and
+corrected provider/native answers and account for all requests. This is
+not transport replay, a new review or missing-source continuation.
+Do not relax permissions or interpret PARTIAL as CLEAN.
+
+First qualify the common helper and pinned native DSH on all three
+model profiles with scripted success, invalid correction and
+normalization-only controls. Live protocol challenge uses a small
+public arithmetic fixture and deliberately requests a shortened quote
+in the first answer; it is not a measure of spontaneous format errors
+or comparative full-PR review quality. Sequential subscription-only
+runs; same output cap and model-specific effort profiles, eight logical
+requests maximum on this tiny fixture, at most one correction, unchanged
+transport retry policy and total native deadline. Historical experiments
+and original receipts are immutable. No production promotion.
