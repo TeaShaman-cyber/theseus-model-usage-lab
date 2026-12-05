@@ -141,7 +141,23 @@
   },
   {
     "id": "super-map-a-base",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 49.477,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 1485,
+      "completion_tokens": 6064,
+      "total_tokens": 7549
+    },
+    "raw_bytes": 552972,
+    "gzip_bytes": 18897,
+    "reasoning_tokens": 5898
   },
   {
     "id": "lightning-map-a-base",

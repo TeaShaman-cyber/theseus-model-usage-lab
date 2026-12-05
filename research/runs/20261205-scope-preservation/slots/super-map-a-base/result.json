@@ -1,0 +1,30 @@
+{
+  "id": "super-map-a-base",
+  "wire_sha256": "836e6bc88531cd5809fef537e0c0deda88e397119cbbf6ed8d3f7d520715a486",
+  "prompt_sha256": "28fd09b25b546c501ebf10cd3756c0940dcb4b7ea99ccf3491fcaeae854c6fcb",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1485,
+    "completion_tokens": 6064,
+    "total_tokens": 7549
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.547,
+  "stream_done": true,
+  "output_chars": 782,
+  "reasoning_chars": 23737,
+  "reasoning_present": true,
+  "first_event_seconds": 0.691,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 5898,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect is established from the supplied material. The single workflow file is internally consistent for valid inputs: SOURCE_SHA resolves correctly across push (github.sha), pull_request (head.sha), and workflow_dispatch (github.sha); checkout of the exact SHA with fetch-depth 1 and the identity verification are coherent; the generated-artifact copies, non-empty assertions, tracked-file cleanliness check (untracked outputs excluded), and grep validations are self-consistent. Whether the hardcoded MAP.md paths (functions/router, session_search/*.py, tools/dev/check) match actual repository contents or dekko 1.9.0 output cannot be confirmed without the repository or QA evidence, so those are not reported as defects.\"}",
+  "final_sha256": "d355999e809025ba334f2dad8db39685b7130f8ec3925dee346605eabdbb1c03",
+  "capture_sha256": "0f95fcbb767214db1ae67b81ab0ff67b339cd7644e679cb98bb1dcd75c43b05a",
+  "response_sha256": "dc83ee8cda94a8d25acf3e2072d3e3e8dd46c88fc79b9288e7235eda26078d40",
+  "seconds": 49.477,
+  "status": "COMPLETE"
+}
