@@ -1,0 +1,130 @@
+{
+  "arms": {
+    "evidence": {
+      "completion_tokens": 12898,
+      "prompt_tokens": 7140,
+      "qa_attribution_errors": 0,
+      "refuted_findings": 0,
+      "seconds": 102.11699999999999,
+      "strict_usable": 1,
+      "target_applicable": 1,
+      "target_full": 0,
+      "target_localized": 0,
+      "total_tokens": 20038,
+      "unresolved_findings": 0,
+      "unsupported_findings": 0
+    },
+    "relation": {
+      "completion_tokens": 20875,
+      "prompt_tokens": 7821,
+      "qa_attribution_errors": 0,
+      "refuted_findings": 0,
+      "seconds": 134.882,
+      "strict_usable": 2,
+      "target_applicable": 1,
+      "target_full": 1,
+      "target_localized": 1,
+      "total_tokens": 28696,
+      "unresolved_findings": 0,
+      "unsupported_findings": 0
+    }
+  },
+  "limitations": [
+    "One observation per cell; one model and one selected live defect family",
+    "Supplied computed witness, not autonomous discovery",
+    "AST eligibility is a file-level proxy, not a formal specification of per-function Crapper units",
+    "No global correctness proof; fixed-revision assessment overgeneralizes Python eligibility",
+    "Actual billing unknown"
+  ],
+  "offline": {
+    "ast_definition_count_missing_a": 86,
+    "coverage_candidate_files_missing_a": 20,
+    "coverage_candidate_files_missing_b": 0,
+    "map_combined_missing": {
+      "a": 0,
+      "b": 0
+    },
+    "map_root_missing": {
+      "a": 5,
+      "b": 5
+    },
+    "recovered_report_unit_identities": 86,
+    "removed_report_unit_identities": 0
+  },
+  "slots": [
+    {
+      "arm": "evidence",
+      "assessment_caveat": null,
+      "case": "b",
+      "completion_tokens": 6309,
+      "id": "lightning-crap-b-evidence",
+      "prompt_tokens": 3573,
+      "qa_attribution_errors": 0,
+      "refuted_findings": 0,
+      "seconds": 49.253,
+      "strict_usable": true,
+      "target_applicable": false,
+      "target_full": false,
+      "target_localized": false,
+      "total_tokens": 9882,
+      "unresolved_findings": 0,
+      "unsupported_findings": 0
+    },
+    {
+      "arm": "relation",
+      "assessment_caveat": null,
+      "case": "a",
+      "completion_tokens": 13192,
+      "id": "lightning-crap-a-relation",
+      "prompt_tokens": 4048,
+      "qa_attribution_errors": 0,
+      "refuted_findings": 0,
+      "seconds": 84.979,
+      "strict_usable": true,
+      "target_applicable": true,
+      "target_full": true,
+      "target_localized": true,
+      "total_tokens": 17240,
+      "unresolved_findings": 0,
+      "unsupported_findings": 0
+    },
+    {
+      "arm": "relation",
+      "assessment_caveat": "54 eligible files refers to Python only; zero unknowns does not establish global correctness",
+      "case": "b",
+      "completion_tokens": 7683,
+      "id": "lightning-crap-b-relation",
+      "prompt_tokens": 3773,
+      "qa_attribution_errors": 0,
+      "refuted_findings": 0,
+      "seconds": 49.903,
+      "strict_usable": true,
+      "target_applicable": false,
+      "target_full": false,
+      "target_localized": false,
+      "total_tokens": 11456,
+      "unresolved_findings": 0,
+      "unsupported_findings": 0
+    },
+    {
+      "arm": "evidence",
+      "assessment_caveat": null,
+      "case": "a",
+      "completion_tokens": 6589,
+      "id": "lightning-crap-a-evidence",
+      "prompt_tokens": 3567,
+      "qa_attribution_errors": 0,
+      "refuted_findings": 0,
+      "seconds": 52.864,
+      "strict_usable": false,
+      "target_applicable": true,
+      "target_full": false,
+      "target_localized": false,
+      "total_tokens": 10156,
+      "unresolved_findings": 0,
+      "unsupported_findings": 0
+    }
+  ],
+  "status": "COMPLETE",
+  "total_token_delta_percent": 43.20790498053697
+}

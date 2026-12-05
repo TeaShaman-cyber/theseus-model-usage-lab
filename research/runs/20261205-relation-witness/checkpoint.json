@@ -61,6 +61,22 @@
   },
   {
     "id": "lightning-crap-a-evidence",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 52.864,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3567,
+      "completion_tokens": 6589,
+      "total_tokens": 10156
+    },
+    "raw_bytes": 713478,
+    "gzip_bytes": 19386,
+    "reasoning_tokens": 6561
   }
 ]
