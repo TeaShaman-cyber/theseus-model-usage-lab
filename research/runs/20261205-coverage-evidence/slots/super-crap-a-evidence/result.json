@@ -1,0 +1,30 @@
+{
+  "id": "super-crap-a-evidence",
+  "wire_sha256": "4affeac0fd1899931a81d952e10aa01a8c427293649854a136a794ba44ee2cd2",
+  "prompt_sha256": "8db8ce247ffce1c9a254bf690e572a9cc82a36798d6258a1f0e0f499e4ef5f4f",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3567,
+    "completion_tokens": 10516,
+    "total_tokens": 14083
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.52,
+  "stream_done": true,
+  "output_chars": 879,
+  "reasoning_chars": 41263,
+  "reasoning_present": true,
+  "first_event_seconds": 0.72,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 10312,
+  "final_content": "{\"findings\": [{\"file\": \"qa/crap/report.py\", \"line\": 45, \"kind\": \"report omission\", \"claim\": \"Tracked Python source under scripts/ is measured by coverage but never scored or emitted in the CRAP report.\", \"evidence\": \"report.py's file filter only routes session_search/*.py to python scoring and functions/*.mjs to typescript scoring; there is no scripts/*.py branch, so tracked scripts files fall through to `continue`. Per the observed metadata, scripts has 22 tracked files and 22 LCOV records but 0 report files and 0 units, so no script function receives a CRAP score despite being coverage-measured tracked source.\", \"qa_known\": false}], \"assessment\": \"One actionable defect: scripts/ Python sources are coverage-measured but omitted from the report; session_search Python and functions TypeScript units are consistently wired from coverage to scored rows on valid inputs.\"}",
+  "final_sha256": "95f38915ceb7186ebec1d8f42296a8c4bcf99a275fa9f186ef9598108f69fa48",
+  "capture_sha256": "d107b2e385b0730560f61f0047e3bed393e073e175417395d21912250b6734f5",
+  "response_sha256": "611f86dc00d69e62197b4fbd16f82ca88c4eb8705a948abe61216f0cb193788c",
+  "seconds": 77.934,
+  "status": "COMPLETE"
+}

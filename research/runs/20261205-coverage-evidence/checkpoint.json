@@ -41,11 +41,27 @@
   },
   {
     "id": "super-crap-a-evidence",
-    "state": "DISPATCHED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 77.934,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3567,
+      "completion_tokens": 10516,
+      "total_tokens": 14083
+    },
+    "raw_bytes": 977192,
+    "gzip_bytes": 31783,
+    "reasoning_tokens": 10312
   },
   {
     "id": "super-crap-b-base",
-    "state": "UNSTARTED"
+    "state": "DISPATCHED"
   },
   {
     "id": "lightning-crap-b-base",
