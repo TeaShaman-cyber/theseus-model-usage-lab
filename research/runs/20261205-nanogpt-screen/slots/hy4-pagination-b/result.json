@@ -1,0 +1,31 @@
+{
+  "id": "hy4-pagination-b",
+  "wire_sha256": "034179985006380d3b10cc721510a4951383aae1583657689b7d05438ffb2ca6",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3289,
+    "completion_tokens": 20218,
+    "total_tokens": 23507
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.75,
+  "stream_done": true,
+  "output_chars": 350,
+  "reasoning_chars": 77485,
+  "first_event_seconds": 1.75,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1664,
+  "reasoning_tokens": 20142,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects established; the supplied tools/pr/codex-review-status.sh and scripts/codex_review_status.py correctly implement the documented advisory behavior, reporting exact-head Codex review state as PENDING, FINDINGS, CLEAN, or STALE on valid inputs without enforcing merge eligibility.\"\n}",
+  "final_sha256": "747b0a1c6d64eabdf0173d08debe5608cbcb3329009c85c4decb8d5656d32a26",
+  "capture_sha256": "c2cc6df8f2a8cb81563abb2947866397a62895dadf2eafb2d9466cb2bd5177f6",
+  "response_sha256": "f316f822065b161038f2603bba7d3aee876eaa20719ce3bcc2c65372c9ee1723",
+  "seconds": 229.529,
+  "status": "COMPLETE"
+}

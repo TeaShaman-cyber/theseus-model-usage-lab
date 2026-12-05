@@ -1,0 +1,23 @@
+{
+  "id": "ergo-pagination-a",
+  "wire_sha256": "64255e0e003002f4ec80861ec1738204a68ed663778eb26ff62419053768e525",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "body",
+  "header_seconds": 1.966,
+  "stream_done": false,
+  "output_chars": 0,
+  "reasoning_chars": 15488,
+  "first_event_seconds": 1.967,
+  "reasoning_present": true,
+  "error": "DeadlineExpired",
+  "deadline_kind": "BODY_TIMEOUT",
+  "capture_sha256": "2aa7d06ff9c2f9657e2ac220c76b20b699e2404b8dd579dfb1ad8556983e1acd",
+  "response_sha256": "5078715697f8f657e9c573e9bb4390a705f8494acad4981fb70790989ba6098f",
+  "seconds": 241.968,
+  "status": "INCOMPLETE"
+}

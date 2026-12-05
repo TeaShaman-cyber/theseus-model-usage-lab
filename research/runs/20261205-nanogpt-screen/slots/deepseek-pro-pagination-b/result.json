@@ -1,0 +1,23 @@
+{
+  "id": "deepseek-pro-pagination-b",
+  "wire_sha256": "0b319f8ac422c689664535abe39a1702531cd83c46da7707045faf1fe4357680",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "body",
+  "header_seconds": 1.681,
+  "stream_done": false,
+  "output_chars": 0,
+  "reasoning_chars": 60403,
+  "first_event_seconds": 1.681,
+  "reasoning_present": true,
+  "error": "DeadlineExpired",
+  "deadline_kind": "BODY_TIMEOUT",
+  "capture_sha256": "f9308f645c3a1cbc3064373af3b3b59eac9f292ab48ccdb38067d63e9f9a5d24",
+  "response_sha256": "d804a7038f5b315fc4a981e50810752ebfb1d44a6162e5b515addca9f962330f",
+  "seconds": 241.685,
+  "status": "INCOMPLETE"
+}

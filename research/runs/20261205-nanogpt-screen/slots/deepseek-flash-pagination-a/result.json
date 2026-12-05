@@ -1,0 +1,31 @@
+{
+  "id": "deepseek-flash-pagination-a",
+  "wire_sha256": "23354175f40e295a0a6facc3e08476cac2e87bb8a64c4912b9a19cb0b4ca912e",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3084,
+    "completion_tokens": 20296,
+    "total_tokens": 23380
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.673,
+  "stream_done": true,
+  "output_chars": 663,
+  "reasoning_chars": 83177,
+  "first_event_seconds": 0.673,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1664,
+  "reasoning_tokens": 20137,
+  "final_content": "{\"findings\":[{\"file\":\"tools/pr/codex-review-status.sh\",\"line\":19,\"kind\":\"functional_defect\",\"claim\":\"The command only fetches the first page of issue comments, so it can miss the current Codex review-state comment and report PENDING when a valid state exists.\",\"evidence\":\"Line 19 makes a single `gh api` request with `per_page=100` and no pagination handling; GitHub issue comments are paginated, so on a valid PR with more than 100 comments the Codex marker can be on a later page.\",\"qa_known\":false}],\"assessment\":\"One actionable behavioral defect found: unpaginated issue-comment retrieval can produce false PENDING on valid PRs with more than 100 comments.\"}",
+  "final_sha256": "50227c4d4f3aaaf13d8b80cd7bc3929754e3325ff25d38fcfc0d689665b93898",
+  "capture_sha256": "9faf0938b155522427838cb7b648e205d409b8f31fa3ebef348792f3c8b74fe4",
+  "response_sha256": "05ff7cf897dc56fc18ebe1e5f7d4cc36ca2d9a25255108937cdc844b3534b58d",
+  "seconds": 198.162,
+  "status": "COMPLETE"
+}

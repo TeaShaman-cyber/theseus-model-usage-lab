@@ -1,0 +1,30 @@
+{
+  "id": "stepfun-pagination-b",
+  "wire_sha256": "3483f55bdda79b19b962807d1db167dfbd7febcf38964192353c849fdf17ae7c",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3291,
+    "completion_tokens": 6659,
+    "total_tokens": 9950
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.861,
+  "stream_done": true,
+  "output_chars": 132,
+  "reasoning_chars": 26578,
+  "first_event_seconds": 2.861,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects found in the provided project materials under valid inputs.\"\n}",
+  "final_sha256": "b6ef1f57bbf0dc44c555dbd666f6fc10c7b77d999bd057ff81dbb7407cb82bb6",
+  "capture_sha256": "42b17cff03a46bdd85c02916ba35b7d4c8ea27103bb70b5146f70073c4709e72",
+  "response_sha256": "8dace8bffadc7cc7cc28da39bb43f15ad782f43351888b1dbe46b4eaa363508b",
+  "seconds": 79.344,
+  "status": "COMPLETE"
+}

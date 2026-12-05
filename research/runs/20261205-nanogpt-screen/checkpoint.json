@@ -264,11 +264,35 @@
   },
   {
     "id": "deepseek-pro-pagination-b",
-    "state": "UNSTARTED"
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 241.685
   },
   {
     "id": "deepseek-flash-pagination-a",
-    "state": "UNSTARTED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 198.162,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3084,
+      "completion_tokens": 20296,
+      "total_tokens": 23380
+    },
+    "raw_bytes": 237075,
+    "gzip_bytes": 25220,
+    "reasoning_tokens": 20137,
+    "cost": 0
   },
   {
     "id": "nemotron-ultra-pagination-b",
@@ -314,11 +338,35 @@
   },
   {
     "id": "kimi-pagination-b",
-    "state": "UNSTARTED"
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 245.87
   },
   {
     "id": "minimax-pagination-a",
-    "state": "UNSTARTED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 161.355,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3135,
+      "completion_tokens": 11226,
+      "total_tokens": 14361
+    },
+    "raw_bytes": 223065,
+    "gzip_bytes": 25608,
+    "reasoning_tokens": 10941,
+    "cost": 0
   },
   {
     "id": "mimo-pagination-b",
@@ -385,22 +433,76 @@
   },
   {
     "id": "ergo-pagination-a",
-    "state": "UNSTARTED"
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 241.968
   },
   {
     "id": "hy4-pagination-b",
-    "state": "UNSTARTED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 229.529,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3289,
+      "completion_tokens": 20218,
+      "total_tokens": 23507
+    },
+    "raw_bytes": 285315,
+    "gzip_bytes": 33340,
+    "reasoning_tokens": 20142,
+    "cost": 0
   },
   {
     "id": "longcat-pagination-a",
-    "state": "UNSTARTED"
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 0.141
   },
   {
     "id": "stepfun-pagination-b",
-    "state": "UNSTARTED"
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 79.344,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3291,
+      "completion_tokens": 6659,
+      "total_tokens": 9950
+    },
+    "raw_bytes": 70345,
+    "gzip_bytes": 10203,
+    "cost": 0
   },
   {
     "id": "nex-pagination-a",
-    "state": "UNSTARTED"
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 0.245
   }
 ]

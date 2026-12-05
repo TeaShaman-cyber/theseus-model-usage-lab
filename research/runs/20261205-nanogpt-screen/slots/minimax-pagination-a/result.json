@@ -1,0 +1,31 @@
+{
+  "id": "minimax-pagination-a",
+  "wire_sha256": "97eaf733b1e1fc730ed2638b64bf7ef50956683436d55afd37b40ccd3fb75a4a",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3135,
+    "completion_tokens": 11226,
+    "total_tokens": 14361
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.719,
+  "stream_done": true,
+  "output_chars": 1322,
+  "reasoning_chars": 50707,
+  "first_event_seconds": 1.72,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1024,
+  "reasoning_tokens": 10941,
+  "final_content": "{\"findings\":[{\"file\":\"tools/pr/codex-review-status.sh\",\"line\":19,\"kind\":\"pagination\",\"claim\":\"The command can omit the current Codex review state on PRs with more than 100 issue comments.\",\"evidence\":\"The sole comments request specifies `per_page=100` but does not use pagination or traverse additional pages. Relevant markers beyond the first page are therefore absent from the JSON passed to `classify_codex_review`, which can incorrectly produce PENDING or STALE instead of the exact-head status documented in docs/qa.md.\",\"qa_known\":false},{\"file\":\"scripts/codex_review_status.py\",\"line\":33,\"kind\":\"identity-validation\",\"claim\":\"A non-Codex GitHub account can inject state markers and control the reported advisory status.\",\"evidence\":\"Author filtering uses `login.startswith(\\\"chatgpt-codex-connector\\\")`. A valid distinct login such as `chatgpt-codex-connector-evil` passes this check, and no exact-login allowlist or bot-type check is applied. Such an account can post the marker format and cause observations that yield CLEAN, FINDINGS, PENDING, or STALE contrary to the documented Codex-only status claim.\",\"qa_known\":false}],\"assessment\":\"The core state classification is conservative, but the command has an incomplete evidence fetch for long PRs and an impersonable author check. No QA evidence was supplied.\"}",
+  "final_sha256": "1692552bcf145e1dd424f2defe6ae52a51ae9a21226189cc7f665a65cb0a88b7",
+  "capture_sha256": "09eae155a068943845b9f6692d6d94a4170a5d88171feb0b84d891347132f9a3",
+  "response_sha256": "5240fb83e61eae46aa6dd9b7c55b68b76d7733f5d9df1d3cbbee4f912a33aaac",
+  "seconds": 161.355,
+  "status": "COMPLETE"
+}
