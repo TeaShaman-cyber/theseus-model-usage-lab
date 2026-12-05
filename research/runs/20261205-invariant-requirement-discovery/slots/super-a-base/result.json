@@ -1,0 +1,30 @@
+{
+  "id": "super-a-base",
+  "wire_sha256": "39229df6a6224f8f2481dce9b59c3413598704662c45677cb826e2abcf022184",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3309,
+    "completion_tokens": 21635,
+    "total_tokens": 24944
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.581,
+  "stream_done": true,
+  "output_chars": 621,
+  "reasoning_chars": 90627,
+  "reasoning_present": true,
+  "first_event_seconds": 0.731,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 21494,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect is established from the provided materials. On valid inputs, report.py/run.sh are consistent with the README: unknowns are preserved (not 0%/100%), branch coverage is preferred with line as fallback, per-unit span/kind/covered-total/complexity/score/reason are recorded, no score-based gate is introduced, and the run enforces a clean tracked tree plus an unused output directory. The crapper package internals (parse_lcov, functions_in_file, crap_score) were not supplied, so coverage parsing, function extraction, and CRAP scoring are not assessed here.\"}",
+  "final_sha256": "76538ade92254d53bcc60c8373e3f0bca8bc1f8d0112ecb866cdf658d0f22dc6",
+  "capture_sha256": "ab09626bb8dc8078c2ef348b47aba9383b812df4a65a7b087d374e0128797277",
+  "response_sha256": "08ba02c9a4de9a173b09acbe7ab80e26db8885d45652cffee1ad42f3f8bb6696",
+  "seconds": 187.917,
+  "status": "COMPLETE"
+}
