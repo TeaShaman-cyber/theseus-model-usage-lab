@@ -1,0 +1,30 @@
+{
+  "id": "super-b-rule",
+  "wire_sha256": "66b71fbe50da8902aab5191052106eaaaaa4c98123c603c126b2b8f3076963ca",
+  "prompt_sha256": "cf7353471c6feac471ee4fd0ba8df1bf15244500bbb2390b51220d47b138fc80",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3375,
+    "completion_tokens": 13527,
+    "total_tokens": 16902
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.508,
+  "stream_done": true,
+  "output_chars": 502,
+  "reasoning_chars": 56793,
+  "reasoning_present": true,
+  "first_event_seconds": 0.733,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 13422,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect is established on valid inputs from the provided sources. The dirty-source guard, output-file guard, set -e propagation of test/coverage failures, and unmeasured-function UNKNOWN handling (rather than 0% or 100%) all satisfy the documented advisory contract; the stated limitations (V8 branch-identity instability, non-comparable procedural SQL CRAP, narrow SQL profiling) are explicitly documented limitations, not established defects.\"}",
+  "final_sha256": "8ba938d301405395833e487930067ea3a8aafb600b6c185fe62325021769b097",
+  "capture_sha256": "63a00acf277049a9b390b104f9f80248b1a9966b3c7cdd469f4e1a57e687c807",
+  "response_sha256": "53d7871f03630128d2115f3773c8a86249ec61b98a5fd5ca590be3fcfc6eec45",
+  "seconds": 156.166,
+  "status": "COMPLETE"
+}

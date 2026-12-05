@@ -1,0 +1,30 @@
+{
+  "id": "lightning-b-rule",
+  "wire_sha256": "9091cf6b11d8114291e4491fa61141cf582f7ca46c9f8d879733f0379b03220c",
+  "prompt_sha256": "cf7353471c6feac471ee4fd0ba8df1bf15244500bbb2390b51220d47b138fc80",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3375,
+    "completion_tokens": 9676,
+    "total_tokens": 13051
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.374,
+  "stream_done": true,
+  "output_chars": 650,
+  "reasoning_chars": 39776,
+  "reasoning_present": true,
+  "first_event_seconds": 0.541,
+  "finish": "stop",
+  "cached_tokens": 2112,
+  "reasoning_tokens": 9551,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No behavioral defects established; all reviewed scripts correctly distinguish operation completion from success conditions on valid inputs. Exit codes reflect test/run outcomes, output files (crap.json, crap.md) are generated only when preceding steps succeed, and empty/partial coverage cases are handled with UNKNOWN status rather than spurious success signals. The invariant check confirms that operation finish (script exit) aligns with success condition satisfaction (exit 0 when all commands pass; non-zero when they fail), and consumer decisions based on exit codes and file presence are well-supported.\"\n}",
+  "final_sha256": "0fe7e1905b61a82596330d80fcb7cf9905eada757c25f923bc9d4fd7659e54ee",
+  "capture_sha256": "644e7310e615b23c1e595c97b17e11b1f73d23760b08186e9728664e8db84c16",
+  "response_sha256": "e4fe7b4b9a886e3df12416e38e97e991eda323e4c8e4d9d9b377a2b685214158",
+  "seconds": 64.812,
+  "status": "COMPLETE"
+}
