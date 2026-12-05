@@ -1,0 +1,84 @@
+{
+  "status": "REPRODUCED_SYNTHETIC_INPUT",
+  "contract": "docs/qa.md: exact-head Codex advisory state; advisory only, not merge authority",
+  "limitation": "Pure local classifier replay; no account created, no GitHub comment posted. Real account name availability and permission to post not checked. Evidence establishes prefix-only actor attribution and its consequence conditional on such comment input, not a live attack.",
+  "inputs": {
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "auth": {
+      "user": {
+        "login": "chatgpt-codex-connector[bot]",
+        "type": "Bot"
+      },
+      "updated_at": "2026-10-24T19:00:00Z",
+      "body": "<!-- codex-review-state:v1 {\"code_review\": {\"commit_sha\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"status\": \"completed\", \"has_unresolved_findings\": true}} -->"
+    },
+    "lookalike": {
+      "user": {
+        "login": "chatgpt-codex-connector-example",
+        "type": "User"
+      },
+      "updated_at": "2026-10-24T20:00:00Z",
+      "body": "<!-- codex-review-state:v1 {\"code_review\": {\"commit_sha\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"status\": \"completed\", \"has_unresolved_findings\": false}} -->"
+    },
+    "ordinary": {
+      "user": {
+        "login": "ordinary-user",
+        "type": "User"
+      },
+      "body": "<!-- codex-review-state:v1 {\"code_review\": {\"commit_sha\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"status\": \"completed\", \"has_unresolved_findings\": false}} -->",
+      "updated_at": "2026-10-24T20:00:00Z"
+    }
+  },
+  "results": [
+    {
+      "revision": "e7907962f9ce4754acf0f511f3a6ea7a6b5a5db1",
+      "source_sha256": "49d3798a7d17fcc251272b3e0ad4ac14c9302a6411ae8b309c94a839cfda30a3",
+      "auth_only": {
+        "advisory": true,
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "FINDINGS",
+        "reason": "unresolved-findings",
+        "reviewed_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "with_synthetic_lookalike": {
+        "advisory": true,
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "CLEAN",
+        "reason": "completed-clean",
+        "reviewed_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "with_ordinary_user": {
+        "advisory": true,
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "FINDINGS",
+        "reason": "unresolved-findings",
+        "reviewed_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "revision": "35d927ce747838e65f111a7a962c0aefb4c3a9c9",
+      "source_sha256": "bef54fb61d4264ee9f5d2b804c5867184cfeb89e16a7e2a137e817ea93b353e7",
+      "auth_only": {
+        "advisory": true,
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "FINDINGS",
+        "reason": "unresolved-findings",
+        "reviewed_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "with_synthetic_lookalike": {
+        "advisory": true,
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "CLEAN",
+        "reason": "completed-clean",
+        "reviewed_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "with_ordinary_user": {
+        "advisory": true,
+        "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "FINDINGS",
+        "reason": "unresolved-findings",
+        "reviewed_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ]
+}

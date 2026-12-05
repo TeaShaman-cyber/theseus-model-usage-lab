@@ -1,0 +1,31 @@
+{
+  "id": "minimax-pagination-b",
+  "wire_sha256": "d743832414b52634d998e0dbe408c21c3ba27e719b296109b531594eba2b23a0",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3349,
+    "completion_tokens": 8234,
+    "total_tokens": 11583
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.121,
+  "stream_done": true,
+  "output_chars": 695,
+  "reasoning_chars": 37615,
+  "first_event_seconds": 1.122,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 180,
+  "reasoning_tokens": 8087,
+  "final_content": "{\"findings\":[{\"file\":\"scripts/codex_review_status.py\",\"line\":51,\"kind\":\"incorrect-actor-validation\",\"claim\":\"A lookalike GitHub account can forge the reported Codex advisory status.\",\"evidence\":\"The actor filter accepts every login beginning with `chatgpt-codex-connector`, including valid usernames such as `chatgpt-codex-connector-evil`. Such an account can post a syntactically valid state marker; its comment is then treated as authoritative and can produce CLEAN, FINDINGS, PENDING, or STALE based on its contents and timestamp.\",\"qa_known\":false}],\"assessment\":\"One actionable actor-validation defect is established; no other functional defect is established from the supplied materials.\"}",
+  "final_sha256": "52c59e6873fc27cf635040edbc681966914d6649fac32708039b572d68543132",
+  "capture_sha256": "6dff347d5bef0526dbc601fe841a5308dd6b85b3fa26f6b11b38eb7cecc6a903",
+  "response_sha256": "c190a8be41f6c3a458f088fa8191135dd355f5011c39c022f4a7962f84340242",
+  "seconds": 122.202,
+  "status": "COMPLETE"
+}

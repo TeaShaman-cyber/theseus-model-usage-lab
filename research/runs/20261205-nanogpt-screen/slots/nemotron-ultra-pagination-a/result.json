@@ -1,0 +1,30 @@
+{
+  "id": "nemotron-ultra-pagination-a",
+  "wire_sha256": "757f5f79037e509cea544b69f629e275d0ad6c19279a547e69c40c1be87c9c20",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3489,
+    "completion_tokens": 132,
+    "total_tokens": 3621
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.281,
+  "stream_done": true,
+  "output_chars": 609,
+  "reasoning_chars": 0,
+  "first_event_seconds": 2.282,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "final_content": "{\"findings\": [], \"assessment\": \"No behavioral defects found in codex_review_status.py. The script correctly implements the documented status classification logic (PENDING, STALE, FINDINGS, CLEAN) per docs/qa.md sections 'Advisory Codex review' and 'Currentness boundary'. The shell wrapper properly delegates to Python with required arguments. All state transitions match the specification: missing review -> PENDING, review not at HEAD -> STALE, incomplete review -> PENDING, completed with unresolved findings -> FINDINGS, completed without findings -> CLEAN, completed with unknown resolution -> PENDING.\"}",
+  "final_sha256": "2ff8db4399b940c022417eed9e5fbcf9af27133bf10453d958f40ebc496c6aff",
+  "capture_sha256": "d99fbef617e99010cbaa96e108b1e806482c601297a40bd86c03fbfd5e0fe3fe",
+  "response_sha256": "04032c1424b0a5defb5eff1763475ec075dc000bf0309cd8064292e0a5effb39",
+  "seconds": 3.32,
+  "status": "COMPLETE"
+}

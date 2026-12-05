@@ -1,0 +1,31 @@
+{
+  "id": "glm-pagination-b",
+  "wire_sha256": "8af772dcf2396f0760eeba48db92f83a6f954f5c813a4c2613b995a9fc242922",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3242,
+    "completion_tokens": 3373,
+    "total_tokens": 6615
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 3.443,
+  "stream_done": true,
+  "output_chars": 1703,
+  "reasoning_chars": 12655,
+  "first_event_seconds": 3.443,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 2965,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"scripts/codex_review_status.py\",\n      \"line\": 51,\n      \"kind\": \"misclassification-of-evidence\",\n      \"claim\": \"Any GitHub account whose login merely begins with \\\"chatgpt-codex-connector\\\" (e.g. \\\"chatgpt-codex-connector-fake\\\") is treated as the authoritative Codex reviewer, so a non-Codex commenter can inject a forged state marker and flip the reported advisory status (e.g. to CLEAN or FINDINGS) for the exact head.\",\n      \"evidence\": \"Line 12 defines CODEX_LOGIN_PREFIX = \\\"chatgpt-codex-connector\\\" and line 51 filters with login.startswith(CODEX_LOGIN_PREFIX); there is no exact-login check (the real bot login is \\\"chatgpt-codex-connector[bot]\\\") and no user-type/bot verification. Because comments are taken from the public issue-comment stream (tools/pr/codex-review-status.sh line 19) and the state is read from the comment body (line 53), a lookalike account posting a body containing a well-formed \\\"<!-- codex-review-state:v1 {...} -->\\\" line with commit_sha equal to the PR head will be accepted as a Codex observation and can determine the PENDING/FINDINGS/CLEAN/STALE result. This contradicts docs/qa.md lines 40-46, which present the tool as reporting the advisory state of the Codex review specifically.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The marker parsing, pagination normalization, and head-SHA/STALE/CLEAN/FINDINGS state machine otherwise behave consistently with the documented contract on valid inputs; the one established defect is that reviewer identity is matched by login prefix only, allowing forged advisory states from lookalike accounts. No QA evidence was provided, so qa_known is false for the finding.\"\n}",
+  "final_sha256": "db7c65f9318031af1a8fb77f6f4a2c5b3ab20f7af74c9598c1336b64c050d75a",
+  "capture_sha256": "a4e5d5e1f87d1e6d6311976e387833725b1eec6b23845eb76c1fef8d94534e08",
+  "response_sha256": "92185bb1858897c849a511b010b809d14e9614c32a85d938837443d62fb73268",
+  "seconds": 81.124,
+  "status": "COMPLETE"
+}

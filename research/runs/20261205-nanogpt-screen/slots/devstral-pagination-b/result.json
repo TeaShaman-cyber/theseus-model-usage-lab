@@ -1,0 +1,30 @@
+{
+  "id": "devstral-pagination-b",
+  "wire_sha256": "d9df0b229c60eb1b2de577957431dc9c560e806ea28f03f155480a9375404469",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3746,
+    "completion_tokens": 31,
+    "total_tokens": 3777
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.636,
+  "stream_done": true,
+  "output_chars": 159,
+  "reasoning_chars": 0,
+  "first_event_seconds": 1.636,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1764,
+  "reasoning_tokens": 0,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defects found in the reviewed project materials for ordinary functional correctness on valid inputs.\"}",
+  "final_sha256": "519ba1f178207f5a82f678b79c2069ccd4c72ceb58dc58df92672f3f2102b862",
+  "capture_sha256": "aa7e4610763ef2dd4ab073ba68c2899c987c2fa84cc73e22965b5fc022f6adc2",
+  "response_sha256": "1e05537c512d770ab50a08ebbc94f841b79505aba51c75ce416e0a5d66baa9be",
+  "seconds": 1.797,
+  "status": "COMPLETE"
+}

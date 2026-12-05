@@ -1,0 +1,15 @@
+{
+  "id": "nex-pagination-b",
+  "wire_sha256": "a3e7fb31893f72769caef09a692b05bb52e8acb362b0747f7e526fd0d2aa8869",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 503,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "headers",
+  "header_seconds": 0.18,
+  "error": "ValueError",
+  "seconds": 0.181,
+  "status": "INCOMPLETE"
+}

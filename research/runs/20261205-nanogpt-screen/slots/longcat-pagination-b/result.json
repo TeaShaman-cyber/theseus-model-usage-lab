@@ -1,0 +1,15 @@
+{
+  "id": "longcat-pagination-b",
+  "wire_sha256": "ed4d27240e2c575994f88595a3f7d7f97a614c3d58971e28e7ed70afb164168e",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 503,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "headers",
+  "header_seconds": 0.132,
+  "error": "ValueError",
+  "seconds": 0.133,
+  "status": "INCOMPLETE"
+}

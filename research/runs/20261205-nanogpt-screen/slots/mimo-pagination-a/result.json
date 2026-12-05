@@ -1,0 +1,31 @@
+{
+  "id": "mimo-pagination-a",
+  "wire_sha256": "69bc16941ec12609d5a96002afde96d92f97f24e68de4f0bf4cfda456ad95c6c",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3307,
+    "completion_tokens": 7924,
+    "total_tokens": 11231
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.443,
+  "stream_done": true,
+  "output_chars": 1465,
+  "reasoning_chars": 31623,
+  "first_event_seconds": 1.443,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 7558,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"tools/pr/codex-review-status.sh\",\n      \"line\": 19,\n      \"kind\": \"pagination\",\n      \"claim\": \"Only the first page of issue comments (at most 100) is fetched, so for any PR with more than 100 issue comments the Codex state comment is silently omitted and the tool reports the wrong head review state (PENDING \\\"review-summary-missing\\\", or STALE) instead of the actual CLEAN/FINDINGS state.\",\n      \"evidence\": \"Line 19 runs `gh api \\\"/repos/$REPO/issues/$PR/comments?per_page=100\\\" > \\\"$TMP\\\"` with no `--paginate` and no page iteration; the GitHub List-issue-comments endpoint is ordered oldest-first and caps at 100 items per call, so once a PR thread exceeds 100 comments the newest Codex summary comment lands beyond page 1 and is never passed to the classifier. scripts/codex_review_status.py:30-48 then finds no observations and emits `{\\\"status\\\": \\\"PENDING\\\", \\\"reason\\\": \\\"review-summary-missing\\\"}`. docs/qa.md:46 promises the command reports \\\"the current exact-head advisory state\\\" for an arbitrary PR, and there is no count guard or truncation warning to bound that claim.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The marker parsing and PENDING/FINDINGS/CLEAN/STALE classification in scripts/codex_review_status.py match the documented contract; the single established defect is the one-page comment fetch in the shell wrapper, which truncates long PR threads and misreports the advisory state.\"\n}",
+  "final_sha256": "90a7dc8a6adee6a72aa329f521d5f7ecd0b4e6a111a6d05f4b68e2cdd4604d3d",
+  "capture_sha256": "bd5bfdfb521f65fb15826cbb2f56c7a3e21026878fea84238560d602549c38d9",
+  "response_sha256": "25730edc21841193baf20c1cd51b3036ec26ddb5b9110ffbca4db673a58be277",
+  "seconds": 62.052,
+  "status": "COMPLETE"
+}

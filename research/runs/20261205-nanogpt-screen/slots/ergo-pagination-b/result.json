@@ -1,0 +1,31 @@
+{
+  "id": "ergo-pagination-b",
+  "wire_sha256": "bb85605462d9d2d13704ecf542badb97af8965217c11cf26a52ffca085cba0a3",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3926,
+    "completion_tokens": 10858,
+    "total_tokens": 14784
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.694,
+  "stream_done": true,
+  "output_chars": 138,
+  "reasoning_chars": 45874,
+  "first_event_seconds": 1.695,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 10836,
+  "final_content": "{\"findings\":[],\"assessment\":\"No actionable functional defect is established from the supplied documentation and source for valid inputs.\"}",
+  "final_sha256": "93cbe20b856854b1f2256f4236d73d81bce88c09b96a35701a29b41af9844bad",
+  "capture_sha256": "32a6e88f8c6142d4d29701df3a14beb1c5b1859d5e45d8d6b63e29d8f84b9704",
+  "response_sha256": "a045420b788514428855793a5f8d9c10c1843903ebb6dd2cd51095828a37ddde",
+  "seconds": 102.59,
+  "status": "COMPLETE"
+}

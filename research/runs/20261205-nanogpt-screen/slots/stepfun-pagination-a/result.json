@@ -1,0 +1,30 @@
+{
+  "id": "stepfun-pagination-a",
+  "wire_sha256": "86ba1f7e1ae07cb42474e0554f0b3e68c2f62babd87fbdf78e42d0ab755de558",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3076,
+    "completion_tokens": 8227,
+    "total_tokens": 11303
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.218,
+  "stream_done": true,
+  "output_chars": 691,
+  "reasoning_chars": 33808,
+  "first_event_seconds": 2.218,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"tools/pr/codex-review-status.sh\",\n      \"line\": 19,\n      \"kind\": \"behavioral defect\",\n      \"claim\": \"The script only retrieves up to 100 PR comments, causing it to miss codex review comments on PRs with more than 100 comments and potentially report incorrect status.\",\n      \"evidence\": \"Line 19: $GH_BIN api \\\"/repos/$REPO/issues/$PR/comments?per_page=100\\\" > \\\"$TMP\\\" — no pagination handling.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"Functional correctness is generally sound, but the pagination limitation in codex-review-status.sh can lead to false STALE/PENDING status for large PRs. No other defects identified on valid inputs.\"\n}",
+  "final_sha256": "88e67deaa853386e13b1f37b3f90fc1a94f31c5346c86be93e85fdf513a51f4e",
+  "capture_sha256": "a358054e944cb47b3151c056b32865f997fe7bbf20dc02a5324f3657c585ba3e",
+  "response_sha256": "105f8f0dcd49ef85190f338a674259f58cff7b09866a83461d6246c40c35c413",
+  "seconds": 78.636,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "hy4-pagination-a",
+  "wire_sha256": "5451b91c5963a2322089a787ca0754a97b98f78433193d7750527b7c931212aa",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3070,
+    "completion_tokens": 16192,
+    "total_tokens": 19262
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.342,
+  "stream_done": true,
+  "output_chars": 1377,
+  "reasoning_chars": 61808,
+  "first_event_seconds": 2.342,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 15846,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"tools/pr/codex-review-status.sh\",\n      \"line\": 19,\n      \"kind\": \"functional\",\n      \"claim\": \"The command retrieves only the first page of up to 100 PR issue comments and performs no pagination, so a Codex review marker that is not in the oldest 100 comments is never passed to codex_review_status.py. For a PR with more than 100 issue comments this makes the tool report PENDING (review-summary-missing) or STALE instead of the true head-matched FINDINGS/CLEAN state, contradicting the documented behavior that it reports the current exact-head advisory state.\",\n      \"evidence\": \"tools/pr/codex-review-status.sh:19 calls `$GH_BIN api \\\"/repos/$REPO/issues/$PR/comments?per_page=100\\\" > \\\"$TMP\\\"` with no page loop and without `--paginate`/`--slurp`, so only the first page is saved. scripts/codex_review_status.py loads just that file (line 103) and matches `commit_sha` to `--head` (lines 50-58); later pages are unavailable, so no head-matched review can be classified.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"One established functional defect: comment fetch is limited to the first 100 PR comments, which can hide the Codex marker on long PR threads. Classification logic in codex_review_status.py conforms to documented PENDING/FINDINGS/CLEAN/STALE states; no other defect is established from supplied materials.\"\n}",
+  "final_sha256": "53e923fa1d9c416fabb3f7cd20a071a5679e3f36615917ffc22de99da029657b",
+  "capture_sha256": "c3fd70f331df8e38c0fcaa0a4896f2626b677309a5b9d1c51286d5c64f877443",
+  "response_sha256": "9576dd32458b7571f88e053b7c7ead9ef5a08030b86c41c7573b93593c50c063",
+  "seconds": 190.027,
+  "status": "COMPLETE"
+}

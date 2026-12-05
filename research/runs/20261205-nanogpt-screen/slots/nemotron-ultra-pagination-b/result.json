@@ -1,0 +1,30 @@
+{
+  "id": "nemotron-ultra-pagination-b",
+  "wire_sha256": "c69e0db1d0a356cc43ad861f4a5a49de556b912f13d474f1c63c072254475879",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3747,
+    "completion_tokens": 55,
+    "total_tokens": 3802
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.865,
+  "stream_done": true,
+  "output_chars": 285,
+  "reasoning_chars": 0,
+  "first_event_seconds": 0.866,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "final_content": "{\"findings\": [], \"assessment\": \"No functional correctness defects found in the supplied project materials. The scripts implement the documented Codex review status logic correctly and handle valid inputs (GitHub comments with Codex state markers) per the specification in docs/qa.md.\"}",
+  "final_sha256": "34eb7dfdfb945b5ea2cf215fc724df1d3224d3aba66e7648031843e7d98838d9",
+  "capture_sha256": "ecf563b0be5810dd6c9efc9c22b5b867bd79f832df55a51c54f0b8da6f5cd4d6",
+  "response_sha256": "42f11a49a484ea8f3f00a313689a927668b66ece3617ab600297de8831f6d65d",
+  "seconds": 1.456,
+  "status": "COMPLETE"
+}

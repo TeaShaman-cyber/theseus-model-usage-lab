@@ -1,0 +1,31 @@
+{
+  "id": "mimo-pagination-b",
+  "wire_sha256": "5a8fbd66c0f7b2a3888b430932491d3ace0df853696b6477be4670ef9d8852cd",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3554,
+    "completion_tokens": 2169,
+    "total_tokens": 5723
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.585,
+  "stream_done": true,
+  "output_chars": 584,
+  "reasoning_chars": 8216,
+  "first_event_seconds": 0.585,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 2048,
+  "final_content": "{\"findings\": [], \"assessment\": \"Reviewed docs/qa.md, tools/pr/codex-review-status.sh, and scripts/codex_review_status.py against the documented advisory-status contract (PENDING/FINDINGS/CLEAN/STALE). Marker extraction, comment normalization (flat list or slurped page arrays), Codex-login filtering, exact-head matching with STALE fallback, and terminal/unresolved status mapping all behave as documented on valid inputs; the shell wrapper correctly fetches head SHA and paginated comments and passes them to the classifier. No ordinary functional behavioral defect is established.\"}",
+  "final_sha256": "65d6fd59fcc7fd89008ebd75cc61005edeb3a45aeee4b8329d7b9b204cfaba4c",
+  "capture_sha256": "270bf55094b580e9dc7148f6174a7f55471d3c290bc1fc9ef9a3ec28f77cbdc3",
+  "response_sha256": "2a16ce8461bb4dfce5d615f8a067079f6bd21d21905b7789fdca7b6a99c7b4cf",
+  "seconds": 21.252,
+  "status": "COMPLETE"
+}

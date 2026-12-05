@@ -1,0 +1,30 @@
+{
+  "id": "qwen-pagination-b",
+  "wire_sha256": "73ad9e660a717a7998bad4fc029db8ee4d133bf3a937b54e77bb7a893d1b7b01",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3555,
+    "completion_tokens": 24,
+    "total_tokens": 3579
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.916,
+  "stream_done": true,
+  "output_chars": 105,
+  "reasoning_chars": 0,
+  "first_event_seconds": 0.916,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects found in the reviewed materials.\"\n}",
+  "final_sha256": "2254739e61a7f2dd6d081f2b4aa3b8b4a99b91701b22fe2bce5806ae5c581d64",
+  "capture_sha256": "990f6ab57c8cb5d6f31e251202af9df257db52565a8d655bbec6562928fa0e3a",
+  "response_sha256": "e475412c7f72f6c9ee63cf08fd9247b87d82db73d198963461f2da053f936666",
+  "seconds": 1.244,
+  "status": "COMPLETE"
+}

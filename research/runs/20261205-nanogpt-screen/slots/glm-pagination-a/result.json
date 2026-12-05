@@ -1,0 +1,31 @@
+{
+  "id": "glm-pagination-a",
+  "wire_sha256": "da2001686f1b3251f3e4ce1656df10abe688ae3fa3fc2e67fdd6f42ccecc014b",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3015,
+    "completion_tokens": 2290,
+    "total_tokens": 5305
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.652,
+  "stream_done": true,
+  "output_chars": 1367,
+  "reasoning_chars": 8721,
+  "first_event_seconds": 2.653,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 1979,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"tools/pr/codex-review-status.sh\",\n      \"line\": 19,\n      \"kind\": \"truncated-input\",\n      \"claim\": \"The tool reports the current exact-head advisory state from the PR's issue comments.\",\n      \"evidence\": \"`$GH_BIN api \\\"/repos/$REPO/issues/$PR/comments?per_page=100\\\"` fetches only a single page (max 100 comments) with no `--paginate` or page loop. The GitHub issue-comments endpoint returns comments in ascending creation order, so on a PR with more than 100 issue comments the newest comments are dropped. Since the Codex connector posts its state as (new or edited) comments, the newest marker comment for the current head can be missing from the captured JSON, causing scripts/codex_review_status.py to emit a false `PENDING` (`review-summary-missing`) or a false `STALE` (`review-not-for-head`) instead of the actual head state, contradicting the documented contract in docs/qa.md line 46.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The Python classifier handles the documented marker format, head-SHA matching, terminal/non-terminal states, and unknown-resolution cases correctly. The shell wrapper, however, samples only the first 100 issue comments without pagination, so the reported advisory status can be wrong for busy PRs; otherwise no behavioral defects were established in the supplied materials.\"\n}",
+  "final_sha256": "a12f7a6f4ed48f9be62d9d719521c45bf2a76c722153e4941a9a1716d8d1d7b0",
+  "capture_sha256": "822554a68e9208d79c1162d1eaf98a9fae22925ed329cefadebae5c6afbaa302",
+  "response_sha256": "89ee9195473a24f5ba62a82f5bf4e19ec0dda155588fe523ef88b4166795b2ba",
+  "seconds": 53.633,
+  "status": "COMPLETE"
+}

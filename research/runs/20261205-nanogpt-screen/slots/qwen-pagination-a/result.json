@@ -1,0 +1,30 @@
+{
+  "id": "qwen-pagination-a",
+  "wire_sha256": "b3d1bc527cb6ce9489afc1aa5995d037505d9b687d0cddbd8e1944a363c04d81",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3308,
+    "completion_tokens": 36,
+    "total_tokens": 3344
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.853,
+  "stream_done": true,
+  "output_chars": 182,
+  "reasoning_chars": 0,
+  "first_event_seconds": 0.853,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No functional correctness defects found in the provided materials. All scripts and documentation align with stated behaviors and QA processes.\"\n}",
+  "final_sha256": "3e00961954c584c5bb1cf528bf15b96ae338539ead7b13f0c0a822de44a86fde",
+  "capture_sha256": "c8f0ce26f23a2568c8ef4afff88cb67ada81fc7014a360d9b4a9bcb2bafe8889",
+  "response_sha256": "a32e30573b7f40029f8049235bed8b3cceefe946d4170558be9112a5442f072e",
+  "seconds": 1.373,
+  "status": "COMPLETE"
+}

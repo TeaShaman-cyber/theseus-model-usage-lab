@@ -1,0 +1,23 @@
+{
+  "id": "kimi-pagination-a",
+  "wire_sha256": "cce6ede37541bec452e961c04a1e9a65ac97153d4c0b493f6bd5090210f2cac9",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "body",
+  "header_seconds": 1.032,
+  "stream_done": false,
+  "output_chars": 0,
+  "reasoning_chars": 18502,
+  "first_event_seconds": 1.032,
+  "reasoning_present": true,
+  "error": "DeadlineExpired",
+  "deadline_kind": "BODY_TIMEOUT",
+  "capture_sha256": "7376f682bc3fd6835111db5cbb593438067717a5101b8b7c2815874a6fb58ea8",
+  "response_sha256": "4262e3e12f8893d4092dcf154250b1fa67611cbe9e76dd7245627922dd1fea4b",
+  "seconds": 241.039,
+  "status": "INCOMPLETE"
+}

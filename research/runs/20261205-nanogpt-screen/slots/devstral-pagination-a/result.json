@@ -1,0 +1,30 @@
+{
+  "id": "devstral-pagination-a",
+  "wire_sha256": "cd8aa7865dbe8d8b7e2aeec9760eb2cbaf07c5c7d84d7066ffe79e96d2938cac",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3488,
+    "completion_tokens": 134,
+    "total_tokens": 3622
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.138,
+  "stream_done": true,
+  "output_chars": 573,
+  "reasoning_chars": 0,
+  "first_event_seconds": 1.139,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "final_content": "{\"findings\": [{\"file\": \"scripts/codex_review_status.py\", \"line\": 103, \"kind\": \"missing_validation\", \"claim\": \"Input validation for comments JSON structure is insufficient\", \"evidence\": \"The code checks if comments is a list but does not validate that each list item contains required fields (e.g., 'user', 'body') before processing. If a comment object lacks 'user' or 'body', the script will attempt to process invalid data structures without warning.\", \"qa_known\": false}], \"assessment\": \"Actionable defect identified in input validation for Codex review status script.\"}",
+  "final_sha256": "6a910d4fdf9494ba3b79103a63e39e14deb3e6d847afc9ef8faf05605d8c8f38",
+  "capture_sha256": "6305182736d23ed6200924a6cb2d7167903bb602f201f939be5b8429c81fb9a7",
+  "response_sha256": "1896f088dbe7e49cab8935428d3c7635544d7ebb9390e6ff1db5bd3f0406ab45",
+  "seconds": 1.996,
+  "status": "COMPLETE"
+}

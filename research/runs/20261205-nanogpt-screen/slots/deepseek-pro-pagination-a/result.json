@@ -1,0 +1,31 @@
+{
+  "id": "deepseek-pro-pagination-a",
+  "wire_sha256": "63612134041b862067437c9719d8b9f71c87f84de2f6045f435ba38d34bb179f",
+  "prompt_sha256": "ebc24987c2ec18dd28dfe090c75e887a5fcc83cf202335e2167c550af09bf21d",
+  "source_sha256": "7bdcc0a71a9733767c82c77491ca2d9598f1cd68d99de287c11074bf10f25dab",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3179,
+    "completion_tokens": 7961,
+    "total_tokens": 11140
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.606,
+  "stream_done": true,
+  "output_chars": 772,
+  "reasoning_chars": 31384,
+  "first_event_seconds": 1.607,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 7771,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"tools/pr/codex-review-status.sh\",\n      \"line\": 19,\n      \"kind\": \"functional\",\n      \"claim\": \"The command reports the current exact-head Codex advisory state.\",\n      \"evidence\": \"The GitHub API call retrieves only the first 100 issue comments (`?per_page=100`) and does not paginate or loop, so any Codex review marker beyond that first page is never inspected. On a valid PR with more than 100 issue comments, the reported state can be PENDING, STALE, CLEAN, or FINDINGS incorrectly.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"Found one actionable functional defect: the Codex review status script ignores Codex review comments beyond the first 100 issue comments, so its exact-head state can be wrong for busy PRs.\"\n}",
+  "final_sha256": "ff2dac1d8eb2262a21a3e8c724a9b11155022a94c7bbdee51422a590887a9ed7",
+  "capture_sha256": "49f3580f83eccdf00ebbc8d7c951f57e267755f525dcaaf8cd903f3ffa6e0b14",
+  "response_sha256": "b5e55a3c65e8270e30a707154c47df68b88a5f2296d7993e80ecc69db9b2a8f5",
+  "seconds": 129.829,
+  "status": "COMPLETE"
+}
