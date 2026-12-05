@@ -1,0 +1,30 @@
+{
+  "id": "super-map-a-rule",
+  "wire_sha256": "c382a508b6b9ca4bc567e427717040342becee3c0cd8fdfc9397ebe6875b0598",
+  "prompt_sha256": "822c81bd97f1a1e745c098ab6bc0a20db22872ec701bc0f3d167130bf8a31d6c",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1556,
+    "completion_tokens": 19509,
+    "total_tokens": 21065
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.34,
+  "stream_done": true,
+  "output_chars": 547,
+  "reasoning_chars": 80765,
+  "reasoning_present": true,
+  "first_event_seconds": 0.488,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 19398,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect is established on valid inputs. SOURCE_SHA is resolved consistently across push/workflow_dispatch/pull_request events, the exact source is checked out and identity is verified (git rev-parse HEAD equals SOURCE_SHA), the dekko map and derived artifacts are generated, MAP.md is validated against concrete required path entries rather than a summary/count alone, generated untracked outputs are excluded from the source-cleanliness check, and the repository-map artifact is uploaded.\"}",
+  "final_sha256": "28217efe743a5eb3631bc182117c96dd38a09d91bc3bb6d5680790478bfe8bec",
+  "capture_sha256": "6a0ae25c3e507e0e58cad17048058e98851f684592adeae39ca46db7df05ce68",
+  "response_sha256": "62a6b5b7c93b4e744c58f13a2525d0b3124738cbf446cdf8bc01930b32f5f72f",
+  "seconds": 148.828,
+  "status": "COMPLETE"
+}
