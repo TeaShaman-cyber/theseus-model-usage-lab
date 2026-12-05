@@ -1,0 +1,156 @@
+{
+  "combined_navigation": {
+    "excluded": [],
+    "excluded_but_present": [],
+    "matched": [
+      "functions/router",
+      "functions/shard",
+      "session_search/barn_recovery.py",
+      "session_search/chatgpt_export.py",
+      "session_search/corpus_store.py",
+      "session_search/deepseek_export.py",
+      "session_search/shard_integrity.py",
+      "session_search/speed_booster_export.py",
+      "session_search/xai_export.py"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "unknown": [],
+    "unknown_but_present": []
+  },
+  "comparison_unit": "declared required path literal",
+  "limit": "uses previously replayed neutral projection; literal navigation only, not parsed membership or all repo paths",
+  "observed_rows": {
+    "functions/router": {
+      "detail_pages": [
+        "map/functions-router.md"
+      ],
+      "git_type": "040000 tree",
+      "literal": "functions/router",
+      "map_rows": 5,
+      "parsed_rows": 5,
+      "root_literal": true
+    },
+    "functions/shard": {
+      "detail_pages": [
+        "map/functions-shard.md"
+      ],
+      "git_type": "040000 tree",
+      "literal": "functions/shard",
+      "map_rows": 3,
+      "parsed_rows": 3,
+      "root_literal": true
+    },
+    "session_search/barn_recovery.py": {
+      "detail_pages": [
+        "map/session-search.md"
+      ],
+      "git_type": "100644 blob",
+      "literal": "session_search/barn_recovery.py",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false
+    },
+    "session_search/chatgpt_export.py": {
+      "detail_pages": [
+        "map/session-search.md"
+      ],
+      "git_type": "100644 blob",
+      "literal": "session_search/chatgpt_export.py",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": true
+    },
+    "session_search/corpus_store.py": {
+      "detail_pages": [
+        "map/session-search.md"
+      ],
+      "git_type": "100644 blob",
+      "literal": "session_search/corpus_store.py",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": true
+    },
+    "session_search/deepseek_export.py": {
+      "detail_pages": [
+        "map/session-search.md"
+      ],
+      "git_type": "100644 blob",
+      "literal": "session_search/deepseek_export.py",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false
+    },
+    "session_search/shard_integrity.py": {
+      "detail_pages": [
+        "map/session-search.md"
+      ],
+      "git_type": "100644 blob",
+      "literal": "session_search/shard_integrity.py",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false
+    },
+    "session_search/speed_booster_export.py": {
+      "detail_pages": [
+        "map/session-search.md"
+      ],
+      "git_type": "100644 blob",
+      "literal": "session_search/speed_booster_export.py",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false
+    },
+    "session_search/xai_export.py": {
+      "detail_pages": [
+        "map/session-search.md"
+      ],
+      "git_type": "100644 blob",
+      "literal": "session_search/xai_export.py",
+      "map_rows": 1,
+      "parsed_rows": 1,
+      "root_literal": false
+    }
+  },
+  "parsed_presence": {
+    "excluded": [],
+    "excluded_but_present": [],
+    "matched": [
+      "functions/router",
+      "functions/shard",
+      "session_search/barn_recovery.py",
+      "session_search/chatgpt_export.py",
+      "session_search/corpus_store.py",
+      "session_search/deepseek_export.py",
+      "session_search/shard_integrity.py",
+      "session_search/speed_booster_export.py",
+      "session_search/xai_export.py"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "unknown": [],
+    "unknown_but_present": []
+  },
+  "projection_sha256": "78cdf691b69a2e6800001cfcc80f4786513eadc417acf6ff4b444bd1840fb217",
+  "root_navigation": {
+    "excluded": [],
+    "excluded_but_present": [],
+    "matched": [
+      "functions/router",
+      "functions/shard",
+      "session_search/chatgpt_export.py",
+      "session_search/corpus_store.py"
+    ],
+    "missing": [
+      "session_search/barn_recovery.py",
+      "session_search/deepseek_export.py",
+      "session_search/shard_integrity.py",
+      "session_search/speed_booster_export.py",
+      "session_search/xai_export.py"
+    ],
+    "unexpected": [],
+    "unknown": [],
+    "unknown_but_present": []
+  },
+  "source_revision": "6d7ba485cb8e6f773520c49874deabf044046bf0"
+}

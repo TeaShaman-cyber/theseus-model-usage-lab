@@ -1,0 +1,553 @@
+{
+  "comparison_unit": "file with at least one AST function definition; not per-function equivalence to Crapper",
+  "exclusion": "zero FunctionDef/AsyncFunctionDef nodes",
+  "lcov_relation": {
+    "excluded": [],
+    "excluded_but_present": [],
+    "matched": [
+      "scripts/alternative_review_status.py",
+      "scripts/arcade_activate_generation.py",
+      "scripts/arcade_inspect_bundle.py",
+      "scripts/arcade_mark_bundle_ready.py",
+      "scripts/arcade_materialize_bundle.py",
+      "scripts/audit_corpus_overlap.py",
+      "scripts/build_portable_runtime.py",
+      "scripts/codex_review_bounded_status.py",
+      "scripts/codex_review_status.py",
+      "scripts/materialize_neon_shard.py",
+      "scripts/plan_neon_shards.py",
+      "scripts/prepare_refresh.py",
+      "scripts/process_retrieval_feedback.py",
+      "scripts/review_gate_required.py",
+      "scripts/shard_bundle.py",
+      "scripts/verify_js_lint.py",
+      "scripts/verify_repo.py",
+      "scripts/verify_session_search_app_overlay.py",
+      "scripts/verify_shard_source.py",
+      "scripts/verify_shell_syntax.py",
+      "scripts/verify_sql_syntax.py",
+      "scripts/verify_strict_json.py",
+      "session_search/__init__.py",
+      "session_search/accepted_membership.py",
+      "session_search/artifact.py",
+      "session_search/artifact_overlap.py",
+      "session_search/barn_recovery.py",
+      "session_search/branch_routing.py",
+      "session_search/candidate_contract.py",
+      "session_search/chatgpt_export.py",
+      "session_search/corpus.py",
+      "session_search/corpus_lock.py",
+      "session_search/corpus_store.py",
+      "session_search/deepseek_export.py",
+      "session_search/feedback_inbox.py",
+      "session_search/feedback_neon.py",
+      "session_search/feedback_refresh.py",
+      "session_search/google_gemini_activity.py",
+      "session_search/handoff.py",
+      "session_search/importer.py",
+      "session_search/neon_materializer.py",
+      "session_search/notebooklm_gemini.py",
+      "session_search/reconciliation.py",
+      "session_search/recovery_handoff.py",
+      "session_search/refresh_handoff_candidate.py",
+      "session_search/refresh_plan.py",
+      "session_search/refresh_readiness.py",
+      "session_search/retrieval_experience.py",
+      "session_search/search.py",
+      "session_search/serving_promotion_readiness.py",
+      "session_search/session_read.py",
+      "session_search/shard_allocation.py",
+      "session_search/shard_bundle.py",
+      "session_search/shard_integrity.py",
+      "session_search/speed_booster_export.py",
+      "session_search/strict_json.py",
+      "session_search/xai_export.py"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "unknown": [],
+    "unknown_but_present": []
+  },
+  "producer_artifact_sha256": {
+    "coverage.ini": "6c1cfbb38f86621ba462d5bd497de13f966b61d608d2d8bd82aab3d45250b1ee",
+    "crap.json": "5ace982fd76c6f0dd6c5de59cc3f20eb1d298599a038cc66f944ab7b87f7dbf5",
+    "js.lcov": "b58717038739a48fb6672bcb2613922d68facdba945cc38deaccfc94ac90ccca",
+    "python.lcov": "67536c389f367300f4d2b3b8d1542d022e05482eaeea9b1b2d8c77e27cffbc57"
+  },
+  "relation": {
+    "excluded": [
+      "scripts/verify_repo.py",
+      "scripts/verify_session_search_app_overlay.py",
+      "session_search/__init__.py"
+    ],
+    "excluded_but_present": [],
+    "matched": [
+      "scripts/alternative_review_status.py",
+      "scripts/arcade_activate_generation.py",
+      "scripts/arcade_inspect_bundle.py",
+      "scripts/arcade_mark_bundle_ready.py",
+      "scripts/arcade_materialize_bundle.py",
+      "scripts/audit_corpus_overlap.py",
+      "scripts/build_portable_runtime.py",
+      "scripts/codex_review_bounded_status.py",
+      "scripts/codex_review_status.py",
+      "scripts/materialize_neon_shard.py",
+      "scripts/plan_neon_shards.py",
+      "scripts/prepare_refresh.py",
+      "scripts/process_retrieval_feedback.py",
+      "scripts/review_gate_required.py",
+      "scripts/shard_bundle.py",
+      "scripts/verify_js_lint.py",
+      "scripts/verify_shard_source.py",
+      "scripts/verify_shell_syntax.py",
+      "scripts/verify_sql_syntax.py",
+      "scripts/verify_strict_json.py",
+      "session_search/accepted_membership.py",
+      "session_search/artifact.py",
+      "session_search/artifact_overlap.py",
+      "session_search/barn_recovery.py",
+      "session_search/branch_routing.py",
+      "session_search/candidate_contract.py",
+      "session_search/chatgpt_export.py",
+      "session_search/corpus.py",
+      "session_search/corpus_lock.py",
+      "session_search/corpus_store.py",
+      "session_search/deepseek_export.py",
+      "session_search/feedback_inbox.py",
+      "session_search/feedback_neon.py",
+      "session_search/feedback_refresh.py",
+      "session_search/google_gemini_activity.py",
+      "session_search/handoff.py",
+      "session_search/importer.py",
+      "session_search/neon_materializer.py",
+      "session_search/notebooklm_gemini.py",
+      "session_search/reconciliation.py",
+      "session_search/recovery_handoff.py",
+      "session_search/refresh_handoff_candidate.py",
+      "session_search/refresh_plan.py",
+      "session_search/refresh_readiness.py",
+      "session_search/retrieval_experience.py",
+      "session_search/search.py",
+      "session_search/serving_promotion_readiness.py",
+      "session_search/session_read.py",
+      "session_search/shard_allocation.py",
+      "session_search/shard_bundle.py",
+      "session_search/shard_integrity.py",
+      "session_search/speed_booster_export.py",
+      "session_search/strict_json.py",
+      "session_search/xai_export.py"
+    ],
+    "missing": [],
+    "unexpected": [],
+    "unknown": [],
+    "unknown_but_present": []
+  },
+  "roots": [
+    "session_search",
+    "scripts"
+  ],
+  "rows": {
+    "scripts/alternative_review_status.py": {
+      "ast_function_defs": 7,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "c2a6c3edd497bd265ff26a85eec4fe0a2099d61838c7c88e587bcded1dc20101",
+      "status": "candidate"
+    },
+    "scripts/arcade_activate_generation.py": {
+      "ast_function_defs": 9,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "9c86279818d8c81696c43767cf9d8f5612644a11f106dd08d54db8496ac32d3d",
+      "status": "candidate"
+    },
+    "scripts/arcade_inspect_bundle.py": {
+      "ast_function_defs": 9,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "4b59e3b05d16778fc8531ca2a7abe68727638377f864533cd41e2da1631244a1",
+      "status": "candidate"
+    },
+    "scripts/arcade_mark_bundle_ready.py": {
+      "ast_function_defs": 10,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "150c3818fd8f492da88194faa59f3888a0d46e743760fbbb7f05d0e84edcb50e",
+      "status": "candidate"
+    },
+    "scripts/arcade_materialize_bundle.py": {
+      "ast_function_defs": 9,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "f50ab64373eecf2fe817ebecf1ef40621d638ee5199ad8ba1bd01c4c4212802d",
+      "status": "candidate"
+    },
+    "scripts/audit_corpus_overlap.py": {
+      "ast_function_defs": 1,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "7f869e484c4d30b5d279513a40954558905c8bc1e65c19012b1021f20fc0db87",
+      "status": "candidate"
+    },
+    "scripts/build_portable_runtime.py": {
+      "ast_function_defs": 6,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "eb76546047252e95c7a74e81292012282e6b1b3c7e8fa999f8df40f0eead77ff",
+      "status": "candidate"
+    },
+    "scripts/codex_review_bounded_status.py": {
+      "ast_function_defs": 1,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "4d3e82996b6a50671421829ea5ee480d61514021f11a8cdff2e64b992590d721",
+      "status": "candidate"
+    },
+    "scripts/codex_review_status.py": {
+      "ast_function_defs": 8,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "a345d2e20ede551bfbb162a377bed9fe049f7961e7277a7cf44206e4aca4efd6",
+      "status": "candidate"
+    },
+    "scripts/materialize_neon_shard.py": {
+      "ast_function_defs": 1,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "d9718b0b8edd8f41099fa24def6202d44be2efdd162de873a63d5fc3a720d857",
+      "status": "candidate"
+    },
+    "scripts/plan_neon_shards.py": {
+      "ast_function_defs": 1,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "9cf5f96264f0563d84b52f5758c44ebb4610bd82e1521127e6d1dfd7881b4052",
+      "status": "candidate"
+    },
+    "scripts/prepare_refresh.py": {
+      "ast_function_defs": 4,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "0597e69d4d20e7768a4c1ac23dd3bf87e6f3f627db4c7da5f938d941301dce6c",
+      "status": "candidate"
+    },
+    "scripts/process_retrieval_feedback.py": {
+      "ast_function_defs": 1,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "6f7a99e6c0eb763d2ad362464d7bce363e63b6a669440c7b864ad69c372abdf7",
+      "status": "candidate"
+    },
+    "scripts/review_gate_required.py": {
+      "ast_function_defs": 4,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "7c9499fbbb0a308aa36adfd22cfd5d1c1f405a3fb72b132817b64aa4b0baed67",
+      "status": "candidate"
+    },
+    "scripts/shard_bundle.py": {
+      "ast_function_defs": 1,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "4a3bb1b5bc3d42e265f82fe5b4ea77548306ba50a005c463edcee9720057cbb6",
+      "status": "candidate"
+    },
+    "scripts/verify_js_lint.py": {
+      "ast_function_defs": 3,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "8a4f34b4a2295bb76cf67eea316d9e50655d8f56e9478a83bda514ed7dabc88f",
+      "status": "candidate"
+    },
+    "scripts/verify_repo.py": {
+      "ast_function_defs": 0,
+      "lcov_present": true,
+      "report_present": false,
+      "source_sha256": "6a19bff280e897bc63f4c9fb20a4b81c1385ff172c051d098f56d282e0336656",
+      "status": "excluded"
+    },
+    "scripts/verify_session_search_app_overlay.py": {
+      "ast_function_defs": 0,
+      "lcov_present": true,
+      "report_present": false,
+      "source_sha256": "e950ac965834111652c6cf7bb6c195dabbba47a725283559ad3df3a974902da6",
+      "status": "excluded"
+    },
+    "scripts/verify_shard_source.py": {
+      "ast_function_defs": 1,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "423d0fde2bf3267cfab6631c18a73e21b7032048ea67c37d552cb02c3504523c",
+      "status": "candidate"
+    },
+    "scripts/verify_shell_syntax.py": {
+      "ast_function_defs": 2,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "94fa0c5168047ce301a9e23995be08d23de516eec9cc5bed76580e5a1d294529",
+      "status": "candidate"
+    },
+    "scripts/verify_sql_syntax.py": {
+      "ast_function_defs": 4,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "d72e48dd1190614716a18fe31fe1642ee67e8f8d598ee62814c268cb4e63f2bf",
+      "status": "candidate"
+    },
+    "scripts/verify_strict_json.py": {
+      "ast_function_defs": 4,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "78b6e6732e65c02e8f0e0438a193c7f536283bc54154e84ae6d3307e44a5f62a",
+      "status": "candidate"
+    },
+    "session_search/__init__.py": {
+      "ast_function_defs": 0,
+      "lcov_present": true,
+      "report_present": false,
+      "source_sha256": "2c2bedcc8a2b0201fb4cd7c9dfe51bc59c6e7b7e43baa0f8414af33b63c426cb",
+      "status": "excluded"
+    },
+    "session_search/accepted_membership.py": {
+      "ast_function_defs": 8,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "bb866f869e5d2f0fa5cbea55ff5c4db72b0d5d2060b147918d9ef973ba21fe23",
+      "status": "candidate"
+    },
+    "session_search/artifact.py": {
+      "ast_function_defs": 16,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "ae908379a99379a6e1e2be4e92660b6a18c46e83c19ed5b5517f286816d19ee8",
+      "status": "candidate"
+    },
+    "session_search/artifact_overlap.py": {
+      "ast_function_defs": 6,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "eb927e04f4b35f8e0b4cac21185b2da9435474c15accb0031f6f179919458d16",
+      "status": "candidate"
+    },
+    "session_search/barn_recovery.py": {
+      "ast_function_defs": 10,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "c1250213538a9be9b2f2838ec71fc574f87e9d20dd9efa0d3061cce3c7142ae7",
+      "status": "candidate"
+    },
+    "session_search/branch_routing.py": {
+      "ast_function_defs": 4,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "14a8797d35ede681a86d6afa3758587b2ca29ae90b62ad30c7ccc73c9bd13632",
+      "status": "candidate"
+    },
+    "session_search/candidate_contract.py": {
+      "ast_function_defs": 3,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "c68d066183696c924da798ec8537f9c257471cf2e053e8b106f83693c58881d3",
+      "status": "candidate"
+    },
+    "session_search/chatgpt_export.py": {
+      "ast_function_defs": 28,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "5e4b5a0129d1a16a03ad6a9926f3bcaa68116bc298ac6b942ddbce97917c5a2f",
+      "status": "candidate"
+    },
+    "session_search/corpus.py": {
+      "ast_function_defs": 2,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "c36012bf0861cc6dd82f6d5eae86c00b85bcfe56654af1d847f1b0474f3af8ff",
+      "status": "candidate"
+    },
+    "session_search/corpus_lock.py": {
+      "ast_function_defs": 6,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "be6d3a51ffde8ba336dc75488b2734ca406d534d5ab515478f1b5d4084edd48e",
+      "status": "candidate"
+    },
+    "session_search/corpus_store.py": {
+      "ast_function_defs": 67,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "0e83d6d6d53814f115d2adb3a110a1997f1d85a9bfac623fdd70cf83e31d7823",
+      "status": "candidate"
+    },
+    "session_search/deepseek_export.py": {
+      "ast_function_defs": 15,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "76197a1c9a5bc8d0b4c6fbe3fc49e9b77b05bb4b1d53c427c0d5d57b1c7fdb4b",
+      "status": "candidate"
+    },
+    "session_search/feedback_inbox.py": {
+      "ast_function_defs": 9,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "06967b862fca5f7055fa44be175caca61f68c27e40225a1e73acd3ba517ba360",
+      "status": "candidate"
+    },
+    "session_search/feedback_neon.py": {
+      "ast_function_defs": 12,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "cb23a6e1d472f6de04c33cd3cbcd5a8479ff959a66c670ecedd027b0f17749b6",
+      "status": "candidate"
+    },
+    "session_search/feedback_refresh.py": {
+      "ast_function_defs": 3,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "8f2d479d0c3562c38678d1e84ca2bb9c30cb3bf131e1cf16c250661e0b6ffe14",
+      "status": "candidate"
+    },
+    "session_search/google_gemini_activity.py": {
+      "ast_function_defs": 46,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "a2d016ca350a34720ed32742fb403459c60e53868b7e3bffff2699586768d818",
+      "status": "candidate"
+    },
+    "session_search/handoff.py": {
+      "ast_function_defs": 5,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "12840007dcf112a15306ffb921addb9f9c0d5a7b7b68902a9fb4837cc6d007c6",
+      "status": "candidate"
+    },
+    "session_search/importer.py": {
+      "ast_function_defs": 3,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "078c3f39dfbf9d4e61f6c387e88abdfb769129a9bf0db4d361af977922d8c484",
+      "status": "candidate"
+    },
+    "session_search/neon_materializer.py": {
+      "ast_function_defs": 13,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "68c599660caf50d11426b18deafb7c3037740cca2994bffab2748e3dde315fe4",
+      "status": "candidate"
+    },
+    "session_search/notebooklm_gemini.py": {
+      "ast_function_defs": 20,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "e190acb523e43c90d446c78232f9687eb4a8ca62faa9a4ae96c9851c030b962e",
+      "status": "candidate"
+    },
+    "session_search/reconciliation.py": {
+      "ast_function_defs": 9,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "2b65cfc4b7ab8ce26687f094c265765fc086073576cb8b21096de473c43395dc",
+      "status": "candidate"
+    },
+    "session_search/recovery_handoff.py": {
+      "ast_function_defs": 17,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "81481dbefb61669938b5a375dc9613425909390d2c5bd355188e4e354ed38970",
+      "status": "candidate"
+    },
+    "session_search/refresh_handoff_candidate.py": {
+      "ast_function_defs": 3,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "f3fd58e15c3098adaeac29cf0a00412b2a68af65fb50a547e9d3a4e57032a7f0",
+      "status": "candidate"
+    },
+    "session_search/refresh_plan.py": {
+      "ast_function_defs": 12,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "effe489428a6466d332115e5376b439220ccee256c30a3a8938c3184c1039ce0",
+      "status": "candidate"
+    },
+    "session_search/refresh_readiness.py": {
+      "ast_function_defs": 3,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "d6338fc5c42685762d03db4665c8ca7ad6f402dac73f8f503ec7c0d6818c18f9",
+      "status": "candidate"
+    },
+    "session_search/retrieval_experience.py": {
+      "ast_function_defs": 16,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "b8f56815237ffc3e120532f889edb5e6ff101ca82e25b47311b73d317c49ed1e",
+      "status": "candidate"
+    },
+    "session_search/search.py": {
+      "ast_function_defs": 14,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "44ab793a7ae62fefbe83830f9a4242ff1a8540467d1dd9b1c407209408d6fa89",
+      "status": "candidate"
+    },
+    "session_search/serving_promotion_readiness.py": {
+      "ast_function_defs": 22,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "fa45a5de4ed6e009cde51f6c6babc11132737e60f1595b8fbd3ed64cfbf1a5ae",
+      "status": "candidate"
+    },
+    "session_search/session_read.py": {
+      "ast_function_defs": 6,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "35f7c8d1cfb21de213532db14bebf25c41a3ff3d524e7ca9ccd8b3e85903cd7b",
+      "status": "candidate"
+    },
+    "session_search/shard_allocation.py": {
+      "ast_function_defs": 8,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "ca897ad23720b59a6cad246a9da283f23e6e5c1ce1d019f28a8a9fa31741f6b0",
+      "status": "candidate"
+    },
+    "session_search/shard_bundle.py": {
+      "ast_function_defs": 14,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "1d77f751843e1116b6db421ceb90001323e729b1f99b24cb37a5122eaceea120",
+      "status": "candidate"
+    },
+    "session_search/shard_integrity.py": {
+      "ast_function_defs": 6,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "c22f0e9cfb09f9da48b493fcfad016760e36a19f3f284cef3509d05be0bd78df",
+      "status": "candidate"
+    },
+    "session_search/speed_booster_export.py": {
+      "ast_function_defs": 19,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "bfaf286f5ae61d7698d38f671554a6a81ca465b2ad97c8b3af7efa734c7c3a99",
+      "status": "candidate"
+    },
+    "session_search/strict_json.py": {
+      "ast_function_defs": 3,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "0d5d8525f52984c6270feb6c1917bea2783b6e9e8135d4320c2c375b40b45ea6",
+      "status": "candidate"
+    },
+    "session_search/xai_export.py": {
+      "ast_function_defs": 18,
+      "lcov_present": true,
+      "report_present": true,
+      "source_sha256": "c7b05456f8707d20a42ad35468a029256ad32636ae0430f581a5deb9c42acd3d",
+      "status": "candidate"
+    }
+  },
+  "source_revision": "c00199a905a3e922c04a8190e43ba576921beeb3",
+  "source_scope": "tracked Python files under coverage.ini source roots",
+  "unknown_rule": "AST cannot parse"
+}
