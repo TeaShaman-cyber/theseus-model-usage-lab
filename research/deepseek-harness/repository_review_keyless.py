@@ -9,7 +9,7 @@ import sys
 import tempfile
 import threading
 
-from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, NANO_MODEL
 from repository_review import assess, continuation, observed_reads, revision_task, review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import MODEL, check_result, git, serve
@@ -37,9 +37,10 @@ FINDING = {"path":TARGET,"line":2,"quote":"    return a - b",
 
 
 class Mock:
-    def __init__(self, case, *, long_reasoning=False):
+    def __init__(self, case, *, long_reasoning=False, provider_model=PROVIDER_MODEL):
         self.case = case
         self.long_reasoning = long_reasoning
+        self.provider_model = provider_model
         self.provider_digests = []
         self.count = 0
         self.errors = []
@@ -56,7 +57,7 @@ class Mock:
 
     def native_view(self, body):
         if self.long_reasoning:
-            if body.get("model") != PROVIDER_MODEL or "thinking" in body:
+            if body.get("model") != self.provider_model or "thinking" in body:
                 raise ValueError("unexpected provider translation")
             self.provider_digests.append(hashlib.sha256(encoded(body)).hexdigest())
             body = {**body,"model":MODEL,"thinking":{"type":"enabled"}}
@@ -177,8 +178,11 @@ def result(case, mock, rec, proc, unchanged, first_coverage, same_session):
             "tool_facts":facts,"source_unchanged":unchanged}
 
 
-def run(binary, case, *, through_relay=False):
-    mock = Mock("explore" if case == "spend_resume" else case,long_reasoning=through_relay)
+def run(binary, case, *, through_relay=False, provider="deepinfra"):
+    if provider != "deepinfra" and (provider != "nanogpt" or not through_relay or case != "explore"):
+        raise ValueError("unsupported keyless provider control")
+    mock = Mock("explore" if case == "spend_resume" else case,long_reasoning=through_relay,
+                provider_model=NANO_MODEL if provider == "nanogpt" else PROVIDER_MODEL)
     rec = Recorder()
     with tempfile.TemporaryDirectory(prefix="dsh-repository-review-") as tmp:
         root = Path(tmp)
@@ -210,12 +214,13 @@ def run(binary, case, *, through_relay=False):
         home.mkdir(mode=0o700)
         subprocess.run(["sudo","-n","chown","nobody",str(home)],check=True)
         upstream = serve(mock,None if through_relay else rec,request_limit=REQUEST_BYTES,
-                         estimated_cost=.001 if case=="spend_resume" else None)
+                         estimated_cost=0 if provider=="nanogpt" else .001 if case=="spend_resume" else None)
         if through_relay:
             custody = root/"custody"
             custody.mkdir(mode=0o700)
             budget = RepositoryBudget(rec,output_cap=CAP,
-                                      estimated_usd_limit=.002 if case=="spend_resume" else None)
+                                      estimated_usd_limit=.002 if case=="spend_resume" else None,
+                                      provider=provider)
             server = repository_server(budget,custody,
                                        mock_port=upstream.server_port,repo=repo)
         else:

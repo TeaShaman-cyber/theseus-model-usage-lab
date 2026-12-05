@@ -43,13 +43,16 @@ def revision_task(repo, base, head, *, max_diff_bytes):
             + diff.decode("utf-8"))
 
 
-def review_profile(port, *, output_cap):
+def review_profile(port, *, output_cap, stream_idle_ms=620000):
     """Reuse the pinned native adapter; restore its read-only search tools."""
     if type(port) is not int or not 1 <= port <= 65535:
         raise ValueError("invalid loopback port")
     if type(output_cap) is not int or not 1 <= output_cap <= 393216:
         raise ValueError("outside documented provider output range")
+    if type(stream_idle_ms) is not int or stream_idle_ms <= 0:
+        raise ValueError("invalid native idle timeout")
     return ((ROOT / "live.patch.yml").read_text()
+            .replace("streamIdleTimeoutMs: 620000", f"streamIdleTimeoutMs: {stream_idle_ms}")
             .replace("MOCK_PORT", str(port))
             .replace('- id: tool-fs-search\n  disabled: true\n', '')
             .replace('reasoning: "off"', 'reasoning: low')

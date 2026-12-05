@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path, PurePosixPath
 import stat
+import urllib.request
 
 from dispatch_identity import envelope
 from live import unique_fields, ToolPolicyError
@@ -22,6 +23,28 @@ from wire_debug import WireDebug, MAX_RESPONSE, encoded
 # 32 MiB also matches the existing response capture envelope.
 REQUEST_BYTES = 32 * 1024 * 1024
 TOOLS = {"read", "grep", "glob"}
+NANO_HOST = "nanogpt.int.exe.xyz"
+NANO_PATH = "/api/v1/chat/completions"
+NANO_MODEL = "deepseek/deepseek-v4.1-flash-1017:thinking"
+
+
+def nano_subscription_usage():
+    with urllib.request.urlopen(
+            f"https://{NANO_HOST}/api/subscription/v1/usage", timeout=15) as response:
+        return json.load(response)
+
+
+def require_subscription(usage):
+    routing = usage.get("routing", {})
+    if not (usage.get("active") is True
+            and usage.get("allowOverage") is False
+            and routing.get("billingMode") == "subscription_only"
+            and routing.get("subscriptionRequestsPermitted") is True
+            and routing.get("subscriptionQuotaAvailable") is True
+            and routing.get("paidSpendPolicyAllowsBalance") is False
+            and routing.get("paidOverageEnabled") is False):
+        raise ValueError("NanoGPT subscription-only admission denied")
+
 
 
 def digest(data):
@@ -29,7 +52,8 @@ def digest(data):
 
 
 class RepositoryBudget:
-    def __init__(self, observer, *, output_cap, max_requests=None, estimated_usd_limit=None):
+    def __init__(self, observer, *, output_cap, max_requests=None, estimated_usd_limit=None,
+                 provider="deepinfra"):
         if type(output_cap) is not int or not 1 <= output_cap <= 393216:
             raise ValueError("outside documented provider output range")
         if max_requests is not None and (type(max_requests) is not int or max_requests < 1):
@@ -38,6 +62,9 @@ class RepositoryBudget:
                 type(estimated_usd_limit) not in (int,float)
                 or not math.isfinite(estimated_usd_limit) or estimated_usd_limit <= 0):
             raise ValueError("invalid estimated spend limit")
+        if provider not in {"deepinfra", "nanogpt"}:
+            raise ValueError("unsupported repository provider")
+        self.provider = provider
         self.estimated_usd_limit = estimated_usd_limit
         self.stop_reason = None
         self.output_cap = output_cap
@@ -60,7 +87,8 @@ class RepositoryBudget:
         if self.max_requests is not None and len(self.requests) >= self.max_requests:
             raise ValueError("authorized request budget exhausted")
         self.check_estimated_spend()
-        row = {"provider":"deepinfra","model":PROVIDER_MODEL,"tools":sorted(names),
+        row = {"provider":self.provider,"model":NANO_MODEL if self.provider == "nanogpt" else PROVIDER_MODEL,
+               "tools":sorted(names),
                "max_tokens":body["max_tokens"],"http":None,"finish":None,"usage":None}
         self.requests.append(row)
         return row
@@ -68,6 +96,15 @@ class RepositoryBudget:
 
     def check_estimated_spend(self):
         """Admission threshold on prior estimates, not a hard billing cap."""
+        if self.provider == "nanogpt":
+            for row in self.requests:
+                costs = [row[key] for key in ("estimated_cost", "cost") if key in row]
+                if (not row.get("stream_done")
+                        or any(type(cost) not in (int, float) or cost != 0 for cost in costs)):
+                    self.stop_reason = "subscription_incomplete_or_nonzero_cost"
+                    raise ValueError("prior subscription request incomplete or nonzero cost")
+            require_subscription(nano_subscription_usage())
+            return
         if self.estimated_usd_limit is None:
             return
         costs = []
@@ -117,10 +154,24 @@ class RepositoryHandler(ComparisonHandler):
     def provider_connection(self):
         if self.server.mock_port is not None:
             return http.client.HTTPConnection("127.0.0.1", self.server.mock_port, timeout=45)
+        if self.server.budget.provider == "nanogpt":
+            return http.client.HTTPSConnection(NANO_HOST, timeout=1920)
         return super().provider_connection()
 
     def provider_path(self):
-        return "/v1/chat/completions" if self.server.mock_port is not None else super().provider_path()
+        if self.server.mock_port is not None:
+            return "/v1/chat/completions"
+        if self.server.budget.provider == "nanogpt":
+            return NANO_PATH
+        return super().provider_path()
+
+    def provider_payload(self, payload):
+        wire = super().provider_payload(payload)
+        if self.server.budget.provider == "nanogpt":
+            body = json.loads(wire)
+            body["model"] = NANO_MODEL
+            wire = json.dumps(body).encode()
+        return wire
 
     def prepare_capture(self, resources, row, wire):
         if len(wire) > self.request_limit:
@@ -180,7 +231,7 @@ def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None):
     info = custody.stat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
         raise ValueError("private custody directory required")
-    if mock_port is None and ((budget.max_requests is None and budget.estimated_usd_limit is None)
+    if mock_port is None and ((budget.provider != "nanogpt" and budget.max_requests is None and budget.estimated_usd_limit is None)
                               or deadlines is None or repo is None):
         raise ValueError("live review requires explicit budget, deadlines and source scope")
     if repo is not None:

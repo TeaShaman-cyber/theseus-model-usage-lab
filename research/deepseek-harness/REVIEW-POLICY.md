@@ -130,3 +130,26 @@ First test a single explicit review rubric on the same packet and provider
 settings, not simultaneous new subagents, scoring models, or graph changes.
 Evaluate independently confirmed findings, missed targets, false positives,
 coverage and cost. No paid call or policy authority change in this note.
+
+## NanoGPT subscription provider transfer (2026-12-05)
+
+The direct-API #34 comparison is preflight, not the native reviewer benchmark.
+The #30 repository relay now accepts an explicit `provider="nanogpt"` for
+DeepSeek V4.1 Flash 1017. Existing DeepInfra defaults are unchanged. The native
+model identity, read/grep/glob loop, exact diff and head snapshot, path policy,
+message history, per-turn custody and telemetry remain in use. The relay maps
+the model to `deepseek/deepseek-v4.1-flash-1017:thinking` and uses the existing
+credential-injecting exe.dev proxy, with explicit low reasoning effort.
+Authenticated subscription-only billing, available quota, disabled balance
+spending and disabled overage are required before each native model turn.
+Stop on any prior incomplete stream or nonzero reported cost; unknown usage
+is reported separately, not treated as zero. Never automatically retry or
+select a paid alternative.
+
+The initial transfer uses the historical public PR #259 exact base/head
+and 301 text blobs. Use a 65536 output cap, 1800s body/1920s total network
+windows and 1950s native idle timeout, aligned with the recovery experiment
+rather than the inadequate 240s preflight cap. The existing session and
+service limits (7350s and 7500s) remain separate. The model's actual effort
+mapping and serving implementation are not established as equal to DeepInfra.
+No production promotion or second reviewer architecture is implied.

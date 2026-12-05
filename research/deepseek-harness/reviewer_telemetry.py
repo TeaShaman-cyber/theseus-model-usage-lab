@@ -23,8 +23,8 @@ OUTCOMES = FINISH | {"budget_exhausted", "timeout", "transport_error", "http_err
 OPERATION = "gen_ai.operation.name"
 TOOL_PREFIX = "tool."
 REVIEWER_PREFIX = "reviewer."
-KNOWN_PROVIDERS = {"bothub", "deepinfra"}
-KNOWN_MODELS = {"deepseek-v4.1-flash-1017", "deepseek-ai/DeepSeek-V4.1-Flash-1017"}
+KNOWN_PROVIDERS = {"bothub", "deepinfra", "nanogpt"}
+KNOWN_MODELS = {"deepseek-v4.1-flash-1017", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "deepseek/deepseek-v4.1-flash-1017:thinking"}
 
 
 def evaluate(facts):
