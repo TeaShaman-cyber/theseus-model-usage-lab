@@ -1,0 +1,31 @@
+{
+  "id": "deepseek-flash-crap-b",
+  "wire_sha256": "257f6b15d70b241dc7b2ab371e3fb4cc367798a136770d188fd53e6147ce5fd3",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3053,
+    "completion_tokens": 41168,
+    "total_tokens": 44221
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.636,
+  "stream_done": true,
+  "output_chars": 118,
+  "reasoning_chars": 159380,
+  "first_event_seconds": 0.637,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 2944,
+  "reasoning_tokens": 41142,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No actionable behavioral defects were established from the supplied materials.\"\n}",
+  "final_sha256": "9fe3079fefdd5483a67d97311c01ff5aabbc56d1fbdb2dd9736f56eef6476f44",
+  "capture_sha256": "48fedf5b7e9a857dc7ab891614b34aa1f8db8aee1443e2abd482a5f4980d82f0",
+  "response_sha256": "2813c176e6022fd47a0b22da4be7aa6060d8cf9592459703263d1aa8c9e12653",
+  "seconds": 539.956,
+  "status": "COMPLETE"
+}

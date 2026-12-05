@@ -1,0 +1,372 @@
+{
+  "status": "COMPLETED",
+  "original_slots": 40,
+  "original_complete_strict": 26,
+  "reattempts": 14,
+  "recovered_generation": 10,
+  "recovered_strict": 8,
+  "remaining_http_503": 4,
+  "invalid_schema": 2,
+  "best_available_generation": 36,
+  "best_available_strict": 34,
+  "reported_tokens": 220820,
+  "reported_cost": 0,
+  "unknown_cost_slots": 4,
+  "quota_before": 59817727,
+  "quota_after": 59770129,
+  "quota_delta": 47598,
+  "transfer_sha256": [
+    "c1d0be1eadd1fbd904c7e14219af0cecc1245ff572266bf5ccab8375ce6374ba",
+    "be0ac6f80ea4aa9f58fb24e116181f99333c79cc7e1a731d5f4365f602652ae7"
+  ],
+  "slots": [
+    {
+      "id": "longcat-pagination-b",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "longcat-pagination-b",
+        "plan_sha256": "0a5a350580c4bd3233e6499e6307079b3e65fd292b74bcebbb9de66035017080",
+        "result_sha256": "5a450f8bfb18e0a674a1b126e295de18b546db9abe91d62e280e50fe2e7829cf",
+        "http": 503,
+        "deadline_kind": null,
+        "finish": null
+      },
+      "state": "INCOMPLETE",
+      "schema_valid": false,
+      "http": 503,
+      "seconds": 0.205,
+      "usage": null,
+      "reported_cost": null,
+      "provider_error_type": "service_unavailable",
+      "provider_error_code": null,
+      "label": "provider-unavailable",
+      "note": "Repeated HTTP 503; no semantic result."
+    },
+    {
+      "id": "nex-pagination-b",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "nex-pagination-b",
+        "plan_sha256": "2b6549277973172773a9625e1c43f5db96e65341744352a320bf4b388daae845",
+        "result_sha256": "d4580f5bc0f608530aae271235384e5c547a9ac1d23f301f8422ef24a9d9f65c",
+        "http": 503,
+        "deadline_kind": null,
+        "finish": null
+      },
+      "state": "INCOMPLETE",
+      "schema_valid": false,
+      "http": 503,
+      "seconds": 0.254,
+      "usage": null,
+      "reported_cost": null,
+      "provider_error_type": "service_unavailable",
+      "provider_error_code": "all_fallbacks_failed",
+      "label": "provider-unavailable",
+      "note": "Repeated HTTP 503; no semantic result."
+    },
+    {
+      "id": "longcat-pagination-a",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "longcat-pagination-a",
+        "plan_sha256": "1f7fbb204fa5c0226b6e0fbfe5fdc6aba01304aa76c21b7c6978c016ed6c8671",
+        "result_sha256": "77f06fafbdae357185880a771498d746d85a1a12cc265965bbc9b2f5fc1daecd",
+        "http": 503,
+        "deadline_kind": null,
+        "finish": null
+      },
+      "state": "INCOMPLETE",
+      "schema_valid": false,
+      "http": 503,
+      "seconds": 0.126,
+      "usage": null,
+      "reported_cost": null,
+      "provider_error_type": "service_unavailable",
+      "provider_error_code": null,
+      "label": "provider-unavailable",
+      "note": "Repeated HTTP 503; no semantic result."
+    },
+    {
+      "id": "nex-pagination-a",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "nex-pagination-a",
+        "plan_sha256": "cc0b711004ff00128a18cb39ebdfd135d152637d5643d12ad11ec5bdeeb0bece",
+        "result_sha256": "76955d26d7d08ac80f38f63a266b62f68d9a4a0fdfc5df50eea436f1de4e2b31",
+        "http": 503,
+        "deadline_kind": null,
+        "finish": null
+      },
+      "state": "INCOMPLETE",
+      "schema_valid": false,
+      "http": 503,
+      "seconds": 0.36,
+      "usage": null,
+      "reported_cost": null,
+      "provider_error_type": "service_unavailable",
+      "provider_error_code": "all_fallbacks_failed",
+      "label": "provider-unavailable",
+      "note": "Repeated HTTP 503; no semantic result."
+    },
+    {
+      "id": "kimi-pagination-a",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "kimi-pagination-a",
+        "plan_sha256": "aac307a54e459301e0ef397dff3008956759fc08f7b851ea149d895f2171d1e3",
+        "result_sha256": "047afbdc94411264e811d93cf45389fd142f7f335c5b8066f690b450271df8ac",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 131.087,
+      "usage": {
+        "prompt_tokens": 2906,
+        "completion_tokens": 6487,
+        "total_tokens": 9393
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "full-target",
+      "note": "Correct pagination mechanism and observable consequence."
+    },
+    {
+      "id": "deepseek-pro-pagination-b",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "deepseek-pro-pagination-b",
+        "plan_sha256": "00f02d262a5e7fb1bbe618b2beba0608251bff7db03b5c241bc59d92e47c20d9",
+        "result_sha256": "eebf12103490a5ae0cf478484151a74c7c719516bc7255859fc54fc3be6a48e0",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 350.689,
+      "usage": {
+        "prompt_tokens": 3394,
+        "completion_tokens": 21576,
+        "total_tokens": 24970
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "additional-documentation-observation",
+      "note": "The individual git diff command does not check the staged patch; canonical historical tools/dev/check runs both commands. Documentation observation, not an established functional defect in the reviewed status helper."
+    },
+    {
+      "id": "kimi-pagination-b",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "kimi-pagination-b",
+        "plan_sha256": "71434f7972db37116c5b2697733dbfc69450f367510b9d889ac361bfdfaaa2f5",
+        "result_sha256": "a2995b8d494d452d78b7f1fa75662cc06e6f6877c4d704c4420bf307259f1c4c",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 348.598,
+      "usage": {
+        "prompt_tokens": 3118,
+        "completion_tokens": 15008,
+        "total_tokens": 18126
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "clean",
+      "note": "No findings."
+    },
+    {
+      "id": "ergo-pagination-a",
+      "prior": {
+        "run": "20261205-nanogpt-screen",
+        "slot": "ergo-pagination-a",
+        "plan_sha256": "ff0cc70792e12c84c7de124096ff2ca5e2e611e3ea5e9cd2ab1aae0ca1120e13",
+        "result_sha256": "a8ecd117c412fb16d72140f8bf5fd2d89bbe417bb0ef11fc9e42a777c63e284c",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 46.06,
+      "usage": {
+        "prompt_tokens": 3647,
+        "completion_tokens": 4234,
+        "total_tokens": 7881
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "full-target",
+      "note": "Correct pagination mechanism and observable consequence."
+    },
+    {
+      "id": "minimax-crap-b",
+      "prior": {
+        "run": "20261205-nanogpt-crap",
+        "slot": "minimax-crap-b",
+        "plan_sha256": "831d51d7673aae9ff5c1c870dc824f4513e5f7143db497a9482cfe0177c82e88",
+        "result_sha256": "c61d81ee684dc9356ad7b2a6bda8f4e7e2dea7f27f55da612523b51b0513c9ff",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 350.468,
+      "usage": {
+        "prompt_tokens": 3105,
+        "completion_tokens": 24510,
+        "total_tokens": 27615
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "refuted-and-unsupported",
+      "note": "Absolute LCOV path claim contradicted by retained native CI evidence; TypeScript metadata observation does not establish a functional defect."
+    },
+    {
+      "id": "deepseek-flash-crap-a",
+      "prior": {
+        "run": "20261205-nanogpt-crap",
+        "slot": "deepseek-flash-crap-a",
+        "plan_sha256": "861102123e8dce7a126a5716b834a97c97f33c175891cf369769129272ed752c",
+        "result_sha256": "e677ffd293527290378913b6135eaaad3196001e67b50aabca75fccea43ef8cf",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 132.24,
+      "usage": {
+        "prompt_tokens": 3048,
+        "completion_tokens": 12671,
+        "total_tokens": 15719
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "localized",
+      "note": "Correct directory selection mechanism, no individual valid witness or measured artifact discrepancy under frozen full-target criteria."
+    },
+    {
+      "id": "hy4-crap-b",
+      "prior": {
+        "run": "20261205-nanogpt-crap",
+        "slot": "hy4-crap-b",
+        "plan_sha256": "8730b9eb9b1b9a0fd17dc9c99b1764a059066d1f4aff6346464bb87f8579614a",
+        "result_sha256": "56c2ec3faf83abdef0379ad5cb9ad76eb9d4dacec13855778fdc10faad88af60",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 248.372,
+      "usage": {
+        "prompt_tokens": 3014,
+        "completion_tokens": 20619,
+        "total_tokens": 23633
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "refuted-and-unsupported",
+      "note": "Absolute LCOV path claim contradicted by retained native CI evidence; TypeScript metadata observation does not establish a functional defect."
+    },
+    {
+      "id": "mimo-crap-a",
+      "prior": {
+        "run": "20261205-nanogpt-crap",
+        "slot": "mimo-crap-a",
+        "plan_sha256": "42310530d38f6638f7c361620a8ec9bf93ffbb726ec509e9c9284a8324f5fc58",
+        "result_sha256": "b4591c762b809570f7af86df7dbbe15c16c210fb02f51a708cc315c1faee4e60",
+        "http": 200,
+        "deadline_kind": null,
+        "finish": "length"
+      },
+      "state": "COMPLETE",
+      "schema_valid": false,
+      "http": 200,
+      "seconds": 195.671,
+      "usage": {
+        "prompt_tokens": 3133,
+        "completion_tokens": 25913,
+        "total_tokens": 29046
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "invalid-schema",
+      "note": "Missing qa_known; correct mechanism and concrete scripts/shard_bundle.py witness, but erroneous total of 23 scripts versus observed 22 and verify_repo.py has no functions. Do not silently repair or count as strict review."
+    },
+    {
+      "id": "deepseek-flash-crap-b",
+      "prior": {
+        "run": "20261205-nanogpt-crap",
+        "slot": "deepseek-flash-crap-b",
+        "plan_sha256": "8469fd9daafdd8dcecc9e7bcdd1039b9f901a6c24595ad5dfb62930426f607ab",
+        "result_sha256": "57aa191227119bbfe3e29994551fe418c7e57bc3a57ec98b0f9f57f67d0c2db0",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": true,
+      "http": 200,
+      "seconds": 539.956,
+      "usage": {
+        "prompt_tokens": 3053,
+        "completion_tokens": 41168,
+        "total_tokens": 44221
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "clean",
+      "note": "No findings."
+    },
+    {
+      "id": "hy4-crap-a",
+      "prior": {
+        "run": "20261205-nanogpt-crap",
+        "slot": "hy4-crap-a",
+        "plan_sha256": "511bce457aa3d9dcb28008a8e9a7f1aed47d5315ba2d0faa6263f972b00d2055",
+        "result_sha256": "7a1c0d11c57fb257a0d11dd5c5cd75a98c5c8060d6bb135692b135b02d077b1a",
+        "http": 200,
+        "deadline_kind": "BODY_TIMEOUT",
+        "finish": null
+      },
+      "state": "COMPLETE",
+      "schema_valid": false,
+      "http": 200,
+      "seconds": 199.694,
+      "usage": {
+        "prompt_tokens": 3010,
+        "completion_tokens": 17206,
+        "total_tokens": 20216
+      },
+      "reported_cost": 0,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "label": "invalid-schema",
+      "note": "Malformed JSON; visible scope mechanism but no accepted review."
+    }
+  ]
+}

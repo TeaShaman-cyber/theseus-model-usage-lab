@@ -1,0 +1,256 @@
+[
+  {
+    "id": "longcat-pagination-b",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 0.205
+  },
+  {
+    "id": "nex-pagination-b",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 0.254
+  },
+  {
+    "id": "longcat-pagination-a",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 0.126
+  },
+  {
+    "id": "nex-pagination-a",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 0.36
+  },
+  {
+    "id": "kimi-pagination-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 131.087,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 2906,
+      "completion_tokens": 6487,
+      "total_tokens": 9393
+    },
+    "raw_bytes": 111007,
+    "gzip_bytes": 12480,
+    "reasoning_tokens": 6285,
+    "cost": 0
+  },
+  {
+    "id": "deepseek-pro-pagination-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 350.689,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3394,
+      "completion_tokens": 21576,
+      "total_tokens": 24970
+    },
+    "raw_bytes": 465067,
+    "gzip_bytes": 44343,
+    "reasoning_tokens": 21418,
+    "cost": 0
+  },
+  {
+    "id": "kimi-pagination-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 348.598,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3118,
+      "completion_tokens": 15008,
+      "total_tokens": 18126
+    },
+    "raw_bytes": 260691,
+    "gzip_bytes": 27250,
+    "reasoning_tokens": 14982,
+    "cost": 0
+  },
+  {
+    "id": "ergo-pagination-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 46.06,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3647,
+      "completion_tokens": 4234,
+      "total_tokens": 7881
+    },
+    "raw_bytes": 74472,
+    "gzip_bytes": 8816,
+    "reasoning_tokens": 4006,
+    "cost": 0
+  },
+  {
+    "id": "minimax-crap-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 350.468,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3105,
+      "completion_tokens": 24510,
+      "total_tokens": 27615
+    },
+    "raw_bytes": 492554,
+    "gzip_bytes": 53708,
+    "reasoning_tokens": 24259,
+    "cost": 0
+  },
+  {
+    "id": "deepseek-flash-crap-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 132.24,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3048,
+      "completion_tokens": 12671,
+      "total_tokens": 15719
+    },
+    "raw_bytes": 146456,
+    "gzip_bytes": 18239,
+    "reasoning_tokens": 12519,
+    "cost": 0
+  },
+  {
+    "id": "hy4-crap-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 248.372,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3014,
+      "completion_tokens": 20619,
+      "total_tokens": 23633
+    },
+    "raw_bytes": 306124,
+    "gzip_bytes": 33326,
+    "reasoning_tokens": 20120,
+    "cost": 0
+  },
+  {
+    "id": "mimo-crap-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 195.671,
+    "schema_valid": false,
+    "usage": {
+      "prompt_tokens": 3133,
+      "completion_tokens": 25913,
+      "total_tokens": 29046
+    },
+    "raw_bytes": 246666,
+    "gzip_bytes": 39685,
+    "reasoning_tokens": 25511,
+    "cost": 0
+  },
+  {
+    "id": "deepseek-flash-crap-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 539.956,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3053,
+      "completion_tokens": 41168,
+      "total_tokens": 44221
+    },
+    "raw_bytes": 530317,
+    "gzip_bytes": 55490,
+    "reasoning_tokens": 41142,
+    "cost": 0
+  },
+  {
+    "id": "hy4-crap-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 199.694,
+    "schema_valid": false,
+    "usage": {
+      "prompt_tokens": 3010,
+      "completion_tokens": 17206,
+      "total_tokens": 20216
+    },
+    "raw_bytes": 255880,
+    "gzip_bytes": 27157,
+    "reasoning_tokens": 17069,
+    "cost": 0
+  }
+]
