@@ -1,0 +1,30 @@
+{
+  "id": "stepfun-crap-a",
+  "wire_sha256": "74e9d049950d9c523f5edea989c9d1f77cea2f44a0907095e75d8538a99435e2",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3040,
+    "completion_tokens": 12968,
+    "total_tokens": 16008
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.542,
+  "stream_done": true,
+  "output_chars": 709,
+  "reasoning_chars": 51616,
+  "first_event_seconds": 2.542,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 3037,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/run.sh\",\n      \"line\": 21,\n      \"kind\": \"behavioral_defect\",\n      \"claim\": \"coverage combine fails to locate data files because they are written to $OUT but combine searches current directory\",\n      \"evidence\": \"The script sets COVERAGE_FILE to $OUT/.coverage and enables parallel=True, causing coverage data files to be created in $OUT. The subsequent `coverage combine` command does not specify --data-files, so it looks for .coverage.* in the current working directory, not $OUT, leading to failure.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"The coverage combine step fails due to mismatched data file location, preventing report generation.\"\n}",
+  "final_sha256": "a817fc0b58362af885cfc3f9329a9ed506a6ff021120e1e0d5ed11ad6f2f1aea",
+  "capture_sha256": "eee408494b6a98f2cd40408df687e04678000e4fb2ec4a62b977c4e8969dd66b",
+  "response_sha256": "71e21cb81fd13ac54440c03dc35cdb5680e03bd9d438979a88c676a51f890904",
+  "seconds": 119.403,
+  "status": "COMPLETE"
+}

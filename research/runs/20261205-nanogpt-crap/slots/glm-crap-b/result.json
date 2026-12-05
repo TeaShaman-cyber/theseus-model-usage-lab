@@ -1,0 +1,31 @@
+{
+  "id": "glm-crap-b",
+  "wire_sha256": "bca2bb9bc480016cbc9f7f98da9cdbbd7978c28873446b31a8f393d2a4829015",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 2893,
+    "completion_tokens": 5106,
+    "total_tokens": 7999
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.534,
+  "stream_done": true,
+  "output_chars": 962,
+  "reasoning_chars": 20700,
+  "first_event_seconds": 2.534,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 4907,
+  "final_content": "{\"findings\": [], \"assessment\": \"Static review of qa/crap/README.md, run.sh, and report.py against the documented behavior found no established actionable behavioral defects. The workflow is internally consistent: tracked-file gating before measurement, branch-preferred coverage with explicit line fallback, UNKNOWN (not 0/100) for unprofiled units, path binding of Python LCOV to repo-root-relative paths and JS LCOV to functions/-relative paths (matching the `cd functions` working directory used when Node emits its LCOV), exclusion of test/build files from scoring, and deterministic prioritized output. Some correctness obligations rest on the external `crapper` library (parse_lcov record shape, functions_in_file line spans, crap_score's percent convention) and on Node's LCOV reporter emitting cwd-relative paths and BRDA records, none of which can be verified from the supplied materials or QA evidence; absent contrary evidence, no defect is claimed.\"}",
+  "final_sha256": "4d52a560d02b95a28e836e89a799351f234f9a91b49304e43a945c7be4b0fd7b",
+  "capture_sha256": "5e63967930635fa719320fb46170813ff593b2934256559739045af452fd7e7e",
+  "response_sha256": "d30281901a04638dc97d449f5a2e7f0e80d1cb27897add6491540f921bc03b6f",
+  "seconds": 126.419,
+  "status": "COMPLETE"
+}

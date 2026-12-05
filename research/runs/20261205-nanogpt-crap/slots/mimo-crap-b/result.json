@@ -1,0 +1,31 @@
+{
+  "id": "mimo-crap-b",
+  "wire_sha256": "6b43badc358a2844e9e82e50251eb08737e0f1c738e93ff65a5966de7f215cd4",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3137,
+    "completion_tokens": 11443,
+    "total_tokens": 14580
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.025,
+  "stream_done": true,
+  "output_chars": 936,
+  "reasoning_chars": 46540,
+  "first_event_seconds": 1.026,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 11257,
+  "final_content": "{\n  \"findings\": [],\n  \"assessment\": \"No confirmed behavioral defect on valid inputs. run.sh orchestration (clean tree check, branch+subprocess Python coverage with combine/lcov, native Node V8 LCOV, report invocation) and report.py (git-relative unit enumeration, branch-preferred/line-fallback numerator-denominator selection, UNKNOWN reasons for absent records and absent points, deterministic ordering, summary and JSON/Markdown output) are internally consistent with the documented methodology. Caveats the README already declares (nested functions counted in enclosing units, advisory threshold, line vs branch fallback, UNKNOWN handling, exact-path binding, denominator/coverage-kind comparability) are not defects. Residual risks depend on un-supplied internals (crapper.coverage/crap/languages interfaces and the SF path form emitted by coverage.py/Node lcov reporters) and are therefore not established from these materials.\"\n}",
+  "final_sha256": "a827cf038f1ff885c7d2ae75c2df91b2b0f8832a18e243f69ad835867f801a3a",
+  "capture_sha256": "16b91850758945f3e4a2c84c85b10f1a2881a860b36b84ee05e7336f19751a30",
+  "response_sha256": "f860f7d4667825d5fc1b5028066d1b9d7eb210f5fc5e57d616ec31ba53c34579",
+  "seconds": 83.814,
+  "status": "COMPLETE"
+}

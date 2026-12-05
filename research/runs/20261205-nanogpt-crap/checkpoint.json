@@ -1,0 +1,192 @@
+[
+  {
+    "id": "glm-crap-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 182.475,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 2889,
+      "completion_tokens": 7400,
+      "total_tokens": 10289
+    },
+    "raw_bytes": 150368,
+    "gzip_bytes": 15079,
+    "reasoning_tokens": 7258,
+    "cost": 0
+  },
+  {
+    "id": "mimo-crap-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 83.814,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3137,
+      "completion_tokens": 11443,
+      "total_tokens": 14580
+    },
+    "raw_bytes": 105875,
+    "gzip_bytes": 18477,
+    "reasoning_tokens": 11257,
+    "cost": 0
+  },
+  {
+    "id": "stepfun-crap-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 119.403,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3040,
+      "completion_tokens": 12968,
+      "total_tokens": 16008
+    },
+    "raw_bytes": 138114,
+    "gzip_bytes": 18793,
+    "cost": 0
+  },
+  {
+    "id": "minimax-crap-b",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 241.257
+  },
+  {
+    "id": "deepseek-flash-crap-a",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 241.585
+  },
+  {
+    "id": "hy4-crap-b",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 242.017
+  },
+  {
+    "id": "glm-crap-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 126.419,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 2893,
+      "completion_tokens": 5106,
+      "total_tokens": 7999
+    },
+    "raw_bytes": 107806,
+    "gzip_bytes": 10695,
+    "reasoning_tokens": 4907,
+    "cost": 0
+  },
+  {
+    "id": "mimo-crap-a",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 232.354
+  },
+  {
+    "id": "stepfun-crap-b",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 127.15,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3045,
+      "completion_tokens": 13581,
+      "total_tokens": 16626
+    },
+    "raw_bytes": 146745,
+    "gzip_bytes": 19781,
+    "cost": 0
+  },
+  {
+    "id": "minimax-crap-a",
+    "state": "COMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "COMPLETE",
+    "seconds": 180.744,
+    "schema_valid": true,
+    "usage": {
+      "prompt_tokens": 3102,
+      "completion_tokens": 12613,
+      "total_tokens": 15715
+    },
+    "raw_bytes": 263023,
+    "gzip_bytes": 28654,
+    "reasoning_tokens": 12369,
+    "cost": 0
+  },
+  {
+    "id": "deepseek-flash-crap-b",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 240.682
+  },
+  {
+    "id": "hy4-crap-a",
+    "state": "INCOMPLETE",
+    "terminal": {
+      "exit_code": "exited",
+      "exit_status": "0",
+      "service_result": "success"
+    },
+    "provider_status": "INCOMPLETE",
+    "seconds": 241.776
+  }
+]

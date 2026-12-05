@@ -1,0 +1,31 @@
+{
+  "id": "minimax-crap-a",
+  "wire_sha256": "39f086954a61edae93793afb407e0e90aa3166665eed95a915ae3b98eca04aa6",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3102,
+    "completion_tokens": 12613,
+    "total_tokens": 15715
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 1.64,
+  "stream_done": true,
+  "output_chars": 1201,
+  "reasoning_chars": 58283,
+  "first_event_seconds": 1.64,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1960,
+  "reasoning_tokens": 12369,
+  "final_content": "{\"findings\":[{\"file\":\"qa/crap/report.py\",\"line\":45,\"kind\":\"missing-source-coverage\",\"claim\":\"The report omits every tracked Python file under scripts/, even though the coverage run is configured to measure that directory.\",\"evidence\":\"qa/crap/run.sh line 15 sets coverage source to `session_search,scripts`, and the supplied tracked-path inventory contains numerous `scripts/*.py` files, but report.py only selects Python paths beginning with `session_search/`; their LCOV records and functions are therefore never scored.\",\"qa_known\":false},{\"file\":\"qa/crap/report.py\",\"line\":50,\"kind\":\"incorrect-report-metadata\",\"claim\":\"JavaScript source units are emitted and summarized as TypeScript.\",\"evidence\":\"The branch explicitly selects `.mjs` files, which are JavaScript modules, but assigns `language` the value `typescript`; line 57 consequently publishes the summary under `typescript` as well. This contradicts the documentation's JavaScript classification and exposes incorrect language metadata to report consumers.\",\"qa_known\":false}],\"assessment\":\"Two actionable reporting defects are established: tracked Python scripts are silently excluded, and JavaScript units are mislabeled as TypeScript.\"}",
+  "final_sha256": "0ce163433ca57e69f0709709bb86b0bc56f8d6aab6f0d97420646e3ff0ddeac6",
+  "capture_sha256": "ef3dbc865ea6f69349755c16c0a746ae86dcd513ad726733d0e179cf069eb72b",
+  "response_sha256": "855cc8c3f8f17e4e33ba4e8ba2b76a9f69dc8a483b4f4ef2db316f8759e749a1",
+  "seconds": 180.744,
+  "status": "COMPLETE"
+}

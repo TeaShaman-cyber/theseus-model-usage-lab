@@ -1,0 +1,23 @@
+{
+  "id": "hy4-crap-b",
+  "wire_sha256": "f43d4d70895875e01370d39be0388539244bb92413a3ada866d78e6158fcb048",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "body",
+  "header_seconds": 2.013,
+  "stream_done": false,
+  "output_chars": 0,
+  "reasoning_chars": 80693,
+  "first_event_seconds": 2.014,
+  "reasoning_present": true,
+  "error": "DeadlineExpired",
+  "deadline_kind": "BODY_TIMEOUT",
+  "capture_sha256": "6bcf831678106f620878d6a87bd933b080b8029c90702033a0516b85932f0c74",
+  "response_sha256": "b7457d73468814fe22757c1204f163b9e94979096e24d10ca67ea72c46f04e79",
+  "seconds": 242.017,
+  "status": "INCOMPLETE"
+}

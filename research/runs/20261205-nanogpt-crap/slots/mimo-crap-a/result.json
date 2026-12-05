@@ -1,0 +1,30 @@
+{
+  "id": "mimo-crap-a",
+  "wire_sha256": "ab47942d706a80fa917dc074d9026d3813117e175521f3ddf54fa9ad44f221cd",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": false,
+  "usage": {
+    "prompt_tokens": 3133,
+    "completion_tokens": 32768,
+    "total_tokens": 35901
+  },
+  "schema_valid": false,
+  "phase": "body",
+  "header_seconds": 0.936,
+  "stream_done": true,
+  "output_chars": 0,
+  "reasoning_chars": 134922,
+  "first_event_seconds": 0.936,
+  "reasoning_present": true,
+  "finish": "length",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 32767,
+  "error": "ValueError",
+  "capture_sha256": "866903231773f5681fb925a3db76627c3720d83c068d0b48f9a3f7a3ceae4736",
+  "response_sha256": "301e53f49a0e9f094afab5f6cd7527b00a6ac47f5168dcee274ae82da7ed6995",
+  "seconds": 232.354,
+  "status": "INCOMPLETE"
+}

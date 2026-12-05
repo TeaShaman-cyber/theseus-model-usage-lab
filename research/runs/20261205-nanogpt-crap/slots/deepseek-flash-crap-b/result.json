@@ -1,0 +1,23 @@
+{
+  "id": "deepseek-flash-crap-b",
+  "wire_sha256": "3e986da25e0be2604ef9b60118ab0bb5ec553bf9c391d1e62b82c3b82ca545ea",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "body",
+  "header_seconds": 0.68,
+  "stream_done": false,
+  "output_chars": 0,
+  "reasoning_chars": 106304,
+  "first_event_seconds": 0.68,
+  "reasoning_present": true,
+  "error": "DeadlineExpired",
+  "deadline_kind": "BODY_TIMEOUT",
+  "capture_sha256": "903fcf97daa29c5d2937a1a9e7b932f41c537a2e9479a9192680af4c63cabec5",
+  "response_sha256": "154fc559d53a7fc075baae5ccb754694a5a93ba49381974fb8997643b1022d94",
+  "seconds": 240.682,
+  "status": "INCOMPLETE"
+}

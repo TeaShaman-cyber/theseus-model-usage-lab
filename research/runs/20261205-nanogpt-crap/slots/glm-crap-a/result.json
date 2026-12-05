@@ -1,0 +1,31 @@
+{
+  "id": "glm-crap-a",
+  "wire_sha256": "d8d29be294ef502e0e254a8704a37c8f69525eef0f0db9e1b0c5d069ba21c84e",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 2889,
+    "completion_tokens": 7400,
+    "total_tokens": 10289
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 3.208,
+  "stream_done": true,
+  "output_chars": 719,
+  "reasoning_chars": 30972,
+  "first_event_seconds": 3.209,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 0,
+  "reasoning_tokens": 7258,
+  "final_content": "{\"findings\":[],\"assessment\":\"Reviewed run.sh and report.py against the documented contract. The pipeline (clean-tree guard, subprocess-enabled branch coverage with parallel combine, Node native LCOV, exact-path record binding, branch-preferred/line-fallback scoring, explicit UNKNOWN handling for missing records or empty ranges, deterministic sort, and JSON/markdown emission) is internally consistent with qa/crap/README.md on valid inputs. External components (the crapper package's parse_lcov/functions_in_file/crap_score and Node/coverage.py LCOV path conventions) are not supplied, and no contradiction between the provided source and the documentation could be established, so no behavioral defect is reported.\"}",
+  "final_sha256": "2e153113a3793aa53709ecee94b1dabbe16e0d6a2b5949a131e448061a1aa304",
+  "capture_sha256": "0ba3ce8a817e439d7e8c33cf956f6e7360272a4d3fda9ba20fed2c040830185d",
+  "response_sha256": "79a32912560ed4448a6662f63d4fab92e035c6acfa09516c403a6e853fcb3c0e",
+  "seconds": 182.475,
+  "status": "COMPLETE"
+}

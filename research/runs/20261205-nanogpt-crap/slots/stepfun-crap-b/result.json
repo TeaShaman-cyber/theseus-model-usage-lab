@@ -1,0 +1,30 @@
+{
+  "id": "stepfun-crap-b",
+  "wire_sha256": "1978b52d34b4be390a062bf07faf7f62bfa1f7d5942ac382bdca84ced26b303e",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3045,
+    "completion_tokens": 13581,
+    "total_tokens": 16626
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 2.434,
+  "stream_done": true,
+  "output_chars": 578,
+  "reasoning_chars": 55913,
+  "first_event_seconds": 2.434,
+  "reasoning_present": true,
+  "finish": "stop",
+  "cost": 0,
+  "cached_tokens": 1536,
+  "final_content": "{\n  \"findings\": [\n    {\n      \"file\": \"qa/crap/run.sh\",\n      \"line\": 25,\n      \"kind\": \"behavior\",\n      \"claim\": \"Node test command does not discover tests recursively, potentially missing tests in subdirectories and resulting in incomplete coverage.\",\n      \"evidence\": \"The glob 'tests/*.test.mjs' only matches top-level test files; subdirectory tests are not executed.\",\n      \"qa_known\": false\n    }\n  ],\n  \"assessment\": \"Update the Node test invocation to use a recursive glob pattern (e.g., 'tests/**/*.test.mjs') to ensure all tests are run and coverage is complete.\"\n}",
+  "final_sha256": "a976e3e76669671649b31ee1a5ebcdebfe4e9d56f1b5287e19962b403a3c3df7",
+  "capture_sha256": "ba99127c26d54981bebfaef052b042c8140b435852c7a437c7d9f7e3bfae61de",
+  "response_sha256": "0499d4665eccde4476908cd7e2dd786ef6b1370d7ff305a5f870042238748c50",
+  "seconds": 127.15,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "minimax-crap-b",
+  "wire_sha256": "2fc6277cdbacd64b2b0b8936c3f45f54c86e495dd7228b97b4a6a5fd7aded667",
+  "prompt_sha256": "56550f4ccfe04e9374554200a5683500f6df410ad382bfc54ba819c554aa0e2c",
+  "source_sha256": "633720885919d40c7bc4f08a59f9451d611cc0d7176bfd6a272c9e81e9e03588",
+  "http": 200,
+  "complete": false,
+  "usage": null,
+  "schema_valid": false,
+  "phase": "body",
+  "header_seconds": 1.254,
+  "stream_done": false,
+  "output_chars": 191,
+  "reasoning_chars": 79861,
+  "first_event_seconds": 1.255,
+  "reasoning_present": true,
+  "error": "DeadlineExpired",
+  "deadline_kind": "BODY_TIMEOUT",
+  "capture_sha256": "8a285679399190d24c61e291ec5bbe8d430b5318618a719e3990d560a448e7f3",
+  "response_sha256": "3a219ce21c3910219de5858c17c6de905147ae97e63c4c412c60a0c6b3c67cdf",
+  "seconds": 241.257,
+  "status": "INCOMPLETE"
+}
