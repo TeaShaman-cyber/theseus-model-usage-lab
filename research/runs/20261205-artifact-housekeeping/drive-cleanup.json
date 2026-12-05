@@ -1,0 +1,9 @@
+{
+  "status": "OFF_HOST_VERIFIED_LOCAL_REMOVED",
+  "backup_commit": "44538b869ca4a085cea52137324991d7661fabdd",
+  "archive_sha256": "e52d8da9f2630316028ed23477ad5af4aefa76380b0334b206e514f9618cbe92",
+  "remote_bytes": 34337257,
+  "removed_files": 985,
+  "local_roots_absent": true,
+  "observed_reclaimed_bytes": 129470464
+}
