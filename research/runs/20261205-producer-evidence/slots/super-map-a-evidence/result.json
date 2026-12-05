@@ -1,0 +1,30 @@
+{
+  "id": "super-map-a-evidence",
+  "wire_sha256": "5557b3351d9f96c9e0b2cb0f7981d692298bb954a40f6c5a8bcb839720db3f8d",
+  "prompt_sha256": "42e08b108833b5b564a3cbcb4b60545a9bedb92caf0bd8a73aa786c39e46ae49",
+  "source_sha256": "f4813e872f2014c5af71ddf16ea7238355539391ecc3ed11eb1120850938a8e9",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 1960,
+    "completion_tokens": 7989,
+    "total_tokens": 9949
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.552,
+  "stream_done": true,
+  "output_chars": 1330,
+  "reasoning_chars": 29884,
+  "reasoning_present": true,
+  "first_event_seconds": 0.703,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 7661,
+  "final_content": "{\"findings\": [{\"file\": \".github/workflows/repository-map.yml\", \"line\": 78, \"kind\": \"workflow_assertion_mismatch\", \"claim\": \"The build-map validation loop asserts that every listed path occurs as a literal substring of repository-map/MAP.md via `grep -Fq \\\"$path\\\"`; this is false for session_search/deepseek_export.py, session_search/speed_booster_export.py, session_search/barn_recovery.py, and session_search/shard_integrity.py, so the step exits nonzero.\", \"evidence\": \"Producer metadata generated from the same Git revision (dekko 1.9.0, map.json schema 11) shows those four entries with root MAP.md = absent (detail page only: map/session-search.md; parsed rows = 1, error = null), whereas functions/router, functions/shard, session_search/corpus_store.py and session_search/chatgpt_export.py are root-present. With `set -euo pipefail` in force, the failing grep at line 78 aborts the map build on valid input before the artifact is uploaded.\", \"qa_known\": false}], \"assessment\": \"Functional defect confirmed: the repository-map workflow's looped MAP.md presence assertions are inconsistent with dekko 1.9.0 output for four session_search paths (detail-page only, root MAP.md absent), causing `set -e` to terminate the job on valid inputs. The remaining assertions and file/artifact checks agree with the producer metadata.\"}",
+  "final_sha256": "b60a14831002681ba755351783ee026c091d37a6d5baccaa5ce31eed68ae9c23",
+  "capture_sha256": "0b0cb492722df4f267fb89dd1c6309cc2e2e86d8452ce33f114e1716126a5bea",
+  "response_sha256": "5434a3dd173859c231a9145656c09f92fd156c2bcb3485cab45e292d5cea9afd",
+  "seconds": 78.317,
+  "status": "COMPLETE"
+}
