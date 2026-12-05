@@ -1,0 +1,32 @@
+{
+  "completed_pr259": [
+    {
+      "coverage": "PARTIAL",
+      "run": "20261205-nanogpt-native-pr259-canonical",
+      "seconds": 435.599866250006
+    },
+    {
+      "coverage": "PARTIAL",
+      "run": "20261205-nanogpt-native-pr259-canonical-r2",
+      "seconds": 362.55851681000786
+    },
+    {
+      "coverage": "PARTIAL",
+      "run": "20261205-nanogpt-native-pr259-repaired",
+      "seconds": 627.3087951220223
+    },
+    {
+      "coverage": "PARTIAL",
+      "run": "20261205-nanogpt-native-pr259-repaired-r2",
+      "seconds": 517.4424814569647
+    },
+    {
+      "coverage": "PARTIAL",
+      "run": "20261205-nanogpt-native-pr259-repaired-r3",
+      "seconds": 393.49730617000023
+    }
+  ],
+  "mean_seconds": 467.2813931618002,
+  "median_seconds": 435.599866250006,
+  "within_180": 0
+}
