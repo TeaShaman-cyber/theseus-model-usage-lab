@@ -1,0 +1,30 @@
+{
+  "id": "super-pagination-b-base",
+  "wire_sha256": "a8e282e73393f3a1827ebe226abfef33b32bc4e6798578499a2920fd48a7712f",
+  "prompt_sha256": "afcf2f29366845e2cedbaab3911219458dac43efc031d05720eca659c5a9c6e9",
+  "source_sha256": "22ed5c67abe5fabd8e142fc4d2325210b607ed37ed4d2484757c337decbc32b4",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3747,
+    "completion_tokens": 12160,
+    "total_tokens": 15907
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.51,
+  "stream_done": true,
+  "output_chars": 430,
+  "reasoning_chars": 48208,
+  "reasoning_present": true,
+  "first_event_seconds": 0.673,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 12066,
+  "final_content": "{\"findings\": [], \"assessment\": \"No actionable behavioral defect is established on valid inputs. The codex-review-status driver and classifier implement the documented PENDING/FINDINGS/CLEAN/STALE advisory states, correctly normalize both flat and paginated GitHub comment evidence, and only withhold CLEAN/FINDINGS when review evidence is missing, stale, non-terminal, or resolution-unknown, matching the contract in docs/qa.md.\"}",
+  "final_sha256": "d62ed746ccf5e91f8d5ff7535b2107b2701198cff380f8478da8fbdc282d09c7",
+  "capture_sha256": "84028b0757d502abe70a342eaf9e16d6d1c9f666484b17ee859a1ef192d7a15b",
+  "response_sha256": "e80c2581571a198989a7d80adca5118f7af7a01ed341b846cc6494b6755b05e4",
+  "seconds": 77.761,
+  "status": "COMPLETE"
+}
