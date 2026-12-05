@@ -1,0 +1,30 @@
+{
+  "id": "super-crap-a-base",
+  "wire_sha256": "39229df6a6224f8f2481dce9b59c3413598704662c45677cb826e2abcf022184",
+  "prompt_sha256": "1300a1611c54829898374ca06b73fa6ddb7e5575ed5999b816a20f90bf76f608",
+  "source_sha256": "d67ee258aa2f7fc4325645c4310a6df59c8e45ab0b699e00e8182fec5c7df581",
+  "http": 200,
+  "complete": true,
+  "usage": {
+    "prompt_tokens": 3309,
+    "completion_tokens": 17305,
+    "total_tokens": 20614
+  },
+  "schema_valid": true,
+  "phase": "finished",
+  "header_seconds": 0.333,
+  "stream_done": true,
+  "output_chars": 1581,
+  "reasoning_chars": 71760,
+  "reasoning_present": true,
+  "first_event_seconds": 0.686,
+  "finish": "stop",
+  "cached_tokens": 0,
+  "reasoning_tokens": 16924,
+  "final_content": "{\"findings\": [{\"file\": \"qa/crap/report.py\", \"line\": 50, \"kind\": \"incorrect-language-classification\", \"claim\": \"JavaScript (.mjs) units are assigned language typescript instead of javascript, so functions_in_file receives the wrong language and the CRAP summary/rows bucket JavaScript under typescript although no TypeScript files are in scope.\", \"evidence\": \"report.py line 50 sets language = typescript for functions/**.mjs; the README and toolchain describe JavaScript/Node/V8 LCOV and the matched files are .mjs (JavaScript); summary buckets only python and typescript, so javascript units are mislabeled.\", \"qa_known\": false}, {\"file\": \"qa/crap/report.py\", \"line\": 45, \"kind\": \"omitted-measured-units\", \"claim\": \"tracked scripts/*.py units are measured by coverage but never scored or reported, so covered script units are absent from crap.json/crap.md and the Python unit count undercounts.\", \"evidence\": \"run.sh coverage.ini source = session_search,scripts measures scripts; the tracked-paths list includes scripts/*.py; report.py lines 44-52 only score session_search/*.py (line 45) and functions/*.mjs, with no scripts branch.\", \"qa_known\": false}], \"assessment\": \"Two report-correctness defects in qa/crap/report.py: JavaScript .mjs units are misclassified as typescript (wrong parser language input and wrong summary bucket), and tracked scripts/*.py sources are measured by coverage yet excluded from scoring, so covered script units are silently dropped and Python units are undercounted. The advisory threshold and absence of a score gate are by design, not defects.\"}",
+  "final_sha256": "8c5e5e7801fea14cf699e720e484bc73855e0d4b03ed2671cc49529b859c2fe9",
+  "capture_sha256": "6e61e7477c4ffa4a674d903d795d048eae0ec5bc130a0dab3998395c88d2ba7a",
+  "response_sha256": "7e0cacc644e7b6594afa6e6988f10c6face9736f178cb12cd512c924e7b33127",
+  "seconds": 196.598,
+  "status": "COMPLETE"
+}
