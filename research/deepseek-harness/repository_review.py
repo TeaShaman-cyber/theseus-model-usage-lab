@@ -67,23 +67,16 @@ def _manifest_paths(manifest):
 
 def _snapshot_inventory(root, expected):
     actual_files, actual_directories, unsafe = set(), set(), set()
-    for current, directories, filenames in os.walk(root, followlinks=False):
-        parent = Path(current)
-        for name in tuple(directories):
-            path = parent / name
-            relative = path.relative_to(root).as_posix()
-            if path.is_symlink() or not path.is_dir():
-                unsafe.add(relative)
-                directories.remove(name)
-            else:
-                actual_directories.add(relative)
-        for name in filenames:
-            path = parent / name
-            relative = path.relative_to(root).as_posix()
-            if path.is_symlink() or not path.is_file():
-                unsafe.add(relative)
-            else:
-                actual_files.add(relative)
+    for path in root.rglob("*"):
+        relative = path.relative_to(root).as_posix()
+        if path.is_symlink():
+            unsafe.add(relative)
+        elif path.is_dir():
+            actual_directories.add(relative)
+        elif path.is_file():
+            actual_files.add(relative)
+        else:
+            unsafe.add(relative)
     expected_directories = set()
     for raw in expected:
         for parent in PurePosixPath(raw).parents:
@@ -92,43 +85,47 @@ def _snapshot_inventory(root, expected):
     return (actual_files, actual_directories, expected_directories, unsafe)
 
 
+def _read_manifest_file(root, raw):
+    current = root
+    for part in PurePosixPath(raw).parts[:-1]:
+        current = current / part
+        if current.is_symlink() or not current.is_dir():
+            return None, "unsafe"
+    target = root.joinpath(*PurePosixPath(raw).parts)
+    try:
+        fd = os.open(target, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    except FileNotFoundError:
+        return None, "missing"
+    except OSError:
+        return None, "unsafe"
+    with os.fdopen(fd, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            return None, "unsafe"
+        return stream.read(), None
+
+
 def _read_expected_sources(root, entries):
-    sources, missing, changed, undecodable, unsafe = {}, [], [], [], []
-    for raw in sorted(entries):
-        target = root.joinpath(*PurePosixPath(raw).parts)
-        current = root
-        for part in PurePosixPath(raw).parts[:-1]:
-            current = current / part
-            if current.is_symlink() or not current.is_dir():
-                unsafe.append(raw)
-                break
-        if raw in unsafe:
+    sources = {}
+    problems = {"missing": [], "changed": [], "undecodable": [], "unsafe": []}
+    for raw, row in sorted(entries.items()):
+        data, problem = _read_manifest_file(root, raw)
+        if problem:
+            problems[problem].append(raw)
             continue
-        try:
-            fd = os.open(target, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
-            with os.fdopen(fd, "rb") as stream:
-                info = os.fstat(stream.fileno())
-                if not stat.S_ISREG(info.st_mode):
-                    unsafe.append(raw)
-                    continue
-                data = stream.read()
-        except FileNotFoundError:
-            missing.append(raw)
-            continue
-        except OSError:
-            unsafe.append(raw)
-            continue
-        row = entries[raw]
         if len(data) != row["bytes"] or hashlib.sha256(data).hexdigest() != row["sha256"]:
-            changed.append(raw)
+            problems["changed"].append(raw)
             continue
         try:
             sources[raw] = data.decode("utf-8")
         except UnicodeDecodeError:
-            undecodable.append(raw)
-    if missing or changed or undecodable or unsafe:
-        raise SnapshotIntegrityError(missing_files=missing, changed_files=changed,
-                                     undecodable_files=undecodable, unsafe_paths=unsafe)
+            problems["undecodable"].append(raw)
+    if any(problems.values()):
+        raise SnapshotIntegrityError(
+            missing_files=problems["missing"],
+            changed_files=problems["changed"],
+            undecodable_files=problems["undecodable"],
+            unsafe_paths=problems["unsafe"],
+        )
     return sources
 
 

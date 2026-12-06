@@ -171,6 +171,25 @@ class SourceSnapshotTests(unittest.TestCase):
                 reader(root, {"module.py": entry})
             self.assertEqual(caught.exception.unsafe_paths, ("module.py",))
 
+    def test_manifest_reader_does_not_follow_symlink_directories(self):
+        import hashlib
+        import repository_review
+        reader = getattr(repository_review, "read_manifest_sources", None)
+        self.assertTrue(callable(reader), "read_manifest_sources must be available")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            outside = Path(tmp) / "outside"
+            outside.mkdir()
+            source = b"secret = True\n"
+            (outside / "module.py").write_bytes(source)
+            (root / "linked").symlink_to(outside, target_is_directory=True)
+            entry = {"bytes": len(source), "sha256": hashlib.sha256(source).hexdigest()}
+            with self.assertRaises(ValueError) as caught:
+                reader(root, {"linked/module.py": entry})
+            self.assertEqual(caught.exception.unsafe_paths, ("linked",))
+            self.assertEqual(caught.exception.missing_files, ("linked/module.py",))
+
     def test_qa_copy_excludes_unmanifested_binary_cache(self):
         import repository_review
         copy_for_qa = getattr(repository_review, "copy_snapshot_for_qa", None)
