@@ -112,7 +112,9 @@ class RepositoryBudget:
         if self.max_requests is not None and len(self.requests) >= self.max_requests:
             raise ValueError("authorized request budget exhausted")
         self.check_estimated_spend()
-        row = {"provider":self.provider,"model":(self.model or NANO_MODEL) if self.provider == "nanogpt" else PROVIDER_MODEL,
+        row = {"request_index":len(self.requests) + 1,
+               "provider":self.provider,
+               "model":(self.model or NANO_MODEL) if self.provider == "nanogpt" else PROVIDER_MODEL,
                "tools":sorted(names),
                "max_tokens":body["max_tokens"],"http":None,"finish":None,"usage":None}
         self.requests.append(row)
@@ -231,6 +233,13 @@ class RepositoryHandler(ComparisonHandler):
         self.debug = WireDebug(fd, request_limit=self.request_limit)
         row.update(capture_status="NOT_SAVED",downstream_delivery="NOT_STARTED",
                    logical_id=identity,request_bytes=len(wire))
+        observer = self.server.budget.observer
+        projection = getattr(observer, "context_projection", None)
+        if callable(projection):
+            try:
+                projection(row, messages, len(wire))
+            except Exception as exc:
+                row["context_projection_error_class"] = type(exc).__name__
         return ResponseJournal(fd,identity,advertised_tools=True,final_limit=MAX_RESPONSE), self.debug
 
     def reserve_dispatch(self, journal, connection, path, wire, row):

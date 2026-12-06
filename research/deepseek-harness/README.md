@@ -162,16 +162,33 @@ exactly 301 manifest files, no extras, and all 301 SHA-256 checks matched.
 This validates the helpers on the actual retained artifact; wiring them into
 the next live runner remains a pre-launch acceptance item.
 
-## Context Driver observability gap
+## Context Driver observability
 
-Current reviewer traces expose the bounded agent/chain, model generations
-and tool calls. They do not yet emit dedicated context-lifecycle spans for
-assembly, selection, pruning/compaction, archive, rehydration, checkpoint
-restore or same-session continuation. Do not infer these operations from
-generation/token counts alone.
+The reviewer telemetry bridge now emits a metadata-only
+context.request_projection span for every admitted native repository request.
+It records the final message count, canonical message bytes, exact wire request
+bytes, a SHA-256 history fingerprint, common-prefix message count/bytes,
+changed/removed suffix counts, request index, model/provider identity and
+projection delta. The matching model-generation span carries the same request
+index, so the exact request projection can be joined to its generation without
+retaining prompt text. A duplicate request rejected before dispatch does not
+create a second projection span.
 
-The next telemetry extension should use metadata-only, correlated events:
-policy/version, trigger, source/manifest fingerprint, event/range references,
-before/after byte and token counts where actually available, cache usage,
-coverage delta, archive/reopen outcome and duration. Raw prompts, source text,
-tool arguments/results, credentials and raw reasoning remain excluded.
+Provider usage now keeps cache-read and cache-creation token counts separate
+from prompt/completion totals and from provider-specific cached/created-token
+details. These are measurements when the provider supplies them; absence is
+not interpreted as zero. The sanitized context projection events are also
+retained in the local telemetry receipt if OTLP export fails.
+
+This is the first observable lifecycle boundary, not a compaction detector.
+The bridge still does not emit explicit selection/retrieval, pruning,
+compaction attempt/success/failure, archive write, exact-range rehydration,
+checkpoint/restore or same-session continuation spans. Do not infer those
+operations from token counts, history deltas or a shorter request.
+
+The next extension should add those events at the operation that actually
+performs them, using metadata-only policy/version, trigger, source/manifest
+fingerprint, hashed event/range references, measured before/after byte and
+token counts, cache usage where exposed, coverage delta, hash-verification
+result, outcome and duration. Raw prompts, source text, tool arguments/results,
+credentials and raw reasoning remain excluded.

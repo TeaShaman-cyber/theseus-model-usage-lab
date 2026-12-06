@@ -109,11 +109,24 @@ class StreamTests(unittest.TestCase):
             self.assertIsNone(finish_attempt(None, {}, mode="bounded"))
             send.assert_not_called()
 
+    def test_context_projection_receipt_survives_export_failure(self):
+        from reviewer_telemetry import finish_attempt
+        recorder = Recorder()
+        recorder.context_projection(
+            {"request_index": 1, "provider": "nanogpt",
+             "model": "z-ai/glm-5.4:thinking", "max_tokens": 1024, "tools": []},
+            [{"role": "user", "content": "PRIVATE_REQUEST"}], 256)
+        with patch("reviewer_telemetry.export", side_effect=OSError("PRIVATE_ERROR")):
+            result = finish_attempt(recorder, {"status": "INCOMPLETE"}, mode="direct")
+        self.assertEqual(result["export_error"], "OSError")
+        self.assertEqual(len(result.get("context_projections", [])), 1)
+        self.assertNotIn("PRIVATE_", json.dumps(result))
+
     def test_export_failure_is_advisory(self):
         from reviewer_telemetry import finish_attempt
         with patch("reviewer_telemetry.export", side_effect=OSError("sensitive")):
             result = finish_attempt(Recorder(), {"status": "INCOMPLETE"}, mode="bounded")
-        self.assertEqual(result, {"export_error": "OSError"})
+        self.assertEqual(result, {"export_error": "OSError", "context_projections": []})
 
     def test_nullable_tool_calls_are_not_proposals(self):
         s=StreamEvidence({"finish":None})
@@ -125,9 +138,29 @@ class StreamTests(unittest.TestCase):
         result=s.finish(1,2)
         self.assertEqual(result["proposed"],[])
         self.assertEqual(result["outcome"],"stop")
-        self.assertEqual(result["cached_tokens"],2)
+        self.assertEqual(result.get("cached_tokens"),2)
         self.assertEqual(result["estimated_cost"],0.000002)
         self.assertEqual(result["nullable_tool_calls"],2)
+
+    def test_cache_read_and_creation_usage_are_preserved(self):
+        usage = {
+            "prompt_tokens": 100,
+            "completion_tokens": 20,
+            "cache_read_input_tokens": 80,
+            "cache_creation_input_tokens": 10,
+            "prompt_tokens_details": {
+                "cached_tokens": 75,
+                "created_cache_tokens": 5,
+            },
+        }
+        evidence = StreamEvidence({"max_tokens": 2048})
+        evidence.observe(event(finish="stop", usage=usage))
+        evidence.done = True
+        result = evidence.finish(1, 2)
+        self.assertEqual(result.get("cache_read_input_tokens"), 80)
+        self.assertEqual(result.get("cache_creation_input_tokens"), 10)
+        self.assertEqual(result.get("cached_tokens"), 75)
+        self.assertEqual(result.get("created_cache_tokens"), 5)
 
     def test_non_array_tool_calls_are_invalid(self):
         s=StreamEvidence({})

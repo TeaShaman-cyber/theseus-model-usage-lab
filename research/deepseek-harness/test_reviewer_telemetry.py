@@ -2,7 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 import unittest
-from reviewer_telemetry import project, evaluate
+from reviewer_telemetry import Recorder, project, evaluate
 
 class TelemetryTests(unittest.TestCase):
     def fixture(self):
@@ -100,6 +100,62 @@ assert.equal(score({...good,model_calls:0}),'false,true');
         span = payload["resourceSpans"][0]["scopeSpans"][0]["spans"][1]
         attrs = {a["key"]:a["value"].get("stringValue") for a in span["attributes"]}
         self.assertEqual(attrs["gen_ai.request.model"], "unknown")
+
+    def test_context_projection_tracks_stable_prefix_without_raw_content(self):
+        recorder = Recorder()
+        record = getattr(recorder, "context_projection", None)
+        self.assertTrue(callable(record), "Recorder must expose context request projections")
+        first = [
+            {"role": "system", "content": "PRIVATE_SYSTEM"},
+            {"role": "user", "content": "PRIVATE_ASSIGNMENT"},
+        ]
+        second = first + [{"role": "assistant", "content": "PRIVATE_TOOL_HISTORY"}]
+        row = {"request_index": 1, "provider": "nanogpt",
+               "model": "z-ai/glm-5.4:thinking", "max_tokens": 65536,
+               "tools": ["read", "grep", "glob"]}
+        record(row, first, 512)
+        record({**row, "request_index": 2}, second, 900)
+        self.assertEqual(len(recorder.context_events), 2)
+        self.assertNotIn("PRIVATE_", json.dumps(recorder.context_events))
+        first_attrs = recorder.context_events[0]["attributes"]
+        second_attrs = recorder.context_events[1]["attributes"]
+        self.assertEqual(first_attrs["reviewer.request_index"], 1)
+        self.assertEqual(first_attrs["reviewer.context.message_count"], 2)
+        self.assertEqual(second_attrs["reviewer.request_index"], 2)
+        self.assertEqual(second_attrs["reviewer.context.common_prefix_message_count"], 2)
+        self.assertEqual(second_attrs["reviewer.context.changed_suffix_message_count"], 1)
+        payload, facts = project([], self.fixture()[1], 1, 100, None, True, "a"*40,
+                                 mode="direct", mock=False,
+                                 context_events=recorder.context_events)
+        spans = payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
+        context_spans = [s for s in spans if s["name"] == "context.request_projection"]
+        self.assertEqual(len(context_spans), 2)
+        self.assertEqual(facts["context_projections"], 2)
+        self.assertNotIn("PRIVATE_", json.dumps(payload))
+
+    def test_cache_usage_metrics_are_exported_separately(self):
+        _, calls = self.fixture()
+        call = dict(calls[-1], provider="nanogpt", model="xiaomi/mimo-v2.6-pro",
+                    cache_read_input_tokens=80, cache_creation_input_tokens=10,
+                    cached_tokens=75, created_cache_tokens=5)
+        payload, _ = project([], [call], 1, 100, None, True, "a"*40,
+                             mode="direct", mock=False)
+        span = payload["resourceSpans"][0]["scopeSpans"][0]["spans"][1]
+        attrs = {a["key"]:a["value"] for a in span["attributes"]}
+        self.assertEqual(attrs["gen_ai.usage.cache_read_input_tokens"]["intValue"], "80")
+        self.assertEqual(attrs["gen_ai.usage.cache_creation_input_tokens"]["intValue"], "10")
+        self.assertEqual(attrs["gen_ai.usage.cached_input_tokens"]["intValue"], "75")
+        self.assertEqual(attrs["gen_ai.usage.created_cache_tokens"]["intValue"], "5")
+
+    def test_context_projection_error_is_visible_without_raw_diagnostic(self):
+        _, calls = self.fixture()
+        call = dict(calls[-1], context_projection_error_class="ValueError")
+        payload, facts = project([], [call], 1, 100, None, True, "a"*40,
+                                 mode="direct", mock=False)
+        span = payload["resourceSpans"][0]["scopeSpans"][0]["spans"][1]
+        attrs = {a["key"]:a["value"].get("stringValue") for a in span["attributes"]}
+        self.assertEqual(attrs["reviewer.context_projection_error_class"], "ValueError")
+        self.assertEqual(facts["context_projection_errors"], 1)
 
     def test_workspace_tool_attribution_preserves_only_known_names(self):
         events,calls=self.fixture()

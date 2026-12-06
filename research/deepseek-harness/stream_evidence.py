@@ -40,10 +40,16 @@ class StreamEvidence:
             value = usage.get(key)
             if type(value) in (float, int) and 0 <= value < 1e6 and math.isfinite(value):
                 self.row[key] = value
+        for key in ("cache_read_input_tokens", "cache_creation_input_tokens"):
+            value = usage.get(key)
+            if type(value) is int and value >= 0:
+                self.row[key] = value
         details = usage.get("prompt_tokens_details")
-        cached = details.get("cached_tokens") if isinstance(details, dict) else None
-        if type(cached) is int and cached >= 0:
-            self.row["cached_tokens"] = cached
+        if isinstance(details, dict):
+            for key in ("cached_tokens", "created_cache_tokens"):
+                value = details.get(key)
+                if type(value) is int and value >= 0:
+                    self.row[key] = value
 
     def observe_choice(self, choice):
         delta = choice.get("delta") or {}

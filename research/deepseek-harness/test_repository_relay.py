@@ -63,6 +63,48 @@ class RepositoryRelayTests(unittest.TestCase):
                              json.loads((turns[0]/"dispatch-reservation.json").read_bytes())["wire_sha256"])
             self.assertGreaterEqual(post()[0],400)
             self.assertEqual(len(provider.requests),1)
+            self.assertEqual(len(budget.observer.context_events),1)
+
+    def test_context_projection_records_only_metadata_for_admitted_requests(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            provider = Provider()
+            upstream = serve(provider, request_limit=REQUEST_BYTES)
+            self.addCleanup(upstream.server_close)
+            recorder = Recorder()
+            budget = RepositoryBudget(recorder, output_cap=65536)
+            relay = repository_server(budget, Path(tmp), mock_port=upstream.server_port)
+            self.addCleanup(relay.server_close)
+            for server in (upstream, relay):
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                self.addCleanup(thread.join, 3)
+                self.addCleanup(server.shutdown)
+
+            def post(messages):
+                body = request("unused")
+                body["messages"] = messages
+                raw = json.dumps(body, ensure_ascii=False).encode()
+                with closing(http.client.HTTPConnection("127.0.0.1", relay.server_port, timeout=10)) as c:
+                    c.request("POST", "/v1/chat/completions", body=raw)
+                    with c.getresponse() as response:
+                        return response.status, response.read()
+
+            first = [{"role": "system", "content": "PRIVATE_SYSTEM"},
+                     {"role": "user", "content": "PRIVATE_TASK_ONE"}]
+            second = [{"role": "system", "content": "PRIVATE_SYSTEM"},
+                      {"role": "user", "content": "PRIVATE_TASK_TWO"}]
+            self.assertIn(b"data: [DONE]", post(first)[1])
+            self.assertIn(b"data: [DONE]", post(second)[1])
+            context_events = getattr(recorder, "context_events", [])
+            self.assertEqual(len(context_events), 2)
+            events = [event["attributes"] for event in context_events]
+            self.assertEqual(events[0]["reviewer.request_index"], 1)
+            self.assertEqual(events[1]["reviewer.request_index"], 2)
+            self.assertEqual(events[1]["reviewer.context.common_prefix_message_count"], 1)
+            self.assertEqual(events[1]["reviewer.context.changed_suffix_message_count"], 1)
+            self.assertNotIn("PRIVATE_", json.dumps(context_events))
+            self.assertEqual([call["request_index"] for call in recorder.calls], [1, 2])
+            self.assertEqual(len(provider.requests), 2)
 
     def test_large_final_text_saved_without_old_one_mib_cap(self):
         from repository_relay import RepositoryHandler

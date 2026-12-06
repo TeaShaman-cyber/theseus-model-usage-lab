@@ -141,11 +141,21 @@ def generation_metrics(call, usage):
     for src, dst in (("prompt_tokens", "input"), ("completion_tokens", "output")):
         if type((usage or {}).get(src)) is int:
             attrs["gen_ai.usage." + dst + "_tokens"] = usage[src]
-    for key in ("reasoning_tokens", "reasoning_chars", "output_chars", "max_tokens", "http"):
+    for key in ("reasoning_tokens", "reasoning_chars", "output_chars", "max_tokens", "http",
+                "request_index"):
         if type(call.get(key)) is int:
             attrs[REVIEWER_PREFIX + key] = call[key]
+    for src, dst in (("cache_read_input_tokens", "cache_read_input_tokens"),
+                     ("cache_creation_input_tokens", "cache_creation_input_tokens"),
+                     ("cached_tokens", "cached_input_tokens"),
+                     ("created_cache_tokens", "created_cache_tokens")):
+        if type(call.get(src)) is int:
+            attrs["gen_ai.usage." + dst] = call[src]
     if type(call.get("stream_done")) is bool:
         attrs["reviewer.stream_done"] = call["stream_done"]
+    projection_error = call.get("context_projection_error_class")
+    if projection_error in {"TypeError", "ValueError", "UnicodeError", "OSError", "KeyError"}:
+        attrs["reviewer.context_projection_error_class"] = projection_error
     for key, allowed in (("capture_status", ("NOT_SAVED", "SAVED", "ERROR")),
                          ("downstream_delivery", ("NOT_STARTED", "ATTEMPTED", "WRITTEN", "FAILED"))):
         if call.get(key) in allowed:
@@ -187,7 +197,8 @@ def project_tools(tree, events, end):
 
 
 def project(events, calls, start, end, exit_code, validated, release, *,
-            mode="keyless", mock=True, scope="SYNTHETIC_FIXTURE", source_sha=None, process_timeout=False):
+            mode="keyless", mock=True, scope="SYNTHETIC_FIXTURE", source_sha=None,
+            process_timeout=False, context_events=()):
     if mode not in {"keyless", "bounded", "direct"}:
         raise ValueError("unknown trace mode")
     if scope not in {"SYNTHETIC_FIXTURE", "PUBLICATION_SAFE"}:
@@ -199,6 +210,9 @@ def project(events, calls, start, end, exit_code, validated, release, *,
                  else native_completed(events, exit_code, validated) and final_stop)
     outcomes = Counter(call_outcome(c) for c in calls)
     facts.update(completed=completed, model_calls=len(calls),
+                 context_projections=len(context_events),
+                 context_projection_errors=sum(
+                     bool(c.get("context_projection_error_class")) for c in calls),
                  budget_exhausted=outcomes["budget_exhausted"],
                  incomplete_streams=outcomes["incomplete_stream"],
                  timeouts=outcomes["timeout"],
@@ -212,6 +226,10 @@ def project(events, calls, start, end, exit_code, validated, release, *,
                      c.get("downstream_delivery") == "WRITTEN" for c in calls),
                  attempt_failures=len(failed),
                  attempt_usage_unknown=sum(not a.get("usage") for a in failed))
+    for event in context_events:
+        if event.get("name") == "context.request_projection":
+            tree.add(event["name"], "span", event["start"], event["end"],
+                     event["attributes"], True)
     for call in calls:
         generation(tree, call, mock)
         for attempt in call.get("failed_attempts", []):
@@ -238,6 +256,60 @@ class Recorder:
         self.start = time.time_ns()
         self.exit_code = None
         self.process_timeout = False
+        self.context_events = []
+        self._previous_context_messages = []
+        self._previous_context_history_sha256 = None
+
+    def context_projection(self, row, messages, wire_request_bytes):
+        """Record the exact request projection without retaining message content."""
+        started = time.time_ns()
+        encoded_messages = [
+            json.dumps(message, ensure_ascii=False, separators=(",", ":")).encode()
+            for message in messages
+        ]
+        fingerprints = [(hashlib.sha256(data).hexdigest(), len(data))
+                        for data in encoded_messages]
+        history = json.dumps(messages, ensure_ascii=False, separators=(",", ":")).encode()
+        prefix_count = 0
+        limit = min(len(self._previous_context_messages), len(fingerprints))
+        while (prefix_count < limit
+               and self._previous_context_messages[prefix_count] == fingerprints[prefix_count]):
+            prefix_count += 1
+        previous_count = len(self._previous_context_messages)
+        if self._previous_context_history_sha256 is None:
+            delta_kind = "initial"
+        elif prefix_count == previous_count and len(fingerprints) >= previous_count:
+            delta_kind = "append_only"
+        elif prefix_count == len(fingerprints) and len(fingerprints) < previous_count:
+            delta_kind = "suffix_removed"
+        else:
+            delta_kind = "prefix_changed"
+        provider = row.get("provider")
+        model = row.get("model")
+        attrs = {
+            "gen_ai.provider.name": provider if provider in KNOWN_PROVIDERS else "unknown",
+            "gen_ai.request.model": model if model in KNOWN_MODELS else "unknown",
+            "reviewer.request_index": row.get("request_index", 0),
+            "reviewer.context.schema_version": 1,
+            "reviewer.context.message_count": len(messages),
+            "reviewer.context.canonical_messages_bytes": len(history),
+            "reviewer.context.wire_request_bytes": wire_request_bytes,
+            "reviewer.context.history_sha256": hashlib.sha256(history).hexdigest(),
+            "reviewer.context.previous_history_sha256": self._previous_context_history_sha256 or "none",
+            "reviewer.context.common_prefix_message_count": prefix_count,
+            "reviewer.context.common_prefix_message_bytes": sum(
+                length for _, length in fingerprints[:prefix_count]),
+            "reviewer.context.changed_suffix_message_count": len(fingerprints) - prefix_count,
+            "reviewer.context.removed_suffix_message_count": previous_count - prefix_count,
+            "reviewer.context.projection_delta": delta_kind,
+            "reviewer.context.max_tokens": row.get("max_tokens", 0),
+            "reviewer.context.tool_count": len(row.get("tools", [])),
+        }
+        self.context_events.append({"name": "context.request_projection",
+                                    "start": started, "end": time.time_ns(),
+                                    "attributes": attrs})
+        self._previous_context_messages = fingerprints
+        self._previous_context_history_sha256 = attrs["reviewer.context.history_sha256"]
 
     def model(self, start, end, body, delta, finish, usage):
         self.calls.append({"start": start, "end": end, "model": body.get("model"),
@@ -296,6 +368,11 @@ def finish_attempt(recorder, row, *, mode, mock=False, scope="PUBLICATION_SAFE")
     """Observability is advisory; the caller owns the local review receipt."""
     if recorder is None:
         return None
+    context_receipt = [
+        {"name": event["name"], "start": event["start"], "end": event["end"],
+         "attributes": dict(event["attributes"])}
+        for event in recorder.context_events
+    ]
     try:
         release = subprocess.check_output(
             ["git", "-C", os.path.dirname(__file__), "rev-parse", "HEAD"], text=True).strip()
@@ -303,9 +380,10 @@ def finish_attempt(recorder, row, *, mode, mock=False, scope="PUBLICATION_SAFE")
             recorder.events, recorder.calls, recorder.start, time.time_ns(),
             recorder.exit_code, row["status"] == "COMPLETED", release,
             mode=mode, mock=mock, scope=scope, source_sha=row.get("source_sha256"),
-            process_timeout=recorder.process_timeout)
+            process_timeout=recorder.process_timeout, context_events=recorder.context_events)
         return {"trace_id": payload["resourceSpans"][0]["scopeSpans"][0]["spans"][0]["traceId"],
-                "facts": facts, "scores": evaluate(facts), "export": export(payload)}
+                "facts": facts, "scores": evaluate(facts),
+                "context_projections": context_receipt, "export": export(payload)}
     except Exception as exc:
         # Never turn an exporter failure into a review result or a model retry.
-        return {"export_error": type(exc).__name__}
+        return {"export_error": type(exc).__name__, "context_projections": context_receipt}
