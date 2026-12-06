@@ -60,6 +60,7 @@ jobs:
           python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry > research/deepseek-harness/ci-smoke-receipt/repository-transport-retry.json
           python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry --kimi > research/deepseek-harness/ci-smoke-receipt/repository-kimi-profile.json
           python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry --mimo > research/deepseek-harness/ci-smoke-receipt/repository-mimo-profile.json
+          python3 -B research/deepseek-harness/repository_scope_keyless.py "$binary" --projected --transport-retry --glm > research/deepseek-harness/ci-smoke-receipt/repository-glm-profile.json
           python3 -B research/deepseek-harness/repository_final_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/repository-final-repair.json
           python3 -B research/deepseek-harness/repository_full_repair_keyless.py "$binary" > research/deepseek-harness/ci-smoke-receipt/repository-full-repair.json
       - name: Probe existing private provider route without a key

@@ -16,7 +16,7 @@ import threading
 from contextlib import nullcontext
 from unittest.mock import patch as mock_patch
 
-from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, nanogpt_messages, KIMI_MODEL, MIMO_MODEL
+from repository_relay import RepositoryBudget, repository_server, REQUEST_BYTES, nanogpt_messages, KIMI_MODEL, MIMO_MODEL, GLM_MODEL
 from repository_review import review_profile
 from reviewer_telemetry import Recorder, native_completed, tool_facts
 from smoke import check_result, serve
@@ -255,4 +255,4 @@ def run(binary, *, projected=False, guard=True, transport_retry=False, model=Non
 
 
 if __name__=="__main__":
-    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:],transport_retry="--transport-retry" in sys.argv[2:],model=KIMI_MODEL if "--kimi" in sys.argv[2:] else MIMO_MODEL if "--mimo" in sys.argv[2:] else None),sort_keys=True))
+    print(json.dumps(run(str(Path(sys.argv[1]).resolve(strict=True)),projected="--projected" in sys.argv[2:],guard="--no-guard" not in sys.argv[2:],transport_retry="--transport-retry" in sys.argv[2:],model=KIMI_MODEL if "--kimi" in sys.argv[2:] else MIMO_MODEL if "--mimo" in sys.argv[2:] else GLM_MODEL if "--glm" in sys.argv[2:] else None),sort_keys=True))

@@ -62,8 +62,8 @@ def review_profile(port, *, output_cap, stream_idle_ms=620000, model=None):
             .replace('maxTokens: 2048', f'maxTokens: {output_cap}'))
     if model is None:
         return profile
-    from repository_relay import KIMI_MODEL, MIMO_MODEL
-    if model not in (KIMI_MODEL, MIMO_MODEL) or output_cap > 65536:
+    from repository_relay import KIMI_MODEL, MIMO_MODEL, GLM_MODEL
+    if model not in (KIMI_MODEL, MIMO_MODEL, GLM_MODEL) or output_cap > 65536:
         raise ValueError("unsupported explicit model profile")
     return (profile.replace("deepseek-v4.1-flash-1017", model)
             .replace("reasoning: low", "reasoning: high")

@@ -10,12 +10,12 @@ from unittest.mock import patch
 
 from repository_final_keyless import Fixture, SOURCES, PROMPT, MIMO_MODEL
 from repository_scope_keyless import serve
-from repository_relay import repository_server
+from repository_relay import repository_server, GLM_MODEL
 
 RUN=Path(__file__).resolve().parent.parent/"runs/20261206-nanogpt-dsh-mimo-pr259-final-repair/run.py"
 
-def check(binary, mode):
-    spec=importlib.util.spec_from_file_location("full_review",RUN)
+def check(binary, mode, run=RUN, model=MIMO_MODEL):
+    spec=importlib.util.spec_from_file_location("full_review",run)
     runner=importlib.util.module_from_spec(spec);spec.loader.exec_module(runner)
     with tempfile.TemporaryDirectory(prefix="full-repair-test-") as td:
         root=Path(td)
@@ -35,7 +35,7 @@ def check(binary, mode):
             repo.chmod(0o755)
             for p,v in SOURCES.items():
                 f=repo/p;f.write_text(v);f.chmod(0o444)
-        fixture=Fixture(MIMO_MODEL,mode)
+        fixture=Fixture(model,mode)
         upstream=serve(fixture,estimated_cost=0)
         pair=runner.start(upstream)
         def server(*args,**kwargs):
@@ -65,10 +65,13 @@ def check(binary, mode):
             assert len({p["session_id"] for p in result["phases"]})==1
             if mode!="invalid":assert result["review"]["findings"][0]["quote"].strip()=="return a - b"
             else:assert "review" not in result
-            return {"mode":mode,"status":result["status"],"requests":result["requests"],"same_session":True}
+            return {"model":model,"mode":mode,"status":result["status"],"requests":result["requests"],"same_session":True}
         finally:
             runner.stop(pair)
 
 if __name__=="__main__":
-    print(json.dumps([check(str(Path(sys.argv[1]).resolve(strict=True)),mode)
+    binary=str(Path(sys.argv[1]).resolve(strict=True))
+    glm=RUN.parent.parent/"20261206-nanogpt-dsh-glm-pr259-final-repair/run.py"
+    print(json.dumps([check(binary,mode,run,model)
+                      for run,model in ((RUN,MIMO_MODEL),(glm,GLM_MODEL))
                       for mode in ("repair","invalid","normalize")]))
