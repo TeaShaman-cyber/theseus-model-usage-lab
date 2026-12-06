@@ -1,12 +1,200 @@
 """Native repository review, separate from closed calibration packets."""
+import hashlib
 import json
+import os
 import re
+import stat
 import subprocess
 from pathlib import Path, PurePosixPath
 
 from live import unique_fields
 
 ROOT = Path(__file__).resolve().parent
+
+
+class SnapshotIntegrityError(ValueError):
+    """The model-visible source tree differs from its frozen byte manifest."""
+
+    def __init__(self, *, extra_files=(), missing_files=(), changed_files=(),
+                 undecodable_files=(), unsafe_paths=(), extra_directories=(),
+                 missing_directories=()):
+        self.extra_files = tuple(sorted(extra_files))
+        self.missing_files = tuple(sorted(missing_files))
+        self.changed_files = tuple(sorted(changed_files))
+        self.undecodable_files = tuple(sorted(undecodable_files))
+        self.unsafe_paths = tuple(sorted(unsafe_paths))
+        self.extra_directories = tuple(sorted(extra_directories))
+        self.missing_directories = tuple(sorted(missing_directories))
+        labels = (
+            ("extra files", self.extra_files),
+            ("missing files", self.missing_files),
+            ("changed files", self.changed_files),
+            ("undecodable files", self.undecodable_files),
+            ("unsafe paths", self.unsafe_paths),
+            ("extra directories", self.extra_directories),
+            ("missing directories", self.missing_directories),
+        )
+        details = "; ".join(f"{name}: {', '.join(paths[:8])}"
+                            for name, paths in labels if paths)
+        super().__init__("source snapshot integrity failure" + (": " + details if details else ""))
+
+
+def _manifest_paths(manifest):
+    if not isinstance(manifest, dict) or not manifest:
+        raise ValueError("non-empty source manifest required")
+    entries = {}
+    unsafe = []
+    for raw, row in manifest.items():
+        if not isinstance(raw, str) or not raw or "\\" in raw or "\x00" in raw:
+            unsafe.append(str(raw))
+            continue
+        path = PurePosixPath(raw)
+        if (path.is_absolute() or path.as_posix() != raw
+                or any(part in {"", ".", "..", ".git"} for part in path.parts)):
+            unsafe.append(raw)
+            continue
+        if (not isinstance(row, dict) or type(row.get("bytes")) is not int
+                or row["bytes"] < 0
+                or not isinstance(row.get("sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"])):
+            unsafe.append(raw)
+            continue
+        entries[raw] = row
+    if unsafe:
+        raise SnapshotIntegrityError(unsafe_paths=unsafe)
+    return entries
+
+
+def _snapshot_inventory(root, expected):
+    actual_files, actual_directories, unsafe = set(), set(), set()
+    for current, directories, filenames in os.walk(root, followlinks=False):
+        parent = Path(current)
+        for name in tuple(directories):
+            path = parent / name
+            relative = path.relative_to(root).as_posix()
+            if path.is_symlink() or not path.is_dir():
+                unsafe.add(relative)
+                directories.remove(name)
+            else:
+                actual_directories.add(relative)
+        for name in filenames:
+            path = parent / name
+            relative = path.relative_to(root).as_posix()
+            if path.is_symlink() or not path.is_file():
+                unsafe.add(relative)
+            else:
+                actual_files.add(relative)
+    expected_directories = set()
+    for raw in expected:
+        for parent in PurePosixPath(raw).parents:
+            if str(parent) != ".":
+                expected_directories.add(str(parent))
+    return (actual_files, actual_directories, expected_directories, unsafe)
+
+
+def _read_expected_sources(root, entries):
+    sources, missing, changed, undecodable, unsafe = {}, [], [], [], []
+    for raw in sorted(entries):
+        target = root.joinpath(*PurePosixPath(raw).parts)
+        current = root
+        for part in PurePosixPath(raw).parts[:-1]:
+            current = current / part
+            if current.is_symlink() or not current.is_dir():
+                unsafe.append(raw)
+                break
+        if raw in unsafe:
+            continue
+        try:
+            fd = os.open(target, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+            with os.fdopen(fd, "rb") as stream:
+                info = os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode):
+                    unsafe.append(raw)
+                    continue
+                data = stream.read()
+        except FileNotFoundError:
+            missing.append(raw)
+            continue
+        except OSError:
+            unsafe.append(raw)
+            continue
+        row = entries[raw]
+        if len(data) != row["bytes"] or hashlib.sha256(data).hexdigest() != row["sha256"]:
+            changed.append(raw)
+            continue
+        try:
+            sources[raw] = data.decode("utf-8")
+        except UnicodeDecodeError:
+            undecodable.append(raw)
+    if missing or changed or undecodable or unsafe:
+        raise SnapshotIntegrityError(missing_files=missing, changed_files=changed,
+                                     undecodable_files=undecodable, unsafe_paths=unsafe)
+    return sources
+
+
+def read_manifest_sources(root, manifest):
+    """Read only the exact frozen text-file roster and verify bytes and SHA-256."""
+    root = Path(root)
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("source snapshot root must be a real directory")
+    entries = _manifest_paths(manifest)
+    actual_files, actual_dirs, expected_dirs, unsafe = _snapshot_inventory(root, entries)
+    extra_files = actual_files - set(entries)
+    missing_files = set(entries) - actual_files
+    extra_dirs = actual_dirs - expected_dirs
+    missing_dirs = expected_dirs - actual_dirs
+    if extra_files or missing_files or extra_dirs or missing_dirs or unsafe:
+        raise SnapshotIntegrityError(extra_files=extra_files, missing_files=missing_files,
+                                     unsafe_paths=unsafe, extra_directories=extra_dirs,
+                                     missing_directories=missing_dirs)
+    return _read_expected_sources(root, entries)
+
+
+def _manifest_directories(manifest):
+    directories = set()
+    for raw in manifest:
+        for parent in PurePosixPath(raw).parents:
+            if str(parent) != ".":
+                directories.add(str(parent))
+    return directories
+
+
+def seal_snapshot(root, manifest):
+    """Verify and make the model-visible source tree read-only, including directories."""
+    root = Path(root)
+    sources = read_manifest_sources(root, manifest)
+    for raw in manifest:
+        root.joinpath(*PurePosixPath(raw).parts).chmod(0o444)
+    for raw in sorted(_manifest_directories(manifest), key=lambda x: (x.count("/"), x), reverse=True):
+        (root / raw).chmod(0o555)
+    root.chmod(0o555)
+    return sources
+
+
+def copy_snapshot_for_qa(root, manifest, destination):
+    """Copy the exact verified source roster to a separate writable QA workspace."""
+    root, destination = Path(root), Path(destination)
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("source snapshot root must be a real directory")
+    entries = _manifest_paths(manifest)
+    sources = _read_expected_sources(root, entries)
+    source_real = root.resolve()
+    destination_real = destination.resolve()
+    if (destination_real == source_real or source_real in destination_real.parents
+            or destination_real in source_real.parents):
+        raise ValueError("QA workspace must be separate from the model-visible snapshot")
+    if destination.exists() or destination.is_symlink():
+        raise ValueError("QA workspace destination must not already exist")
+    destination.mkdir(parents=True, mode=0o700)
+    for raw in sorted(entries):
+        target = destination.joinpath(*PurePosixPath(raw).parts)
+        target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        target.write_bytes(sources[raw].encode("utf-8"))
+        target.chmod(0o644)
+    for raw in sorted(_manifest_directories(entries), key=lambda x: (x.count("/"), x)):
+        (destination / raw).chmod(0o755)
+    destination.chmod(0o755)
+    return destination
 TASK = """Review the assigned repository changes as an engineer.
 Inspect the changed source, follow relevant callers, producers and dependencies,
 read tests and requirements, and seek evidence that contradicts each candidate.

@@ -80,6 +80,27 @@ assert.equal(score({...good,model_calls:0}),'false,true');
         self.assertEqual(attrs["gen_ai.provider.name"], "deepinfra")
         self.assertEqual(attrs["gen_ai.request.model"], call["model"])
 
+    def test_nanogpt_profiles_preserve_observed_model_ids(self):
+        _, calls = self.fixture()
+        for model in ("z-ai/glm-5.4:thinking", "xiaomi/mimo-v2.6-pro",
+                      "moonshotai/kimi-k2.7-code"):
+            call = dict(calls[-1], provider="nanogpt", model=model)
+            payload, _ = project([], [call], 1, 100, None, True, "a"*40,
+                                  mode="direct", mock=False)
+            span = payload["resourceSpans"][0]["scopeSpans"][0]["spans"][1]
+            attrs = {a["key"]:a["value"].get("stringValue") for a in span["attributes"]}
+            self.assertEqual(attrs["gen_ai.provider.name"], "nanogpt")
+            self.assertEqual(attrs["gen_ai.request.model"], model)
+
+    def test_unrecognized_model_id_remains_redacted(self):
+        _, calls = self.fixture()
+        call = dict(calls[-1], provider="nanogpt", model="private/custom-route")
+        payload, _ = project([], [call], 1, 100, None, True, "a"*40,
+                              mode="direct", mock=False)
+        span = payload["resourceSpans"][0]["scopeSpans"][0]["spans"][1]
+        attrs = {a["key"]:a["value"].get("stringValue") for a in span["attributes"]}
+        self.assertEqual(attrs["gen_ai.request.model"], "unknown")
+
     def test_workspace_tool_attribution_preserves_only_known_names(self):
         events,calls=self.fixture()
         for name,expected in (("mcp__evidence__impact","mcp__evidence__impact"),

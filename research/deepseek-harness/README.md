@@ -122,3 +122,56 @@ logical turn allocation or crash reconciliation. No cross-directory or
 cross-host deduplication, exactly-once delivery or automatic retry is
 claimed. Do not mix fenced and unfenced writers in a retained directory.
 The trusted connection implementation is assumed to perform one POST.
+
+
+## Frozen repository snapshots and QA isolation
+
+A review assignment's plan["source"] manifest is the authority for the
+model-visible source tree. Do not recursively decode every file discovered
+under the workspace: supervisor-side QA caches and other non-source files
+must never be mistaken for source evidence.
+
+The shared repository-review helpers now provide:
+
+- read_manifest_sources(repo, plan["source"]): require the exact file and
+  directory roster, verify byte length and SHA-256 for each manifest entry,
+  then decode only those verified UTF-8 source files. Extra binary/cache
+  files are reported as SnapshotIntegrityError.extra_files; they are not
+  opened or decoded.
+- seal_snapshot(repo, plan["source"]): verify the exact snapshot and make
+  source files read-only (0444) and directories read-only (0555), so
+  Python/QA processes cannot add files to the model-visible tree.
+- copy_snapshot_for_qa(repo, plan["source"], qa_repo): verify and copy only
+  the manifest entries into a separate writable QA tree. This intentionally
+  excludes unmanifested files from the QA copy; it does not certify that the
+  original model-visible tree was clean.
+
+Before the next live review, the runner must seal the model snapshot before
+launch, keep QA on the separate copy, and set
+PYTHONDONTWRITEBYTECODE=1 plus a PYTHONPYCACHEPREFIX outside both trees
+for Python QA subprocesses. Finalization must use
+read_manifest_sources and preserve a typed, durable INCOMPLETE diagnostic
+if the exact snapshot roster or hashes no longer match. Do not repair or
+rewrite historical run scripts/receipts in place.
+
+A replay against the retained failed GLM workspace reproduced the prior
+failure condition without reading the .pyc bytes: the strict reader
+reported five extra cache files, zero missing files, zero changed source
+hashes and zero undecodable manifest files. The separate QA copy contained
+exactly 301 manifest files, no extras, and all 301 SHA-256 checks matched.
+This validates the helpers on the actual retained artifact; wiring them into
+the next live runner remains a pre-launch acceptance item.
+
+## Context Driver observability gap
+
+Current reviewer traces expose the bounded agent/chain, model generations
+and tool calls. They do not yet emit dedicated context-lifecycle spans for
+assembly, selection, pruning/compaction, archive, rehydration, checkpoint
+restore or same-session continuation. Do not infer these operations from
+generation/token counts alone.
+
+The next telemetry extension should use metadata-only, correlated events:
+policy/version, trigger, source/manifest fingerprint, event/range references,
+before/after byte and token counts where actually available, cache usage,
+coverage delta, archive/reopen outcome and duration. Raw prompts, source text,
+tool arguments/results, credentials and raw reasoning remain excluded.

@@ -109,6 +109,142 @@ class RepositoryReviewTests(unittest.TestCase):
         self.assertEqual(observed_reads([call,result],SOURCES,root="/fixture"),{"module.py":{2}})
 
 
+class SourceSnapshotTests(unittest.TestCase):
+    def manifest(self, files):
+        import hashlib
+        return {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                for name, data in files.items()}
+
+    def test_manifest_reader_rejects_extra_binary_cache_before_utf8_decode(self):
+        import repository_review
+        reader = getattr(repository_review, "read_manifest_sources", None)
+        self.assertTrue(callable(reader), "read_manifest_sources must verify the frozen file manifest")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            (root / "pkg").mkdir(parents=True)
+            source = b"def f():\n    return 1\n"
+            (root / "pkg" / "module.py").write_bytes(source)
+            cache = root / "pkg" / "__pycache__"
+            cache.mkdir()
+            (cache / "module.cpython-312.pyc").write_bytes(b"\xff\x00not utf-8")
+            with self.assertRaises(ValueError) as caught:
+                reader(root, self.manifest({"pkg/module.py": source}))
+            self.assertEqual(caught.exception.extra_files,
+                             ("pkg/__pycache__/module.cpython-312.pyc",))
+
+    def test_manifest_reader_checks_exact_bytes_and_sha256(self):
+        import repository_review
+        reader = getattr(repository_review, "read_manifest_sources", None)
+        self.assertTrue(callable(reader), "read_manifest_sources must be available")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            source = b"alpha\r\nbeta\n"
+            (root / "module.py").write_bytes(source)
+            manifest = self.manifest({"module.py": source})
+            self.assertEqual(reader(root, manifest), {"module.py": source.decode("utf-8")})
+            (root / "module.py").write_bytes(b"changed")
+            with self.assertRaises(ValueError) as caught:
+                reader(root, manifest)
+            self.assertEqual(caught.exception.changed_files, ("module.py",))
+
+    def test_manifest_reader_rejects_traversal_and_symlinks(self):
+        import repository_review
+        reader = getattr(repository_review, "read_manifest_sources", None)
+        self.assertTrue(callable(reader), "read_manifest_sources must be available")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            source = b"safe\n"
+            import hashlib
+            entry = {"bytes": len(source), "sha256": hashlib.sha256(source).hexdigest()}
+            with self.assertRaises(ValueError) as caught:
+                reader(root, {"../escape.py": entry})
+            self.assertEqual(caught.exception.unsafe_paths, ("../escape.py",))
+            with self.assertRaises(ValueError) as caught:
+                reader(root, {"bad\x00path": entry})
+            self.assertEqual(caught.exception.unsafe_paths, ("bad\x00path",))
+            outside = Path(tmp) / "outside.py"
+            outside.write_bytes(source)
+            (root / "module.py").symlink_to(outside)
+            with self.assertRaises(ValueError) as caught:
+                reader(root, {"module.py": entry})
+            self.assertEqual(caught.exception.unsafe_paths, ("module.py",))
+
+    def test_qa_copy_excludes_unmanifested_binary_cache(self):
+        import repository_review
+        copy_for_qa = getattr(repository_review, "copy_snapshot_for_qa", None)
+        self.assertTrue(callable(copy_for_qa), "copy_snapshot_for_qa must be available")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            package = root / "pkg"
+            package.mkdir(parents=True)
+            source = b"value = 1\n"
+            (package / "module.py").write_bytes(source)
+            cache = package / "__pycache__"
+            cache.mkdir()
+            (cache / "module.pyc").write_bytes(b"\xffbinary")
+            qa = Path(tmp) / "qa-repo"
+            copy_for_qa(root, self.manifest({"pkg/module.py": source}), qa)
+            self.assertEqual((qa / "pkg/module.py").read_bytes(), source)
+            self.assertFalse((qa / "pkg" / "__pycache__").exists())
+            self.assertFalse((root / "pkg" / "module.py").is_symlink())
+
+    def test_seal_snapshot_prevents_model_visible_cache_writes(self):
+        import stat
+        import repository_review
+        seal = getattr(repository_review, "seal_snapshot", None)
+        self.assertTrue(callable(seal), "seal_snapshot must make the model view immutable")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            package = root / "pkg"
+            package.mkdir(parents=True)
+            source = b"value = 1\n"
+            (package / "module.py").write_bytes(source)
+            seal(root, self.manifest({"pkg/module.py": source}))
+            self.assertEqual(stat.S_IMODE(root.stat().st_mode), 0o555)
+            self.assertEqual(stat.S_IMODE(package.stat().st_mode), 0o555)
+            self.assertEqual(stat.S_IMODE((package / "module.py").stat().st_mode), 0o444)
+            with self.assertRaises(PermissionError):
+                (package / "__pycache__").mkdir()
+
+    def test_qa_copy_rejects_symlink_source_root(self):
+        import repository_review
+        copy_for_qa = getattr(repository_review, "copy_snapshot_for_qa", None)
+        self.assertTrue(callable(copy_for_qa), "copy_snapshot_for_qa must be available")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "real-repo"
+            root.mkdir()
+            source = b"value = 1\n"
+            (root / "module.py").write_bytes(source)
+            alias = Path(tmp) / "repo-link"
+            alias.symlink_to(root, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                copy_for_qa(alias, self.manifest({"module.py": source}), Path(tmp) / "qa")
+
+    def test_qa_copy_is_disjoint_and_remains_writable(self):
+        import repository_review
+        seal = getattr(repository_review, "seal_snapshot", None)
+        copy_for_qa = getattr(repository_review, "copy_snapshot_for_qa", None)
+        self.assertTrue(callable(seal) and callable(copy_for_qa),
+                        "QA must receive a separate copy of the verified source snapshot")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            package = root / "pkg"
+            package.mkdir(parents=True)
+            source = b"value = 1\n"
+            (package / "module.py").write_bytes(source)
+            manifest = self.manifest({"pkg/module.py": source})
+            seal(root, manifest)
+            qa = Path(tmp) / "qa-repo"
+            copy_for_qa(root, manifest, qa)
+            self.assertEqual((qa / "pkg/module.py").read_bytes(), source)
+            (qa / "pkg" / "__pycache__").mkdir()
+            (qa / "pkg" / "__pycache__" / "module.pyc").write_bytes(b"qa-cache")
+            self.assertFalse((root / "pkg" / "__pycache__").exists())
+            self.assertEqual((root / "pkg" / "module.py").read_bytes(), source)
+
+
 class RevisionTaskTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

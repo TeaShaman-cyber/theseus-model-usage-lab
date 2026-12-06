@@ -24,7 +24,14 @@ OPERATION = "gen_ai.operation.name"
 TOOL_PREFIX = "tool."
 REVIEWER_PREFIX = "reviewer."
 KNOWN_PROVIDERS = {"bothub", "deepinfra", "nanogpt"}
-KNOWN_MODELS = {"deepseek-v4.1-flash-1017", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "deepseek/deepseek-v4.1-flash-1017:thinking"}
+KNOWN_MODELS = {
+    "deepseek-v4.1-flash-1017",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "z-ai/glm-5.4:thinking",
+    "xiaomi/mimo-v2.6-pro",
+    "moonshotai/kimi-k2.7-code",
+}
 
 
 def evaluate(facts):
