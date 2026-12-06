@@ -286,37 +286,60 @@ def validate_snapshot(root):
 
 
 
-def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None, scope_feedback=False, transport_retries=0):
+def _validate_retry_profile(budget, transport_retries):
     if (type(transport_retries) is not int or not 0 <= transport_retries <= 3
             or (transport_retries and budget.provider != "nanogpt")):
         raise ValueError("retry profile requires explicit subscription and 0..3 retries")
-    custody = custody.resolve(strict=True)
+
+
+def _validate_custody_directory(custody):
+    custody = Path(custody).resolve(strict=True)
     info = custody.stat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
         raise ValueError("private custody directory required")
-    if mock_port is None and ((budget.provider != "nanogpt" and budget.max_requests is None and budget.estimated_usd_limit is None)
-                              or deadlines is None or repo is None):
+    return custody
+
+
+def _validate_repository_scope(repo):
+    if repo is None:
+        return None
+    repo = Path(repo).resolve(strict=True)
+    validate_snapshot(repo)
+    return repo
+
+
+def _validate_live_profile(budget, mock_port, deadlines, repo):
+    if mock_port is None and (
+            (budget.provider != "nanogpt" and budget.max_requests is None
+             and budget.estimated_usd_limit is None)
+            or deadlines is None or repo is None):
         raise ValueError("live review requires explicit budget, deadlines and source scope")
-    if repo is not None:
-        repo = repo.resolve(strict=True)
-        validate_snapshot(repo)
-    server = http.server.HTTPServer(("127.0.0.1",0),RepositoryHandler)
+
+
+def _build_scope_feedback(enabled, repo, mock_port, budget):
+    if not enabled:
+        return None
+    if repo is None or (mock_port is None and budget.provider != "nanogpt"):
+        raise ValueError("scope feedback requires a local fixture or explicit subscription research profile")
+    from repository_scope_feedback import ScopeFeedback
+    return ScopeFeedback(repo)
+
+
+def repository_server(budget, custody, *, mock_port, repo=None, deadlines=None,
+                      scope_feedback=False, transport_retries=0):
+    _validate_retry_profile(budget, transport_retries)
+    custody = _validate_custody_directory(custody)
+    _validate_live_profile(budget, mock_port, deadlines, repo)
+    repo = _validate_repository_scope(repo)
+    feedback = _build_scope_feedback(scope_feedback, repo, mock_port, budget)
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), RepositoryHandler)
     server.budget = budget
     server.custody = custody
     server.fixture_repo = repo
     server.mock_port = mock_port
     server.provider_key = "loopback-only"
-    server.network_deadlines = deadlines or NetworkDeadlines(120,600,610)
-    server.scope_feedback = None
+    server.network_deadlines = deadlines or NetworkDeadlines(120, 600, 610)
+    server.scope_feedback = feedback
     server.transport_retries = transport_retries
-    if scope_feedback:
-        if repo is None or (mock_port is None and budget.provider != "nanogpt"):
-            server.server_close()
-            raise ValueError("scope feedback requires a local fixture or explicit subscription research profile")
-        from repository_scope_feedback import ScopeFeedback
-        try:
-            server.scope_feedback = ScopeFeedback(repo)
-        except (OSError, ValueError):
-            server.server_close()
-            raise
     return server
