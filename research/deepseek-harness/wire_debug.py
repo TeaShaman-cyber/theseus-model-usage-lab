@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 import stat
 import time
 
@@ -35,6 +36,9 @@ class WireDebug:
         self.timing_truncated = False
 
     def open(self, name):
+        if (not isinstance(name, str)
+                or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", name) is None):
+            raise ValueError("wire debug artifact name must be a simple basename")
         fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
                      0o600, dir_fd=self.directory_fd)
         return os.fdopen(fd, 'wb', buffering=0)

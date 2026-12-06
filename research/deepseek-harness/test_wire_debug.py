@@ -77,6 +77,21 @@ class WireDebugTests(unittest.TestCase):
                 with self.assertRaises(ValueError): WireDebug(fd)
             finally: os.close(fd)
 
+    def test_wire_debug_rejects_path_components_in_artifact_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            fd = os.open(d, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                debug = WireDebug(fd)
+                for name in ("../escape", "nested/file", "/tmp/escape", ".", "..",
+                             "nested\\escape", "", "bad\x00name"):
+                    with self.subTest(name=repr(name)), self.assertRaises(ValueError):
+                        debug.write_record(name, b"not-written")
+                self.assertEqual(list(Path(d).iterdir()), [])
+                debug.write_record("safe-artifact.json", b"{}")
+                self.assertEqual((Path(d) / "safe-artifact.json").read_bytes(), b"{}")
+            finally:
+                os.close(fd)
+
     def test_timing_bound_does_not_drop_response_bytes(self):
         with tempfile.TemporaryDirectory() as d:
             fd=os.open(d,os.O_RDONLY|os.O_DIRECTORY)

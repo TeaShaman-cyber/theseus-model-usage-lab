@@ -48,3 +48,17 @@ Execution uses the same bounded transient systemd pattern as the preceding
 GLM/MiMo runs: RuntimeMaxSec 2h5min, TimeoutStopSec 40s, KillMode control-group,
 Node 24.20.0 in PATH, and lifecycle start/exit receipts. The lifecycle wrapper
 reuses the established recorder but points it at this run's own runtime folder.
+
+
+## Completed matched rerun
+
+The snapshot-isolated live run completed successfully. See independent-qa.md
+for the model review, independent test results, direct reproduction of all
+three findings, trace metrics and remaining uncertainty.
+
+The Tempo trace contains 11 model generations, 26 correlated tool spans and
+11 context.request_projection spans. All projections were append_only; no
+suffix was removed and no compaction/rehydration was exercised. The final
+request contained 40 messages (186,559 canonical bytes; 189,708 wire bytes).
+Across requests, input was 342,044 tokens, of which 295,424 were cache reads.
+This is a short-session prefix-cache baseline, not a compression result.

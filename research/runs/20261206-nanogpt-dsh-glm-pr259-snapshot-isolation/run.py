@@ -30,7 +30,8 @@ BASE_RUN = REPO_ROOT / BASE_RUN_REL
 BASE_RUNTIME = (Path.home() / ".local/share/theseus-reviewer-live"
                 / "nanogpt-dsh-glm-pr259-repaired-20261206")
 RUNTIME = Path.home() / ".local/share/theseus-reviewer-live" / RUN_ID
-PYCACHE = Path("/var/tmp/theseus-reviewer-pycache") / RUN_ID
+PYCACHE = Path.home() / ".cache/theseus-reviewer-pycache" / RUN_ID
+PREFLIGHT_TMP = Path.home() / ".cache/theseus-snapshot-preflight"
 BASE_RUNNER_PATH = BASE_RUN / "run.py"
 BASE_PLAN_PATH = BASE_RUN / "plan.json"
 BASE_ASSIGNMENT_PATH = BASE_RUN / "assignment.txt"
@@ -103,6 +104,14 @@ def load_base_runner(runtime):
     module._snapshot_status = None
     module._qa_repo = None
     return module
+
+
+def ensure_private_directories():
+    for path in (PYCACHE.parent, PYCACHE, PREFLIGHT_TMP):
+        if path.is_symlink():
+            raise ValueError("private_runtime_directory_must_not_be_symlink")
+        path.mkdir(parents=True, mode=0o700, exist_ok=True)
+        path.chmod(0o700)
 
 
 def ensure_runtime():
@@ -278,8 +287,9 @@ def update_final_receipt(module):
 
 def preflight():
     plan, _ = configuration()
+    ensure_private_directories()
     with tempfile.TemporaryDirectory(
-            prefix="theseus-snapshot-preflight-", dir="/var/tmp") as tmp:
+            prefix="theseus-snapshot-preflight-", dir=PREFLIGHT_TMP) as tmp:
         runtime = Path(tmp) / "runtime"
         runtime.mkdir(mode=0o700)
         (runtime / "source.git").symlink_to(
@@ -306,6 +316,7 @@ def preflight():
 
 
 def run():
+    ensure_private_directories()
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     os.environ["PYTHONPYCACHEPREFIX"] = str(PYCACHE)
     ensure_runtime()
