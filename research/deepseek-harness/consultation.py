@@ -9,14 +9,23 @@ import re
 import stat
 import sys
 import time
+import urllib.request
 from contextlib import contextmanager
 from pathlib import Path
 
+from repository_relay import NANO_HOST, nano_subscription_usage, require_subscription
 from response_journal import ResponseJournal, choice_text
 from stream_evidence import StreamEvidence, read_sse
 from wire_debug import MAX_RESPONSE, WireDebug, encoded
 
 MODELS = {"google/gemini-4-neon", "google/gemini-4-argon"}
+SUBSCRIPTION_MODELS = {
+    "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "z-ai/glm-5.4:thinking",
+    "moonshotai/kimi-k2.7-code",
+    "xiaomi/mimo-v2.6-pro",
+}
+PROFILES = {"openrouter": MODELS, "nanogpt": SUBSCRIPTION_MODELS}
 ROOT = Path.home() / ".local/share/theseus-consultations"
 HOST = "openrouter.int.exe.xyz"
 ENDPOINT = "/api/v1/chat/completions"
@@ -29,8 +38,20 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def _connection():
-    return http.client.HTTPSConnection(HOST, timeout=90)
+def _connection(provider):
+    return http.client.HTTPSConnection(
+        {"openrouter": HOST, "nanogpt": NANO_HOST}[provider], timeout=90
+    )
+
+
+def _admit_subscription(model):
+    require_subscription(nano_subscription_usage())
+    with urllib.request.urlopen(
+        f"https://{NANO_HOST}/api/subscription/v1/models", timeout=15
+    ) as response:
+        catalog = json.load(response)
+    if model not in {entry["id"] for entry in catalog["data"]}:
+        raise ValueError("model not in current subscription catalog")
 
 
 def _private(fd):
@@ -123,33 +144,40 @@ def _collect(connection, debug, stream, row, wire):
     return events
 
 
-def run(root, name, model, prompt, *, authorized=False):
+def run(root, name, model, prompt, *, authorized=False, provider="openrouter"):
     if not authorized:
-        raise PermissionError("explicit paid consultation authorization required")
+        raise PermissionError("explicit consultation authorization required")
     if (
-        model not in MODELS
+        model not in PROFILES.get(provider, ())
         or not isinstance(prompt, str)
         or not prompt.strip()
         or len(prompt.encode()) > MAX_PROMPT
     ):
         raise ValueError("unsupported model or prompt")
-    wire = encoded(
-        {
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "stream": True,
-            "stream_options": {"include_usage": True},
-            "max_tokens": MAX_TOKENS,
-            "reasoning": {"effort": "medium"},
-            "provider": {"allow_fallbacks": False, "require_parameters": True},
-        }
-    )
+    if provider == "nanogpt":
+        _admit_subscription(model)
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": True,
+        "stream_options": {"include_usage": True},
+        "max_tokens": MAX_TOKENS,
+    }
+    if provider == "nanogpt":
+        payload["reasoning_effort"] = "medium"
+    else:
+        payload.update(
+            reasoning={"effort": "medium"},
+            provider={"allow_fallbacks": False, "require_parameters": True},
+        )
+    wire = encoded(payload)
     with directory(root, name, create=True) as fd:
         debug = WireDebug(fd)
         journal = ResponseJournal(fd, digest(prompt.encode()))
         row = {
             "status": "INCOMPLETE",
             "model": model,
+            "provider": provider,
             "tools": [],
             "request_sha256": digest(wire),
         }
@@ -157,7 +185,7 @@ def run(root, name, model, prompt, *, authorized=False):
         debug.start(wire, wire)
         stream = StreamEvidence(row)
         start = time.time_ns()
-        connection = _connection()
+        connection = _connection(provider)
         try:
             events = _collect(connection, debug, stream, row, wire)
             stream.finish(start, time.time_ns())
@@ -256,8 +284,11 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     start = sub.add_parser("run")
     start.add_argument("id")
-    start.add_argument("model", choices=sorted(MODELS))
-    start.add_argument("--authorize-paid", action="store_true")
+    start.add_argument("model", choices=sorted(MODELS | SUBSCRIPTION_MODELS))
+    start.add_argument("--provider", choices=sorted(PROFILES), default="openrouter")
+    authorization = start.add_mutually_exclusive_group()
+    authorization.add_argument("--authorize-paid", action="store_true")
+    authorization.add_argument("--authorize-subscription", action="store_true")
     get = sub.add_parser("get")
     get.add_argument("id")
     args = parser.parse_args()
@@ -267,7 +298,12 @@ def main():
             args.id,
             args.model,
             sys.stdin.read(MAX_PROMPT + 1),
-            authorized=args.authorize_paid,
+            provider=args.provider,
+            authorized=(
+                args.authorize_paid
+                if args.provider == "openrouter"
+                else args.authorize_subscription
+            ),
         )
     else:
         result = recover(ROOT, args.id)

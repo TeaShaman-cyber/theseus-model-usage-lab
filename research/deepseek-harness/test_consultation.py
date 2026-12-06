@@ -1,6 +1,7 @@
 """Offline contract tests: no external model calls."""
 
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,6 +57,77 @@ class ConsultationTests(unittest.TestCase):
             result = consultation.recover(self.root, "test")
         self.assertEqual(result["status"], "COMPLETED")
         self.assertEqual(result["answer"], "answer")
+
+    def test_subscription_route_captures_response(self):
+        with (
+            patch("consultation._admit_subscription") as admission,
+            patch(
+                "consultation._connection", return_value=self.connection
+            ) as connection,
+        ):
+            result = consultation.run(
+                self.root,
+                "nano",
+                "deepseek/deepseek-v4.1-flash-1017:thinking",
+                "Public question",
+                provider="nanogpt",
+                authorized=True,
+            )
+        admission.assert_called_once_with("deepseek/deepseek-v4.1-flash-1017:thinking")
+        connection.assert_called_once_with("nanogpt")
+        self.assertEqual(result["status"], "COMPLETED")
+        self.assertEqual(consultation.recover(self.root, "nano")["provider"], "nanogpt")
+        wire = json.loads((self.root / "nano" / "provider-request.json").read_bytes())
+        self.assertNotIn("provider", wire)
+        self.assertEqual(wire["reasoning_effort"], "medium")
+
+    def test_subscription_denial_prevents_dispatch(self):
+        with (
+            patch(
+                "consultation._admit_subscription",
+                side_effect=ValueError("not included"),
+            ),
+            patch(
+                "consultation._connection",
+                side_effect=AssertionError("network forbidden"),
+            ),
+            self.assertRaises(ValueError),
+        ):
+            consultation.run(
+                self.root,
+                "nano",
+                "deepseek/deepseek-v4.1-flash-1017:thinking",
+                "Public question",
+                provider="nanogpt",
+                authorized=True,
+            )
+        self.assertFalse((self.root / "nano").exists())
+
+    def test_catalog_membership_is_required(self):
+        with (
+            patch("consultation.nano_subscription_usage", return_value={}),
+            patch("consultation.require_subscription") as guard,
+            patch("consultation.urllib.request.urlopen") as catalog,
+        ):
+            catalog.return_value.__enter__.return_value = io.BytesIO(b'{"data":[]}')
+            with self.assertRaisesRegex(ValueError, "not in current subscription"):
+                consultation._admit_subscription(
+                    "deepseek/deepseek-v4.1-flash-1017:thinking"
+                )
+        guard.assert_called_once_with({})
+
+    def test_subscription_policy_failure_precedes_catalog_lookup(self):
+        with (
+            patch("consultation.nano_subscription_usage", return_value={}),
+            patch(
+                "consultation.urllib.request.urlopen",
+                side_effect=AssertionError("catalog forbidden"),
+            ),
+            self.assertRaisesRegex(ValueError, "subscription-only admission denied"),
+        ):
+            consultation._admit_subscription(
+                "deepseek/deepseek-v4.1-flash-1017:thinking"
+            )
 
     def test_existing_id_prevents_second_dispatch(self):
         self.run_once()

@@ -247,3 +247,17 @@ authorization, traversal/symlink rejection and ambiguous dispatch.
 The prior live Neon pilot is separate historical evidence; this CLI has
 not yet been qualified with a new paid request. API-reported pilot cost
 was USD 0.076365; independent generation lookup returned HTTP 404.
+
+### Subscription consultant profile
+
+NanoGPT consultation uses the same durable response custody and a separate
+provider profile. Admission requires the existing subscription-only guard
+(no balance spend, no paid overage) and live subscription catalog membership.
+The CLI requires --authorize-subscription, not --authorize-paid.
+
+    python3 -B research/deepseek-harness/consultation.py run UNIQUE_ID deepseek/deepseek-v4.1-flash-1017:thinking --provider nanogpt --authorize-subscription < public-question.txt
+
+The first matched consultation cohort uses the exact public Neon pilot
+question, with independent DeepSeek and GLM answers. Provider-specific
+reasoning parameters are recorded, not claimed equivalent. No tools,
+external retrieval, reviewer authority, or automated paid fallback.
