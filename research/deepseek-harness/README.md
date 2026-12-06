@@ -209,3 +209,41 @@ fingerprint, hashed event/range references, measured before/after byte and
 token counts, cache usage where exposed, coverage delta, hash-verification
 result, outcome and duration. Raw prompts, source text, tool arguments/results,
 credentials and raw reasoning remain excluded.
+
+
+## Durable paid consultation (experimental)
+
+Reviewer Lab already has a credential-injecting OpenRouter proxy. Reuse
+the existing WireDebug, StreamEvidence and ResponseJournal modules for
+consultation, without granting review or production authority. Only the
+explicitly selected Neon/Argon models are admitted in this first profile.
+Send public or separately approved research material only.
+
+From the repository root on Reviewer Lab:
+
+    python3 -B research/deepseek-harness/consultation.py run UNIQUE_ID google/gemini-4-neon --authorize-paid < public-question.txt
+
+The caller explicitly authorizes one paid request; the profile bounds
+prompt bytes and output tokens (8192), disables provider fallback and
+never retries. A private, exclusive run directory reserves the ID before
+dispatch. Raw wire and the completed response remain on the VM. Do not
+reuse an ID or create a fresh ID merely because chat delivery timed out.
+
+To deliver or redeliver the answer, without inference:
+
+    python3 -B research/deepseek-harness/consultation.py get UNIQUE_ID
+
+Recovery compares the request and final-content hashes and reconstructs
+the answer from the captured SSE. A committed answer can be recovered
+even if later diagnostic receipts are missing. An uncommitted interrupted
+run remains uncertain/incomplete; it is not automatically dispatched again.
+The private runtime root is ~/.local/share/theseus-consultations. No raw
+response or prompt is committed to Git. This is local custody, not backup
+against VM loss, and does not guarantee that the provider completes a call.
+
+Eight offline regression tests cover recovery, duplicate ID rejection,
+missing terminal marker, corrupted wire, missing post-commit receipts,
+authorization, traversal/symlink rejection and ambiguous dispatch.
+The prior live Neon pilot is separate historical evidence; this CLI has
+not yet been qualified with a new paid request. API-reported pilot cost
+was USD 0.076365; independent generation lookup returned HTTP 404.
