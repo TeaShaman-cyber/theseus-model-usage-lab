@@ -196,56 +196,87 @@ def project_tools(tree, events, end):
     return errors
 
 
-def project(events, calls, start, end, exit_code, validated, release, *,
-            mode="keyless", mock=True, scope="SYNTHETIC_FIXTURE", source_sha=None,
-            process_timeout=False, context_events=()):
+def _validate_projection_scope(mode, scope):
     if mode not in {"keyless", "bounded", "direct"}:
         raise ValueError("unknown trace mode")
     if scope not in {"SYNTHETIC_FIXTURE", "PUBLICATION_SAFE"}:
         raise ValueError("unapproved trace scope")
-    tree = SpanTree(scope)
+
+
+def _projection_facts(events, calls, exit_code, validated, mode,
+                      process_timeout, context_events):
     facts = tool_facts(events, calls)
     final_stop = bool(calls and call_outcome(calls[-1]) == "stop")
     completed = (bool(validated and final_stop) if mode == "direct"
                  else native_completed(events, exit_code, validated) and final_stop)
-    outcomes = Counter(call_outcome(c) for c in calls)
-    facts.update(completed=completed, model_calls=len(calls),
-                 context_projections=len(context_events),
-                 context_projection_errors=sum(
-                     bool(c.get("context_projection_error_class")) for c in calls),
-                 budget_exhausted=outcomes["budget_exhausted"],
-                 incomplete_streams=outcomes["incomplete_stream"],
-                 timeouts=outcomes["timeout"],
-                 transport_errors=outcomes["transport_error"] + outcomes["http_error"],
-                 usage_unknown=sum(not c.get("usage") for c in calls),
-                 process_timeout=bool(process_timeout))
-    failed = [a for c in calls for a in c.get("failed_attempts", [])]
-    facts.update(physical_attempts=sum(c.get("transport_attempts", 1) for c in calls),
-                 transport_retries=sum(c.get("transport_retries", 0) for c in calls),
-                 retry_recovered_turns=sum(bool(c.get("transport_retries")) and
-                     c.get("downstream_delivery") == "WRITTEN" for c in calls),
-                 attempt_failures=len(failed),
-                 attempt_usage_unknown=sum(not a.get("usage") for a in failed))
+    outcomes = Counter(call_outcome(call) for call in calls)
+    facts.update(
+        completed=completed,
+        model_calls=len(calls),
+        context_projections=len(context_events),
+        context_projection_errors=sum(
+            bool(call.get("context_projection_error_class")) for call in calls),
+        budget_exhausted=outcomes["budget_exhausted"],
+        incomplete_streams=outcomes["incomplete_stream"],
+        timeouts=outcomes["timeout"],
+        transport_errors=outcomes["transport_error"] + outcomes["http_error"],
+        usage_unknown=sum(not call.get("usage") for call in calls),
+        process_timeout=bool(process_timeout),
+    )
+    failed = [attempt for call in calls for attempt in call.get("failed_attempts", [])]
+    facts.update(
+        physical_attempts=sum(call.get("transport_attempts", 1) for call in calls),
+        transport_retries=sum(call.get("transport_retries", 0) for call in calls),
+        retry_recovered_turns=sum(
+            bool(call.get("transport_retries")) and call.get("downstream_delivery") == "WRITTEN"
+            for call in calls),
+        attempt_failures=len(failed),
+        attempt_usage_unknown=sum(not attempt.get("usage") for attempt in failed),
+    )
+    return facts, completed
+
+
+def _add_context_projection_spans(tree, context_events):
     for event in context_events:
         if event.get("name") == "context.request_projection":
             tree.add(event["name"], "span", event["start"], event["end"],
                      event["attributes"], True)
+
+
+def _add_generation_spans(tree, calls, mock):
     for call in calls:
         generation(tree, call, mock)
         for attempt in call.get("failed_attempts", []):
-            # Separate physical failure metadata, not another logical generation.
             tree.add("reviewer.transport_attempt", "span", attempt["start"], attempt["end"],
                      {"reviewer.outcome": call_outcome(attempt),
                       "reviewer.usage_known": bool(attempt.get("usage")),
                       "reviewer.delivered": False}, False)
-    facts["tool_errors"] = project_tools(tree, events, end)
+
+
+def _add_root_span(tree, facts, mode, start, end, completed, mock, source_sha):
+    attrs = {
+        OPERATION: "chat" if mode == "direct" else "invoke_agent",
+        "reviewer.mock": mock,
+        "langfuse.observation.output": json.dumps(facts, sort_keys=True),
+        **{REVIEWER_PREFIX + key: value for key, value in facts.items()},
+    }
+    if source_sha:
+        attrs["reviewer.source_sha256"] = source_sha
     tree.add(REVIEWER_PREFIX + mode, "chain" if mode == "direct" else "agent",
-             start, end, {OPERATION: "chat" if mode == "direct" else "invoke_agent",
-                          "reviewer.mock": mock,
-                          **({"reviewer.source_sha256": source_sha} if source_sha else {}),
-                          "langfuse.observation.output": json.dumps(facts, sort_keys=True),
-                          **{REVIEWER_PREFIX + k: v for k, v in facts.items()}},
-             completed and facts["correlated"], root=True)
+             start, end, attrs, completed and facts["correlated"], root=True)
+
+
+def project(events, calls, start, end, exit_code, validated, release, *,
+            mode="keyless", mock=True, scope="SYNTHETIC_FIXTURE", source_sha=None,
+            process_timeout=False, context_events=()):
+    _validate_projection_scope(mode, scope)
+    tree = SpanTree(scope)
+    facts, completed = _projection_facts(
+        events, calls, exit_code, validated, mode, process_timeout, context_events)
+    _add_context_projection_spans(tree, context_events)
+    _add_generation_spans(tree, calls, mock)
+    facts["tool_errors"] = project_tools(tree, events, end)
+    _add_root_span(tree, facts, mode, start, end, completed, mock, source_sha)
     return tree.payload(release), facts
 
 
