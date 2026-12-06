@@ -34,6 +34,12 @@ local Git objects and temporary directories; it makes no model request.
 The live run remains subscription-only and stops if the current NanoGPT
 subscription policy, quota or included-model check fails. No paid fallback.
 
+Before starting the transient systemd service, run
+python3 -B run.py --prepare-runtime once. This creates only the private runtime
+directory and verified source.git symlink so the systemd ExecStartPre lifecycle
+receipt can be written before the main runner starts. The main runner accepts
+that exact prepared state and refuses reuse after a live directory exists.
+
 Historical runs, plans and receipts remain immutable. The new run records
 both the historical base-plan hash and its own snapshot-isolation plan hash.
 

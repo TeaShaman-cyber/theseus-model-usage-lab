@@ -18,6 +18,7 @@ SPEC.loader.exec_module(RUNNER)
 class SnapshotFinalizationTests(unittest.TestCase):
     def setUp(self):
         self.old_runtime = RUNNER.RUNTIME
+        self.old_base_runtime = RUNNER.BASE_RUNTIME
         self.old_plan = getattr(RUNNER, "PLAN", None)
         self.old_initial = getattr(RUNNER, "_snapshot_initial", None)
         self.old_qa = getattr(RUNNER, "_qa_repo", None)
@@ -57,6 +58,7 @@ class SnapshotFinalizationTests(unittest.TestCase):
 
     def cleanup(self):
         RUNNER.RUNTIME = self.old_runtime
+        RUNNER.BASE_RUNTIME = self.old_base_runtime
         if self.old_plan is not None:
             RUNNER.PLAN = self.old_plan
         if self.old_initial is not None:
@@ -65,6 +67,23 @@ class SnapshotFinalizationTests(unittest.TestCase):
             RUNNER._qa_repo = self.old_qa
         shutil.rmtree(self.runtime, ignore_errors=True)
         shutil.rmtree(self.workspace, ignore_errors=True)
+
+    def test_runtime_setup_accepts_only_the_verified_prepared_state(self):
+        donor_root = self.runtime / "donor"
+        donor_root.mkdir()
+        donor = donor_root / "source.git"
+        donor.mkdir()
+        RUNNER.BASE_RUNTIME = donor_root
+        RUNNER.RUNTIME = self.runtime / "prepared-runtime"
+        RUNNER.ensure_runtime()
+        link = RUNNER.RUNTIME / "source.git"
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(link.resolve(), donor.resolve())
+        (RUNNER.RUNTIME / "start.json").write_text("{}")
+        RUNNER.ensure_runtime()
+        (RUNNER.RUNTIME / "unexpected.txt").write_text("not allowed")
+        with self.assertRaises(FileExistsError):
+            RUNNER.ensure_runtime()
 
     def test_exact_snapshot_keeps_completed_receipt(self):
         result = RUNNER.update_final_receipt(RUNNER)

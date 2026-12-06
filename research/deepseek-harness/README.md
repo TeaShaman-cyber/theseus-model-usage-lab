@@ -167,12 +167,13 @@ finalization.
 
 Verification on Reviewer Lab: Python 3.12.3, Node 24.20.0,
 python3 -m unittest discover -s research/deepseek-harness -p 'test_*.py'
-= 214 PASS; node --test research/deepseek-harness/test_repository_scope_guard.mjs
+= 215 PASS; node --test research/deepseek-harness/test_repository_scope_guard.mjs
 = 3 PASS; git diff --check = PASS. The first local suite attempt lacked Node
 in PATH and failed two environment-dependent tests; rerunning with the pinned
-Node 24 path passed. Two regression tests also exercise the real run wrapper's finalizer: a clean
-snapshot keeps COMPLETED, while an extra bytecode file writes an INCOMPLETE
-receipt and removes any accepted review. The snapshot-isolated live model run
+Node 24 path passed. Three regression tests also exercise the run wrapper: a clean snapshot keeps
+COMPLETED, an extra bytecode file writes an INCOMPLETE receipt and removes any
+accepted review, and runtime preparation accepts only the expected source.git
+link plus lifecycle receipts. The snapshot-isolated live model run
 has not yet been started.
 
 ## Context Driver observability

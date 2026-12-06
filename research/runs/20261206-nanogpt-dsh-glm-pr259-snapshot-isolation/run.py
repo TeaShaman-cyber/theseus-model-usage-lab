@@ -106,13 +106,24 @@ def load_base_runner(runtime):
 
 
 def ensure_runtime():
-    if RUNTIME.exists() or RUNTIME.is_symlink():
-        raise FileExistsError("snapshot-isolation runtime already exists; inspect before reuse")
     donor = BASE_RUNTIME / "source.git"
     if not donor.is_dir():
         raise FileNotFoundError("verified base source.git is unavailable")
+    link = RUNTIME / "source.git"
+    if RUNTIME.exists() or RUNTIME.is_symlink():
+        if RUNTIME.is_symlink() or not RUNTIME.is_dir():
+            raise FileExistsError("snapshot-isolation runtime is not a real directory")
+        if not link.is_symlink() or link.resolve() != donor.resolve():
+            raise FileExistsError("snapshot-isolation source.git link mismatch")
+        if (RUNTIME / "live").exists():
+            raise FileExistsError("snapshot-isolation run already exists; inspect before reuse")
+        allowed = {"source.git", "start.json", "start-telemetry.json"}
+        unexpected = sorted(p.name for p in RUNTIME.iterdir() if p.name not in allowed)
+        if unexpected:
+            raise FileExistsError("snapshot-isolation runtime has unexpected entries")
+        return
     RUNTIME.mkdir(parents=True, mode=0o700)
-    (RUNTIME / "source.git").symlink_to(donor, target_is_directory=True)
+    link.symlink_to(donor, target_is_directory=True)
 
 
 def python_import_canary(root, *, bytecode_disabled):
@@ -319,6 +330,12 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--preflight"]:
         print(json.dumps(preflight(), ensure_ascii=False, indent=2, sort_keys=True))
         raise SystemExit(0)
+    if sys.argv[1:] == ["--prepare-runtime"]:
+        ensure_runtime()
+        print(json.dumps({"status": "PREPARED", "runtime": str(RUNTIME),
+                          "source_git": str((RUNTIME / "source.git").resolve())},
+                         ensure_ascii=False, sort_keys=True))
+        raise SystemExit(0)
     if sys.argv[1:]:
-        raise SystemExit("usage: run.py [--preflight]")
+        raise SystemExit("usage: run.py [--preflight|--prepare-runtime]")
     raise SystemExit(0 if run() else 1)
