@@ -16,6 +16,8 @@ Source receipt SHA256 8d5812c003abf35d207ad66e8dd761aeb01c942d66e597af145d6102d1
   Linux x86_64 archive SHA256
   c418b36d23507ae7bf359564efb3b616bd093d6472ee1e92225e857a5848418e;
   executable SHA256 e1a0074129d63c6139418ec65dc77c98299aa9b49a4db5c31eca3fc45586e7b7.
+  Node 24.20.0 binary SHA256
+  89af8424dd53e560b1933f87ba650d8bf57c83ca5a04600eefb31f416aabbae7.
   Installed DSH pruner library SHA256
   e86442e9a2403c392482b9035916e5610c251d62f3581892866404d69c064254.
 
@@ -37,8 +39,21 @@ of comprehension or all characters visible. Neither B nor C was
 delivered to a model. No extra rereads or live tool-schema overhead
 are included; different default thresholds preclude a general ranking.
 
-Reproduce compare.py with completed evidence directory, exact plan,
-pinned Node binary, DSH pruner library and verified Stash executable.
+Reproduce compare.py with the completed evidence directory under
+~/.local/share/theseus-reviewer-live, the exact plan under research/runs,
+the retained private snapshot workspace, pinned Node binary, DSH pruner
+library and verified Stash executable. Replay scratch state is created
+under the private ~/.cache/theseus-stash-replay directory and removed
+after the run. Exact invocation from the repository root:
+
+~~~sh
+python3 -B research/runs/20261206-stash-context-offload/compare.py \
+  ~/.local/share/theseus-reviewer-live/nanogpt-dsh-glm-pr259-final-repair-20261206/live \
+  research/runs/20261206-nanogpt-dsh-glm-pr259-final-repair/plan.json \
+  /opt/node-v24.20.0-linux-x64/bin/node \
+  /opt/theseus-reviewer-dsh-0.2.2-rc.5/node_modules/@deepseek-ai/dsh-compaction-tool-result-pruner/lib/index.js \
+  ~/.local/share/theseus-stash-study-v010/stash
+~~~
 Private result SHA256 43de28f7dfed74f2f6cf701c4964893cd52ff9715243f1c1f1c635e9ec6f5471.
 Runtime reviewer-lab, worktree mul-dsh-stash-study, binary and aggregate
 receipt retained under ~/.local/share/theseus-stash-study-v010.
