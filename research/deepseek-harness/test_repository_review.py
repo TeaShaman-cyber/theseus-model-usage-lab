@@ -209,6 +209,64 @@ class SourceSnapshotTests(unittest.TestCase):
             self.assertFalse((qa / "pkg" / "__pycache__").exists())
             self.assertFalse((root / "pkg" / "module.py").is_symlink())
 
+    def test_snapshot_status_returns_typed_diagnostic_instead_of_raising(self):
+        import repository_review
+        status = getattr(repository_review, "snapshot_status", None)
+        self.assertTrue(callable(status), "snapshot_status must be available")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            source = b"safe\n"
+            (root / "module.py").write_bytes(source)
+            (root / "__pycache__").mkdir()
+            (root / "__pycache__" / "module.pyc").write_bytes(b"\xffbinary")
+            result = status(root, self.manifest({"module.py": source}), {"module.py": source.decode()})
+            self.assertFalse(result["verified"])
+            self.assertEqual(result["reason"], "snapshot_integrity")
+            self.assertEqual(result["details"]["extra_files"], ["__pycache__/module.pyc"])
+
+    def test_snapshot_status_accepts_exact_unchanged_manifest(self):
+        import repository_review
+        status = getattr(repository_review, "snapshot_status", None)
+        self.assertTrue(callable(status), "snapshot_status must be available")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            source = b"safe\n"
+            (root / "module.py").write_bytes(source)
+            result = status(root, self.manifest({"module.py": source}), {"module.py": source.decode()})
+            self.assertTrue(result["verified"])
+            self.assertEqual(result["file_count"], 1)
+            self.assertEqual(result["mismatch_files"], [])
+
+    def test_sealed_python_package_imports_without_writing_bytecode(self):
+        import os
+        import subprocess
+        import sys
+        import repository_review
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            package = root / "session_search"
+            package.mkdir(parents=True)
+            init = b""
+            module = b"VALUE = 42\n"
+            (package / "__init__.py").write_bytes(init)
+            (package / "probe.py").write_bytes(module)
+            manifest = self.manifest({
+                "session_search/__init__.py": init,
+                "session_search/probe.py": module,
+            })
+            repository_review.seal_snapshot(root, manifest)
+            env = {k:v for k,v in os.environ.items()
+                   if k not in {"PYTHONDONTWRITEBYTECODE", "PYTHONPYCACHEPREFIX"}}
+            env["PYTHONPATH"] = str(root)
+            subprocess.run(
+                [sys.executable, "-c", "from session_search.probe import VALUE; assert VALUE == 42"],
+                env=env, check=True, capture_output=True, text=True, timeout=10)
+            self.assertFalse(any(root.rglob("__pycache__")))
+            self.assertEqual(repository_review.read_manifest_sources(root, manifest),
+                             {"session_search/__init__.py": "", "session_search/probe.py": "VALUE = 42\n"})
+
     def test_seal_snapshot_prevents_model_visible_cache_writes(self):
         import stat
         import repository_review

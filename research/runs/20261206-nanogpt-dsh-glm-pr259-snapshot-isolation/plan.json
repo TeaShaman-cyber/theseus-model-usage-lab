@@ -1,0 +1,28 @@
+{
+  "acceptance": [
+    "base plan and assignment hashes match historical GLM run",
+    "model-visible snapshot matches exact source manifest before model launch",
+    "Python imports session_search.search without writing bytecode into model snapshot",
+    "QA copy has exact source manifest and is disjoint from model snapshot",
+    "snapshot-integrity errors are written as durable INCOMPLETE receipts",
+    "same NanoGPT subscription-only GLM profile; no paid fallback"
+  ],
+  "base": "99bf0a2369fd663fcab8e4dbb71eabfb9aa26439",
+  "base_assignment_sha256": "f6c133c24d314aaba408d7ff6b7f677579246492e4d52c430950e49afcc95038",
+  "base_plan_sha256": "430840c213d24972ffb308ba00377eb64c63503e45e1bea9835384fad52c624c",
+  "base_run": "research/runs/20261206-nanogpt-dsh-glm-pr259-repaired",
+  "head": "864335c192621ea1307cf3a99b05c4a423124ddb",
+  "intervention": "Matched GLM PR259 rerun; same assignment, model, provider, reasoning, output and transport profile. Only change: exact-manifest source snapshot is sealed read-only, writable QA receives a separate manifest-only copy, and child Python bytecode is disabled.",
+  "model": "z-ai/glm-5.4:thinking",
+  "pr": 259,
+  "provider": "nanogpt",
+  "repo": "TeaShaman-cyber/theseus-session-search-lab",
+  "run_id": "nanogpt-dsh-glm-pr259-snapshot-isolation-20261206",
+  "snapshot_policy": {
+    "finalization": "non-throwing typed snapshot status; integrity failure forces INCOMPLETE",
+    "model_view": "exact-manifest; files 0444; directories 0555",
+    "python": "PYTHONDONTWRITEBYTECODE=1 for child Python; model-view read-only import canary without -B",
+    "qa_view": "separate writable copy containing only manifest-listed source files"
+  },
+  "source_manifest_sha256": "fa683c8a24bad598460eed0ef95b8db6f381d6b1073b5bf1cd7287bb7c43b748"
+}

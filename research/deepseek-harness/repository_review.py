@@ -38,6 +38,17 @@ class SnapshotIntegrityError(ValueError):
                             for name, paths in labels if paths)
         super().__init__("source snapshot integrity failure" + (": " + details if details else ""))
 
+    def as_dict(self):
+        return {
+            "extra_files": list(self.extra_files),
+            "missing_files": list(self.missing_files),
+            "changed_files": list(self.changed_files),
+            "undecodable_files": list(self.undecodable_files),
+            "unsafe_paths": list(self.unsafe_paths),
+            "extra_directories": list(self.extra_directories),
+            "missing_directories": list(self.missing_directories),
+        }
+
 
 def _manifest_paths(manifest):
     if not isinstance(manifest, dict) or not manifest:
@@ -145,6 +156,27 @@ def read_manifest_sources(root, manifest):
                                      unsafe_paths=unsafe, extra_directories=extra_dirs,
                                      missing_directories=missing_dirs)
     return _read_expected_sources(root, entries)
+
+
+def snapshot_status(root, manifest, expected_sources=None):
+    """Return a receipt-safe snapshot verdict; integrity errors never escape."""
+    try:
+        current = read_manifest_sources(root, manifest)
+    except SnapshotIntegrityError as exc:
+        return {"verified": False, "reason": "snapshot_integrity",
+                "details": exc.as_dict()}
+    except (OSError, ValueError) as exc:
+        return {"verified": False, "reason": type(exc).__name__, "details": {}}
+    mismatch = []
+    if expected_sources is not None:
+        mismatch = sorted(
+            path for path in set(current) | set(expected_sources)
+            if current.get(path) != expected_sources.get(path)
+        )
+    return {"verified": not mismatch,
+            "reason": "initial_snapshot_mismatch" if mismatch else None,
+            "file_count": len(current), "mismatch_files": mismatch,
+            "details": {}}
 
 
 def _manifest_directories(manifest):

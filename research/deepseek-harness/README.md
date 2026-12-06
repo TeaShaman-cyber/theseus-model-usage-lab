@@ -145,22 +145,35 @@ The shared repository-review helpers now provide:
   the manifest entries into a separate writable QA tree. This intentionally
   excludes unmanifested files from the QA copy; it does not certify that the
   original model-visible tree was clean.
+- snapshot_status(repo, plan["source"], initial_sources): return a typed,
+  receipt-safe verdict instead of throwing during finalization. It reports
+  extra/missing/changed/undecodable/unsafe paths and initial-manifest mismatch.
 
-Before the next live review, the runner must seal the model snapshot before
-launch, keep QA on the separate copy, and set
-PYTHONDONTWRITEBYTECODE=1 plus a PYTHONPYCACHEPREFIX outside both trees
-for Python QA subprocesses. Finalization must use
-read_manifest_sources and preserve a typed, durable INCOMPLETE diagnostic
-if the exact snapshot roster or hashes no longer match. Do not repair or
-rewrite historical run scripts/receipts in place.
+The retained failed GLM workspace established the cause: five Python bytecode
+files under session_search/__pycache__ were created by a supervisor-side Python
+process running as exedev, not by the model's nobody user. The source
+directories were writable (0755), and the finalizer recursively decoded every
+file as UTF-8. All 301 planned source hashes were still exact.
 
-A replay against the retained failed GLM workspace reproduced the prior
-failure condition without reading the .pyc bytes: the strict reader
-reported five extra cache files, zero missing files, zero changed source
-hashes and zero undecodable manifest files. The separate QA copy contained
-exactly 301 manifest files, no extras, and all 301 SHA-256 checks matched.
-This validates the helpers on the actual retained artifact; wiring them into
-the next live runner remains a pre-launch acceptance item.
+A new matched runner now exists at
+research/runs/20261206-nanogpt-dsh-glm-pr259-snapshot-isolation. It reuses the
+historical assignment and plan only after checking their SHA-256 values;
+historical run scripts and receipts remain unchanged. Its preflight passed:
+301 manifest files, read-only model snapshot, successful session_search.search
+import without bytecode writes, separate writable 301-file QA copy, and
+successful import with bytecode disabled. The runner uses snapshot_status so
+an integrity failure becomes a durable INCOMPLETE receipt instead of escaping
+finalization.
+
+Verification on Reviewer Lab: Python 3.12.3, Node 24.20.0,
+python3 -m unittest discover -s research/deepseek-harness -p 'test_*.py'
+= 214 PASS; node --test research/deepseek-harness/test_repository_scope_guard.mjs
+= 3 PASS; git diff --check = PASS. The first local suite attempt lacked Node
+in PATH and failed two environment-dependent tests; rerunning with the pinned
+Node 24 path passed. Two regression tests also exercise the real run wrapper's finalizer: a clean
+snapshot keeps COMPLETED, while an extra bytecode file writes an INCOMPLETE
+receipt and removes any accepted review. The snapshot-isolated live model run
+has not yet been started.
 
 ## Context Driver observability
 
