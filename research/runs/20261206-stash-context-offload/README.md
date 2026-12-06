@@ -49,7 +49,7 @@ after the run. Exact invocation from the repository root:
 ~~~sh
 python3 -B research/runs/20261206-stash-context-offload/compare.py \
   ~/.local/share/theseus-reviewer-live/nanogpt-dsh-glm-pr259-final-repair-20261206/live \
-  research/runs/20261206-nanogpt-dsh-glm-pr259-final-repair/plan.json \
+  20261206-nanogpt-dsh-glm-pr259-final-repair/plan.json \
   /opt/node-v24.20.0-linux-x64/bin/node \
   /opt/theseus-reviewer-dsh-0.2.2-rc.5/node_modules/@deepseek-ai/dsh-compaction-tool-result-pruner/lib/index.js \
   ~/.local/share/theseus-stash-study-v010/stash

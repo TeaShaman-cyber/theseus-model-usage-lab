@@ -250,6 +250,7 @@ def stash_previews(records, binary):
             f'mount_point = "{root}/mount"\ncache_max_bytes = 10000000\n'
             '[sources.replay]\nkind = "mcp"\ncommand = "/usr/bin/python3"\n'
             f'args = ["-B", "{Path(__file__).resolve()}", "--fixture", "{root}/records.json"]\n'
+            f'env = {{ {STASH_REPLAY_ROOT_ENV} = {{ from_env = "{STASH_REPLAY_ROOT_ENV}" }} }}\n'
         )
         env = {
             "PATH": "/usr/bin:/bin",

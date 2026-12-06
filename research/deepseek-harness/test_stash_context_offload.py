@@ -212,7 +212,7 @@ class CompareInputBoundaryTests(unittest.TestCase):
 
     def test_main_accepts_matching_evidence_and_pinned_local_tools(self):
         self.main_inputs()
-        result = self.run_main()
+        result = self.run_main(planfile="plan.json")
         self.assertEqual(result["turns"], 1)
         self.assertEqual(result["unique_tool_results"], 0)
         self.assertEqual(result["C_full_results_verified"], 0)
