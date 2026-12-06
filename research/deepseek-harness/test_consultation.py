@@ -81,6 +81,23 @@ class ConsultationTests(unittest.TestCase):
         self.assertNotIn("provider", wire)
         self.assertEqual(wire["reasoning_effort"], "medium")
 
+    def test_glm_consultation_uses_supported_effort(self):
+        with (
+            patch("consultation._admit_subscription"),
+            patch("consultation._connection", return_value=self.connection),
+        ):
+            result = consultation.run(
+                self.root,
+                "glm",
+                "z-ai/glm-5.4:thinking",
+                "Public question",
+                provider="nanogpt",
+                authorized=True,
+            )
+        wire = json.loads((self.root / "glm" / "provider-request.json").read_bytes())
+        self.assertEqual(wire["reasoning_effort"], "high")
+        self.assertEqual(result["status"], "COMPLETED")
+
     def test_subscription_denial_prevents_dispatch(self):
         with (
             patch(

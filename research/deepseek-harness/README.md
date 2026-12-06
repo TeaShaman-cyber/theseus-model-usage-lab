@@ -261,3 +261,7 @@ The first matched consultation cohort uses the exact public Neon pilot
 question, with independent DeepSeek and GLM answers. Provider-specific
 reasoning parameters are recorded, not claimed equivalent. No tools,
 external retrieval, reviewer authority, or automated paid fallback.
+
+GLM 5.4 Thinking requires high or max reasoning_effort (verified HTTP 400
+for medium); its consultation profile therefore uses high. DeepSeek uses
+medium. These provider-specific settings are not equal compute budgets.

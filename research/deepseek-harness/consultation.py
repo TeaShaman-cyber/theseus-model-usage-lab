@@ -164,7 +164,9 @@ def run(root, name, model, prompt, *, authorized=False, provider="openrouter"):
         "max_tokens": MAX_TOKENS,
     }
     if provider == "nanogpt":
-        payload["reasoning_effort"] = "medium"
+        payload["reasoning_effort"] = (
+            "high" if model == "z-ai/glm-5.4:thinking" else "medium"
+        )
     else:
         payload.update(
             reasoning={"effort": "medium"},
