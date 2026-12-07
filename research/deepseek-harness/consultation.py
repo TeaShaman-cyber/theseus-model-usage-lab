@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import http.client
 import json
+import math
 import os
 import re
 import stat
@@ -15,8 +16,9 @@ from pathlib import Path
 
 from repository_relay import NANO_HOST, nano_subscription_usage, require_subscription
 from response_journal import ResponseJournal, choice_text
+from reviewer_telemetry import FINISH, KNOWN_MODELS, OUTCOMES, SpanTree, export
 from stream_evidence import StreamEvidence, read_sse
-from wire_debug import MAX_RESPONSE, WireDebug, encoded
+from wire_debug import MAX_REQUEST, MAX_RESPONSE, WireDebug, encoded
 
 MODELS = {"google/gemini-4-neon", "google/gemini-4-argon"}
 SUBSCRIPTION_MODELS = {
@@ -206,9 +208,16 @@ def run(root, name, model, prompt, *, authorized=False, provider="openrouter"):
         finally:
             connection.close()
             stream.finish(start, time.time_ns())
-            row["seconds"] = round((time.time_ns() - start) / 1e9, 3)
+            row["started_ns"] = start
+            row["finished_ns"] = time.time_ns()
+            row["seconds"] = round((row["finished_ns"] - start) / 1e9, 3)
             debug.finish(row)
             debug.write_record("consultation-receipt.json", encoded(row))
+        try:
+            trace(root, name)
+        except Exception as exc:  # noqa: BLE001 - advisory telemetry boundary
+            # Telemetry never changes model completion or permits another dispatch.
+            row["telemetry_error"] = type(exc).__name__
         return row
 
 
@@ -281,6 +290,112 @@ def recover(root, name):
         return {**row, "answer": answer}
 
 
+def _trace_payload(name, row, terminal, receipt_mtime):
+    request_hash = row["request_sha256"]
+    generation = row.get("provider_id")
+    generation_hash = (
+        digest(generation.encode()) if isinstance(generation, str) else "unknown"
+    )
+    identity = digest(encoded(["consultation-v1", name, request_hash, generation_hash]))
+    tree = SpanTree("METADATA_ONLY")
+    tree.trace_id, tree.root = identity[:32], identity[32:48]
+    start, end = row.get("started_ns"), row.get("finished_ns")
+    exact = type(start) is int and type(end) is int and 0 < start <= end
+    if not exact:
+        duration = row.get("seconds")
+        if (
+            type(duration) not in (int, float)
+            or not math.isfinite(duration)
+            or not 0 <= duration <= 86400
+        ):
+            raise ValueError("unknown historical duration")
+        end = receipt_mtime
+        start = end - round(duration * 1e9)
+    model = row.get("model")
+    provider = row.get("provider")
+    completed = row.get("status") == "COMPLETED"
+    attrs = {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": model
+        if model in KNOWN_MODELS | MODELS | {"anthropic/claude-opus-5.5"}
+        else "unknown",
+        "gen_ai.provider.name": provider if provider in PROFILES else "unknown",
+        "consultation.completed": completed,
+        "consultation.outcome": row.get("outcome")
+        if row.get("outcome") in OUTCOMES
+        else "unknown",
+        "consultation.finish": terminal.get("finish")
+        if terminal.get("finish") in FINISH
+        else "unknown",
+        "consultation.timing_source": "recorded" if exact else "receipt_mtime_estimate",
+        "consultation.request_sha256": request_hash,
+        "consultation.generation_sha256": generation_hash,
+        "consultation.stream_done": terminal.get("stream_done") is True,
+        "consultation.capture_truncated": terminal.get("truncated") is True,
+    }
+    usage = row.get("usage") or {}
+    for key, value in {
+        "http.response.status_code": terminal.get("http"),
+        "gen_ai.usage.input_tokens": usage.get("prompt_tokens"),
+        "gen_ai.usage.output_tokens": usage.get("completion_tokens"),
+        "consultation.reasoning_tokens": row.get("reasoning_tokens"),
+        "consultation.cached_tokens": row.get("cached_tokens"),
+        "consultation.output_chars": row.get("output_chars"),
+    }.items():
+        if type(value) is int and value >= 0:
+            attrs[key] = value
+    cost = row.get("cost")
+    if type(cost) in (int, float) and math.isfinite(cost) and 0 <= cost <= 1000000:
+        attrs["consultation.reported_cost_usd_micros"] = round(cost * 1e6)
+    tree.add(
+        "consultation.generation",
+        "generation",
+        start,
+        end,
+        attrs,
+        ok=completed,
+        root=True,
+    )
+    return tree.payload("consultation-telemetry-v1"), tree.trace_id
+
+
+def trace(root, name):
+    """Export a saved receipt, never dispatch or transmit prompt/answer text."""
+    with directory(root, name) as fd:
+        saved = _optional_json(fd, "telemetry-receipt.json")
+        if saved is not None:
+            return saved
+        row = _json(fd, "consultation-receipt.json")
+        terminal = _json(fd, "wire-terminal.json")
+        reservation = _json(fd, "dispatch-reservation.json")
+        request_hash = digest(_read(fd, "provider-request.json", MAX_REQUEST))
+        raw_hash = digest(_read(fd, "provider-response.sse", MAX_RESPONSE))
+        if (
+            row.get("request_sha256") != request_hash
+            or reservation.get("request_sha256") != request_hash
+            or terminal.get("response_sha256") != raw_hash
+            or any(
+                row.get(k) != terminal.get(k)
+                for k in ("http", "finish", "stream_done", "outcome", "usage")
+            )
+            or row.get("status") not in {"COMPLETED", "INCOMPLETE"}
+        ):
+            raise ValueError("telemetry custody mismatch")
+        if row["status"] == "COMPLETED":
+            recover(root, name)
+        stamp = os.stat(
+            "consultation-receipt.json", dir_fd=fd, follow_symlinks=False
+        ).st_mtime_ns
+        payload, trace_id = _trace_payload(name, row, terminal, stamp)
+        result = {"trace_id": trace_id}
+        try:
+            result["export"] = export(payload)
+        except Exception as exc:  # noqa: BLE001 - preserve durable model result
+            result["export_error"] = type(exc).__name__
+        WireDebug(fd).write_record("telemetry-receipt.json", encoded(result))
+        return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -293,6 +408,8 @@ def main():
     authorization.add_argument("--authorize-subscription", action="store_true")
     get = sub.add_parser("get")
     get.add_argument("id")
+    backfill = sub.add_parser("trace")
+    backfill.add_argument("id")
     args = parser.parse_args()
     if args.action == "run":
         result = run(
@@ -307,6 +424,8 @@ def main():
                 else args.authorize_subscription
             ),
         )
+    elif args.action == "trace":
+        result = trace(ROOT, args.id)
     else:
         result = recover(ROOT, args.id)
     print(json.dumps(result, ensure_ascii=False))

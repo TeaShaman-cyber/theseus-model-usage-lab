@@ -265,3 +265,27 @@ external retrieval, reviewer authority, or automated paid fallback.
 GLM 5.4 Thinking requires high or max reasoning_effort (verified HTTP 400
 for medium); its consultation profile therefore uses high. DeepSeek uses
 medium. These provider-specific settings are not equal compute budgets.
+
+
+### Consultation observability
+
+The consultation runner now emits a metadata-only OTLP generation span via
+the existing reviewer exporter, after durable model receipt and wire capture.
+It records provider/model, completion/outcome, token counts, reported cost
+(USD micros), and timing; the provider generation ID is hashed. No prompt,
+answer, reasoning text, raw provider ID or source text is exported.
+An exporter failure never changes the model result or causes inference retry.
+
+Recover telemetry for a retained standard consultation, without inference:
+
+    python3 -B research/deepseek-harness/consultation.py trace RUN_ID
+
+Backfill verifies request and SSE hashes and terminal/receipt agreement;
+completed runs additionally require the journal recovery check. Trace/span
+identity is derived from the run ID, request hash and hashed generation ID.
+New calls record timestamps directly; historical calls estimate start/end
+from receipt mtime and recorded duration, explicitly labeled as estimates.
+A saved telemetry receipt is returned rather than automatically re-exported;
+failed or partial export needs separate reconciliation. No provider-side
+deduplication guarantee. Oversized/custom replay payloads remain outside
+the initial verified backfill scope. The existing get path remains read-only.

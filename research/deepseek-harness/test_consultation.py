@@ -26,6 +26,13 @@ class ConsultationTests(unittest.TestCase):
         self.response.getheader = Mock(return_value="text/event-stream")
         self.connection = Mock()
         self.connection.getresponse.return_value = self.response
+        exporter = patch(
+            "consultation.export",
+            create=True,
+            return_value={"grafana": 200, "langfuse": 200},
+        )
+        self.exporter = exporter.start()
+        self.addCleanup(exporter.stop)
 
     def run_once(self, name="test"):
         with patch("consultation._connection", return_value=self.connection):
@@ -36,6 +43,67 @@ class ConsultationTests(unittest.TestCase):
                 "Public question",
                 authorized=True,
             )
+
+    def test_consultation_exports_metadata_after_durable_receipt(self):
+        def export(payload):
+            self.assertTrue(
+                (self.root / "test" / "consultation-receipt.json").is_file()
+            )
+            self.assertTrue((self.root / "test" / "provider-final.json").is_file())
+            spans = payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
+            attrs = {item["key"]: item["value"] for item in spans[0]["attributes"]}
+            self.assertEqual(spans[0]["name"], "consultation.generation")
+            self.assertEqual(spans[0]["status"]["code"], 1)
+            self.assertEqual(attrs["gen_ai.usage.input_tokens"]["intValue"], "12")
+            self.assertEqual(attrs["gen_ai.usage.output_tokens"]["intValue"], "3")
+            serialized = json.dumps(payload)
+            for forbidden in ("Public question", '"answer"', "gen-test"):
+                self.assertNotIn(forbidden, serialized)
+            return {"grafana": 200, "langfuse": 200}
+
+        self.exporter.side_effect = export
+        self.assertEqual(self.run_once()["status"], "COMPLETED")
+        self.exporter.assert_called_once()
+        saved = json.loads((self.root / "test" / "telemetry-receipt.json").read_bytes())
+        self.assertEqual(saved["export"]["grafana"], 200)
+        self.assertEqual(consultation.trace(self.root, "test"), saved)
+        self.exporter.assert_called_once()
+
+    def test_incomplete_stream_exports_error_not_success(self):
+        self.response.readline.side_effect = io.BytesIO(
+            SSE.split(b"data: [DONE]")[0]
+        ).readline
+        self.assertEqual(self.run_once()["status"], "INCOMPLETE")
+        self.exporter.assert_called_once()
+        span = self.exporter.call_args.args[0]["resourceSpans"][0]["scopeSpans"][0][
+            "spans"
+        ][0]
+        self.assertEqual(span["status"]["code"], 2)
+
+    def test_export_failure_does_not_change_completed_answer(self):
+        self.exporter.side_effect = OSError("collector unavailable")
+        self.assertEqual(self.run_once()["status"], "COMPLETED")
+        self.assertEqual(consultation.recover(self.root, "test")["answer"], "answer")
+        self.assertEqual(self.connection.request.call_count, 1)
+        self.assertEqual(
+            consultation.trace(self.root, "test")["export_error"], "OSError"
+        )
+
+    def test_backfill_validates_custody_and_reuses_trace_identity(self):
+        self.run_once()
+        saved = self.root / "test" / "telemetry-receipt.json"
+        original = json.loads(saved.read_bytes())
+        saved.unlink()
+        with patch(
+            "consultation._connection", side_effect=AssertionError("no inference")
+        ):
+            rebuilt = consultation.trace(self.root, "test")
+        self.assertEqual(rebuilt["trace_id"], original["trace_id"])
+        saved.unlink()
+        (self.root / "test" / "provider-response.sse").write_bytes(b"corrupt")
+        with self.assertRaises(ValueError):
+            consultation.trace(self.root, "test")
+        self.assertEqual(self.exporter.call_count, 2)
 
     def test_completed_answer_can_be_recovered_without_network(self):
         self.assertEqual(self.run_once()["status"], "COMPLETED")
