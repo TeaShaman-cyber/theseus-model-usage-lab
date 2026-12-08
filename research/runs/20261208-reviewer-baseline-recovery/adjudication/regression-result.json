@@ -1,0 +1,89 @@
+{
+  "source_head": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+  "archive_files_verified": 200,
+  "claims": [
+    {
+      "model": "Kimi",
+      "index": 1,
+      "original_final_sha256": "3a87dccfb1bd4c598dda994ecc901828ef531fe6f3f89b32bbc03ec550ae1112",
+      "finding_sha256": "8eb79dbd7ab70fce6bc39cbfecd44412d61059764c1c22fe819d5ff479ac1355",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "OBSERVATION_CONFIRMED_REQUIREMENT_NOT_ESTABLISHED"
+    },
+    {
+      "model": "Kimi",
+      "index": 2,
+      "original_final_sha256": "3a87dccfb1bd4c598dda994ecc901828ef531fe6f3f89b32bbc03ec550ae1112",
+      "finding_sha256": "2bde777abc04c8eae066d2c8c9b29e1bd784c459d2c1a644535e2decbfc59be1",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "OBSERVATION_CONFIRMED_REQUIREMENT_NOT_ESTABLISHED"
+    },
+    {
+      "model": "Kimi",
+      "index": 3,
+      "original_final_sha256": "3a87dccfb1bd4c598dda994ecc901828ef531fe6f3f89b32bbc03ec550ae1112",
+      "finding_sha256": "62610dff8b5120954fbdbfd2df53f5fd5ec892b6c3d630beb6d902a5c00e7e89",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "OBSERVATION_CONFIRMED_REQUIREMENT_NOT_ESTABLISHED"
+    },
+    {
+      "model": "Kimi",
+      "index": 4,
+      "original_final_sha256": "3a87dccfb1bd4c598dda994ecc901828ef531fe6f3f89b32bbc03ec550ae1112",
+      "finding_sha256": "6d3d10bbeee363dfcdbfe0532324037f29ebe4e48fd080a03fd5f635f1d989e4",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "PARTIALLY_CONFIRMED"
+    },
+    {
+      "model": "Kimi",
+      "index": 5,
+      "original_final_sha256": "3a87dccfb1bd4c598dda994ecc901828ef531fe6f3f89b32bbc03ec550ae1112",
+      "finding_sha256": "fb7ea15b2b43db765b73887c800af79c8e0d02be7fe2fd45f3377eafbc821ad0",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "PARTIALLY_CONFIRMED_WRONG_MECHANISM"
+    },
+    {
+      "model": "MiMo",
+      "index": 1,
+      "original_final_sha256": "302aa71f0f42079f06e440d96440874074e119c5ef64d7b6bb250b5a4782d994",
+      "finding_sha256": "8cf441347a89ac0f215bd4a3a17f9ee81cebe3730f093a645ae2b3e2af3ea39c",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "CONFIRMED_PREVIOUSLY_KNOWN"
+    },
+    {
+      "model": "MiMo",
+      "index": 2,
+      "original_final_sha256": "302aa71f0f42079f06e440d96440874074e119c5ef64d7b6bb250b5a4782d994",
+      "finding_sha256": "0c86d623d0cdf4d32b1360a8d724cde8482c22d616419cd1331a888edc9921c1",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "COVERAGE_GAP"
+    },
+    {
+      "model": "MiMo",
+      "index": 3,
+      "original_final_sha256": "302aa71f0f42079f06e440d96440874074e119c5ef64d7b6bb250b5a4782d994",
+      "finding_sha256": "326dcc27d2e6c594bd67fad1bea96f5d035e0692faa13fe7ca26929ed67bcf78",
+      "exact_citation": false,
+      "delivered": true,
+      "semantic_label": "CONFIRMED_DOCUMENTATION_DEFECT"
+    },
+    {
+      "model": "MiMo",
+      "index": 4,
+      "original_final_sha256": "302aa71f0f42079f06e440d96440874074e119c5ef64d7b6bb250b5a4782d994",
+      "finding_sha256": "f2ff95f7e7b5ed0617ad7c8a400ba133a5de6e04972efc786e1878ecb177e89e",
+      "exact_citation": true,
+      "delivered": true,
+      "semantic_label": "CONFIRMED_MALFORMED_PROVENANCE_ACCEPTANCE"
+    }
+  ],
+  "inference_calls": 0,
+  "semantic_labels_are_external": true
+}

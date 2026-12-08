@@ -73,3 +73,12 @@ class RunTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.run_fixture((a,w,b+b"x",t),fixture())
     def test_unmatched_original_final(self):
         with self.assertRaises(ValueError):self.run_fixture(fixture(),fixture(finish="tool_calls"),RAW+"x")
+
+class LargeFinalTests(unittest.TestCase):
+    def test_recovery_matches_repository_journal_limit(self):
+        value = {"findings": [], "unresolved": ["x" * (1024*1024+1)]}
+        raw = json.dumps(value)
+        result = evaluate(raw)
+        self.assertEqual(result["disposition"], "RECOVERED_REVIEW")
+        self.assertEqual(result["original_final"], raw)
+        self.assertEqual(result["semantic_adjudication"], "PENDING")

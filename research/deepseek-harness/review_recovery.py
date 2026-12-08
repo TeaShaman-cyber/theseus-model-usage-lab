@@ -68,7 +68,7 @@ def recover_turn(receipt, wire, raw, terminal_bytes, *, sources, targets, root):
     ) if event is not None]
     if not evidence.done or evidence.row.get("finish") != "stop" or evidence.proposed:
         raise ValueError("captured stream not a complete final")
-    answer = final_content(events)
+    answer = final_content(events, limit=MAX_RESPONSE)
     if digest(answer.encode()) != receipt.get("final_sha256"):
         raise ValueError("final hash mismatch")
     if not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
