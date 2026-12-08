@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "path": "consultation-receipt.json",
+      "sha256": "794afb4c9b376eb2d3b8bb814382a909f3020acdf4a50ca6e6f630f4621ef91b",
+      "bytes": 574
+    },
+    {
+      "path": "dispatch-reservation.json",
+      "sha256": "b3493b2b10b4cc103fb60eab81f935576918a1149f17013abdbd18e2fd55502f",
+      "bytes": 181
+    },
+    {
+      "path": "focused-brief.txt",
+      "sha256": "c975a5310485617df8dea17d649d972b899f5ff0bb57f5c78bfc98830060c30c",
+      "bytes": 22824
+    },
+    {
+      "path": "focused-receipt.json",
+      "sha256": "0b077cbf6c24af9c7dd09d842a209d6bbb251ffdadde68f26a930d91c9d4c4c4",
+      "bytes": 574
+    },
+    {
+      "path": "native-request.json",
+      "sha256": "5add2e5efa9e30d17668177d746e14763204240817bb79d97cc15cfe1505414c",
+      "bytes": 24141
+    },
+    {
+      "path": "provider-request.json",
+      "sha256": "5add2e5efa9e30d17668177d746e14763204240817bb79d97cc15cfe1505414c",
+      "bytes": 24141
+    },
+    {
+      "path": "provider-response-meta.json",
+      "sha256": "5f776875c239f3760b8c206cea4dda6148559af656589eb02d30442224ee81c1",
+      "bytes": 169
+    },
+    {
+      "path": "provider-response.sse",
+      "sha256": "47c39db35074b7e0d8d6be9970a1eab30bf0c6041e16de8d1c42b45501e0c27c",
+      "bytes": 155042
+    },
+    {
+      "path": "telemetry-receipt.json",
+      "sha256": "9397a110192fe5a5ada13f9f26427082101f849c269512d3be4842c852e5e58f",
+      "bytes": 94
+    },
+    {
+      "path": "wire-terminal.json",
+      "sha256": "452edc9f2da67d247694e7d1b53145cda6320faeaec4bcc193a295c231e6501a",
+      "bytes": 373
+    },
+    {
+      "path": "wire-timing.jsonl",
+      "sha256": "c02113ea345a22a1b30d3157df5b50600f12fdc893738d8620f4a481dda4f075",
+      "bytes": 99768
+    }
+  ],
+  "bytes": 327881
+}
