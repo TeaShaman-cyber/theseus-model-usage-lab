@@ -43,3 +43,5 @@ recovery never overwrites an original. This is a result journal, **not** a
 lossless raw wire archive: provider/native requests, raw SSE, timings, and full
 tool histories are not yet transferred. Do not retire those originals on the
 reviewer VM. Full replay custody remains a separate unresolved preservation task.
+
+Follow-up: `raw-review-journal/` now contains the lossless compressed archive of all regular files in the 16 receipt-bearing historical run directories, with per-file manifest and verification notes. It closes the raw wire retention gap for that cohort; auxiliary experiments outside those directories remain outside its scope.

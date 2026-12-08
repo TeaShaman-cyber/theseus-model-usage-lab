@@ -1,0 +1,9 @@
+# Lossless review journal
+
+Owner requested preservation of the actual research journal, not just results and hashes. Archive scope: all regular files in the 16 retained native review `live` directories containing an `experiment-receipt.json`. There are 3,733 files (243,134,387 logical bytes), including 454 captured provider/native request and SSE response pairs, attempt records, timing, terminal records, and original receipts. The 314 logical turn entries in the result journal are a different counting unit. Auxiliary experiment directories without an original run receipt and separate source snapshots are outside this archive; this is not a full VM backup.
+
+The tar archive groups files by basename for long-distance compression with Zstandard 1.5.5 (`-19 --long=27 -T2`). Archive size: 2,778,206 bytes. All paths, sizes and SHA-256 digests of the original regular-file bytes are in `manifest.json`. Tar metadata (e.g. original mtime and permissions) is not preserved. No original file was modified or retired. Common credential patterns were scanned, zero matches; this is not a proof of absence of all sensitive information.
+
+Verify archive and manifest using `sha256sum -c SHA256SUMS`. Decompress with `zstd -dc --long=27 journal.tar.zst`; extract to a fresh directory, not an existing review workspace. To verify all archive members, compare the exact relative path roster, size and SHA-256 of every member to `manifest.json`. At transfer acceptance on Shell Probe, all 3,733 members and 243,134,387 bytes were independently checked from the decompressed archive. Transfer used the existing exe.dev account bridge from Shell Probe to Reviewer Lab, with archive and manifest digest readback. No GitHub credentials were copied to Reviewer Lab.
+
+Raw journal evidence is not semantic adjudication or billing authority. Use the original run receipts and source pins when interpreting it.
