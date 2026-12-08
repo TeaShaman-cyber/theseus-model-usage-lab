@@ -110,6 +110,7 @@ class RepositoryBudget:
                 or not isinstance(body.get("messages"), list)):
             raise ValueError("repository request outside configured profile")
         if self.max_requests is not None and len(self.requests) >= self.max_requests:
+            self.stop_reason = "request_budget_exhausted"
             raise ValueError("authorized request budget exhausted")
         self.check_estimated_spend()
         row = {"request_index":len(self.requests) + 1,

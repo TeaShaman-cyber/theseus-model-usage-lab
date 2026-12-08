@@ -152,3 +152,12 @@ class RepositoryRelayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unknown"):
             budget.admit(request("second"))
         self.assertEqual(len(budget.requests),1)
+
+class RequestBudgetStopTests(unittest.TestCase):
+    def test_limit_has_distinct_admission_reason(self):
+        budget = RepositoryBudget(Recorder(), output_cap=65536, max_requests=1)
+        budget.admit(request("first"))
+        with self.assertRaisesRegex(ValueError, "authorized request budget exhausted"):
+            budget.admit(request("second"))
+        self.assertEqual(len(budget.requests), 1)
+        self.assertEqual(budget.stop_reason, "request_budget_exhausted")
