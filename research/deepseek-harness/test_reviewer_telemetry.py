@@ -198,3 +198,13 @@ assert.equal(score({...good,model_calls:0}),'false,true');
         spans=payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
         self.assertEqual(sum(s["name"]=="reviewer.transport_attempt" for s in spans),1)
         self.assertNotIn("NEVER_EXPORT",json.dumps(payload))
+
+    def test_stream_done_facts_are_independent_of_outcomes(self):
+        events, calls = self.fixture()
+        calls[0].update(stream_done=False, outcome="transport_error")
+        payload, facts = project(events, calls, 10, 100, 1, False, "a"*40)
+        self.assertEqual(facts["incomplete_streams"], 0)
+        self.assertEqual(facts["transport_errors"], 1)
+        self.assertEqual(facts["streams_not_done_observed"], 1)
+        self.assertEqual(facts["stream_done_unknown"], 1)
+        self.assertIn("reviewer.streams_not_done_observed", json.dumps(payload))
