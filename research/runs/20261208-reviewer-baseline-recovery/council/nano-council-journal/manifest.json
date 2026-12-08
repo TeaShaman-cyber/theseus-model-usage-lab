@@ -1,0 +1,77 @@
+[
+  {
+    "path": "baseline-council-glm-20261208/consultation-receipt.json",
+    "sha256": "b2cc9d4c7f78f48f97264e5b236a93a9ba6b47d480a06990853c2c603bb72805",
+    "bytes": 725
+  },
+  {
+    "path": "baseline-council-glm-20261208/provider-final.json",
+    "sha256": "6d5b488ad7cc46d3c0d22cab7f4db0386be648320ddcab648794c2b1de9e6a22",
+    "bytes": 5827
+  },
+  {
+    "path": "baseline-council-glm-20261208/provider-request.json",
+    "sha256": "57ac7921956cd2ce9f290243f590605ee22efd172e80204c36af735d6ae9513d",
+    "bytes": 2392
+  },
+  {
+    "path": "baseline-council-glm-20261208/dispatch-reservation.json",
+    "sha256": "4a21e92674a510f972776185ff0aeee79896104c1e768c3bcda308447d4bd5f3",
+    "bytes": 181
+  },
+  {
+    "path": "baseline-council-glm-20261208/wire-terminal.json",
+    "sha256": "8b5aa1af304d45e7c1069996b39124c198366f936c7127399bb8c52466d9b9a5",
+    "bytes": 427
+  },
+  {
+    "path": "baseline-council-glm-20261208/provider-response.sse",
+    "sha256": "16a5d60b27696dc7aac28a46d7be14c59d96974e31186912bd791af452d62303",
+    "bytes": 80732
+  },
+  {
+    "path": "baseline-council-glm-20261208/wire-timing.jsonl",
+    "sha256": "966988a15a9ba359c0697395b3f5da758bc60a44e4059b074efaa901768640b1",
+    "bytes": 58255
+  },
+  {
+    "path": "baseline-council-deepseek-20261208/consultation-receipt.json",
+    "sha256": "90b17a568f27b32b9158173875ca1673425b4b1c9fbdfa1a1a4416186532c995",
+    "bytes": 770
+  },
+  {
+    "path": "baseline-council-deepseek-20261208/provider-final.json",
+    "sha256": "c9dadf7c046328937b14cf0b2ed3d3c2131da4d125e280c1718b0b04c29ad322",
+    "bytes": 4539
+  },
+  {
+    "path": "baseline-council-deepseek-20261208/provider-request.json",
+    "sha256": "ec99b4dad4ff3802d8e781e7c496e25e3dd0e5a5524452c9d634669f39f6a992",
+    "bytes": 2415
+  },
+  {
+    "path": "baseline-council-deepseek-20261208/dispatch-reservation.json",
+    "sha256": "fba74d5b6068d752dd23b556c17c3e5322277162678c43d85dd3458690c2c035",
+    "bytes": 202
+  },
+  {
+    "path": "baseline-council-deepseek-20261208/wire-terminal.json",
+    "sha256": "a9ef06f66c10693e1bcfeb18a41d3935ce540a2b6f3936b63386ace261ee2822",
+    "bytes": 427
+  },
+  {
+    "path": "baseline-council-deepseek-20261208/provider-response.sse",
+    "sha256": "d48f3da06c5d503ad52cb764a23d62ef07fbd99863a202746b5f0b5b42609d7b",
+    "bytes": 39961
+  },
+  {
+    "path": "baseline-council-deepseek-20261208/wire-timing.jsonl",
+    "sha256": "3e606d8e9a1e12e5043887d12768daec652320f7ec5fbeb8db9d7c00691fe5eb",
+    "bytes": 18585
+  },
+  {
+    "path": "nano-brief.txt",
+    "sha256": "de1fe223317d8f4ce996d5596fadc147aee4ee912df1d1e5bb9db7edc8eb9569",
+    "bytes": 2203
+  }
+]

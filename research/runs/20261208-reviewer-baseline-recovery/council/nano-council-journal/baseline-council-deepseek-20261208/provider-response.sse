@@ -1,0 +1,205 @@
+: keepalive
+
+: keepalive
+
+: keepalive
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"We"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" need answer concise 400-700 words. Need independent critique of described advisory code reviewer/harness. Need identify most consequential failure modes, minimal tests, priorities. What must not be composed yet. Distinguish transport, evidence, semantic quality, economics. No claims of code or trace access. We should not pretend access. Need parse dense prompt. Need provide engineering critique. Need mention"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" no code/trace access. Need exact facts? We can infer.\n\nWe need address: advisory code reviewer with native DeepSeek Harness, read/grep/glob only, exact base/head snapshot, bounded relay"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":", immutable per-turn request/response/"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"terminal hashes, native"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" tool correlation, exact source-line citations checked against delivered read results, independent semantic defect witnesses. No automated approval/posting/merge/mandatory QA. Full literal history default. Historical 16 long"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" NanoGPT runs: 9 completed partial, 7 incomplete. Two stop/DONE/exit0 finals recoverable without inference: Kimi single Markdown fence (5/5 exact delivered anchors, 1356/1356 target lines, four unresolved), MiMo fence plus shortened citation (3/4 exact anchors, 1334/1356). Remaining five: three IncompleteRead, two Tool"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"PolicyError. Native tool turn DONE not final review. Tempo child stream_done=false downstream FAILED but root incomplete_streams=0; Langfuse query empty despite export HTTP200. Current OpenRouter dual Broadcast independently verified synthetic completed and canceled trace; partial output after disconnect possible, complete lost"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" delivery recovery not yet proven. Local exporter metadata-only. Stash real fixed 18-test witness repeat retrieval .245ms vs 895ms recompute; live matched short review made one read each, zero warm hits. Age-only eviction loses 5/5 citations; hybrid static/lexical calibration 5/5, held-out 0/4. Proposal: recover"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" local exact journal first; strict terminal classification, single-fence-only normalization, exact delivered citations, independently adjudicate findings, explicit partial/unresolved. Collector evidence only with exact identity and known authority. No silent retries or paid fallback; deliberate same-session continuation only after exact retained state/snapshot/tool outcomes/budget checks. Stash optional immutable evidence,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" no eviction. Original receipts unchanged, separate recovery dispositions. What are most consequential failure modes, minimal tests, priorities? What must not be composed yet? Distinguish transport, evidence, semantic quality and economics."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"\n\nNeed answer likely evaluate architecture. Need mention \"native DeepSeek Harness\" maybe irrelevant. Need say cannot verify code/traces. Need critique: The system conf"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"uses terminal status with review finality; transport success versus semantic completeness. Need separate planes:\n- Transport: stream_done false, root incomplete_streams 0, HTTP200 export, empty query. Con"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"sequential failure: false completion, double recovery, lost final output after disconnect, partial output promoted to final, cancellation mistaken as completion. Need terminal classification as explicit state machine with idempotency. Tests: synthetic"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" disconnect after full content but before terminal frame; after partial; canceled; duplicate; replay; exporter 200 but query empty; child false/root zero reconcile; native tool DONE then final. Assert no final unless exact"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" final marker/fence and terminal. But \"single-fence-only normalization\" maybe too strict? Need critique: normalization should be non-mutating; exact journal first. Single-fence-only normalization may reject legitimate multi-fence finals; but for recovery perhaps only allow single fence. Need test"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" fence edge cases.\n- Evidence: immutable per-turn hashes, source-line citations checked against delivered read results. Consequential: citation check against current snapshot not delivered bytes; read result truncation; line mapping with shortened citation; hash collision? More likely citations that pass exact anchors"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" but not semantic coverage. \"Kimi 5/5 exact delivered anchors and 1356/1356 target lines, four unresolved\" shows exact citation anchors not sufficient for semantic quality; unresolved findings. MiMo shortened citation 3/4 anchors, 1334/1356 target"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" lines -> recovery without inference should be rejected or marked partial. Need minimal tests: tamper read result after citation; truncated read; line offsets due to diff/base/"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"head; citation points to non-delivered file; exact hash of delivered read result; recovery journal replay yields same receipt. Also collector evidence only exact identity/known authority— test unknown authority rejected, identity collisions.\n- Semantic"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" quality: independent semantic defect witnesses. Consequential: reviewer hallucinated defects that cite source but misread; exact citation doesn't prove defect. Need independent adjudication (separate witness) but risk correlated same model. Minimal tests: feed known defect and known non-defect with exact citations; adversarial comments? Maybe"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" mutation tests: insert bug, ensure witness cites exact line and explanation; non-bug edits. Also partial/unresolved must not be turned into pass/fail. Four"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" unresolved should block \"complete\" or be explicitly surfaced. Need \"native tool turn DONE not final review\" test.\n- Economics"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":": stash retrieval calibration overfit. Real fixed 18-test witness retrieval .245ms vs 895ms recompute but live short review zero warm hits. Age-only eviction loses 5/5 citations; hybrid calibration 5/5, held-out 0/4. Consequential: eviction destroys evidence and"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" auditability; caching economics don't translate; warm-hit assumptions false. No eviction for immutable evidence. Paid fallback/silent retries could duplicate cost. Minimal tests: held-out workload warm hit rate; eviction simulation; budget accounting for deliberate continuation; no silent"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" retry test. Need prioritize"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":": (1) exact recovery journal and terminal classification, (2) evidence immutability/citation validation against delivered bytes, (3) explicit partial/unresolved and no final promotion, (4) held-out retrieval/economics and eviction. What must not be composed yet: automated approval/posting/merge/mandatory QA; collector evidence from unknown authority; multi-source recovery dispositions merged into original receipts; paid fallback/s"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"ilent retries; semantic adjudication using same correlated model? Maybe \"do not compose recovery output with original receipts\" and \"do not compose partial finals as complete\". \"Do not compose cross-run evidence into authority.\" \"Do not compose cache eviction with"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" immutable evidence.\" \"Do not compose multi-fence normalization with exact citations?\" Need be concrete.\n\nNeed answer in 400-700 words. We can structure with headings. Need mention no code/trace access. Need concise but concrete"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":". Need not overdo.\n\nLet's plan final:\n\nOpening: I can't verify code/traces; critique from stated invariants/signals. Biggest issue: conflating transport completion, recoverability, evidence exact"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"ness, semantic adequacy, and cost. Each needs separate state and tests.\n\nTransport:\n- Consequential: false final on stream_done=false/root incomplete_streams=0, HTTP200/"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"empty query, child FAILED; partial output after disconnect promoted; duplicate recovery; native tool DONE treated as final.\n- Minimal tests: fault"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" injection matrix at boundaries (before final token, after full payload before terminal, after cancel, duplicate delivery, exporter 200/query empty, child/root reconciliation). Assert final only from strict"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" terminal classification + single-fence final? But also test no silent retry. Idempotent journal replay. Need mention single-fence-only normalization is safe"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" as a recovery gate but must be tested against legitimate multi-fence and fence in code blocks; don't mutate original.\n\nEvidence:\n- Consequential: citation checked against wrong snapshot/delivered read; truncation; shortened citation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" passes; hash chain not covering terminal/tool outcome; recovery dispositions overwrite receipts; collector unknown authority. Exact citations don't prove defect.\n- Tests"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":": tamper delivered read after hash; truncated/large file; base/head line offset; citation to non-delivered; exact anchor and target-line count; recovery replay produces identical per-turn hashes and separate"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" disposition. Reject unknown authority. Test MiMo shortened citation -> partial/unresolved, not complete.\n\nSemantic:\n- Consequential: exact anchors + full target lines"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" but four unresolved; independent witness may be correlated, false confidence; unresolved findings hidden. Need adjudicate findings independently and preserve"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" \"unresolved\" as terminal? Minimal tests: known bug/false positive pairs, mutation tests, witness disagreement; require witness cites delivered bytes and gives non-generic rationale"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"; test \"citation exact but defect false\" and \"defect real but citation shortened\". Don't let tool DONE or fence normalization convert to final review.\n\nEconomics"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":":\n- Consequential: eviction kills citations; retrieval calibration overfit (5/5 vs held-out 0/4, zero warm hits); silent retries/paid fallback cost. Minimal tests: held-out retrieval/warm-hit benchmark, ev"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"iction simulation, budget continuation checks, no paid fallback. Stash immutable optional no eviction; measure storage cost.\n\nPriorities:\n1. Local exact journal recovery + strict terminal state machine and idempotency.\n2. Evidence immutability and citation validation against delivered read exact hashes; separate recovery"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" dispositions.\n3. Explicit partial/unresolved and independent semantic adjudication; block final promotion.\n4. Held-out economics/retrieval and eviction; only then optimize.\nMaybe collector authority test before any evidence use.\n\nMust not compose yet:\n- No automated approval/p"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"osting/merge/QA.\n- No synthesis of recovered final from partial or multi-fence without exact retained state.\n- No merging recovery dispositions into original receipts.\n- No collector evidence without exact identity/authority.\n- No paid fallback/silent retries.\n- No eviction of immutable evidence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"; no cache warm-hit claims until held-out.\n- No semantic adjudication as same model? \"Do not compose independent witness with same correlated model/prompt without calibration.\"\n- Do not compose transport success"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" with semantic sufficiency.\n\nNeed fit 400-700. Word count. Let's draft ~650.\n\nNeed \"No claims of code or trace access\" include at start/end. Avoid saying \"I verified\". Use \"From the stated description\".\n\nPotential issue: \"single-f"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":"ence-only normalization\" — mention it's acceptable only as recovery normalization not as truth; original bytes retained. Need not overly critique. \"Strict terminal classification\" but also \"single-fence-only normalization\" could lose finals with multiple fences. Test."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":" Need mention \"Native tool turn DONE not final review\" test.\n\nNeed distinguish transport, evidence, semantic quality, economics. Use headings.\n\nLet's produce final with 4 sections and priorities/do-not-compose. Ensure concise. 400-700 words. Count maybe ~620"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"reasoning":".\n\nNeed not mention \"friend\" maybe. Use direct critique. Include \"most consequential failure modes\" perhaps table? We can use bullets. Need concrete minimal tests.\n\nLet's write."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"I"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" cannot verify code or traces; this critique is from the stated invariants and observed signals. The central"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" risk is conflating five different things: transport completion, recoverability, evidence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" exactness, semantic adequacy, and cost"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":". They need separate state machines, receipts, and tests.\n\n**Transport**\nMost consequential: a false “final” after `stream_done=false` with `"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"root incomplete_streams=0`,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" child `FAILED`, export HTTP 200 but empty query, or a native tool-turn `DONE`. Partial output after disconnect can be promoted, or duplicate recovery can create"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" two finals. Minimal tests: fault-inject before final token, after full"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" payload but before terminal, after cancel, duplicate delivery, child/root mismatch, exporter-"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"200/query-empty, and tool-DONE-then-final. Require strict terminal classification plus idempotent journal"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" replay; assert no silent retry. Single-fence-only normalization is reasonable as a recovery gate, not"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" as truth: test legitimate multi"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"-fence, nested fences, and fences inside code; retain original bytes.\n\n**Evidence**\nMost consequential: citations validated"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" against the wrong snapshot or current lines rather than the exact delivered read result; truncation or"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" base/head offsets; shortened citations passing anchor checks; recovery dispositions overwriting original receipts"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"; collector evidence accepted from unknown identity/authority. Exact anchors do not prove the"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" defect. Minimal tests: tamper a delivered read after hashing, truncated/large files, line-off"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"set/base-head cases, citation to non-delivered source, replay"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" recovery and compare per-turn request/response/terminal hashes"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":", unknown-authority collector rejection. The MiMo case—"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"3/4 exact anchors, 1334/1356 target lines—must remain partial/unres"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"olved, not “recovered complete.” Kimi’s 5/5 anchors"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" and full target lines still leaves four unresolved; that is evidence of citation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" precision, not semantic closure.\n\n**Semantic quality**\nMost consequential: independently adjud"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"icated findings are correlated or superficial, so a real defect is missed or a false positive"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" is blessed by exact citation. Also hiding “unresolved” behind a f"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"enced final. Minimal tests: known-b"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"ug/known-non-b"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"ug pairs, small mutation tests, witness disagreement cases, and “exact citation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" but wrong semantic claim.” Require each witness to cite delivered bytes and give non"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"-generic rationale; independent adjudication should not be the same model/prompt family without calibration. No tool-turn"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" DONE or normalized fence may convert partial review into final review.\n\n**Economics**\nMost consequential: eviction destroys"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" evidence; retrieval calibration overfits. The stated fixed 18-test result"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" (0.245 ms vs 895 ms) plus zero live warm hits, age-only ev"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"iction losing 5/5 citations, and hybrid calibration 5/5 but held-out 0/4 means do not claim"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" cache savings. Minimal tests: held-out retrieval/warm-hit benchmark, eviction simulation, storage-cost accounting, and budget checks"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" for deliberate same-session continuation. No silent retries or paid fallback. Stash should"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" be optional, immutable, and non-evicting; optimization waits"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":".\n\n**Priorities**\n1. Exact local journal recovery,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" strict terminal classification, idempotency, no inference-based"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" finalization.\n2. Delivered-read citation validation and immutable evidence; separate recovery dispositions"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" from original receipts.\n3. Explicit"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" partial/unresolved states and independent semantic adjudication; block final promotion.\n4. Held-out retrieval/economics and eviction policy only"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" after the above.\n\n**Do not compose yet**\nDo not compose automated approval/posting/merge/QA, recovered finals from partial"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":"s, recovery dispositions into"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" original receipts, collector evidence without exact identity and authority, paid fallback/silent retries, cache-warm-hit claims, or eviction of immutable evidence. Do not let transport success or"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{"content":" exact citation stand in for semantic sufficiency."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-4634eb70-7dc4-45ee-b8ac-4d3a26d697e0","object":"chat.completion.chunk","created":1796764913,"model":"deepseek/deepseek-v4.1-flash-1017:thinking","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"x_nanogpt_pricing":{"amount":0,"currency":"USD","cost":0,"inputTokens":480,"outputTokens":3044,"cacheCost":0,"cacheCreationInputTokens":448,"cacheReadInputTokens":0,"requestId":"req_5c13b2ed-9af2-4cff-bef3-d74431df4346","costUsd":0,"usdCost":0,"paymentSource":"USD","billedToTeam":false,"billedTeamId":null,"billedTeamName":null,"promptCacheOutcome":{"requested":false,"enabledForDispatch":false,"supported":true,"status":"write_only","readTokens":0,"writeTokens":448},"usageSource":"provider","cacheUsageReported":true},"x_nanogpt_cache":{"requested":false,"enabledForDispatch":false,"supported":true,"status":"write_only","readTokens":0,"writeTokens":448},"usage":{"prompt_tokens":480,"completion_tokens":3044,"total_tokens":3524,"reasoning_tokens":2246,"completion_tokens_details":{"reasoning_tokens":2246,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected_prediction_tokens":0},"cache_creation_input_tokens":448,"cache_read_input_tokens":0,"prompt_tokens_details":{"cached_tokens":0,"cache_write_tokens":448,"audio_tokens":0},"citation_tokens":0,"num_search_queries":0,"input_tokens":32,"cost":0,"currency":"USD"}}
+
+data: [DONE]

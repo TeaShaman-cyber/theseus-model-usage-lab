@@ -1,0 +1,641 @@
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"The"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" user is asking for an independent engineering critique of a complex harness setup."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" This is dense, jargon-heavy, but the request is clear"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":": give a concise critique of failure modes, minimal tests, priorities"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":", what not to compose yet, distinguishing transport/evidence/semantic quality/e"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"conomics. 400-700 words. No claims of code access. Write it directly,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" structured, concrete.\n\nLet me parse the key facts:\n\n"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"- Advisory code-reviewer harness, read/grep/glob only tools"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":", exact base/head snapshot, bounded relay, immutable per-turn hashes.\n- 16 historical long"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" NanoGPT runs: 9 completed partial, 7 incomplete. Only 2 stop/DONE/exit0 finals recoverable without inference (Kimi:"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" 5/5 anchors, 1356/1356 lines, four unresolved; MiMo: fence +"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" shortened citation, 3/4 anchors, 1334/1356).\n- Remaining 5: 3 IncompleteRead, 2 ToolPolicyError.\n- Native"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" tool turn DONE ≠ final review.\n- Tempo child stream_done=false but root incomplete_streams=0 — accounting"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" inconsistency.\n- Langfuse query empty despite export HTTP200 — export receipt ≠ queryability.\n- OpenRouter dual Broadcast:"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" synthetic completed/canceled traces verified; partial output after disconnect possible; complete lost-delivery recovery not proven.\n- Local"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" exporter metadata-only.\n- Stash: repeat retrieval .245ms vs 895ms recompute; live short review made one read each, zero warm hits — cache"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" never hit in practice.\n- Age-only eviction loses 5/5 citations; hybrid static"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"/lexical calibration 5/5, held-out 0/4 — overfit eviction policy.\n- Proposal: recover local exact"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" journal first; strict terminal classification, single-fence normalization, exact delivered citations, independent adjudication, explicit partial/unresolved. Collector evidence with"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" exact identity/authority. No silent retries/paid fallback; deliberate continuation only after state checks. St"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"ash optional immutable evidence, no eviction.\n\nFailure modes:\n\n1. Transport/recovery: conflating \""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"final review complete\" with stream DONE or exit"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"0; partial delivery after disconnect; treating export HTTP200 as evidence of observability;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" root/child accounting mismatch (incomplete_streams=0 vs"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" stream_done=false) — silent undercount of incompletes."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" Recovery by inference (reconstructing missing citations"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"/anchors) is fabrication risk. MiPo"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" shortened citation 3/4 — normalizing that risks"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" accepting non-exact citations.\n\n2. Evidence: collector authority/identity — evidence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" without provenance is hearsay; hash immutability must"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" cover request AND response AND"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" terminal state; journal recovery must verify hash chain continuity before"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" trusting.\n\n3. Semantic quality: 1356/1356 lines read ≠"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" coverage of semantics; \"four unresolved\" on"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" Kimi — unresolved findings need disposition, not silence; independent"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" adjudication must be genuinely independent (not"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" same model re-reading own output); anchor"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" exactness vs shortened citations — a"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" 3/4 citation review is partial, not failed.\n\n4. Economics"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":": stash has zero warm hits in live runs — it's a cost"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" with no realized benefit; .245ms vs 895ms"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" recompute is irrelevant if hit rate is 0; eviction policy overfit on"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" calibration set (5/5 vs 0/4 held-out) — classic overfitting signal; no"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"-eviction immutable stash converts economics"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" question into storage growth question.\n\nMinimal tests:\n\n- Terminal classification: fixture set"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" of the 5 incomplete finals + 2 recoverable + synthetic disconnect"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" traces; assert each maps to exactly one disposition (complete/partial/un"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"resolved), and that stream DONE"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"/exit0/HTTP200 never alone imply complete.\n- Hash-chain"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" continuity: tamper one journal entry, assert recovery refuses.\n- Citation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" exactness: MiMo case must classify as partial (3"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"/4), not normalized to pass.\n- Eviction: pre"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"-register held-out policy; only ship if held-out ≥ threshold"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"; age-only and hybrid both currently fail.\n"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"- Continuation guard"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":": attempt continuation with missing snapshot/tool outcome/budget overrun → must refuse.\n- Accounting: root/child stream counters"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" must reconcile; stream_done=false child ⇒ incomplete_streams≥"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"1.\n\nPriorities:\n\n1. Journal recovery with hash verification (evidence before everything"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":").\n2. Strict terminal classifier + tests on the 7 historical finals.\n3. Accounting"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" reconciliation fix (root/child).\n4. Explicit partial/unresolved disposition schema.\n5. Stash: freeze,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" measure hit rate over N runs before any eviction policy; else"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" keep immutable, no-eviction.\n6. Collector:"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" only with signed identity/authority.\n\nWhat not to compose yet:\n\n-"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" No continuation of the 5 unrecoverable runs without"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" exact retained state; no inference-based reconstruction.\n"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"- No cross-source stitching (OpenRouter partial + local"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" journal) until identity equivalence proven.\n- No eviction policy deployment (held-out 0/4).\n- No automated"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" approval/posting (already stated).\n- No paid fallback.\n- Don"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":"'t compose Langfuse export receipts as evidence until query returns the"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" trace.\n- Don't treat Broadcast recovery as proven for lost complete"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" deliveries.\n\nDistinguish layers:\n\n- Transport: disconnects, IncompleteRead, ToolPolicyError, dual broadcast"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" — recovery semantics.\n- Evidence: hashes, journal,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" citations, collector identity.\n- Semantic: coverage ≠ correctness, adjudication independence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":", unresolved findings.\n- Economics: stash hit rate zero, latency savings moot, storage"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" growth.\n\nWord budget 400-700. Write tightly with headers. Aim ~600"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"reasoning":" words."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"## Independent"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" Critique\n\n###"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" Most"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" consequential failure modes\n\n**1. Terminal"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"-state"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" conflation (transport"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"/e"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"vidence boundary).** Your"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" data"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" shows the dangerous pattern clearly"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":": exit"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"0, stream DONE, and"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" HTTP200 all occur"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" without a"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" complete delivered"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" review. A native"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" tool-turn"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" DONE is a transport event;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" a final review is an"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" evidence artifact. The most"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" consequential"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" failure is a classifier that promotes"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" any of these proxies"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" to \"complete.\""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" Mi"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"Mo's 3/4 anchors proves"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" the"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" point: it"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is *"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"partial*, and any"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" normalization that \""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"repairs\" the"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" shortened citation is"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" fabrication dressed as recovery"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n\n**2. Silent"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" accounting divergence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"** Tempo child `"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"stream_done=false` with"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" root `incomplete_streams=0` is"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" worse"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" than a failed run —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" it is"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" a *false clean"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" bill*. Similarly"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":", Langfuse export HTTP200 with"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" empty query means"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" your observ"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ability receipt and"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" your queryable"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" evidence disagree"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":". Both are"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" integrity"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" bugs in the accounting"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" layer, and"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" they will contaminate any"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" downstream disposition statistics ("},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"your 9/7 split"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" may itself be wrong).\n\n**3. In"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ference-based reconstruction.** Only "},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"2 of 7 incomplete"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" finals are recoverable without inference."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" The failure mode to"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" guard against is gradual"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" creep: \""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"shortened citation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"\" normalization, fence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"-t"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"olerant parsing that"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" accepts near"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"-matches, anchor"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" fuzzy"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"-matching. Fence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"-only normalization ("},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"Kimi case"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":") is def"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ensible because anchors"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" are exact and"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" "},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"1356/1356 lines were read; citation repair"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is not.\n\n**4. Ad"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"judication independence ("},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"semantic).** Line"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" coverage ("},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"1356/1356) is a"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" *transport"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"-of-"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"attention* metric"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":", not semantic quality. Kimi's \""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"four unresolved\" findings need"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" explicit disposition, and independent"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" adjudication must not"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" be the same model family"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" re-reading its own output with"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" the same snapshot"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" — that's"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" correlated error"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":", not review"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n\n**5. Cache economics collapse"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"** Zero warm hits in live"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" matched reviews"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" means the stash"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"'s ."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"245ms vs 895ms advantage"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is unreal"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ized. The 5/5 calibration vs 0"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"/4 held-out result"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is textbook"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" overfitting —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" the hybrid"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" eviction policy learned"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" the calibration set,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" not the workload"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":". Shipping"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" either"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" eviction policy now would discard"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" citation evidence ("},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"age-only loses 5/5)"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" or"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" discard it unpredictably (hy"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"brid).\n\n### Minimal tests\n\n1. **Terminal classifier"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" fixture:** all 7 historical finals + synthetic"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" canceled"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"/completed Broadcast traces;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" assert each"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" maps to exactly one of {complete, partial, unresolved"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"}, and that"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" exit0/DONE/HTTP200 alone"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" never yield \""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"complete.\"\n2. **Hash"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"-chain continuity"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":":** tamper one journal entry; assert"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" recovery refuses rather"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" than degrading.\n3. **Account"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ing reconciliation:** any"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" child `stream_done=false` must force root"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" `incomplete_streams≥"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"1`; assert reconciliation fails"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" loudly on"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" mismatch.\n4. **Citation strict"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ness:** MiMo fixture"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" must classify partial;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" shortened"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" citations must never"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" be promoted to"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" exact.\n5. **Continuation guard:** continuation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" attempts"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" with missing snapshot, missing tool outcome, or"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" exhausted budget must"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" refuse — test"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" all three independently"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n6. **Eviction policy:** pre-registered held-out evaluation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":";"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" ship only if held-out passes"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" Currently both fail, so the"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" correct test"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" outcome today"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is \"no eviction.\"\n\n### Priorities ("},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ordered"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":")\n\n1. Local exact journal recovery with hash verification — evidence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" before everything else.\n2. Terminal"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" classifier + the fixture"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" suite above.\n3. Root"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"/child accounting reconciliation fix;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" recompute the 9/7 split afterward"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n4. Explicit partial/unresolved disposition schema with"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" per-finding resolution states"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n5. Stash: freeze"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" as immutable, no eviction"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"; instrument hit rate over N real runs before"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" revisiting policy"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n6. Collector evidence"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" last, gated on signed"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" identity and known authority —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" otherwise it's hearsay with"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" a timestamp"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n\n### What must not be composed yet\n\n- **No cross-source stitching:**"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" do"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" not merge OpenRouter partials"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" with local journal entries until identity equivalence ("},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"same request"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" hash"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":") is proven;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" complete lost-delivery recovery is explicitly unproven.\n- **No"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" Langfuse receipts"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" as evidence** until a query returns"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" the exported"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" trace.\n- **No eviction policy** —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" held-out 0/4 is a"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" disqualifying result,"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" not a tuning"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" signal.\n- **No continuation of the 5 unrecoverable runs**"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" 3 IncompleteRead, 2 ToolPolicyError —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" without exact retained state; mark"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" unresolved, do"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" not retry silently.\n- **No automated"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" approval/posting** — advisory stays"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" advisory.\n- **No stacking"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" stash + collector + continuation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"** before"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" each"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is independently validated; their"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" failure modes compound.\n\n### Layer separation"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"\n\n- **Transport:**"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" disconnects, ToolPolicyError, Broadcast"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" semantics — fix"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" accounting first;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" recovery of"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" complete lost"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" deliveries remains open.\n- **Evidence:** hashes"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":", journal, exact citations —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" recover"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"able and your"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" strongest"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" asset; protect strict"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"ness absolutely"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":".\n- **Semantic:** coverage ≠ correctness;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" adjudication independence is"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" unproven;"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" unresolved"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" findings are the honest output.\n"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"- **Economics:** stash currently"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" costs"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" more than it saves"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"; keep immutable only"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" because storage"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is cheap and evidence retention"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" is mandatory"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" — not because the"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" latency"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" story holds.\n\n"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"The proposal"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":"'s shape is right"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":". The discipline"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" it demands —"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" refusing inference"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":", refusing normalization, refusing composition"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" — is the whole"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{"content":" game."},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-73b73971-f95b-43bf-a0b9-3f5eec5b736c","object":"chat.completion.chunk","created":1796764894,"model":"z-ai/glm-5.4:thinking","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"x_nanogpt_pricing":{"amount":0,"currency":"USD","cost":0,"inputTokens":442,"outputTokens":2196,"cacheCost":0,"cacheReadInputTokens":0,"requestId":"req_81290f69-e0ce-4597-935d-ad4c330fb343","costUsd":0,"usdCost":0,"paymentSource":"USD","billedToTeam":false,"billedTeamId":null,"billedTeamName":null,"usageSource":"provider","cacheUsageReported":true},"usage":{"prompt_tokens":442,"completion_tokens":2196,"total_tokens":2638,"reasoning_tokens":1125,"completion_tokens_details":{"accepted_prediction_tokens":0,"audio_tokens":0,"reasoning_tokens":1125,"rejected_prediction_tokens":0},"cache_read_input_tokens":0,"prompt_tokens_details":{"audio_tokens":0,"cached_tokens":0},"cache_creation_input_tokens":0,"citation_tokens":0,"num_search_queries":0,"input_tokens":442,"cost":0,"currency":"USD"}}
+
+data: [DONE]

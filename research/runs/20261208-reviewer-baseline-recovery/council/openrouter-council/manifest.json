@@ -1,0 +1,12 @@
+[
+  {
+    "path": "brief.md",
+    "sha256": "291a6efd2e906e348fa46ac67dfe70a1153a00bcb19536bcf76373a8fa7b94f3",
+    "bytes": 3482
+  },
+  {
+    "path": "openrouter-result.json",
+    "sha256": "060150b31ac073b0afee05c844c9664073e78929625d731efc6360bb476f1675",
+    "bytes": 60072
+  }
+]
