@@ -1,0 +1,104 @@
+{
+  "source_files": 301,
+  "plan_sha256": "0c26d574063d20a8e9ab24e62517d8d757c85f0907c1b6142f676bb88379cbfe",
+  "node_version": "v24.20.0",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "grouping_sha256": "91cfe8dfc92e810cb129c1855870402fc60347a7ed7f7e94830deded813f3a5b",
+  "js": {
+    "null_default": {
+      "error": "TypeError",
+      "message": "Cannot read properties of null (reading 'length')"
+    },
+    "null_explicit_limit": {
+      "error": "Error",
+      "message": "GROUPS_INVALID"
+    },
+    "undefined_default": {
+      "error": "Error",
+      "message": "GROUP_RESULT_LIMIT_INVALID"
+    },
+    "undefined_explicit_limit": {
+      "value": []
+    },
+    "empty_default": {
+      "error": "Error",
+      "message": "GROUP_RESULT_LIMIT_INVALID"
+    },
+    "omitted": {
+      "error": "Error",
+      "message": "GROUP_RESULT_LIMIT_INVALID"
+    },
+    "empty_explicit": {
+      "value": []
+    },
+    "null_occurrence": {
+      "value": [
+        {
+          "text": "same",
+          "representative": {},
+          "occurrence_count": 1,
+          "occurrences": [
+            {}
+          ]
+        }
+      ]
+    },
+    "undefined_occurrence": {
+      "value": [
+        {
+          "text": "same",
+          "representative": {},
+          "occurrence_count": 1,
+          "occurrences": [
+            {}
+          ]
+        }
+      ]
+    },
+    "string_occurrence": {
+      "value": [
+        {
+          "text": "same",
+          "representative": {},
+          "occurrence_count": 1,
+          "occurrences": [
+            {
+              "0": "a",
+              "1": "b"
+            }
+          ]
+        }
+      ]
+    },
+    "number_occurrence": {
+      "value": [
+        {
+          "text": "same",
+          "representative": {},
+          "occurrence_count": 1,
+          "occurrences": [
+            {}
+          ]
+        }
+      ]
+    }
+  },
+  "js_test_output": "✔ exact text group keeps best-ranked representative and every candidate occurrence (1.400468ms)\n✔ same message id with different exact text never collapses (0.210849ms)\n✔ group order follows first ranked occurrence and occurrence payload does not repeat text (0.881032ms)\n✔ invalid hit text fails closed instead of inventing an identity (0.394236ms)\n✔ JavaScript matches shared exact-text grouping v1 conformance fixture (6.9307ms)\n✔ router-level exact group merge preserves cross-shard occurrences and first representative (0.374226ms)\n✔ router-level exact group merge applies result limit after merging selected-group occurrences (0.124138ms)\n✔ router-level exact group merge fails closed on inconsistent occurrence count (0.110507ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57.780515\n",
+  "python_tests": 18,
+  "python_test_output": "test_cli_recall_flag_uses_corpus_recall_path (tests.test_corpus_search.CorpusSearchTest.test_cli_recall_flag_uses_corpus_recall_path) ... ok\ntest_environment_default_enables_no_path_cli (tests.test_corpus_search.CorpusSearchTest.test_environment_default_enables_no_path_cli) ... ok\ntest_explicit_corpus_overrides_environment_default (tests.test_corpus_search.CorpusSearchTest.test_explicit_corpus_overrides_environment_default) ... ok\ntest_global_search_returns_hits_from_multiple_sessions_with_coverage (tests.test_corpus_search.CorpusSearchTest.test_global_search_returns_hits_from_multiple_sessions_with_coverage) ... ok\ntest_grouped_recall_candidate_budget_cannot_be_smaller_than_result_limit (tests.test_corpus_search.CorpusSearchTest.test_grouped_recall_candidate_budget_cannot_be_smaller_than_result_limit) ... ok\ntest_grouped_recall_collapses_exact_body_but_preserves_occurrences (tests.test_corpus_search.CorpusSearchTest.test_grouped_recall_collapses_exact_body_but_preserves_occurrences) ... ok\ntest_grouped_recall_same_message_id_different_text_stays_distinct (tests.test_corpus_search.CorpusSearchTest.test_grouped_recall_same_message_id_different_text_stays_distinct) ... ok\ntest_legacy_db_search_still_returns_existing_shape (tests.test_corpus_search.CorpusSearchTest.test_legacy_db_search_still_returns_existing_shape) ... ok\ntest_recall_mode_expands_candidates_without_changing_strict_default (tests.test_corpus_search.CorpusSearchTest.test_recall_mode_expands_candidates_without_changing_strict_default) ... ok\ntest_recall_output_keeps_session_diversity_when_one_session_has_many_hits (tests.test_corpus_search.CorpusSearchTest.test_recall_output_keeps_session_diversity_when_one_session_has_many_hits) ... ok\ntest_recall_ranks_complete_lexical_coverage_before_dialogue_provenance (tests.test_corpus_search.CorpusSearchTest.test_recall_ranks_complete_lexical_coverage_before_dialogue_provenance) ... ok\ntest_recall_ranks_dialogue_session_ahead_of_single_evidence_dump (tests.test_corpus_search.CorpusSearchTest.test_recall_ranks_dialogue_session_ahead_of_single_evidence_dump) ... ok\ntest_recall_rerank_casefolds_like_unicode61_for_sigma_and_long_s (tests.test_corpus_search.CorpusSearchTest.test_recall_rerank_casefolds_like_unicode61_for_sigma_and_long_s) ... ok\ntest_recall_rerank_normalizes_diacritics_and_hyphen_like_fts5 (tests.test_corpus_search.CorpusSearchTest.test_recall_rerank_normalizes_diacritics_and_hyphen_like_fts5) ... ok\ntest_rerank_token_normalization_matches_unicode61_casefold_examples (tests.test_corpus_search.CorpusSearchTest.test_rerank_token_normalization_matches_unicode61_casefold_examples) ... ok\ntest_session_filter_limits_hits_to_one_session (tests.test_corpus_search.CorpusSearchTest.test_session_filter_limits_hits_to_one_session) ... ok\ntest_strict_search_preserves_unicode_tokens_that_casefold_expands (tests.test_corpus_search.CorpusSearchTest.test_strict_search_preserves_unicode_tokens_that_casefold_expands) ... ok\ntest_python_matches_shared_v1_fixture (tests.test_exact_text_grouping_conformance.ExactTextGroupingConformanceTest.test_python_matches_shared_v1_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.833s\n\nOK\n",
+  "local_representative_keys": [
+    "content_type",
+    "create_time",
+    "message_id",
+    "ordinal",
+    "role",
+    "score",
+    "search_class",
+    "session_coverage",
+    "session_id",
+    "session_title"
+  ],
+  "stale_keyword_error": "_recall_candidate_rows() got an unexpected keyword argument 'limit'",
+  "signature": "(conn: 'sqlite3.Connection', query: 'str', scopes: 'list[str]', result_limit: 'int', session_id: 'str | None', *, candidate_budget: 'int | None' = None) -> 'list[dict]'",
+  "source_unchanged": true
+}

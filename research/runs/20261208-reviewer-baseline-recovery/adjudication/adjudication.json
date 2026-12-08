@@ -1,0 +1,85 @@
+{
+  "head": "9b5bf18117a73636443b96dde6c82aec93e6da8d",
+  "scope": "9 recovered findings; original findings unchanged; historical semantic assessment, not current target repository verdict",
+  "rows": [
+    {
+      "model": "Kimi",
+      "index": 1,
+      "path": "sql/neon/009_exact_text_grouped_retrieval.sql",
+      "line": 116,
+      "disposition": "OBSERVATION_CONFIRMED_REQUIREMENT_NOT_ESTABLISHED",
+      "reason": "SQL emits score/candidate_rank, not Candidate v1 fields. Candidate contract is research/conformance only; grouped seam is experimental and unwired; no requirement that this raw backend response already be canonical. No SQL runtime execution here."
+    },
+    {
+      "model": "Kimi",
+      "index": 2,
+      "path": "session_search/search.py",
+      "line": 137,
+      "disposition": "OBSERVATION_CONFIRMED_REQUIREMENT_NOT_ESTABLISHED",
+      "reason": "Actual synthetic corpus search returns raw score, without schema/backend_score. Reference is opt-in; fixture tests generic grouping shape, not required raw backend canonicalization. Shape discrepancy is real, defect claim unproven."
+    },
+    {
+      "model": "Kimi",
+      "index": 3,
+      "path": "docs/exact-text-grouping-contract.md",
+      "line": 25,
+      "disposition": "OBSERVATION_CONFIRMED_REQUIREMENT_NOT_ESTABLISHED",
+      "reason": "Example uses score, canonical fixture uses backend_score. Contract defines representative as input minus text, not mandated Candidate v1 input. Clarification useful but no demonstrated contract violation."
+    },
+    {
+      "model": "Kimi",
+      "index": 4,
+      "path": "functions/grouping.mjs",
+      "line": 67,
+      "disposition": "PARTIALLY_CONFIRMED",
+      "reason": "null without limit produces untyped TypeError; null with explicit limit gives GROUPS_INVALID. undefined invokes default [] and with explicit positive limit succeeds. Expected rejection of undefined not established. Separate typed-error bypass from unsupported undefined claim."
+    },
+    {
+      "model": "Kimi",
+      "index": 5,
+      "path": "functions/grouping.mjs",
+      "line": 90,
+      "disposition": "PARTIALLY_CONFIRMED_WRONG_MECHANISM",
+      "reason": "Malformed occurrence elements accepted; null/undefined/number become {}, strings become indexed character objects. Claimed TypeError for object spread null/undefined is false. Same underlying finding as MiMo #4."
+    },
+    {
+      "model": "MiMo",
+      "index": 1,
+      "path": "functions/grouping.mjs",
+      "line": 67,
+      "disposition": "CONFIRMED_PREVIOUSLY_KNOWN",
+      "reason": "Default empty and omitted inputs throw GROUP_RESULT_LIMIT_INVALID; positive explicit limit returns []. Existing original/fixed witness and historical Codex finding already establish this defect; not a new discovery."
+    },
+    {
+      "model": "MiMo",
+      "index": 2,
+      "path": "functions/tests/grouping.test.mjs",
+      "line": 64,
+      "disposition": "COVERAGE_GAP",
+      "reason": "Slice 2 explicitly requires deterministic ties. Three merge tests cover ordering, representative, occurrence conservation, same ID distinct text, truncation and count mismatch, but no dedicated equal-rank repeated-run fixture. Merge consumes already ranked inputs; missing test not evidence of nondeterministic implementation."
+    },
+    {
+      "model": "MiMo",
+      "index": 3,
+      "path": "experiments/011-local-candidate-policy/README.md",
+      "line": 14,
+      "disposition": "CONFIRMED_DOCUMENTATION_DEFECT",
+      "citation": "FAIL_ORIGINAL_SHORTENED_QUOTE",
+      "reason": "README literal keyword limit=10 is stale; actual invocation raises TypeError before function body. Actual benchmark calls positionally; no runtime regression claimed. Independently verified source, original shortened quote unchanged."
+    },
+    {
+      "model": "MiMo",
+      "index": 4,
+      "path": "functions/grouping.mjs",
+      "line": 90,
+      "disposition": "CONFIRMED_MALFORMED_PROVENANCE_ACCEPTANCE",
+      "reason": "All four malformed elements accepted and converted into invented occurrence objects. Violates stated provenance-bearing candidate events invariant. Pure helper still unwired, no production impact demonstrated. Duplicate underlying problem of Kimi #5."
+    }
+  ],
+  "limitations": [
+    "No current-head or novelty search except known empty merge witness; not new bug count.",
+    "SQL observation static only; no database run.",
+    "No semantic acceptance for whole review; nine selected claims only.",
+    "No target modifications or inference."
+  ]
+}
