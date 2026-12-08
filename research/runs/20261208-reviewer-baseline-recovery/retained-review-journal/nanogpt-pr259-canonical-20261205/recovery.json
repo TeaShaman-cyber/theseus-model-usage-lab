@@ -1,0 +1,71 @@
+{
+  "billing_status": "NOT_RECONCILED",
+  "continuation_allowed": false,
+  "diagnostic": null,
+  "disposition": "RECOVERED_REVIEW",
+  "downstream_delivery": "WRITTEN",
+  "final_sha256": "8dc80c37e46072195349a47b83fb3023ed323f22e4fd7aa4b3c378075a9240b6",
+  "finish": "stop",
+  "normalization": "none",
+  "original_final": "{\n  \"findings\": [\n    {\n      \"path\": \"session_search/search.py\",\n      \"line\": 173,\n      \"quote\": \"    per_session_limit = result_limit if session_id is not None else min(3, result_limit)\",\n      \"trigger\": \"Call search_corpus_grouped_recall(..., limit=2, session_id='s', candidate_budget=3) where session 's' has at least three matching candidates and the first two are the same text while the third is a distinct text.\",\n      \"expected\": \"candidate_budget=3 should allow all three candidates into the pre-grouping pool, so grouping can return the duplicate group plus the distinct-text group (up to the final limit of 2).\",\n      \"observed\": \"per_session_limit is set to result_limit (2) whenever session_id is supplied, so the SQL window returns at most two candidates. The third distinct text is never considered and candidate_budget is silently ignored for session-scoped grouped recall, contradicting the documented independent candidate_budget.\"\n    },\n    {\n      \"path\": \"functions/grouping.mjs\",\n      \"line\": 67,\n      \"quote\": \"export function mergeExactTextGroups(rankedGroups = [], resultLimit = rankedGroups.length) {\",\n      \"trigger\": \"Call mergeExactTextGroups([]) or mergeExactTextGroups() with no resultLimit; also call mergeExactTextGroups(null).\",\n      \"expected\": \"An empty group list should return [] because the default limit is 'all groups', and a null input should fail with the declared GROUPS_INVALID error.\",\n      \"observed\": \"For [] the default resultLimit is 0, so the guard on line 69 throws GROUP_RESULT_LIMIT_INVALID. For null, rankedGroups.length is evaluated before the Array.isArray guard, so a TypeError is thrown instead of GROUPS_INVALID. The default parameter and validation order make empty and malformed inputs behave inconsistently.\"\n    },\n    {\n      \"path\": \"functions/grouping.mjs\",\n      \"line\": 61,\n      \"quote\": \"  if (!Array.isArray(group.occurrences)) throw new Error('GROUP_OCCURRENCES_INVALID');\",\n      \"trigger\": \"Call mergeExactTextGroups([{ text: 'x', representative: {}, occurrence_count: 0, occurrences: [] }], 1), or pass a null or primitive occurrence such as [null] or ['abc'].\",\n      \"expected\": \"Malformed occurrence payloads should fail closed: a group should contain at least one occurrence, and each occurrence should be a non-null, non-array object carrying provenance.\",\n      \"observed\": \"validateGroup only checks that occurrences is an array and that occurrence_count matches its length. An empty group is accepted and returned with occurrence_count 0. At line 90, spreading null yields {}, and spreading a string yields an index-keyed object, so malformed shard data is silently converted into an occurrence with no provenance.\"\n    },\n    {\n      \"path\": \"experiments/011-local-candidate-policy/README.md\",\n      \"line\": 14,\n      \"quote\": \"The current production-shaped local policy for K=10 is `per_session_cap=3`, `candidate_budget=30`. The benchmark independently compares its ordered candidate list with `_recall_candidate_rows(..., limit=10)` for every frozen query. Accepted parity is 20/20.\",\n      \"trigger\": \"Follow the README's documented call _recall_candidate_rows(..., limit=10) after the parameter rename in this change.\",\n      \"expected\": \"The documented keyword should match the current signature, i.e. result_limit=10, or the example should use positional arguments.\",\n      \"observed\": \"_recall_candidate_rows no longer accepts limit=; the documented call raises TypeError for an unexpected keyword argument. The README is stale as a result of the rename.\"\n    }\n  ],\n  \"unresolved\": [\n    \"The new candidate_budget validation has no upper bound despite the CANDIDATE_BUDGET_OUT_OF_BOUNDS name; it is unclear whether the local reference should mirror the SQL seam's min(300, 3 * result_limit) cap.\",\n    \"No test exercises session-scoped grouped recall with candidate_budget > limit, empty merge input, non-array merge input, empty occurrence arrays, or malformed occurrence elements; the findings above are inferred from the code paths rather than observed by running the suite.\",\n    \"It is not documented whether per-session caps should also be derived from candidate_budget for global grouped recall; the current code keeps min(3, result_limit), which can still truncate a single session below the requested candidate_budget.\"\n  ]\n}",
+  "original_receipt_sha256": "5ae818f90ab1f1851f4c5517a72470fc9518d48c2dc693018c3cf23e9749ee75",
+  "original_status": "COMPLETED",
+  "request_sha256": "b8bb2a39adbc8f452016df9eed669a1e4f5657fbe3fb9e5687427f5b78abc8bc",
+  "response_sha256": "f9b142004dacbc707fbb632b7de82152ea3e46fdbf86f33be24e83334db3ac71",
+  "review": {
+    "coverage": "PARTIAL",
+    "findings": [
+      {
+        "expected": "candidate_budget=3 should allow all three candidates into the pre-grouping pool, so grouping can return the duplicate group plus the distinct-text group (up to the final limit of 2).",
+        "line": 173,
+        "observed": "per_session_limit is set to result_limit (2) whenever session_id is supplied, so the SQL window returns at most two candidates. The third distinct text is never considered and candidate_budget is silently ignored for session-scoped grouped recall, contradicting the documented independent candidate_budget.",
+        "path": "session_search/search.py",
+        "quote": "    per_session_limit = result_limit if session_id is not None else min(3, result_limit)",
+        "trigger": "Call search_corpus_grouped_recall(..., limit=2, session_id='s', candidate_budget=3) where session 's' has at least three matching candidates and the first two are the same text while the third is a distinct text."
+      },
+      {
+        "expected": "An empty group list should return [] because the default limit is 'all groups', and a null input should fail with the declared GROUPS_INVALID error.",
+        "line": 67,
+        "observed": "For [] the default resultLimit is 0, so the guard on line 69 throws GROUP_RESULT_LIMIT_INVALID. For null, rankedGroups.length is evaluated before the Array.isArray guard, so a TypeError is thrown instead of GROUPS_INVALID. The default parameter and validation order make empty and malformed inputs behave inconsistently.",
+        "path": "functions/grouping.mjs",
+        "quote": "export function mergeExactTextGroups(rankedGroups = [], resultLimit = rankedGroups.length) {",
+        "trigger": "Call mergeExactTextGroups([]) or mergeExactTextGroups() with no resultLimit; also call mergeExactTextGroups(null)."
+      },
+      {
+        "expected": "Malformed occurrence payloads should fail closed: a group should contain at least one occurrence, and each occurrence should be a non-null, non-array object carrying provenance.",
+        "line": 61,
+        "observed": "validateGroup only checks that occurrences is an array and that occurrence_count matches its length. An empty group is accepted and returned with occurrence_count 0. At line 90, spreading null yields {}, and spreading a string yields an index-keyed object, so malformed shard data is silently converted into an occurrence with no provenance.",
+        "path": "functions/grouping.mjs",
+        "quote": "  if (!Array.isArray(group.occurrences)) throw new Error('GROUP_OCCURRENCES_INVALID');",
+        "trigger": "Call mergeExactTextGroups([{ text: 'x', representative: {}, occurrence_count: 0, occurrences: [] }], 1), or pass a null or primitive occurrence such as [null] or ['abc']."
+      },
+      {
+        "expected": "The documented keyword should match the current signature, i.e. result_limit=10, or the example should use positional arguments.",
+        "line": 14,
+        "observed": "_recall_candidate_rows no longer accepts limit=; the documented call raises TypeError for an unexpected keyword argument. The README is stale as a result of the rename.",
+        "path": "experiments/011-local-candidate-policy/README.md",
+        "quote": "The current production-shaped local policy for K=10 is `per_session_cap=3`, `candidate_budget=30`. The benchmark independently compares its ordered candidate list with `_recall_candidate_rows(..., limit=10)` for every frozen query. Accepted parity is 20/20.",
+        "trigger": "Follow the README's documented call _recall_candidate_rows(..., limit=10) after the parameter rename in this change."
+      }
+    ],
+    "unread_target_lines": {},
+    "unresolved": [
+      "The new candidate_budget validation has no upper bound despite the CANDIDATE_BUDGET_OUT_OF_BOUNDS name; it is unclear whether the local reference should mirror the SQL seam's min(300, 3 * result_limit) cap.",
+      "No test exercises session-scoped grouped recall with candidate_budget > limit, empty merge input, non-array merge input, empty occurrence arrays, or malformed occurrence elements; the findings above are inferred from the code paths rather than observed by running the suite.",
+      "It is not documented whether per-session caps should also be derived from candidate_budget for global grouped recall; the current code keeps min(3, result_limit), which can still truncate a single session below the requested candidate_budget."
+    ]
+  },
+  "review_complete": false,
+  "run": "nanogpt-pr259-canonical-20261205",
+  "selected_turn": "09a7ec8781a58e9d8b046fb75e55e1d2b4414a0165527c59b6e5694491b65dad",
+  "semantic_adjudication": "PENDING",
+  "source_pins": 301,
+  "stream_done": true,
+  "subsequent_turns": 15,
+  "target_lines_observed": 1356,
+  "target_lines_total": 1356,
+  "terminal_sha256": "417f540b3b6456c2c432aa5aa7cdfba4558bf96417ba460dc465553d8f74a9f4",
+  "transport_error_class": null,
+  "transport_errors": [],
+  "turns_verified": 16
+}

@@ -1,0 +1,7 @@
+{
+  "disposition": "UNVERIFIED",
+  "error_class": "SnapshotIntegrityError",
+  "original_receipt_sha256": "c3f3e4dc21b0eb998e3794ea0c9a4610a1ab536553fb0a248d886613ffc5c20e",
+  "original_status": "COMPLETED",
+  "run": "nanogpt-dsh-mimo-pr259-final-repair-20261206"
+}

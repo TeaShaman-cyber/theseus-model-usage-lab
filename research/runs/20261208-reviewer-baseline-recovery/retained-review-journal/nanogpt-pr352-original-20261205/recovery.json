@@ -1,0 +1,31 @@
+{
+  "billing_status": "NOT_RECONCILED",
+  "continuation_allowed": false,
+  "diagnostic": null,
+  "disposition": "POLICY_BLOCKED",
+  "downstream_delivery": "WRITTEN",
+  "finish": "tool_calls",
+  "normalization": null,
+  "original_final": null,
+  "original_receipt_sha256": "1fbe5ba307013dd642eec82c101bb6170c98dfe996c4b3ea594e7fcdcc5875fd",
+  "original_status": "INCOMPLETE",
+  "request_sha256": "da960d6362fd66d075ba698c8ff7eca17a5686d69ff4b84d2a192cc32ec534b7",
+  "response_sha256": "5b55aa8ac7eaafbde103f131c62da431f41b1b114ce5a082a2d0c93692285553",
+  "review": null,
+  "review_complete": false,
+  "run": "nanogpt-pr352-original-20261205",
+  "selected_turn": "d1c6a2e7c8a655168cf47be9c5a885af7622e9a84fcbd9700b4d85bafe18ac9d",
+  "semantic_adjudication": "PENDING",
+  "source_pins": 368,
+  "stream_done": true,
+  "subsequent_turns": 0,
+  "terminal_sha256": "6904c2d2421e500a18f19f8c4e2d377d941798d71fec1112f366564e6a742f99",
+  "transport_error_class": null,
+  "transport_errors": [
+    {
+      "class": "ToolPolicyError",
+      "turn": "aa98d9667b08c3f8d82c08fd24a31c47b15b114230f5bc8675d83f80eb62e675"
+    }
+  ],
+  "turns_verified": 10
+}

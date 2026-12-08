@@ -1,0 +1,117 @@
+{
+  "scope": "exact original run receipts and separate recovery dispositions; raw native/provider request/response history is not included in this projection",
+  "runs": [
+    {
+      "run": "nanogpt-dsh-glm-pr259-final-repair-20261206",
+      "receipt_sha256": "8d5812c003abf35d207ad66e8dd761aeb01c942d66e597af145d6102d179a3d2",
+      "turns": 8,
+      "disposition": "UNVERIFIED",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-dsh-glm-pr259-snapshot-isolation-20261206",
+      "receipt_sha256": "9ba9ff4874b0b48353d217e5ed8ebd54037075ee1872d1f9515c3baf0807fc1c",
+      "turns": 11,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-dsh-kimi-pr259-original-20261205",
+      "receipt_sha256": "9a3abcda9c9d4cd8061fb1aaf47ec2d5d40ec4d2b7eb01ad7be98c6b8dbb81cc",
+      "turns": 46,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "INCOMPLETE"
+    },
+    {
+      "run": "nanogpt-dsh-mimo-pr259-final-repair-20261206",
+      "receipt_sha256": "c3f3e4dc21b0eb998e3794ea0c9a4610a1ab536553fb0a248d886613ffc5c20e",
+      "turns": 25,
+      "disposition": "UNVERIFIED",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-dsh-mimo-pr259-original-20261206",
+      "receipt_sha256": "a54e400b260324c8be72dece8b86e9a337b35cced213edbb69196b53ea7ab445",
+      "turns": 20,
+      "disposition": "RECOVERED_TEXT_NEEDS_REPAIR",
+      "original_status": "INCOMPLETE"
+    },
+    {
+      "run": "nanogpt-pr259-20261205",
+      "receipt_sha256": "1b0f9b43e283e45d60da45cf08d8f6d30791d2036e408a75c6da3cd19a956c04",
+      "turns": 36,
+      "disposition": "NO_FINAL_LOCAL",
+      "original_status": "INCOMPLETE"
+    },
+    {
+      "run": "nanogpt-pr259-canonical-20261205",
+      "receipt_sha256": "5ae818f90ab1f1851f4c5517a72470fc9518d48c2dc693018c3cf23e9749ee75",
+      "turns": 16,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-pr259-canonical-r2-20261205",
+      "receipt_sha256": "460ce2186dc8a4aab23836007ebe8ca4c6da29d383bae34449785c6e7b0066aa",
+      "turns": 13,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-pr259-canonical-r3-20261205",
+      "receipt_sha256": "9fbe93ec10c93f1b03b2b7545a5a09bc337355237f5020d6ce039f5a3ca184b1",
+      "turns": 8,
+      "disposition": "NO_FINAL_LOCAL",
+      "original_status": "INCOMPLETE"
+    },
+    {
+      "run": "nanogpt-pr259-repaired-20261205",
+      "receipt_sha256": "19e22d5e84758c446750d4c21d6f58bcbd44094e69a5a2a1eac89d1d5a7ad992",
+      "turns": 17,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-pr259-repaired-r2-20261205",
+      "receipt_sha256": "8ab3ce30bc2adbe19d1c5e3c6c8402b75e47418bbf5075ae1ce8d357c62a0a09",
+      "turns": 19,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-pr259-repaired-r3-20261205",
+      "receipt_sha256": "434f578d22e0b83f0271eb1c5de44c2fec8241a59f8e5e2e3180e5ba352f2fdf",
+      "turns": 18,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "COMPLETED"
+    },
+    {
+      "run": "nanogpt-pr352-feedback-20261205",
+      "receipt_sha256": "c7157d5786d998d948fa09649abe602c3e8c6a09ec94dc6ec4cff83d004992c7",
+      "turns": 26,
+      "disposition": "NO_FINAL_LOCAL",
+      "original_status": "INCOMPLETE"
+    },
+    {
+      "run": "nanogpt-pr352-original-20261205",
+      "receipt_sha256": "1fbe5ba307013dd642eec82c101bb6170c98dfe996c4b3ea594e7fcdcc5875fd",
+      "turns": 10,
+      "disposition": "POLICY_BLOCKED",
+      "original_status": "INCOMPLETE"
+    },
+    {
+      "run": "nanogpt-pr352-repaired-20261205",
+      "receipt_sha256": "c47de41ddeb51e9f3956615537b53867b4788aeac8d64a188a82ac2612563c6c",
+      "turns": 11,
+      "disposition": "POLICY_BLOCKED",
+      "original_status": "INCOMPLETE"
+    },
+    {
+      "run": "nanogpt-pr352-repaired-retry-20261205",
+      "receipt_sha256": "6718bac00fb252e46f15e6470957ed5712c721843e4c7b762960799b6f494505",
+      "turns": 30,
+      "disposition": "RECOVERED_REVIEW",
+      "original_status": "COMPLETED"
+    }
+  ]
+}

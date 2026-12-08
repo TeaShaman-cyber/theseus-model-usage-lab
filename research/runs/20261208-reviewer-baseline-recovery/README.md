@@ -32,3 +32,14 @@ counter incomplete_streams; no reinterpretation of historical exports.
 No Stash, eviction or automatic continuation in this baseline. Separate
 native/provider-side telemetry is an annotation, not authority to regenerate
 a missing final. See #30 for council evidence and disposition.
+
+## Retained research journal
+
+Owner correction: preserve primary experimental evidence in Git, not merely
+checksums. `retained-review-journal/` contains 16 exact original run receipts
+(314 logical turn records, including final answers where present) and separate
+recovery dispositions. Original receipt hashes are verified against the index;
+recovery never overwrites an original. This is a result journal, **not** a
+lossless raw wire archive: provider/native requests, raw SSE, timings, and full
+tool histories are not yet transferred. Do not retire those originals on the
+reviewer VM. Full replay custody remains a separate unresolved preservation task.

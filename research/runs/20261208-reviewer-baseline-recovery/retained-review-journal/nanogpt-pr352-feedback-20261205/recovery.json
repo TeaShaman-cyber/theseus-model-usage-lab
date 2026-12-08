@@ -1,0 +1,31 @@
+{
+  "billing_status": "NOT_RECONCILED",
+  "continuation_allowed": false,
+  "diagnostic": null,
+  "disposition": "NO_FINAL_LOCAL",
+  "downstream_delivery": "FAILED",
+  "finish": null,
+  "normalization": null,
+  "original_final": null,
+  "original_receipt_sha256": "c7157d5786d998d948fa09649abe602c3e8c6a09ec94dc6ec4cff83d004992c7",
+  "original_status": "INCOMPLETE",
+  "request_sha256": "592127b47b066fe880fc171211558de3b91532c5250c93e7290d1653475dd67c",
+  "response_sha256": "2375e608cf8ff40210122220e2b4a7749549a58db96e6249c86fe874723ab46b",
+  "review": null,
+  "review_complete": false,
+  "run": "nanogpt-pr352-feedback-20261205",
+  "selected_turn": "d3de988795a1344dc673695317873019c375f69aff35c70a7111d1c234c89a47",
+  "semantic_adjudication": "PENDING",
+  "source_pins": 368,
+  "stream_done": false,
+  "subsequent_turns": 0,
+  "terminal_sha256": "4447ef500ea9b40ae4287a77f323bc437e597ee7bb5658e485aca329e42df414",
+  "transport_error_class": "IncompleteRead",
+  "transport_errors": [
+    {
+      "class": "IncompleteRead",
+      "turn": "d3de988795a1344dc673695317873019c375f69aff35c70a7111d1c234c89a47"
+    }
+  ],
+  "turns_verified": 26
+}

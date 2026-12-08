@@ -1,0 +1,870 @@
+{
+  "base": "99bf0a2369fd663fcab8e4dbb71eabfb9aa26439",
+  "base_plan_sha256": "430840c213d24972ffb308ba00377eb64c63503e45e1bea9835384fad52c624c",
+  "failure": null,
+  "files_read": {
+    "docs/backend-neutral-exact-grouping-research.md": 340,
+    "docs/exact-text-grouping-contract.md": 153,
+    "functions/candidate-contract.mjs": 47,
+    "functions/grouping.mjs": 96,
+    "functions/package.json": 24,
+    "functions/router/core.mjs": 50,
+    "functions/shard/core.mjs": 60,
+    "functions/tests/grouping.test.mjs": 141,
+    "functions/tests/serving.test.mjs": 37,
+    "receipts/188-exact-grouping-real-corpus.public.json": 60,
+    "scripts/verify_js_lint.py": 71,
+    "session_search/search.py": 387,
+    "sql/neon/009_exact_text_grouped_retrieval.sql": 198,
+    "tests/fixtures/exact_text_grouping_v1.json": 40,
+    "tests/test_corpus_search.py": 448,
+    "tools/dev/check": 47
+  },
+  "final_repair": {
+    "corrected": {
+      "diagnostic": null,
+      "normalization": "none",
+      "review": {
+        "coverage": "PARTIAL",
+        "findings": [
+          {
+            "expected": "Fail closed with a validation error (the function is documented/tested as failing closed on inconsistent group shape, and occurrences are provenance-bearing events per docs/exact-text-grouping-contract.md), or at minimum reject non-object occurrences.",
+            "line": 91,
+            "observed": "{ ...null } and { ...42 } evaluate to {}, and { ...'abc' } evaluates to {0:'a',1:'b',2:'c'}; the malformed occurrence is silently emitted as an occurrence with no session/message/shard provenance while occurrence_count is still conserved, so downstream consumers cannot detect the corruption. No test exercises this input.",
+            "path": "functions/grouping.mjs",
+            "quote": "    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));",
+            "trigger": "A shard group whose occurrences array contains a non-object element, e.g. occurrences: [null] or occurrences: ['abc'] with a matching occurrence_count (validateGroup only checks Array.isArray(occurrences) and occurrence_count === occurrences.length)."
+          },
+          {
+            "expected": "Per docs/exact-text-grouping-contract.md lines 93-95 the candidate_budget is 'explicit and independent from the final limit', so a wider budget should admit more pre-grouping candidates and let grouping recover Top-K slots consumed by duplicates.",
+            "line": 173,
+            "observed": "The per-session cap is still derived solely from result_limit, so the SQL can never return more than result_limit (session-filtered) or min(3, result_limit) x sessions rows; any candidate_budget above that is silently a no-op. For a session-filtered query the candidate pool is exactly the final limit, so grouping cannot recover any slot and the new parameter has no effect. The added tests only use a case (3 sessions, limit 2, budget 2 vs 3) that happens to sit under the cap, so this coupling is undocumented and untested.",
+            "path": "session_search/search.py",
+            "quote": "    per_session_limit = result_limit if session_id is not None else min(3, result_limit)",
+            "trigger": "Calling search_corpus_grouped_recall(..., limit=N, candidate_budget=M) with M > N, either with session_id set (cap = N rows for the one session) or without it (cap = min(3, N) rows per session)."
+          },
+          {
+            "expected": "The new budget validation rejects every invalid budget with a stable error before any query work, and the guard 'budget >= result_limit' cannot be bypassed by a degenerate limit.",
+            "line": 167,
+            "observed": "Validation runs after fts_query() has already been evaluated (an empty query raises 'query contains no searchable tokens' before the budget error) and only checks candidate_budget; result_limit is unvalidated, so limit=0/candidate_budget=0 or limit=-1/candidate_budget=-5 pass the CANDIDATE_BUDGET_BELOW_RESULT_LIMIT guard. There is also no upper bound on candidate_budget (the SQL seam uses min(300, 3*result_limit)), and the CANDIDATE_BUDGET_OUT_OF_BOUNDS branch (bool/float/non-int) has no test coverage in tests/test_corpus_search.py.",
+            "path": "session_search/search.py",
+            "quote": "        candidate_budget = result_limit * 3",
+            "trigger": "search_corpus_grouped_recall(..., limit=L, candidate_budget=B) where B is a non-integer, bool, or negative value, or where limit <= 0 (result_limit is never validated)."
+          }
+        ],
+        "unread_target_lines": {
+          "tests/fixtures/exact_text_grouping_v1.json": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "tests/test_exact_text_grouping_conformance.py": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        "unresolved": [
+          "Tests were not executed (read-only session): the new Python tests in tests/test_corpus_search.py (narrow/widened budget expectations rely on BM25 ordering of 'lightweight IDE' vs 'lightweight IDE unique' and on rerank_recall_rows tie-breaking) and the node tests in functions/tests/grouping.test.mjs were reviewed statically only.",
+          "The docs acceptance claim that grouped ranks from search_corpus_grouped_recall() still match the accepted #188 grouped ranks 20/20 cannot be verified here because the private 20-row gold set is not in the repository; receipts/188-exact-grouping-real-corpus.public.json only records candidate_budget=30 per case.",
+          "mergeExactTextGroups() is confirmed unwired (only imported by functions/tests/grouping.test.mjs), so its interaction with the real router ranking in functions/router/core.mjs (RRF sort, shard_rank derivation) and with the group shape emitted by sql/neon/009_exact_text_grouped_retrieval.sql (occurrences carry candidate_rank and no shard_rank; representative carries score) was not exercised end-to-end.",
+          "The research doc (docs/backend-neutral-exact-grouping-research.md Slice 2) requires merge tests for 'deterministic ties'; the added test only covers a same-shard_rank tie implicitly through input order, which I did not treat as a defect but note as thin coverage.",
+          "Biome lint (tools/dev/check -> scripts/verify_js_lint.py) was not run against functions/grouping.mjs or the reformatted fixture/tests; no lint-level problem was found by inspection."
+        ]
+      }
+    },
+    "corrected_text": "{\"findings\":[{\"path\":\"functions/grouping.mjs\",\"line\":91,\"quote\":\"    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));\",\"trigger\":\"A shard group whose occurrences array contains a non-object element, e.g. occurrences: [null] or occurrences: ['abc'] with a matching occurrence_count (validateGroup only checks Array.isArray(occurrences) and occurrence_count === occurrences.length).\",\"expected\":\"Fail closed with a validation error (the function is documented/tested as failing closed on inconsistent group shape, and occurrences are provenance-bearing events per docs/exact-text-grouping-contract.md), or at minimum reject non-object occurrences.\",\"observed\":\"{ ...null } and { ...42 } evaluate to {}, and { ...'abc' } evaluates to {0:'a',1:'b',2:'c'}; the malformed occurrence is silently emitted as an occurrence with no session/message/shard provenance while occurrence_count is still conserved, so downstream consumers cannot detect the corruption. No test exercises this input.\"},{\"path\":\"session_search/search.py\",\"line\":173,\"quote\":\"    per_session_limit = result_limit if session_id is not None else min(3, result_limit)\",\"trigger\":\"Calling search_corpus_grouped_recall(..., limit=N, candidate_budget=M) with M > N, either with session_id set (cap = N rows for the one session) or without it (cap = min(3, N) rows per session).\",\"expected\":\"Per docs/exact-text-grouping-contract.md lines 93-95 the candidate_budget is 'explicit and independent from the final limit', so a wider budget should admit more pre-grouping candidates and let grouping recover Top-K slots consumed by duplicates.\",\"observed\":\"The per-session cap is still derived solely from result_limit, so the SQL can never return more than result_limit (session-filtered) or min(3, result_limit) x sessions rows; any candidate_budget above that is silently a no-op. For a session-filtered query the candidate pool is exactly the final limit, so grouping cannot recover any slot and the new parameter has no effect. The added tests only use a case (3 sessions, limit 2, budget 2 vs 3) that happens to sit under the cap, so this coupling is undocumented and untested.\"},{\"path\":\"session_search/search.py\",\"line\":167,\"quote\":\"        candidate_budget = result_limit * 3\",\"trigger\":\"search_corpus_grouped_recall(..., limit=L, candidate_budget=B) where B is a non-integer, bool, or negative value, or where limit <= 0 (result_limit is never validated).\",\"expected\":\"The new budget validation rejects every invalid budget with a stable error before any query work, and the guard 'budget >= result_limit' cannot be bypassed by a degenerate limit.\",\"observed\":\"Validation runs after fts_query() has already been evaluated (an empty query raises 'query contains no searchable tokens' before the budget error) and only checks candidate_budget; result_limit is unvalidated, so limit=0/candidate_budget=0 or limit=-1/candidate_budget=-5 pass the CANDIDATE_BUDGET_BELOW_RESULT_LIMIT guard. There is also no upper bound on candidate_budget (the SQL seam uses min(300, 3*result_limit)), and the CANDIDATE_BUDGET_OUT_OF_BOUNDS branch (bool/float/non-int) has no test coverage in tests/test_corpus_search.py.\"}],\"unresolved\":[\"Tests were not executed (read-only session): the new Python tests in tests/test_corpus_search.py (narrow/widened budget expectations rely on BM25 ordering of 'lightweight IDE' vs 'lightweight IDE unique' and on rerank_recall_rows tie-breaking) and the node tests in functions/tests/grouping.test.mjs were reviewed statically only.\",\"The docs acceptance claim that grouped ranks from search_corpus_grouped_recall() still match the accepted #188 grouped ranks 20/20 cannot be verified here because the private 20-row gold set is not in the repository; receipts/188-exact-grouping-real-corpus.public.json only records candidate_budget=30 per case.\",\"mergeExactTextGroups() is confirmed unwired (only imported by functions/tests/grouping.test.mjs), so its interaction with the real router ranking in functions/router/core.mjs (RRF sort, shard_rank derivation) and with the group shape emitted by sql/neon/009_exact_text_grouped_retrieval.sql (occurrences carry candidate_rank and no shard_rank; representative carries score) was not exercised end-to-end.\",\"The research doc (docs/backend-neutral-exact-grouping-research.md Slice 2) requires merge tests for 'deterministic ties'; the added test only covers a same-shard_rank tie implicitly through input order, which I did not treat as a defect but note as thin coverage.\",\"Biome lint (tools/dev/check -> scripts/verify_js_lint.py) was not run against functions/grouping.mjs or the reformatted fixture/tests; no lint-level problem was found by inspection.\"]}",
+    "correction_attempted": true,
+    "initial": {
+      "diagnostic": "finding anchor; exact source data: {\"finding_index\": 2, \"path\": \"session_search/search.py\", \"line\": 166, \"source_line\": \"    if candidate_budget is None:\"}",
+      "normalization": "single_fence",
+      "review": null
+    },
+    "initial_text": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"functions/grouping.mjs\",\n      \"line\": 91,\n      \"quote\": \"    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));\",\n      \"trigger\": \"A shard group whose occurrences array contains a non-object element, e.g. occurrences: [null] or occurrences: ['abc'] with a matching occurrence_count (validateGroup only checks Array.isArray(occurrences) and occurrence_count === occurrences.length).\",\n      \"expected\": \"Fail closed with a validation error (the function is documented/tested as failing closed on inconsistent group shape, and occurrences are provenance-bearing events per docs/exact-text-grouping-contract.md), or at minimum reject non-object occurrences.\",\n      \"observed\": \"{ ...null } and { ...42 } evaluate to {}, and { ...'abc' } evaluates to {0:'a',1:'b',2:'c'}; the malformed occurrence is silently emitted as an occurrence with no session/message/shard provenance while occurrence_count is still conserved, so downstream consumers cannot detect the corruption. No test exercises this input.\"\n    },\n    {\n      \"path\": \"session_search/search.py\",\n      \"line\": 173,\n      \"quote\": \"    per_session_limit = result_limit if session_id is not None else min(3, result_limit)\",\n      \"trigger\": \"Calling search_corpus_grouped_recall(..., limit=N, candidate_budget=M) with M > N, either with session_id set (cap = N rows for the one session) or without it (cap = min(3, N) rows per session).\",\n      \"expected\": \"Per docs/exact-text-grouping-contract.md lines 93-95 the candidate_budget is 'explicit and independent from the final limit', so a wider budget should admit more pre-grouping candidates and let grouping recover Top-K slots consumed by duplicates.\",\n      \"observed\": \"The per-session cap is still derived solely from result_limit, so the SQL can never return more than result_limit (session-filtered) or min(3, result_limit) x sessions rows; any candidate_budget above that is silently a no-op. For a session-filtered query the candidate pool is exactly the final limit, so grouping cannot recover any slot and the new parameter has no effect. The added tests only use a case (3 sessions, limit 2, budget 2 vs 3) that happens to sit under the cap, so this coupling is undocumented and untested.\"\n    },\n    {\n      \"path\": \"session_search/search.py\",\n      \"line\": 166,\n      \"quote\": \"        candidate_budget = result_limit * 3\",\n      \"trigger\": \"search_corpus_grouped_recall(..., limit=L, candidate_budget=B) where B is a non-integer, bool, or negative value, or where limit <= 0 (result_limit is never validated).\",\n      \"expected\": \"The new budget validation rejects every invalid budget with a stable error before any query work, and the guard 'budget >= result_limit' cannot be bypassed by a degenerate limit.\",\n      \"observed\": \"Validation runs after fts_query() has already been evaluated (an empty query raises 'query contains no searchable tokens' before the budget error) and only checks candidate_budget; result_limit is unvalidated, so limit=0/candidate_budget=0 or limit=-1/candidate_budget=-5 pass the CANDIDATE_BUDGET_BELOW_RESULT_LIMIT guard. There is also no upper bound on candidate_budget (the SQL seam uses min(300, 3*result_limit)), and the CANDIDATE_BUDGET_OUT_OF_BOUNDS branch (bool/float/non-int) has no test coverage in tests/test_corpus_search.py.\"\n    }\n  ],\n  \"unresolved\": [\n    \"Tests were not executed (read-only session): the new Python tests in tests/test_corpus_search.py (narrow/widened budget expectations rely on BM25 ordering of 'lightweight IDE' vs 'lightweight IDE unique' and on rerank_recall_rows tie-breaking) and the node tests in functions/tests/grouping.test.mjs were reviewed statically only.\",\n    \"The docs acceptance claim that grouped ranks from search_corpus_grouped_recall() still match the accepted #188 grouped ranks 20/20 cannot be verified here because the private 20-row gold set is not in the repository; receipts/188-exact-grouping-real-corpus.public.json only records candidate_budget=30 per case.\",\n    \"mergeExactTextGroups() is confirmed unwired (only imported by functions/tests/grouping.test.mjs), so its interaction with the real router ranking in functions/router/core.mjs (RRF sort, shard_rank derivation) and with the group shape emitted by sql/neon/009_exact_text_grouped_retrieval.sql (occurrences carry candidate_rank and no shard_rank; representative carries score) was not exercised end-to-end.\",\n    \"The research doc (docs/backend-neutral-exact-grouping-research.md Slice 2) requires merge tests for 'deterministic ties'; the added test only covers a same-shard_rank tie implicitly through input order, which I did not treat as a defect but note as thin coverage.\",\n    \"Biome lint (tools/dev/check -> scripts/verify_js_lint.py) was not run against functions/grouping.mjs or the reformatted fixture/tests; no lint-level problem was found by inspection.\"\n  ]\n}\n```"
+  },
+  "final_text": "{\"findings\":[{\"path\":\"functions/grouping.mjs\",\"line\":91,\"quote\":\"    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));\",\"trigger\":\"A shard group whose occurrences array contains a non-object element, e.g. occurrences: [null] or occurrences: ['abc'] with a matching occurrence_count (validateGroup only checks Array.isArray(occurrences) and occurrence_count === occurrences.length).\",\"expected\":\"Fail closed with a validation error (the function is documented/tested as failing closed on inconsistent group shape, and occurrences are provenance-bearing events per docs/exact-text-grouping-contract.md), or at minimum reject non-object occurrences.\",\"observed\":\"{ ...null } and { ...42 } evaluate to {}, and { ...'abc' } evaluates to {0:'a',1:'b',2:'c'}; the malformed occurrence is silently emitted as an occurrence with no session/message/shard provenance while occurrence_count is still conserved, so downstream consumers cannot detect the corruption. No test exercises this input.\"},{\"path\":\"session_search/search.py\",\"line\":173,\"quote\":\"    per_session_limit = result_limit if session_id is not None else min(3, result_limit)\",\"trigger\":\"Calling search_corpus_grouped_recall(..., limit=N, candidate_budget=M) with M > N, either with session_id set (cap = N rows for the one session) or without it (cap = min(3, N) rows per session).\",\"expected\":\"Per docs/exact-text-grouping-contract.md lines 93-95 the candidate_budget is 'explicit and independent from the final limit', so a wider budget should admit more pre-grouping candidates and let grouping recover Top-K slots consumed by duplicates.\",\"observed\":\"The per-session cap is still derived solely from result_limit, so the SQL can never return more than result_limit (session-filtered) or min(3, result_limit) x sessions rows; any candidate_budget above that is silently a no-op. For a session-filtered query the candidate pool is exactly the final limit, so grouping cannot recover any slot and the new parameter has no effect. The added tests only use a case (3 sessions, limit 2, budget 2 vs 3) that happens to sit under the cap, so this coupling is undocumented and untested.\"},{\"path\":\"session_search/search.py\",\"line\":167,\"quote\":\"        candidate_budget = result_limit * 3\",\"trigger\":\"search_corpus_grouped_recall(..., limit=L, candidate_budget=B) where B is a non-integer, bool, or negative value, or where limit <= 0 (result_limit is never validated).\",\"expected\":\"The new budget validation rejects every invalid budget with a stable error before any query work, and the guard 'budget >= result_limit' cannot be bypassed by a degenerate limit.\",\"observed\":\"Validation runs after fts_query() has already been evaluated (an empty query raises 'query contains no searchable tokens' before the budget error) and only checks candidate_budget; result_limit is unvalidated, so limit=0/candidate_budget=0 or limit=-1/candidate_budget=-5 pass the CANDIDATE_BUDGET_BELOW_RESULT_LIMIT guard. There is also no upper bound on candidate_budget (the SQL seam uses min(300, 3*result_limit)), and the CANDIDATE_BUDGET_OUT_OF_BOUNDS branch (bool/float/non-int) has no test coverage in tests/test_corpus_search.py.\"}],\"unresolved\":[\"Tests were not executed (read-only session): the new Python tests in tests/test_corpus_search.py (narrow/widened budget expectations rely on BM25 ordering of 'lightweight IDE' vs 'lightweight IDE unique' and on rerank_recall_rows tie-breaking) and the node tests in functions/tests/grouping.test.mjs were reviewed statically only.\",\"The docs acceptance claim that grouped ranks from search_corpus_grouped_recall() still match the accepted #188 grouped ranks 20/20 cannot be verified here because the private 20-row gold set is not in the repository; receipts/188-exact-grouping-real-corpus.public.json only records candidate_budget=30 per case.\",\"mergeExactTextGroups() is confirmed unwired (only imported by functions/tests/grouping.test.mjs), so its interaction with the real router ranking in functions/router/core.mjs (RRF sort, shard_rank derivation) and with the group shape emitted by sql/neon/009_exact_text_grouped_retrieval.sql (occurrences carry candidate_rank and no shard_rank; representative carries score) was not exercised end-to-end.\",\"The research doc (docs/backend-neutral-exact-grouping-research.md Slice 2) requires merge tests for 'deterministic ties'; the added test only covers a same-shard_rank tie implicitly through input order, which I did not treat as a defect but note as thin coverage.\",\"Biome lint (tools/dev/check -> scripts/verify_js_lint.py) was not run against functions/grouping.mjs or the reformatted fixture/tests; no lint-level problem was found by inspection.\"]}",
+  "harness": "2080610f219946ce085efc6d575889ee1c78c270",
+  "head": "864335c192621ea1307cf3a99b05c4a423124ddb",
+  "model": "z-ai/glm-5.4:thinking",
+  "native_exit": 0,
+  "phases": [
+    {
+      "diagnostic": "finding anchor; exact source data: {\"finding_index\": 2, \"path\": \"session_search/search.py\", \"line\": 166, \"source_line\": \"    if candidate_budget is None:\"}",
+      "final_sha256": "d9edcf2c5e5c717eab431e1c9b34dc75549c9dfd92bbb439dcd4583767931517",
+      "kind": "initial",
+      "native_exit": 0,
+      "normalization": "single_fence",
+      "request_offset": 0,
+      "requests": 10,
+      "session_id": "session-a3a2ec00-848e-488c-af84-3498e4654d7a"
+    },
+    {
+      "diagnostic": null,
+      "final_sha256": "2c7737713b846af97a8a43a1a621ab17cbfecf5e0a91378a6c609a9fd52ddc80",
+      "kind": "correction",
+      "native_exit": 0,
+      "normalization": "none",
+      "prior_evidence_retained": true,
+      "request_offset": 10,
+      "requests": 1,
+      "session_id": "session-a3a2ec00-848e-488c-af84-3498e4654d7a"
+    }
+  ],
+  "physical_attempts": 11,
+  "physical_known_input": 342044,
+  "physical_unknown_cost": 0,
+  "physical_unknown_usage": 0,
+  "plan_sha256": "430840c213d24972ffb308ba00377eb64c63503e45e1bea9835384fad52c624c",
+  "provider": "nanogpt",
+  "provider_final_sha256": [
+    "d9edcf2c5e5c717eab431e1c9b34dc75549c9dfd92bbb439dcd4583767931517",
+    "2c7737713b846af97a8a43a1a621ab17cbfecf5e0a91378a6c609a9fd52ddc80"
+  ],
+  "qa_copy_path": "/var/tmp/dsh-retained-review-wzaefya_/qa-repo",
+  "quota_after": {
+    "remaining": 42715001,
+    "routing": {
+      "billingMode": "subscription_only",
+      "paidOverageEnabled": false,
+      "paidSpendPolicyAllowsBalance": false,
+      "reason": "included_quota_available",
+      "recommendedMode": "subscription",
+      "scope": "text",
+      "subscriptionQuotaAvailable": true,
+      "subscriptionRequestsPermitted": true
+    },
+    "verified": true
+  },
+  "quota_before": {
+    "remaining": 43399089,
+    "routing": {
+      "billingMode": "subscription_only",
+      "paidOverageEnabled": false,
+      "paidSpendPolicyAllowsBalance": false,
+      "reason": "included_quota_available",
+      "recommendedMode": "subscription",
+      "scope": "text",
+      "subscriptionQuotaAvailable": true,
+      "subscriptionRequestsPermitted": true
+    },
+    "verified": true
+  },
+  "requests": 11,
+  "review": {
+    "coverage": "PARTIAL",
+    "findings": [
+      {
+        "expected": "Fail closed with a validation error (the function is documented/tested as failing closed on inconsistent group shape, and occurrences are provenance-bearing events per docs/exact-text-grouping-contract.md), or at minimum reject non-object occurrences.",
+        "line": 91,
+        "observed": "{ ...null } and { ...42 } evaluate to {}, and { ...'abc' } evaluates to {0:'a',1:'b',2:'c'}; the malformed occurrence is silently emitted as an occurrence with no session/message/shard provenance while occurrence_count is still conserved, so downstream consumers cannot detect the corruption. No test exercises this input.",
+        "path": "functions/grouping.mjs",
+        "quote": "    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));",
+        "trigger": "A shard group whose occurrences array contains a non-object element, e.g. occurrences: [null] or occurrences: ['abc'] with a matching occurrence_count (validateGroup only checks Array.isArray(occurrences) and occurrence_count === occurrences.length)."
+      },
+      {
+        "expected": "Per docs/exact-text-grouping-contract.md lines 93-95 the candidate_budget is 'explicit and independent from the final limit', so a wider budget should admit more pre-grouping candidates and let grouping recover Top-K slots consumed by duplicates.",
+        "line": 173,
+        "observed": "The per-session cap is still derived solely from result_limit, so the SQL can never return more than result_limit (session-filtered) or min(3, result_limit) x sessions rows; any candidate_budget above that is silently a no-op. For a session-filtered query the candidate pool is exactly the final limit, so grouping cannot recover any slot and the new parameter has no effect. The added tests only use a case (3 sessions, limit 2, budget 2 vs 3) that happens to sit under the cap, so this coupling is undocumented and untested.",
+        "path": "session_search/search.py",
+        "quote": "    per_session_limit = result_limit if session_id is not None else min(3, result_limit)",
+        "trigger": "Calling search_corpus_grouped_recall(..., limit=N, candidate_budget=M) with M > N, either with session_id set (cap = N rows for the one session) or without it (cap = min(3, N) rows per session)."
+      },
+      {
+        "expected": "The new budget validation rejects every invalid budget with a stable error before any query work, and the guard 'budget >= result_limit' cannot be bypassed by a degenerate limit.",
+        "line": 167,
+        "observed": "Validation runs after fts_query() has already been evaluated (an empty query raises 'query contains no searchable tokens' before the budget error) and only checks candidate_budget; result_limit is unvalidated, so limit=0/candidate_budget=0 or limit=-1/candidate_budget=-5 pass the CANDIDATE_BUDGET_BELOW_RESULT_LIMIT guard. There is also no upper bound on candidate_budget (the SQL seam uses min(300, 3*result_limit)), and the CANDIDATE_BUDGET_OUT_OF_BOUNDS branch (bool/float/non-int) has no test coverage in tests/test_corpus_search.py.",
+        "path": "session_search/search.py",
+        "quote": "        candidate_budget = result_limit * 3",
+        "trigger": "search_corpus_grouped_recall(..., limit=L, candidate_budget=B) where B is a non-integer, bool, or negative value, or where limit <= 0 (result_limit is never validated)."
+      }
+    ],
+    "unread_target_lines": {
+      "tests/fixtures/exact_text_grouping_v1.json": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "tests/test_exact_text_grouping_conformance.py": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "unresolved": [
+      "Tests were not executed (read-only session): the new Python tests in tests/test_corpus_search.py (narrow/widened budget expectations rely on BM25 ordering of 'lightweight IDE' vs 'lightweight IDE unique' and on rerank_recall_rows tie-breaking) and the node tests in functions/tests/grouping.test.mjs were reviewed statically only.",
+      "The docs acceptance claim that grouped ranks from search_corpus_grouped_recall() still match the accepted #188 grouped ranks 20/20 cannot be verified here because the private 20-row gold set is not in the repository; receipts/188-exact-grouping-real-corpus.public.json only records candidate_budget=30 per case.",
+      "mergeExactTextGroups() is confirmed unwired (only imported by functions/tests/grouping.test.mjs), so its interaction with the real router ranking in functions/router/core.mjs (RRF sort, shard_rank derivation) and with the group shape emitted by sql/neon/009_exact_text_grouped_retrieval.sql (occurrences carry candidate_rank and no shard_rank; representative carries score) was not exercised end-to-end.",
+      "The research doc (docs/backend-neutral-exact-grouping-research.md Slice 2) requires merge tests for 'deterministic ties'; the added test only covers a same-shard_rank tie implicitly through input order, which I did not treat as a defect but note as thin coverage.",
+      "Biome lint (tools/dev/check -> scripts/verify_js_lint.py) was not run against functions/grouping.mjs or the reformatted fixture/tests; no lint-level problem was found by inspection."
+    ]
+  },
+  "scope_feedback": {
+    "acknowledged": 0,
+    "all_acknowledged": true,
+    "projected": 0
+  },
+  "seconds": 224.25809021794703,
+  "snapshot_integrity": {
+    "details": {},
+    "file_count": 301,
+    "mismatch_files": [],
+    "reason": null,
+    "verified": true
+  },
+  "snapshot_policy": {
+    "finalization": "non-throwing typed snapshot status; integrity failure forces INCOMPLETE",
+    "model_view": "exact-manifest; files 0444; directories 0555",
+    "python": "PYTHONDONTWRITEBYTECODE=1 for child Python; model-view read-only import canary without -B",
+    "qa_view": "separate writable copy containing only manifest-listed source files"
+  },
+  "snapshot_run_plan_sha256": "90472677c705cb23b078df26ea1c6a8b2283a32230bf7de3b120b5f655930810",
+  "source_unchanged": true,
+  "status": "COMPLETED",
+  "target_lines": 1363,
+  "tool_facts": {
+    "correlated": true,
+    "tool_observed": 26,
+    "tool_requested": 26,
+    "tool_results": 26
+  },
+  "transport_retries": 0,
+  "turns": [
+    {
+      "cached_tokens": 0,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "80aa97244daae0c900d065a6caac3cbdf08727c109a2bff4fffa7a2d3970a5a5",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "1e0a7d158eeebf881b715054220291418a7685eb9bc0dac84338dd41bfe650fe",
+          "stream_done": true,
+          "terminal_sha256": "d764838d78d6100e803cc9ca92f0cc74cc47f8dad397f7e8fe7d86be9238d2a7",
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 6113,
+            "total_tokens": 6192
+          }
+        }
+      ],
+      "reasoning_tokens": 38,
+      "request_bytes": 24413,
+      "request_sha256": "b3b26ab248c8db442a08402547c27c64ced2aba7ec38f8ff3b9c4cda6fd33ff2",
+      "response_bytes": 3413,
+      "response_sha256": "1e0a7d158eeebf881b715054220291418a7685eb9bc0dac84338dd41bfe650fe",
+      "scope_denial_ids": [],
+      "seconds": 4.931927762,
+      "stream_done": true,
+      "terminal_sha256": "d764838d78d6100e803cc9ca92f0cc74cc47f8dad397f7e8fe7d86be9238d2a7",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 6113,
+        "total_tokens": 6192
+      }
+    },
+    {
+      "cached_tokens": 5888,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "d9d96aeb4a86aba2d8c4f1a381b0fed5474952ad0b891966d1ea0a8d17e4bfbf",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "2acbd68f5151a4897240051d2919fd1b9c727b785df81509e5ddfd52b8e3121b",
+          "stream_done": true,
+          "terminal_sha256": "014fe2ef3b877b883d1bc417df3cd121e1c87d72531a4b75be1129902d41292f",
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 11165,
+            "total_tokens": 11269
+          }
+        }
+      ],
+      "reasoning_tokens": 23,
+      "request_bytes": 45345,
+      "request_sha256": "82e3bb9611627e540776ea7eeb4b80ba54feda27f8b90bd2f76dd1cfd9e2967a",
+      "response_bytes": 3417,
+      "response_sha256": "2acbd68f5151a4897240051d2919fd1b9c727b785df81509e5ddfd52b8e3121b",
+      "scope_denial_ids": [],
+      "seconds": 3.302353721,
+      "stream_done": true,
+      "terminal_sha256": "014fe2ef3b877b883d1bc417df3cd121e1c87d72531a4b75be1129902d41292f",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 11165,
+        "total_tokens": 11269
+      }
+    },
+    {
+      "cached_tokens": 11008,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "221d5791a781208d173f3e4b2d816c446de4087276d3c03e8ad6a6f53ca65d11",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "e565668ba793fb75bd466748270b06c2ecd0f312ce94468ae040170ccd6efa5c",
+          "stream_done": true,
+          "terminal_sha256": "8097f8407c23ec200a7107d180639d57f17eb5f2db44dcbdabee2111a00328c0",
+          "usage": {
+            "completion_tokens": 125,
+            "prompt_tokens": 21622,
+            "total_tokens": 21747
+          }
+        }
+      ],
+      "reasoning_tokens": 52,
+      "request_bytes": 90104,
+      "request_sha256": "d5811c4a3a99a0ec92d7b1b0efae5b688a14c874a08f8d2484bad34dfc5a3403",
+      "response_bytes": 3610,
+      "response_sha256": "e565668ba793fb75bd466748270b06c2ecd0f312ce94468ae040170ccd6efa5c",
+      "scope_denial_ids": [],
+      "seconds": 4.100544412,
+      "stream_done": true,
+      "terminal_sha256": "8097f8407c23ec200a7107d180639d57f17eb5f2db44dcbdabee2111a00328c0",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 125,
+        "prompt_tokens": 21622,
+        "total_tokens": 21747
+      }
+    },
+    {
+      "cached_tokens": 21504,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "f0f43dc446dec28f57ef3940a86de5ca9c5c002fe6b9b0242b70d670bd05bf28",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "d4d8faf1ae2a1f61c40c9b484a381697c4da34539218895b261b98b894295d0c",
+          "stream_done": true,
+          "terminal_sha256": "ee8f1251e545f83a59056727d5f46bb880b09a68f48815926e773fedf0321dea",
+          "usage": {
+            "completion_tokens": 2284,
+            "prompt_tokens": 26411,
+            "total_tokens": 28695
+          }
+        }
+      ],
+      "reasoning_tokens": 2189,
+      "request_bytes": 109253,
+      "request_sha256": "8399991c541d4c55220af501ff515cca6315052ccd58143770cb3cc0e658ddf9",
+      "response_bytes": 48754,
+      "response_sha256": "d4d8faf1ae2a1f61c40c9b484a381697c4da34539218895b261b98b894295d0c",
+      "scope_denial_ids": [],
+      "seconds": 55.79027992,
+      "stream_done": true,
+      "terminal_sha256": "ee8f1251e545f83a59056727d5f46bb880b09a68f48815926e773fedf0321dea",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 2284,
+        "prompt_tokens": 26411,
+        "total_tokens": 28695
+      }
+    },
+    {
+      "cached_tokens": 26368,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "39d12f558a66c64071914400164a59e698811cf95d351a42bbec2ba5c234aacc",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "e150d8ad42ad7291195aade1b7eabc7e35011cb1faff7f26a3a1dea4d667a7b1",
+          "stream_done": true,
+          "terminal_sha256": "b763e5c19fa8e9fb5808996ba1832947abf37081c987b79f5bd27fe68f276f14",
+          "usage": {
+            "completion_tokens": 128,
+            "prompt_tokens": 33125,
+            "total_tokens": 33253
+          }
+        }
+      ],
+      "reasoning_tokens": 68,
+      "request_bytes": 137795,
+      "request_sha256": "ccf6824d18f6e7bbe2b51d30baeac5321dfbd1a13562b1b71e576e7d9b8c9d63",
+      "response_bytes": 4262,
+      "response_sha256": "e150d8ad42ad7291195aade1b7eabc7e35011cb1faff7f26a3a1dea4d667a7b1",
+      "scope_denial_ids": [],
+      "seconds": 4.370937569,
+      "stream_done": true,
+      "terminal_sha256": "b763e5c19fa8e9fb5808996ba1832947abf37081c987b79f5bd27fe68f276f14",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 128,
+        "prompt_tokens": 33125,
+        "total_tokens": 33253
+      }
+    },
+    {
+      "cached_tokens": 33024,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "cd17ad5a7313771303009f84dc8b0109984017c2ca6904e99390da5e908f191c",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "da7ee0d7abbec2b62a354940d308879d83fc3e826af8cb8043e76256aca1e7d4",
+          "stream_done": true,
+          "terminal_sha256": "e93532f9d126191cb4fc418cd088434d94662c14854a45b56f3cfcb58d351b1b",
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 34596,
+            "total_tokens": 34674
+          }
+        }
+      ],
+      "reasoning_tokens": 0,
+      "request_bytes": 143642,
+      "request_sha256": "ce7b2e7e6496f77be9b0124824d8fd245c429d4a8247fb246be6ffdfe5eaadc5",
+      "response_bytes": 2511,
+      "response_sha256": "da7ee0d7abbec2b62a354940d308879d83fc3e826af8cb8043e76256aca1e7d4",
+      "scope_denial_ids": [],
+      "seconds": 2.799746593,
+      "stream_done": true,
+      "terminal_sha256": "e93532f9d126191cb4fc418cd088434d94662c14854a45b56f3cfcb58d351b1b",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 34596,
+        "total_tokens": 34674
+      }
+    },
+    {
+      "cached_tokens": 34560,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "ba3b73c432f57789bf0fc2b022469dde14ad640ed3bf0fdbeb9367c0cdb363aa",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "6b55379f5ff625927fcd4bdb291944552e68739d58ea672b65b6cf3da83c7677",
+          "stream_done": true,
+          "terminal_sha256": "58f56084e77c75e03a82d39023baba94cf7e45fe5079cd07ebc9f047d663cbf1",
+          "usage": {
+            "completion_tokens": 2986,
+            "prompt_tokens": 37786,
+            "total_tokens": 40772
+          }
+        }
+      ],
+      "reasoning_tokens": 2938,
+      "request_bytes": 156865,
+      "request_sha256": "76f46fdd1aa68afc176d17fd4b262a05feb2222f258b328733090d011a4996ef",
+      "response_bytes": 63324,
+      "response_sha256": "6b55379f5ff625927fcd4bdb291944552e68739d58ea672b65b6cf3da83c7677",
+      "scope_denial_ids": [],
+      "seconds": 71.43471864,
+      "stream_done": true,
+      "terminal_sha256": "58f56084e77c75e03a82d39023baba94cf7e45fe5079cd07ebc9f047d663cbf1",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 2986,
+        "prompt_tokens": 37786,
+        "total_tokens": 40772
+      }
+    },
+    {
+      "cached_tokens": 37632,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "d02131c82c02e49b8c781d37d468b9f8e9390feda2155238414009073a0fe64f",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "75ce1012bb07b7f2cd652f357c059f7a9877f2c1ea7fbe9d671fba907ec600ee",
+          "stream_done": true,
+          "terminal_sha256": "ef23827a4e5f4911638a2c59445208af3cf98469a2b35637c1bb6479f1962037",
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 40795,
+            "total_tokens": 40844
+          }
+        }
+      ],
+      "reasoning_tokens": 0,
+      "request_bytes": 170314,
+      "request_sha256": "c44653b2d51aa8aec0e5455b16cc1e10c49b282bcad9fd6cacbf9ce822fcd872",
+      "response_bytes": 2338,
+      "response_sha256": "75ce1012bb07b7f2cd652f357c059f7a9877f2c1ea7fbe9d671fba907ec600ee",
+      "scope_denial_ids": [],
+      "seconds": 2.475378551,
+      "stream_done": true,
+      "terminal_sha256": "ef23827a4e5f4911638a2c59445208af3cf98469a2b35637c1bb6479f1962037",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 49,
+        "prompt_tokens": 40795,
+        "total_tokens": 40844
+      }
+    },
+    {
+      "cached_tokens": 40704,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "finish": "tool_calls",
+      "http": 200,
+      "id": "0133a1349155952529cf3acfffe425961f45ae9e9d015c1aa26c2de0ff4ea260",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "9e84e677f222829ebf341eb9661b7b4268165775f9a7afa1adeddc541a644ed9",
+          "stream_done": true,
+          "terminal_sha256": "eb1b0a117ceb50cd591e52a576db58f93ebe348f504d5a2d73a1c74afc3b2c3a",
+          "usage": {
+            "completion_tokens": 129,
+            "prompt_tokens": 41820,
+            "total_tokens": 41949
+          }
+        }
+      ],
+      "reasoning_tokens": 85,
+      "request_bytes": 174233,
+      "request_sha256": "bd443704fb8a59a6f5beef209ca65aba0674ce75b8f944b0844b88dee02d54fe",
+      "response_bytes": 3030,
+      "response_sha256": "9e84e677f222829ebf341eb9661b7b4268165775f9a7afa1adeddc541a644ed9",
+      "scope_denial_ids": [],
+      "seconds": 4.140360224,
+      "stream_done": true,
+      "terminal_sha256": "eb1b0a117ceb50cd591e52a576db58f93ebe348f504d5a2d73a1c74afc3b2c3a",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 41820,
+        "total_tokens": 41949
+      }
+    },
+    {
+      "cached_tokens": 41728,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "final_sha256": "d9edcf2c5e5c717eab431e1c9b34dc75549c9dfd92bbb439dcd4583767931517",
+      "finish": "stop",
+      "http": 200,
+      "id": "922617a5a0d03f946b647ad1dcdcfbd5c2fe380a57fc1a1e0590374094ee0335",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "f6f169d02cd1b63e9fb0b260bca1c238fce66170f6897e45e3a17f1cc83cb019",
+          "stream_done": true,
+          "terminal_sha256": "087c09087d54068266b4e61146dfd1c5782fd7a07ead4cf1af083f7601c5bdf2",
+          "usage": {
+            "completion_tokens": 2080,
+            "prompt_tokens": 43213,
+            "total_tokens": 45293
+          }
+        }
+      ],
+      "reasoning_tokens": 945,
+      "request_bytes": 179935,
+      "request_sha256": "6b157574ea3c199d85cb1ed769ef79740269e69878bbf273342bf91307f70449",
+      "response_bytes": 14867,
+      "response_sha256": "f6f169d02cd1b63e9fb0b260bca1c238fce66170f6897e45e3a17f1cc83cb019",
+      "scope_denial_ids": [],
+      "seconds": 48.953758967,
+      "stream_done": true,
+      "terminal_sha256": "087c09087d54068266b4e61146dfd1c5782fd7a07ead4cf1af083f7601c5bdf2",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 2080,
+        "prompt_tokens": 43213,
+        "total_tokens": 45293
+      }
+    },
+    {
+      "cached_tokens": 43008,
+      "cost": 0,
+      "downstream_delivery": "WRITTEN",
+      "final_sha256": "2c7737713b846af97a8a43a1a621ab17cbfecf5e0a91378a6c609a9fd52ddc80",
+      "finish": "stop",
+      "http": 200,
+      "id": "963b22dac81bf9e0dab249c7eea8efa16b833f106ef0e34e116856f7c0cd2bdc",
+      "network_timeout_kind": null,
+      "physical_attempts": [
+        {
+          "attempt": "01",
+          "cost": 0,
+          "downstream_delivery": "WRITTEN",
+          "error": null,
+          "response_sha256": "1e0a55fd4b1545e25c850b8d6cba0a56641b9e919958a44bd956a669981c5580",
+          "stream_done": true,
+          "terminal_sha256": "5aed0a25721a8e9991810f33b0e9e66114410237338d93ad804471548e555294",
+          "usage": {
+            "completion_tokens": 1120,
+            "prompt_tokens": 45398,
+            "total_tokens": 46518
+          }
+        }
+      ],
+      "reasoning_tokens": 70,
+      "request_bytes": 189708,
+      "request_sha256": "1bf2048a10ebd81cbffe9257a0ad395a32293daf50c97562a9947571f1a513f9",
+      "response_bytes": 8858,
+      "response_sha256": "1e0a55fd4b1545e25c850b8d6cba0a56641b9e919958a44bd956a669981c5580",
+      "scope_denial_ids": [],
+      "seconds": 16.088759953,
+      "stream_done": true,
+      "terminal_sha256": "5aed0a25721a8e9991810f33b0e9e66114410237338d93ad804471548e555294",
+      "transport_error_class": null,
+      "truncated": false,
+      "usage": {
+        "completion_tokens": 1120,
+        "prompt_tokens": 45398,
+        "total_tokens": 46518
+      }
+    }
+  ]
+}

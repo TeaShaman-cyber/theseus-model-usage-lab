@@ -1,0 +1,80 @@
+{
+  "billing_status": "NOT_RECONCILED",
+  "continuation_allowed": false,
+  "diagnostic": null,
+  "disposition": "RECOVERED_REVIEW",
+  "downstream_delivery": "WRITTEN",
+  "final_sha256": "3a87dccfb1bd4c598dda994ecc901828ef531fe6f3f89b32bbc03ec550ae1112",
+  "finish": "stop",
+  "normalization": "single_fence",
+  "original_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"sql/neon/009_exact_text_grouped_retrieval.sql\",\n      \"line\": 116,\n      \"quote\": \"                    'score',r.score,\",\n      \"trigger\": \"The new `mergeExactTextGroups()` is intended to merge cross-shard exact-text groups; the only serverless grouped producer is `search_generation_grouped_v1()`.\",\n      \"expected\": \"Group representative should use Candidate v1 fields (`schema`, `backend_score`, `backend_score_order`) per `docs/backend-neutral-candidate-contract.md`, because the representative is an occurrence with `text` removed and ExactTextGroup v1 is built from Candidate v1.\",\n      \"observed\": \"SQL representative uses the raw backend column `r.score` and never emits `schema`, `backend_score`, or `backend_score_order`. Occurrences also emit `candidate_rank` instead of the Candidate v1 `shard_rank` field.\"\n    },\n    {\n      \"path\": \"session_search/search.py\",\n      \"line\": 137,\n      \"quote\": \"            \\\"representative\\\": {key: value for key, value in row.items() if key != \\\"text\\\"},\",\n      \"trigger\": \"`search_corpus_grouped_recall()` is documented as a local reference implementation that groups recall candidates before the final Top-K, while the shared fixture `exact_text_grouping_v1.json` was updated to Candidate v1 shape.\",\n      \"expected\": \"The local grouped reference should either project rows through `project_local_candidate_v1()` before grouping, or the conformance test should exercise the end-to-end local output shape, so its groups match the Candidate v1-based fixture used for contract verification.\",\n      \"observed\": \"Raw SQLite rows contain `score`, not `backend_score`/`backend_score_order`/`schema`, so end-to-end `search_corpus_grouped_recall()` output does not match Candidate v1. The existing conformance test only groups the pre-shaped fixture, masking this gap.\"\n    },\n    {\n      \"path\": \"docs/exact-text-grouping-contract.md\",\n      \"line\": 25,\n      \"quote\": \"    \\\"score\\\": 0.42\",\n      \"trigger\": \"The shared fixture `tests/fixtures/exact_text_grouping_v1.json` was updated in this change to use the Candidate v1 field names `backend_score` and `backend_score_order`, plus a `schema` envelope.\",\n      \"expected\": \"The contract's example group shape should align with the current shared fixture so implementors do not produce a deprecated `score`-only representative.\",\n      \"observed\": \"The representative example still shows `\\\"score\\\": 0.42` and omits `schema`/`backend_score_order`, creating an inconsistency with the fixture and Candidate v1 contract.\"\n    },\n    {\n      \"path\": \"functions/grouping.mjs\",\n      \"line\": 67,\n      \"quote\": \"export function mergeExactTextGroups(rankedGroups = [], resultLimit = rankedGroups.length) {\",\n      \"trigger\": \"Default parameter expression reads `rankedGroups.length` before the explicit validation on the next line.\",\n      \"expected\": \"Passing `null` or `undefined` explicitly should fail closed with the documented `GROUPS_INVALID` error, matching the typed validation intent.\",\n      \"observed\": \"`mergeExactTextGroups(null)` evaluates `null.length` before validation and throws an untyped `TypeError` instead of `GROUPS_INVALID`.\"\n    },\n    {\n      \"path\": \"functions/grouping.mjs\",\n      \"line\": 90,\n      \"quote\": \"    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));\",\n      \"trigger\": \"`validateGroup()` only checks that `group.occurrences` is an array and that the count matches; it never inspects individual occurrence elements.\",\n      \"expected\": \"Invalid occurrence entries should fail closed with a clear grouping error rather than a low-level runtime exception.\",\n      \"observed\": \"If an occurrence is `null` or `undefined`, `{ ...occurrence }` throws a `TypeError` with no actionable error code. The function also accepts non-object occurrence primitives silently.\"\n    }\n  ],\n  \"unresolved\": [\n    \"The serverless grouped SQL shape (`score` field, no `schema`) is incompatible with the Candidate v1 shape assumed by the new shared fixture and `mergeExactTextGroups()` tests. Is an adapter planned between `search_generation_grouped_v1()` and the router merge, or should the SQL function be updated?\",\n    \"I could not execute the test suites (`functions/package.json` `npm test`, Python `unittest`) in this read-only sandbox; runtime verification of the new `mergeExactTextGroups()` tests and `search_corpus_grouped_recall()` behavior depends on those runs.\",\n    \"The local SQLite reference does not project to Candidate v1, so end-to-end `search_corpus_grouped_recall()` output shape is not covered by the new Candidate v1 fixture conformance test. A dedicated test or projector wiring would resolve the gap.\",\n    \"`_recall_candidate_rows()` validates `candidate_budget >= result_limit` but does not cap the budget (e.g., `min(300, 3 * limit)` used by the serverless SQL seam). This is pre-existing Python behavior, but explicit budget exposure makes the divergence more visible.\"\n  ]\n}\n```",
+  "original_receipt_sha256": "9a3abcda9c9d4cd8061fb1aaf47ec2d5d40ec4d2b7eb01ad7be98c6b8dbb81cc",
+  "original_status": "INCOMPLETE",
+  "request_sha256": "513674c1b540fb699bd2247d05d6094470b208a38d5d2a5fc20b16be8d22f652",
+  "response_sha256": "dc135b1e1b44197fd79469a8ed29c95f91387e83931148e95879e4d7f4f0b331",
+  "review": {
+    "coverage": "PARTIAL",
+    "findings": [
+      {
+        "expected": "Group representative should use Candidate v1 fields (`schema`, `backend_score`, `backend_score_order`) per `docs/backend-neutral-candidate-contract.md`, because the representative is an occurrence with `text` removed and ExactTextGroup v1 is built from Candidate v1.",
+        "line": 116,
+        "observed": "SQL representative uses the raw backend column `r.score` and never emits `schema`, `backend_score`, or `backend_score_order`. Occurrences also emit `candidate_rank` instead of the Candidate v1 `shard_rank` field.",
+        "path": "sql/neon/009_exact_text_grouped_retrieval.sql",
+        "quote": "                    'score',r.score,",
+        "trigger": "The new `mergeExactTextGroups()` is intended to merge cross-shard exact-text groups; the only serverless grouped producer is `search_generation_grouped_v1()`."
+      },
+      {
+        "expected": "The local grouped reference should either project rows through `project_local_candidate_v1()` before grouping, or the conformance test should exercise the end-to-end local output shape, so its groups match the Candidate v1-based fixture used for contract verification.",
+        "line": 137,
+        "observed": "Raw SQLite rows contain `score`, not `backend_score`/`backend_score_order`/`schema`, so end-to-end `search_corpus_grouped_recall()` output does not match Candidate v1. The existing conformance test only groups the pre-shaped fixture, masking this gap.",
+        "path": "session_search/search.py",
+        "quote": "            \"representative\": {key: value for key, value in row.items() if key != \"text\"},",
+        "trigger": "`search_corpus_grouped_recall()` is documented as a local reference implementation that groups recall candidates before the final Top-K, while the shared fixture `exact_text_grouping_v1.json` was updated to Candidate v1 shape."
+      },
+      {
+        "expected": "The contract's example group shape should align with the current shared fixture so implementors do not produce a deprecated `score`-only representative.",
+        "line": 25,
+        "observed": "The representative example still shows `\"score\": 0.42` and omits `schema`/`backend_score_order`, creating an inconsistency with the fixture and Candidate v1 contract.",
+        "path": "docs/exact-text-grouping-contract.md",
+        "quote": "    \"score\": 0.42",
+        "trigger": "The shared fixture `tests/fixtures/exact_text_grouping_v1.json` was updated in this change to use the Candidate v1 field names `backend_score` and `backend_score_order`, plus a `schema` envelope."
+      },
+      {
+        "expected": "Passing `null` or `undefined` explicitly should fail closed with the documented `GROUPS_INVALID` error, matching the typed validation intent.",
+        "line": 67,
+        "observed": "`mergeExactTextGroups(null)` evaluates `null.length` before validation and throws an untyped `TypeError` instead of `GROUPS_INVALID`.",
+        "path": "functions/grouping.mjs",
+        "quote": "export function mergeExactTextGroups(rankedGroups = [], resultLimit = rankedGroups.length) {",
+        "trigger": "Default parameter expression reads `rankedGroups.length` before the explicit validation on the next line."
+      },
+      {
+        "expected": "Invalid occurrence entries should fail closed with a clear grouping error rather than a low-level runtime exception.",
+        "line": 90,
+        "observed": "If an occurrence is `null` or `undefined`, `{ ...occurrence }` throws a `TypeError` with no actionable error code. The function also accepts non-object occurrence primitives silently.",
+        "path": "functions/grouping.mjs",
+        "quote": "    group.occurrences.push(...inputGroup.occurrences.map((occurrence) => ({ ...occurrence })));",
+        "trigger": "`validateGroup()` only checks that `group.occurrences` is an array and that the count matches; it never inspects individual occurrence elements."
+      }
+    ],
+    "unread_target_lines": {},
+    "unresolved": [
+      "The serverless grouped SQL shape (`score` field, no `schema`) is incompatible with the Candidate v1 shape assumed by the new shared fixture and `mergeExactTextGroups()` tests. Is an adapter planned between `search_generation_grouped_v1()` and the router merge, or should the SQL function be updated?",
+      "I could not execute the test suites (`functions/package.json` `npm test`, Python `unittest`) in this read-only sandbox; runtime verification of the new `mergeExactTextGroups()` tests and `search_corpus_grouped_recall()` behavior depends on those runs.",
+      "The local SQLite reference does not project to Candidate v1, so end-to-end `search_corpus_grouped_recall()` output shape is not covered by the new Candidate v1 fixture conformance test. A dedicated test or projector wiring would resolve the gap.",
+      "`_recall_candidate_rows()` validates `candidate_budget >= result_limit` but does not cap the budget (e.g., `min(300, 3 * limit)` used by the serverless SQL seam). This is pre-existing Python behavior, but explicit budget exposure makes the divergence more visible."
+    ]
+  },
+  "review_complete": false,
+  "run": "nanogpt-dsh-kimi-pr259-original-20261205",
+  "selected_turn": "65bc846fad251ac8eab28a55e73a1e4bd180a7c395ad28e7b84f6cbbf3d7d9ad",
+  "semantic_adjudication": "PENDING",
+  "source_pins": 301,
+  "stream_done": true,
+  "subsequent_turns": 0,
+  "target_lines_observed": 1356,
+  "target_lines_total": 1356,
+  "terminal_sha256": "73ee094385ad4b417510f28cce07e117aaf57dfadfa3e13bcb946031c288af6a",
+  "transport_error_class": null,
+  "transport_errors": [],
+  "turns_verified": 46
+}
