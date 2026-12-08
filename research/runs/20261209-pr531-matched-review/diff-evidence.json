@@ -1,0 +1,57 @@
+{
+  "source_head": "3f416558f10f1b2322d7423e6b74fd1411550773",
+  "original_final_sha256": "e1858ebeead12ae6e8d2200bf9139bb63bf33be9e31ab1424742968b85e373b7",
+  "diff_sha256": "4d50150ac73fd3acd3972053ec145ba34c5bdf3fe0a105c61127ea81af8b099b",
+  "exact_added_lines_mapped": 1007,
+  "diff_lines_delivered": 1031,
+  "diff_lines_total": 1031,
+  "claims": [
+    {
+      "finding": 1,
+      "path": "experiments/079-full-generation-generalization/probe.py",
+      "line": 164,
+      "diff_line": 328,
+      "exact_source_quote": true,
+      "exact_diff_delivered": true,
+      "direct_read_delivered": false
+    },
+    {
+      "finding": 2,
+      "path": "experiments/079-full-generation-generalization/probe.py",
+      "line": 76,
+      "diff_line": 240,
+      "exact_source_quote": true,
+      "exact_diff_delivered": true,
+      "direct_read_delivered": false
+    },
+    {
+      "finding": 3,
+      "path": "experiments/079-full-generation-generalization/probe.py",
+      "line": 368,
+      "diff_line": 532,
+      "exact_source_quote": true,
+      "exact_diff_delivered": true,
+      "direct_read_delivered": false
+    },
+    {
+      "finding": 4,
+      "path": "experiments/079-full-generation-generalization/probe.py",
+      "line": 389,
+      "diff_line": 553,
+      "exact_source_quote": true,
+      "exact_diff_delivered": true,
+      "direct_read_delivered": false
+    },
+    {
+      "finding": 5,
+      "path": "tests/test_experiment_079.py",
+      "line": 49,
+      "diff_line": 1001,
+      "exact_source_quote": true,
+      "exact_diff_delivered": true,
+      "direct_read_delivered": false
+    }
+  ],
+  "original_recovery_disposition": "RECOVERED_TEXT_NEEDS_REPAIR",
+  "semantic_adjudication": "PENDING"
+}

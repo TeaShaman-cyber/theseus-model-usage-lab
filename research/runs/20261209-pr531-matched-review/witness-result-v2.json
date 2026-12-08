@@ -1,0 +1,52 @@
+{
+  "batch_probe": [
+    [
+      "a",
+      "b"
+    ]
+  ],
+  "reference_batches": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ]
+  ],
+  "binomial_extreme": {
+    "implementation": 1.857035033560328e-16,
+    "integer_reference": 3.3881317890172014e-21,
+    "ratio": 54810.0
+  },
+  "published_comparisons": {
+    "semantic_vs_bm25_or": {
+      "p": 0.7744140625,
+      "both_missed": 48,
+      "rank_ties": 50
+    },
+    "semantic_vs_lexical_recall": {
+      "p": 0.021270751953125,
+      "both_missed": 50,
+      "rank_ties": 50
+    },
+    "semantic_vs_lexical_strict": {
+      "p": 6.103515625e-05,
+      "both_missed": 53,
+      "rank_ties": 53
+    }
+  },
+  "one_stratum_accepted": true,
+  "25_rows_same_stratum_accepted": true,
+  "empty_summary_rejected": true,
+  "one_stratum_summary_rejected": true,
+  "both_miss_tie_confirmed": true,
+  "published_extra_fields": [
+    "accepted_set_sha256",
+    "manifest_sha",
+    "matched_projection",
+    "panel",
+    "semantic_generation",
+    "semantic_source_generation"
+  ],
+  "network_calls": 0
+}
