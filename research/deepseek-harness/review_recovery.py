@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 
+from diff_evidence import delivered_diff_lines
 from live import unique_fields
 from repository_final import evaluate_final
 from repository_review import observed_reads
@@ -37,7 +38,7 @@ def verify_capture(receipt, wire, raw, terminal_bytes):
     return terminal
 
 
-def recover_turn(receipt, wire, raw, terminal_bytes, *, sources, targets, root):
+def recover_turn(receipt, wire, raw, terminal_bytes, *, sources, targets, root, diff_path=None):
     """Classify one verified selected turn without model dispatch."""
     terminal = verify_capture(receipt, wire, raw, terminal_bytes)
     result = {
@@ -74,6 +75,15 @@ def recover_turn(receipt, wire, raw, terminal_bytes, *, sources, targets, root):
     if not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
         raise ValueError("invalid message history")
     delivered = observed_reads(messages, sources, root=root)
+    if diff_path is not None:
+        direct_count = sum(len(delivered.get(p, ())) for p in targets)
+        diff = delivered_diff_lines(sources, diff_path, delivered.get(diff_path, set()))
+        result.update(direct_target_lines_observed=direct_count,
+                      diff_target_lines_observed=sum(len(diff.get(p, ())) for p in targets),
+                      diff_source=diff_path,
+                      diff_sha256=digest(sources[diff_path].encode()))
+        for path, lines in diff.items():
+            delivered.setdefault(path, set()).update(lines)
     assessment = evaluate_final(answer, sources, targets, delivered)
     result.update(original_final=answer, final_sha256=digest(answer.encode()),
                   normalization=assessment["normalization"],
@@ -95,7 +105,7 @@ def recover_turn(receipt, wire, raw, terminal_bytes, *, sources, targets, root):
     return result
 
 
-def recover_run(receipt, load_turn, *, sources, targets, root):
+def recover_run(receipt, load_turn, *, sources, targets, root, diff_path=None):
     """Read-only disposition of a run; load_turn is a trusted bounded loader."""
     turns = receipt["turns"]
     if not isinstance(turns, list) or not turns:
@@ -122,7 +132,7 @@ def recover_run(receipt, load_turn, *, sources, targets, root):
         if terminal["transport_error_class"]:
             errors.append({"turn": turn["id"], "class": terminal["transport_error_class"]})
         if i == selected:
-            result = recover_turn(turn, *data, sources=sources, targets=targets, root=root)
+            result = recover_turn(turn, *data, sources=sources, targets=targets, root=root, diff_path=diff_path)
     if original and result["original_final"] != original:
         raise ValueError("original final content mismatch")
     if result["disposition"] == "NO_FINAL_LOCAL" and any(

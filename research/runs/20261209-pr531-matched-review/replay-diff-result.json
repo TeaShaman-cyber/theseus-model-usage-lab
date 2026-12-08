@@ -1,0 +1,91 @@
+{
+  "archive_files_verified": 75,
+  "source_pins_verified": 642,
+  "original_receipt_sha256": "74f05402d2be31d87d9bbc33f4181a1fbc354e1de35e262593feef8bff96604b",
+  "original_disposition": "RECOVERED_TEXT_NEEDS_REPAIR",
+  "original_result_reproduced": true,
+  "recovered": {
+    "disposition": "RECOVERED_REVIEW",
+    "request_sha256": "bdc76acfbcab7b6090780688d6733868dad2a3a35388739e1dae81e2794e2a97",
+    "response_sha256": "73a0cfcec3428d1cef597f5061dfa6494aec50aa76f7e21c62c041ab47d8b055",
+    "terminal_sha256": "75c99112fd54a0cdf7b2e8614eb9b25d420f8d757fe2f561469692c5150f47e1",
+    "finish": "stop",
+    "stream_done": true,
+    "downstream_delivery": "WRITTEN",
+    "transport_error_class": null,
+    "semantic_adjudication": "PENDING",
+    "review": {
+      "coverage": "PARTIAL",
+      "unread_target_lines": {},
+      "findings": [
+        {
+          "path": "experiments/079-full-generation-generalization/probe.py",
+          "line": 164,
+          "quote": "        candidates = index._verify_batch(",
+          "trigger": "A Top10 whose selected MaxSim matrices together exceed the transport response cap (session_search/semantic_transport.py MAX_HTTP_RESPONSE = 4_000_000; each 512-token window is 512x384 floats). The next line passes `list(selected)` (all 10 keys) to one `index._read` call.",
+          "expected": "The production path MaxSimIndex.search reads selected matrices through `_batches(selected, expected)`, which splits reads at MAX_STREAM_WINDOWS=256 intervals and MAX_BATCH=128 keys, precisely to stay under the response cap. The probe docstring says it uses 'the same ... selected-matrix readback as MaxSimIndex.search'.",
+          "observed": "semantic_query_after_membership issues a single unbatched `_read` for all 10 matrices. If the payload exceeds the cap, the transport raises RuntimeError('QDRANT_HTTP_RESPONSE_LIMIT') and the whole run aborts with no per-case failure accounting; even when it fits, `backend_search_ms` (the 173 ms headline) measures a readback pattern that production does not use."
+        },
+        {
+          "path": "experiments/079-full-generation-generalization/probe.py",
+          "line": 76,
+          "quote": "        if row.get(\"target_stratum\") not in {\"short\", \"long\"}:",
+          "trigger": "A frozen panel row whose `target_stratum`/`language` labels disagree with the corpus row text (e.g. a 'short' row whose target exceeds 512 USER2 tokens), or a stratum with more than the preregistered cap of 24 rows.",
+          "expected": "Because every by-stratum and macro aggregate is keyed on these labels, the probe should recompute the stratum from the target text with the tokenizer it already loads in `run()` (RemoteUser2Encoder/load_tokenizer) and reject any stratum above the cap of 24, or at least assert the stratum counts against the README table.",
+          "observed": "validate_panel only checks the label vocabulary (lines 74-76) and pair/session uniqueness; it never checks labels against `target_row_id` text, never enforces the 24-per-stratum cap, and never checks `pair_key` against `query_text_sha`/`target_text_sha`. All macro_* values and the unequal-strata table therefore rest on unverified private labels."
+        },
+        {
+          "path": "experiments/079-full-generation-generalization/probe.py",
+          "line": 368,
+          "quote": "            outcomes[\"semantic_gain\" if s < o else \"semantic_loss\" if s > o else \"tie\"] += 1",
+          "trigger": "Both arms miss the frozen target at depth 10 (rank_at_10 is None for both, mapped to math.inf), which is the majority outcome.",
+          "expected": "A rank comparison that separates 'both hit at the same rank' from 'both missed', so the reported gain/loss/tie counts are not dominated by shared failures.",
+          "observed": "Both-miss is counted as a 'tie'. In result.json the semantic-vs-BM25 OR comparison has 50 ties while top10_discordance.neither is 48, so 48 of the 50 'ties' (and 50 of 53 versus recall, 53 of 53 versus strict) are cases where neither arm found the target. The README (line 109) reports these as 'gains / losses / ties were 12/7/50' without that qualification."
+        },
+        {
+          "path": "experiments/079-full-generation-generalization/probe.py",
+          "line": 389,
+          "quote": "        \"schema\": PUBLIC_SCHEMA,",
+          "trigger": "Run the probe and diff its stdout (the `_summarize` return value) against the committed experiments/079-full-generation-generalization/result.json.",
+          "expected": "The committed public artifact is reproducible from the code in the PR, or the assembly step that adds extra keys is committed and described.",
+          "observed": "result.json carries the PUBLIC_SCHEMA but contains keys `_summarize` never emits: accepted_set_sha256, manifest_sha, matched_projection, panel, semantic_generation, semantic_source_generation. No code in the repository writes these, so the published aggregate is a hand-assembled merge of the private result and the summary, and its extra fields cannot be regenerated or checked by any test. (Experiment 078's result.json follows the same composite pattern, so this may be an accepted convention, but it is undocumented for 079.)"
+        },
+        {
+          "path": "tests/test_experiment_079.py",
+          "line": 49,
+          "quote": "    def test_semantic_query_after_membership_does_not_rescan_membership(self):",
+          "trigger": "Regressions in the aggregation or paired-comparison logic, e.g. a swapped semantic_only/other_only count, a wrong discordant denominator, Holm applied to the wrong family, or a miscomputed macro mean.",
+          "expected": "Unit tests for `_summarize` (paired discordance table, exact binomial + Holm wiring, policy_diagnostic counts, micro vs macro aggregates), `top_metrics`, `median_value` and `_bm25_order`/`_build_bm25_reference`, since these produce every number in result.json.",
+          "observed": "The only tests cover validate_panel duplicates, macro_mean, one binomial/Holm value and the FakeIndex query body. `_summarize`, `top_metrics`, `median_value`, `_bm25_order` and `_build_bm25_reference` have no tests at all, even though tests/test_experiment_078.py already tested top_metrics, median_value and bm25_order for the same copied code. No test checks that `top10_holm_adjusted_p` is attached to the right comparison or that a stratum with zero rows raises MACRO_STRATA."
+        }
+      ],
+      "unresolved": [
+        "Panel construction (bounded question -> immediate reply eligibility, (query, target) dedupe from 6,650 to 2,223 pairs, SHA ordering, one pair per session, cap 24, no refill) is not in the repository; only the resulting counts in the README can be read, so the frozen rule cannot be verified from source.",
+        "The BM25 OR reference ranks 44,788 distinct texts while the lexical arms rank 131,411 occurrences before grouping, so the arms use different corpus statistics; the README discloses this, but the size of the effect on the semantic-vs-BM25 conclusion cannot be assessed without the private corpus.",
+        "Only strict's returned-group counts are reported in policy_diagnostic; whether bm25_or, lexical_recall or semantic ever returned fewer than DEPTH rows (which would silently count as target misses) is not exported, and result.json does not allow this to be determined.",
+        "Whether the single-batch matrix readback in semantic_query_after_membership actually stayed under the 4 MB response cap on the real run (the run completed, so presumably yes) cannot be confirmed because per-case response sizes are not recorded.",
+        "Latency comparability: the semantic arm excludes the 7.47 s membership preflight and includes a remote embedding call, while the lexical arms include per-call sqlite connection setup and BM25 excludes in-memory FTS construction. The README discloses each exclusion, but no arm measures the same cost boundary.",
+        "session_search/maxsim_matrix.verify_hit and the QdrantHTTPTransport request path were only partially inspected; the claim that semantic_query_after_membership's struct-pack query vector is byte-identical to qdrant_index.canonical was inferred from both using '<384f' packing but not traced through vector_blob line by line."
+      ]
+    },
+    "original_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"experiments/079-full-generation-generalization/probe.py\",\n      \"line\": 164,\n      \"quote\": \"        candidates = index._verify_batch(\",\n      \"trigger\": \"A Top10 whose selected MaxSim matrices together exceed the transport response cap (session_search/semantic_transport.py MAX_HTTP_RESPONSE = 4_000_000; each 512-token window is 512x384 floats). The next line passes `list(selected)` (all 10 keys) to one `index._read` call.\",\n      \"expected\": \"The production path MaxSimIndex.search reads selected matrices through `_batches(selected, expected)`, which splits reads at MAX_STREAM_WINDOWS=256 intervals and MAX_BATCH=128 keys, precisely to stay under the response cap. The probe docstring says it uses 'the same ... selected-matrix readback as MaxSimIndex.search'.\",\n      \"observed\": \"semantic_query_after_membership issues a single unbatched `_read` for all 10 matrices. If the payload exceeds the cap, the transport raises RuntimeError('QDRANT_HTTP_RESPONSE_LIMIT') and the whole run aborts with no per-case failure accounting; even when it fits, `backend_search_ms` (the 173 ms headline) measures a readback pattern that production does not use.\"\n    },\n    {\n      \"path\": \"experiments/079-full-generation-generalization/probe.py\",\n      \"line\": 76,\n      \"quote\": \"        if row.get(\\\"target_stratum\\\") not in {\\\"short\\\", \\\"long\\\"}:\",\n      \"trigger\": \"A frozen panel row whose `target_stratum`/`language` labels disagree with the corpus row text (e.g. a 'short' row whose target exceeds 512 USER2 tokens), or a stratum with more than the preregistered cap of 24 rows.\",\n      \"expected\": \"Because every by-stratum and macro aggregate is keyed on these labels, the probe should recompute the stratum from the target text with the tokenizer it already loads in `run()` (RemoteUser2Encoder/load_tokenizer) and reject any stratum above the cap of 24, or at least assert the stratum counts against the README table.\",\n      \"observed\": \"validate_panel only checks the label vocabulary (lines 74-76) and pair/session uniqueness; it never checks labels against `target_row_id` text, never enforces the 24-per-stratum cap, and never checks `pair_key` against `query_text_sha`/`target_text_sha`. All macro_* values and the unequal-strata table therefore rest on unverified private labels.\"\n    },\n    {\n      \"path\": \"experiments/079-full-generation-generalization/probe.py\",\n      \"line\": 368,\n      \"quote\": \"            outcomes[\\\"semantic_gain\\\" if s < o else \\\"semantic_loss\\\" if s > o else \\\"tie\\\"] += 1\",\n      \"trigger\": \"Both arms miss the frozen target at depth 10 (rank_at_10 is None for both, mapped to math.inf), which is the majority outcome.\",\n      \"expected\": \"A rank comparison that separates 'both hit at the same rank' from 'both missed', so the reported gain/loss/tie counts are not dominated by shared failures.\",\n      \"observed\": \"Both-miss is counted as a 'tie'. In result.json the semantic-vs-BM25 OR comparison has 50 ties while top10_discordance.neither is 48, so 48 of the 50 'ties' (and 50 of 53 versus recall, 53 of 53 versus strict) are cases where neither arm found the target. The README (line 109) reports these as 'gains / losses / ties were 12/7/50' without that qualification.\"\n    },\n    {\n      \"path\": \"experiments/079-full-generation-generalization/probe.py\",\n      \"line\": 389,\n      \"quote\": \"        \\\"schema\\\": PUBLIC_SCHEMA,\",\n      \"trigger\": \"Run the probe and diff its stdout (the `_summarize` return value) against the committed experiments/079-full-generation-generalization/result.json.\",\n      \"expected\": \"The committed public artifact is reproducible from the code in the PR, or the assembly step that adds extra keys is committed and described.\",\n      \"observed\": \"result.json carries the PUBLIC_SCHEMA but contains keys `_summarize` never emits: accepted_set_sha256, manifest_sha, matched_projection, panel, semantic_generation, semantic_source_generation. No code in the repository writes these, so the published aggregate is a hand-assembled merge of the private result and the summary, and its extra fields cannot be regenerated or checked by any test. (Experiment 078's result.json follows the same composite pattern, so this may be an accepted convention, but it is undocumented for 079.)\"\n    },\n    {\n      \"path\": \"tests/test_experiment_079.py\",\n      \"line\": 49,\n      \"quote\": \"    def test_semantic_query_after_membership_does_not_rescan_membership(self):\",\n      \"trigger\": \"Regressions in the aggregation or paired-comparison logic, e.g. a swapped semantic_only/other_only count, a wrong discordant denominator, Holm applied to the wrong family, or a miscomputed macro mean.\",\n      \"expected\": \"Unit tests for `_summarize` (paired discordance table, exact binomial + Holm wiring, policy_diagnostic counts, micro vs macro aggregates), `top_metrics`, `median_value` and `_bm25_order`/`_build_bm25_reference`, since these produce every number in result.json.\",\n      \"observed\": \"The only tests cover validate_panel duplicates, macro_mean, one binomial/Holm value and the FakeIndex query body. `_summarize`, `top_metrics`, `median_value`, `_bm25_order` and `_build_bm25_reference` have no tests at all, even though tests/test_experiment_078.py already tested top_metrics, median_value and bm25_order for the same copied code. No test checks that `top10_holm_adjusted_p` is attached to the right comparison or that a stratum with zero rows raises MACRO_STRATA.\"\n    }\n  ],\n  \"unresolved\": [\n    \"Panel construction (bounded question -> immediate reply eligibility, (query, target) dedupe from 6,650 to 2,223 pairs, SHA ordering, one pair per session, cap 24, no refill) is not in the repository; only the resulting counts in the README can be read, so the frozen rule cannot be verified from source.\",\n    \"The BM25 OR reference ranks 44,788 distinct texts while the lexical arms rank 131,411 occurrences before grouping, so the arms use different corpus statistics; the README discloses this, but the size of the effect on the semantic-vs-BM25 conclusion cannot be assessed without the private corpus.\",\n    \"Only strict's returned-group counts are reported in policy_diagnostic; whether bm25_or, lexical_recall or semantic ever returned fewer than DEPTH rows (which would silently count as target misses) is not exported, and result.json does not allow this to be determined.\",\n    \"Whether the single-batch matrix readback in semantic_query_after_membership actually stayed under the 4 MB response cap on the real run (the run completed, so presumably yes) cannot be confirmed because per-case response sizes are not recorded.\",\n    \"Latency comparability: the semantic arm excludes the 7.47 s membership preflight and includes a remote embedding call, while the lexical arms include per-call sqlite connection setup and BM25 excludes in-memory FTS construction. The README discloses each exclusion, but no arm measures the same cost boundary.\",\n    \"session_search/maxsim_matrix.verify_hit and the QdrantHTTPTransport request path were only partially inspected; the claim that semantic_query_after_membership's struct-pack query vector is byte-identical to qdrant_index.canonical was inferred from both using '<384f' packing but not traced through vector_blob line by line.\"\n  ]\n}\n```",
+    "normalization": "single_fence",
+    "diagnostic": null,
+    "direct_target_lines_observed": 0,
+    "diff_target_lines_observed": 1007,
+    "diff_source": "review.diff",
+    "diff_sha256": "4d50150ac73fd3acd3972053ec145ba34c5bdf3fe0a105c61127ea81af8b099b",
+    "final_sha256": "e1858ebeead12ae6e8d2200bf9139bb63bf33be9e31ab1424742968b85e373b7",
+    "target_lines_observed": 1007,
+    "target_lines_total": 1007,
+    "original_status": "COMPLETED",
+    "selected_turn": "eb77a88d39cc82c67b03b4e85284051e0af3e4047c2bb10469fc735cc8c4a731",
+    "subsequent_turns": 0,
+    "turns_verified": 8,
+    "transport_errors": [],
+    "continuation_allowed": false,
+    "review_complete": false,
+    "billing_status": "NOT_RECONCILED"
+  },
+  "inference_calls": 0
+}
