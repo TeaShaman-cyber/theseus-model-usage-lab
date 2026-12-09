@@ -1,0 +1,692 @@
+{
+  "files": [
+    {
+      "path": "protocol_fixture.py",
+      "sha256": "0fa0e843a2806ec3f99493d34faa0f40645afbe06335f143f4d57b1c2510461d",
+      "bytes": 5979
+    },
+    {
+      "path": "protocol_truncation.py",
+      "sha256": "d317e4168620de76f44e6b4dd44c3338514e5929edb5c5524c893d3283d7b233",
+      "bytes": 4197
+    },
+    {
+      "path": "protocol-fixture/direct/.session.trace/blobs.jsonl",
+      "sha256": "9fb8fcd8c01463b6d223014204f0ec196fffbfb6c377a0c1140d5bad643d0377",
+      "bytes": 4198
+    },
+    {
+      "path": "protocol-fixture/direct/.session.trace/requests.jsonl",
+      "sha256": "b1c80512805a03d061c9e8b3ee045473a820fe338878d1502aa5d0fcc2712730",
+      "bytes": 1785
+    },
+    {
+      "path": "protocol-fixture/direct/provider-observed.json",
+      "sha256": "e2a939a3bb701b1dede75bc7ff31760f254d6eacc1d8cc01dca838af13d10b93",
+      "bytes": 8312
+    },
+    {
+      "path": "protocol-fixture/direct/session/.state/meta.json",
+      "sha256": "4b623ae5a0f06dc30340dd841071ba9f05ce6a820060c95680c2207955d7da13",
+      "bytes": 861
+    },
+    {
+      "path": "protocol-fixture/direct/session/.state/session.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-fixture/direct/session/.state/transcript.last_good.json",
+      "sha256": "4476db5b69f82646dfc6507dd97483682434c4d9fa999841f18426f77de2449f",
+      "bytes": 956
+    },
+    {
+      "path": "protocol-fixture/direct/session/config.json",
+      "sha256": "bd1823d38d8b8c2eeef794b4c2dffd5969f6670367f6c5d8f59c2f7cc79362fd",
+      "bytes": 626
+    },
+    {
+      "path": "protocol-fixture/direct/session/log/harness.log",
+      "sha256": "96e56ef46e26e3098680718ed9eaaffecdc39b1494df9ecc20f9de8d188cdc1e",
+      "bytes": 387
+    },
+    {
+      "path": "protocol-fixture/direct/session/log/journal.jsonl",
+      "sha256": "b02715e7094290307d1cc3952b8c825f51c739a2b362bcfcbf50fd58ebb4a7b3",
+      "bytes": 1385
+    },
+    {
+      "path": "protocol-fixture/direct/session/log/outputs/t001_c1.txt",
+      "sha256": "333c9efc02fa282daa713c99d781f08c214104691df0e77898ee76d693ec522a",
+      "bytes": 40
+    },
+    {
+      "path": "protocol-fixture/direct/session/log/result.md",
+      "sha256": "ba856d9c01bee56e3665c568dba15744789f51783318350d73c9216f63f45f52",
+      "bytes": 27
+    },
+    {
+      "path": "protocol-fixture/direct/session/prompt.md",
+      "sha256": "aea7a9a804c2c1fa32fc42b90b36dd4cc49cc320afddf1f8ea624766e010802c",
+      "bytes": 1152
+    },
+    {
+      "path": "protocol-fixture/direct/session/task.md",
+      "sha256": "de605f59a274551c63b47ab7f6a6b0d2620d6b1508fa1de56111342f6eff9562",
+      "bytes": 69
+    },
+    {
+      "path": "protocol-fixture/direct/session/transcript.json",
+      "sha256": "4476db5b69f82646dfc6507dd97483682434c4d9fa999841f18426f77de2449f",
+      "bytes": 956
+    },
+    {
+      "path": "protocol-fixture/direct/stderr.txt",
+      "sha256": "96e56ef46e26e3098680718ed9eaaffecdc39b1494df9ecc20f9de8d188cdc1e",
+      "bytes": 387
+    },
+    {
+      "path": "protocol-fixture/direct/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-fixture/direct/work/example.txt",
+      "sha256": "465bd2f106994ee534def3eda9bcd8f0db95f6847bb11a6b590910c006f2817d",
+      "bytes": 22
+    },
+    {
+      "path": "protocol-fixture/relay/.session.trace/blobs.jsonl",
+      "sha256": "009fed92be6ed1f231da996f57b599ad53405987224bd46d092dc1257548276c",
+      "bytes": 4196
+    },
+    {
+      "path": "protocol-fixture/relay/.session.trace/requests.jsonl",
+      "sha256": "8f54b624013287d194cb768343c163b7ccfb5b4e6707704f333ba80ff2b52c50",
+      "bytes": 1784
+    },
+    {
+      "path": "protocol-fixture/relay/calls.json",
+      "sha256": "4ecd30895d17c5cdc5a48831fcfc8f2df8dbaead388f035ec4fd84b3b7f9f30f",
+      "bytes": 1909
+    },
+    {
+      "path": "protocol-fixture/relay/custody/36985be6e879389bdc0d528bbe11beefdb34030bdc8950e84c42c7fa2baa5e5f/dispatch-reservation.json",
+      "sha256": "fe583e5c9c1b55a72104a66ba4400776908fa3370af5d2f32e9b2050724d6b5e",
+      "bytes": 318
+    },
+    {
+      "path": "protocol-fixture/relay/custody/36985be6e879389bdc0d528bbe11beefdb34030bdc8950e84c42c7fa2baa5e5f/native-request.json",
+      "sha256": "d89e516735350a2f2ceb866e3fd0aa5a973916ef9e5ce18b66cfcb6b7ae505dd",
+      "bytes": 3309
+    },
+    {
+      "path": "protocol-fixture/relay/custody/36985be6e879389bdc0d528bbe11beefdb34030bdc8950e84c42c7fa2baa5e5f/provider-request.json",
+      "sha256": "d89e516735350a2f2ceb866e3fd0aa5a973916ef9e5ce18b66cfcb6b7ae505dd",
+      "bytes": 3309
+    },
+    {
+      "path": "protocol-fixture/relay/custody/36985be6e879389bdc0d528bbe11beefdb34030bdc8950e84c42c7fa2baa5e5f/provider-response-meta.json",
+      "sha256": "8aa0d4d02a4f695e6feddd6f743f192d42f5b3e31247b87b02b260a556012825",
+      "bytes": 131
+    },
+    {
+      "path": "protocol-fixture/relay/custody/36985be6e879389bdc0d528bbe11beefdb34030bdc8950e84c42c7fa2baa5e5f/provider-response.sse",
+      "sha256": "7aa8725bd14cc3a97f34931a0744a4912929cd3f3d1a7bcd85a39777bcfadea2",
+      "bytes": 763
+    },
+    {
+      "path": "protocol-fixture/relay/custody/36985be6e879389bdc0d528bbe11beefdb34030bdc8950e84c42c7fa2baa5e5f/wire-terminal.json",
+      "sha256": "95696f7861c4ff80f8036f091929b2b3541d29d3480ff75d0bef9b578f4f1dcb",
+      "bytes": 423
+    },
+    {
+      "path": "protocol-fixture/relay/custody/36985be6e879389bdc0d528bbe11beefdb34030bdc8950e84c42c7fa2baa5e5f/wire-timing.jsonl",
+      "sha256": "8767d34c3e0634823227db4015ebf03f5bb841e6ed21109766036c8e4e7827b2",
+      "bytes": 973
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/dispatch-reservation.json",
+      "sha256": "f7c5da4e93fae3aca4ab3184e7f03eff6f34ab49123f82fa49447f170d391bae",
+      "bytes": 318
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/native-request.json",
+      "sha256": "4f6ca26244c81afc6d64f981e6a5cfabde36daad736408522513b19c9ed030c0",
+      "bytes": 3821
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/provider-final.json",
+      "sha256": "62817c39e781ed744fd4461a9ef52c73cb0905c226de99d593ab92e45bc6abda",
+      "bytes": 736
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/provider-request.json",
+      "sha256": "4f6ca26244c81afc6d64f981e6a5cfabde36daad736408522513b19c9ed030c0",
+      "bytes": 3821
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/provider-response-meta.json",
+      "sha256": "8aa0d4d02a4f695e6feddd6f743f192d42f5b3e31247b87b02b260a556012825",
+      "bytes": 131
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/provider-response.sse",
+      "sha256": "33b0c32701e227646bf93e13d179b193aebc98ab1e4451bd0488af9386b131d6",
+      "bytes": 405
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/wire-terminal.json",
+      "sha256": "f3996a78c636310782677ae3c41df9af66c8570f06e68e1b5e94aa2723679fbe",
+      "bytes": 407
+    },
+    {
+      "path": "protocol-fixture/relay/custody/7229cc3e82e22483b717210b034b3ceef25bafb01ae5a7e3859cf2cbd1c6081c/wire-timing.jsonl",
+      "sha256": "1a9dd283b088725b85c7c0e9adca3909d544ee8c4a6a07d2630b5b728ed72404",
+      "bytes": 618
+    },
+    {
+      "path": "protocol-fixture/relay/provider-observed.json",
+      "sha256": "c4a88ba6ff3100c66834c4546a889d9cf5f9ac1b1efb4e281e7047e4fd821fbe",
+      "bytes": 8308
+    },
+    {
+      "path": "protocol-fixture/relay/session/.state/meta.json",
+      "sha256": "372f58147a640e67613dc7bad2ab15dd031cc0cf9799960c4fdc41f3300149e1",
+      "bytes": 860
+    },
+    {
+      "path": "protocol-fixture/relay/session/.state/session.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-fixture/relay/session/.state/transcript.last_good.json",
+      "sha256": "4476db5b69f82646dfc6507dd97483682434c4d9fa999841f18426f77de2449f",
+      "bytes": 956
+    },
+    {
+      "path": "protocol-fixture/relay/session/config.json",
+      "sha256": "9daa42a363801e95355b8b17d2d27b1f22ff2895b8108ada4e88adc5b8736564",
+      "bytes": 625
+    },
+    {
+      "path": "protocol-fixture/relay/session/log/harness.log",
+      "sha256": "9d4236e250184a7cfd9938b79d2c84fe318a0028f72b23907a9ede5c5e2e7abe",
+      "bytes": 387
+    },
+    {
+      "path": "protocol-fixture/relay/session/log/journal.jsonl",
+      "sha256": "25c227f55d5a99985b52a79e3562d7391403ea9c4d5ec9b745d2ad4e4b9acb61",
+      "bytes": 1384
+    },
+    {
+      "path": "protocol-fixture/relay/session/log/outputs/t001_c1.txt",
+      "sha256": "333c9efc02fa282daa713c99d781f08c214104691df0e77898ee76d693ec522a",
+      "bytes": 40
+    },
+    {
+      "path": "protocol-fixture/relay/session/log/result.md",
+      "sha256": "ba856d9c01bee56e3665c568dba15744789f51783318350d73c9216f63f45f52",
+      "bytes": 27
+    },
+    {
+      "path": "protocol-fixture/relay/session/prompt.md",
+      "sha256": "aea7a9a804c2c1fa32fc42b90b36dd4cc49cc320afddf1f8ea624766e010802c",
+      "bytes": 1152
+    },
+    {
+      "path": "protocol-fixture/relay/session/task.md",
+      "sha256": "de605f59a274551c63b47ab7f6a6b0d2620d6b1508fa1de56111342f6eff9562",
+      "bytes": 69
+    },
+    {
+      "path": "protocol-fixture/relay/session/transcript.json",
+      "sha256": "4476db5b69f82646dfc6507dd97483682434c4d9fa999841f18426f77de2449f",
+      "bytes": 956
+    },
+    {
+      "path": "protocol-fixture/relay/stderr.txt",
+      "sha256": "9d4236e250184a7cfd9938b79d2c84fe318a0028f72b23907a9ede5c5e2e7abe",
+      "bytes": 387
+    },
+    {
+      "path": "protocol-fixture/relay/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-fixture/relay/work/example.txt",
+      "sha256": "465bd2f106994ee534def3eda9bcd8f0db95f6847bb11a6b590910c006f2817d",
+      "bytes": 22
+    },
+    {
+      "path": "protocol-fixture/report.json",
+      "sha256": "a7593706abfcfb4e71bca485399b9e16cae7cdeccf06ebe440a53826b3aa45aa",
+      "bytes": 937
+    },
+    {
+      "path": "protocol-truncation/direct/.session.trace/blobs.jsonl",
+      "sha256": "78f6e6f053c21f74ac14899a67dbc41593eef16548eab1eb040b6fa903d63dca",
+      "bytes": 3449
+    },
+    {
+      "path": "protocol-truncation/direct/.session.trace/requests.jsonl",
+      "sha256": "dd3f448fc5becf8dfb6e0026600b80775ade4bb7f2c5099d2cef5de390b3d7d3",
+      "bytes": 710
+    },
+    {
+      "path": "protocol-truncation/direct/provider-emitted.sse",
+      "sha256": "73bec7b0f6067bbdb0e095bd17140c4a8a7f45e8cdf45ae3a56964fff4976a12",
+      "bytes": 166
+    },
+    {
+      "path": "protocol-truncation/direct/provider-observed.json",
+      "sha256": "eb6c87face63be7781ba646789417d7fc369419bb19030ba5c724872d9fa49b8",
+      "bytes": 3279
+    },
+    {
+      "path": "protocol-truncation/direct/session/.state/meta.json",
+      "sha256": "e7a9d201fdd80387051b8bea4db459c673349339a3f253a07b70fddc38147d79",
+      "bytes": 850
+    },
+    {
+      "path": "protocol-truncation/direct/session/.state/session.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-truncation/direct/session/.state/transcript.last_good.json",
+      "sha256": "a12037b63ffd2ad696ec162440b55779ef5d8025377b674c490796ca6d57d26c",
+      "bytes": 303
+    },
+    {
+      "path": "protocol-truncation/direct/session/config.json",
+      "sha256": "55d719557a3fa332140b4cc9e38fe18d2a9301253bd7b0664a4de8460492252a",
+      "bytes": 629
+    },
+    {
+      "path": "protocol-truncation/direct/session/log/harness.log",
+      "sha256": "bffe3777682c62240d96d26435b56b49120339a20695e90f08efdb55c0e0ce68",
+      "bytes": 247
+    },
+    {
+      "path": "protocol-truncation/direct/session/log/journal.jsonl",
+      "sha256": "53c44d5ed4d59df282c2247585e1d946062db876f0f08c669a4e3a9b5f58dcdc",
+      "bytes": 506
+    },
+    {
+      "path": "protocol-truncation/direct/session/log/result.md",
+      "sha256": "9a39c1fe5e23466d58e9d72e9fdd182971937813e0732cb441d3d40d20ba401b",
+      "bytes": 31
+    },
+    {
+      "path": "protocol-truncation/direct/session/prompt.md",
+      "sha256": "aea7a9a804c2c1fa32fc42b90b36dd4cc49cc320afddf1f8ea624766e010802c",
+      "bytes": 1152
+    },
+    {
+      "path": "protocol-truncation/direct/session/task.md",
+      "sha256": "90224528fc1ccce2a73d318f3545f7db584df115832f457758bb093da287d6bb",
+      "bytes": 31
+    },
+    {
+      "path": "protocol-truncation/direct/session/transcript.json",
+      "sha256": "a12037b63ffd2ad696ec162440b55779ef5d8025377b674c490796ca6d57d26c",
+      "bytes": 303
+    },
+    {
+      "path": "protocol-truncation/direct/stderr.txt",
+      "sha256": "bffe3777682c62240d96d26435b56b49120339a20695e90f08efdb55c0e0ce68",
+      "bytes": 247
+    },
+    {
+      "path": "protocol-truncation/direct/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-truncation/relay/.session.trace/blobs.jsonl",
+      "sha256": "6c7a4c05c431feef9c702c6b3573b9e9dbde6632b54779b7fd62cf3190f9b802",
+      "bytes": 3447
+    },
+    {
+      "path": "protocol-truncation/relay/.session.trace/requests.jsonl",
+      "sha256": "010bb0a619383a5e7996a5c1d76c645d2b1354ffabfa1990adc40656cb4cbe86",
+      "bytes": 577
+    },
+    {
+      "path": "protocol-truncation/relay/custody/4716cb5fa564589faa02a1cc60423adeed46fe8271a1c5fe0b0e4dfca3e4bf4f/dispatch-reservation.json",
+      "sha256": "f3169adb0e7eb26a3588566056efcdf3f170369248f28d0665f00f6155ab0426",
+      "bytes": 318
+    },
+    {
+      "path": "protocol-truncation/relay/custody/4716cb5fa564589faa02a1cc60423adeed46fe8271a1c5fe0b0e4dfca3e4bf4f/native-request.json",
+      "sha256": "d3455593b9e27547400f233e9e053d3944b90ef915b71cb010fe4296f30a391c",
+      "bytes": 3277
+    },
+    {
+      "path": "protocol-truncation/relay/custody/4716cb5fa564589faa02a1cc60423adeed46fe8271a1c5fe0b0e4dfca3e4bf4f/provider-request.json",
+      "sha256": "d3455593b9e27547400f233e9e053d3944b90ef915b71cb010fe4296f30a391c",
+      "bytes": 3277
+    },
+    {
+      "path": "protocol-truncation/relay/custody/4716cb5fa564589faa02a1cc60423adeed46fe8271a1c5fe0b0e4dfca3e4bf4f/provider-response-meta.json",
+      "sha256": "72c606381c85956936b4b9536893813b634ef3342fc936a81630062470e2ccb1",
+      "bytes": 132
+    },
+    {
+      "path": "protocol-truncation/relay/custody/4716cb5fa564589faa02a1cc60423adeed46fe8271a1c5fe0b0e4dfca3e4bf4f/provider-response.sse",
+      "sha256": "73bec7b0f6067bbdb0e095bd17140c4a8a7f45e8cdf45ae3a56964fff4976a12",
+      "bytes": 166
+    },
+    {
+      "path": "protocol-truncation/relay/custody/4716cb5fa564589faa02a1cc60423adeed46fe8271a1c5fe0b0e4dfca3e4bf4f/wire-terminal.json",
+      "sha256": "ed1de128e22de76dc48117ae10e1593a52e231b38413ad2aff1bb8d0caf5ef89",
+      "bytes": 389
+    },
+    {
+      "path": "protocol-truncation/relay/custody/4716cb5fa564589faa02a1cc60423adeed46fe8271a1c5fe0b0e4dfca3e4bf4f/wire-timing.jsonl",
+      "sha256": "16f6fb5b9fd53ea05bf30ee40165d3735c9f83754992f21c7d6f5b6b46e6ad27",
+      "bytes": 350
+    },
+    {
+      "path": "protocol-truncation/relay/provider-emitted.sse",
+      "sha256": "73bec7b0f6067bbdb0e095bd17140c4a8a7f45e8cdf45ae3a56964fff4976a12",
+      "bytes": 166
+    },
+    {
+      "path": "protocol-truncation/relay/provider-observed.json",
+      "sha256": "d3455593b9e27547400f233e9e053d3944b90ef915b71cb010fe4296f30a391c",
+      "bytes": 3277
+    },
+    {
+      "path": "protocol-truncation/relay/session/.state/meta.json",
+      "sha256": "ce861d3d5b135e8d974f5fef0df3ae8ad458d6fc43b2d049f9f83467306040a8",
+      "bytes": 908
+    },
+    {
+      "path": "protocol-truncation/relay/session/.state/session.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-truncation/relay/session/.state/transcript.last_good.json",
+      "sha256": "955b9e20367c9d5518c48de553c1acdbff24327c7cc2bfe1e36e827ef04d1570",
+      "bytes": 95
+    },
+    {
+      "path": "protocol-truncation/relay/session/config.json",
+      "sha256": "5ce4945c9239807a60fa5ab933e07fce462a6643ab36e9af5a98c2b4b9ca4259",
+      "bytes": 628
+    },
+    {
+      "path": "protocol-truncation/relay/session/log/harness.log",
+      "sha256": "fcc6e815cd7b71dd62e28b02960489aafa0645ef6ba54dc3d829cc4cc2c1bfd6",
+      "bytes": 235
+    },
+    {
+      "path": "protocol-truncation/relay/session/log/journal.jsonl",
+      "sha256": "ad67522d53202bf9610f97832a507b204fc346dc4e3323c128aaae4cfe7921c6",
+      "bytes": 165
+    },
+    {
+      "path": "protocol-truncation/relay/session/log/result.md",
+      "sha256": "247af6ddd0ecd95ca0796cef3882659f6ad358d8586bb662893175d6fed470a7",
+      "bytes": 89
+    },
+    {
+      "path": "protocol-truncation/relay/session/prompt.md",
+      "sha256": "aea7a9a804c2c1fa32fc42b90b36dd4cc49cc320afddf1f8ea624766e010802c",
+      "bytes": 1152
+    },
+    {
+      "path": "protocol-truncation/relay/session/task.md",
+      "sha256": "90224528fc1ccce2a73d318f3545f7db584df115832f457758bb093da287d6bb",
+      "bytes": 31
+    },
+    {
+      "path": "protocol-truncation/relay/session/transcript.json",
+      "sha256": "955b9e20367c9d5518c48de553c1acdbff24327c7cc2bfe1e36e827ef04d1570",
+      "bytes": 95
+    },
+    {
+      "path": "protocol-truncation/relay/stderr.txt",
+      "sha256": "fcc6e815cd7b71dd62e28b02960489aafa0645ef6ba54dc3d829cc4cc2c1bfd6",
+      "bytes": 235
+    },
+    {
+      "path": "protocol-truncation/relay/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "protocol-truncation/report.json",
+      "sha256": "c0cc61e28df98d61a7166628d7894284eefcff1c9bf78778025f9e8971d711b8",
+      "bytes": 460
+    }
+  ],
+  "bytes": 106193,
+  "upstream_runtime_pins": [
+    {
+      "path": "protocol-fixture/direct/session/src/__init__.py",
+      "bytes": 101,
+      "sha256": "23cca71ed66bbd86eeef4b75359163caac7aab2e26e61f5d07c6cfe74d549b58"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/agent.py",
+      "bytes": 101238,
+      "sha256": "73fa31e0d45c6480bc53ad09e182e6d06c1a6a23df5ecac4b2bf84dd38a5f65f"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/auth.py",
+      "bytes": 24070,
+      "sha256": "df0e66790753083bb2bbb4ef14402205378674032ba8fcaced97605add71721a"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/calltrace.py",
+      "bytes": 9157,
+      "sha256": "3c5a169fbcd62eae40617717a2c4673092ba7cf2116e92784066eac128b694f9"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/compaction.py",
+      "bytes": 12091,
+      "sha256": "0ad7fe3786ed42e9aea368d79c4ed0f330bfb518df3a8bb27e22bb02561f1188"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/copilot.py",
+      "bytes": 8218,
+      "sha256": "0f3639d06bfc57b418cf65a68166c279daf1096ac00706dcaf95a33d0fc93d9a"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/progress.py",
+      "bytes": 2394,
+      "sha256": "25f60499c29b53dd9c724105b07adda95262461de8b622378760844184957542"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/providers.py",
+      "bytes": 95215,
+      "sha256": "fb3f377a9054613d1348d32ae5ff649f5550bb0bf7a704bee7a7f4a97c3db5ab"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/run.sh",
+      "bytes": 254,
+      "sha256": "0e0ae3288170e771264ab5fd822e1a58204671f8b59b16194acaeb37effa1a0c"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/shellenv.py",
+      "bytes": 2102,
+      "sha256": "05350892dd6ba03e971f3a09627491728dc404ef2c740a5a6212248aab5fdeff"
+    },
+    {
+      "path": "protocol-fixture/direct/session/src/wsclient.py",
+      "bytes": 8990,
+      "sha256": "fd24c9e236e3ffc841ce02cdf85473a56d2e3a212c88fd365bbb4024ae2e5821"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/__init__.py",
+      "bytes": 101,
+      "sha256": "23cca71ed66bbd86eeef4b75359163caac7aab2e26e61f5d07c6cfe74d549b58"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/agent.py",
+      "bytes": 101238,
+      "sha256": "73fa31e0d45c6480bc53ad09e182e6d06c1a6a23df5ecac4b2bf84dd38a5f65f"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/auth.py",
+      "bytes": 24070,
+      "sha256": "df0e66790753083bb2bbb4ef14402205378674032ba8fcaced97605add71721a"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/calltrace.py",
+      "bytes": 9157,
+      "sha256": "3c5a169fbcd62eae40617717a2c4673092ba7cf2116e92784066eac128b694f9"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/compaction.py",
+      "bytes": 12091,
+      "sha256": "0ad7fe3786ed42e9aea368d79c4ed0f330bfb518df3a8bb27e22bb02561f1188"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/copilot.py",
+      "bytes": 8218,
+      "sha256": "0f3639d06bfc57b418cf65a68166c279daf1096ac00706dcaf95a33d0fc93d9a"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/progress.py",
+      "bytes": 2394,
+      "sha256": "25f60499c29b53dd9c724105b07adda95262461de8b622378760844184957542"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/providers.py",
+      "bytes": 95215,
+      "sha256": "fb3f377a9054613d1348d32ae5ff649f5550bb0bf7a704bee7a7f4a97c3db5ab"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/run.sh",
+      "bytes": 254,
+      "sha256": "0e0ae3288170e771264ab5fd822e1a58204671f8b59b16194acaeb37effa1a0c"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/shellenv.py",
+      "bytes": 2102,
+      "sha256": "05350892dd6ba03e971f3a09627491728dc404ef2c740a5a6212248aab5fdeff"
+    },
+    {
+      "path": "protocol-fixture/relay/session/src/wsclient.py",
+      "bytes": 8990,
+      "sha256": "fd24c9e236e3ffc841ce02cdf85473a56d2e3a212c88fd365bbb4024ae2e5821"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/__init__.py",
+      "bytes": 101,
+      "sha256": "23cca71ed66bbd86eeef4b75359163caac7aab2e26e61f5d07c6cfe74d549b58"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/agent.py",
+      "bytes": 101238,
+      "sha256": "73fa31e0d45c6480bc53ad09e182e6d06c1a6a23df5ecac4b2bf84dd38a5f65f"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/auth.py",
+      "bytes": 24070,
+      "sha256": "df0e66790753083bb2bbb4ef14402205378674032ba8fcaced97605add71721a"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/calltrace.py",
+      "bytes": 9157,
+      "sha256": "3c5a169fbcd62eae40617717a2c4673092ba7cf2116e92784066eac128b694f9"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/compaction.py",
+      "bytes": 12091,
+      "sha256": "0ad7fe3786ed42e9aea368d79c4ed0f330bfb518df3a8bb27e22bb02561f1188"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/copilot.py",
+      "bytes": 8218,
+      "sha256": "0f3639d06bfc57b418cf65a68166c279daf1096ac00706dcaf95a33d0fc93d9a"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/progress.py",
+      "bytes": 2394,
+      "sha256": "25f60499c29b53dd9c724105b07adda95262461de8b622378760844184957542"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/providers.py",
+      "bytes": 95215,
+      "sha256": "fb3f377a9054613d1348d32ae5ff649f5550bb0bf7a704bee7a7f4a97c3db5ab"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/run.sh",
+      "bytes": 254,
+      "sha256": "0e0ae3288170e771264ab5fd822e1a58204671f8b59b16194acaeb37effa1a0c"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/shellenv.py",
+      "bytes": 2102,
+      "sha256": "05350892dd6ba03e971f3a09627491728dc404ef2c740a5a6212248aab5fdeff"
+    },
+    {
+      "path": "protocol-truncation/direct/session/src/wsclient.py",
+      "bytes": 8990,
+      "sha256": "fd24c9e236e3ffc841ce02cdf85473a56d2e3a212c88fd365bbb4024ae2e5821"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/__init__.py",
+      "bytes": 101,
+      "sha256": "23cca71ed66bbd86eeef4b75359163caac7aab2e26e61f5d07c6cfe74d549b58"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/agent.py",
+      "bytes": 101238,
+      "sha256": "73fa31e0d45c6480bc53ad09e182e6d06c1a6a23df5ecac4b2bf84dd38a5f65f"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/auth.py",
+      "bytes": 24070,
+      "sha256": "df0e66790753083bb2bbb4ef14402205378674032ba8fcaced97605add71721a"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/calltrace.py",
+      "bytes": 9157,
+      "sha256": "3c5a169fbcd62eae40617717a2c4673092ba7cf2116e92784066eac128b694f9"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/compaction.py",
+      "bytes": 12091,
+      "sha256": "0ad7fe3786ed42e9aea368d79c4ed0f330bfb518df3a8bb27e22bb02561f1188"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/copilot.py",
+      "bytes": 8218,
+      "sha256": "0f3639d06bfc57b418cf65a68166c279daf1096ac00706dcaf95a33d0fc93d9a"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/progress.py",
+      "bytes": 2394,
+      "sha256": "25f60499c29b53dd9c724105b07adda95262461de8b622378760844184957542"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/providers.py",
+      "bytes": 95215,
+      "sha256": "fb3f377a9054613d1348d32ae5ff649f5550bb0bf7a704bee7a7f4a97c3db5ab"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/run.sh",
+      "bytes": 254,
+      "sha256": "0e0ae3288170e771264ab5fd822e1a58204671f8b59b16194acaeb37effa1a0c"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/shellenv.py",
+      "bytes": 2102,
+      "sha256": "05350892dd6ba03e971f3a09627491728dc404ef2c740a5a6212248aab5fdeff"
+    },
+    {
+      "path": "protocol-truncation/relay/session/src/wsclient.py",
+      "bytes": 8990,
+      "sha256": "fd24c9e236e3ffc841ce02cdf85473a56d2e3a212c88fd365bbb4024ae2e5821"
+    }
+  ]
+}

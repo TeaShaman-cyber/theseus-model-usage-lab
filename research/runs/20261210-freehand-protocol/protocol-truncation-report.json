@@ -1,0 +1,22 @@
+{
+  "kind": "scripted malformed protocol, no inference",
+  "arms": [
+    {
+      "arm": "direct",
+      "native_status": "done",
+      "exit": 0,
+      "provider_requests": 1,
+      "native_accepted_final": true
+    },
+    {
+      "arm": "relay",
+      "native_status": "error",
+      "exit": 1,
+      "provider_requests": 1,
+      "native_accepted_final": false,
+      "terminal": false,
+      "durable_final": false,
+      "wire_preserved": true
+    }
+  ]
+}

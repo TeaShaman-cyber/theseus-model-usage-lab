@@ -1,0 +1,34 @@
+{
+  "kind": "offline scripted fixture, no real model calls",
+  "upstream": "114545c3dfeaaa4c89a002c44178c88658ffd7d1",
+  "relay": "4428213b383bc85e0eeea1da71daee66d8f1865a",
+  "arms": [
+    {
+      "arm": "direct",
+      "native_requests": 2,
+      "provider_requests": 2,
+      "native_final": "Fixture value: 37.",
+      "model_calls": 2,
+      "bash_calls": 1,
+      "reasoning_history_preserved": true,
+      "input_tokens_mock": 2001,
+      "output_tokens_mock": 60
+    },
+    {
+      "arm": "relay",
+      "native_requests": 2,
+      "provider_requests": 2,
+      "native_final": "Fixture value: 37.",
+      "model_calls": 2,
+      "bash_calls": 1,
+      "reasoning_history_preserved": true,
+      "input_tokens_mock": 2001,
+      "output_tokens_mock": 60,
+      "wire_requests": 2,
+      "exact_native_wire_matches": 2,
+      "complete_streams": 2,
+      "provider_final_matches": true,
+      "context_projections": 2
+    }
+  ]
+}
