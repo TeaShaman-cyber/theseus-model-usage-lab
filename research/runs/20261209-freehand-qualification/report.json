@@ -1,0 +1,52 @@
+{
+  "upstream": "114545c3dfeaaa4c89a002c44178c88658ffd7d1",
+  "runtime": "stock freehand openai-chat stdlib runtime",
+  "model": "scripted mock, no inference",
+  "external_attempts": [
+    {
+      "n": 1,
+      "request_sha256": "dc88342c2d0ff31c223a34531739eb0675034da391c4e99039b32022caa86496",
+      "response_sha256": "ad17fab2f56e585d8b22d8f07350744a95d0aef35495af7e78357c2910f1e017",
+      "http": 200,
+      "request_bytes": 3141,
+      "response_bytes": 579,
+      "done": true
+    },
+    {
+      "n": 2,
+      "request_sha256": "4716433538a941276fa64bdfbabee827547cdd278eccfa35fdddbe78eddf64e9",
+      "response_sha256": "1e3f7c4e263349a0d5a51a108c04330b7a6ae9a7c423df2b6d75994901500ffe",
+      "http": 200,
+      "request_bytes": 3810,
+      "response_bytes": 690,
+      "done": true
+    },
+    {
+      "n": 3,
+      "request_sha256": "b8399c4bd62abd1889513e53e0a1f1c0aed2aff4cdbf3f52c85a42e07887b82c",
+      "response_sha256": "ed915fac0dcc910fe1522e5bd0b6fd63a7b174ed087a87ede24c90d8c593e462",
+      "http": 200,
+      "request_bytes": 3909,
+      "response_bytes": 349,
+      "done": true
+    }
+  ],
+  "native_request_reconstruction": 3,
+  "native_success_responses": 3,
+  "context_edits": 1,
+  "removed_items_retained": 3,
+  "phase1_status": "stopped_max_turns",
+  "phase2_status": "done",
+  "same_session": true,
+  "source_unchanged": true,
+  "fixture_unchanged": true,
+  "external_custody_outside_mounts": true,
+  "network_namespace_no_routes": true,
+  "first_phase_s": 0.36215436994098127,
+  "second_phase_s": 0.32556315104011446,
+  "request_bytes_total": 10860,
+  "native_trace_bytes": 8527,
+  "input_tokens_reported_mock": 306,
+  "output_tokens_reported_mock": 36,
+  "live_provider_calls": 0
+}
