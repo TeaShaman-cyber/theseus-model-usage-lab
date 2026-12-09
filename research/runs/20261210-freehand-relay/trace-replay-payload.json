@@ -1,0 +1,466 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "theseus-freehand-reviewer"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "114545c3dfeaaa4c89a002c44178c88658ffd7d1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "reviewer-lab"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "theseus.reviewer"
+          },
+          "spans": [
+            {
+              "traceId": "c8c425a7053caaceb72b9af113b1732d",
+              "spanId": "5963679914755018",
+              "name": "freehand.replay",
+              "kind": 1,
+              "startTimeUnixNano": "1796799961566976768",
+              "endTimeUnixNano": "1796799961943000064",
+              "attributes": [
+                {
+                  "key": "langfuse.observation.type",
+                  "value": {
+                    "stringValue": "agent"
+                  }
+                },
+                {
+                  "key": "evidence.scope",
+                  "value": {
+                    "stringValue": "SYNTHETIC_FIXTURE"
+                  }
+                },
+                {
+                  "key": "reviewer.mock",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.replay",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.model_calls",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "reviewer.native_request_matches",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "reviewer.context_edits",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "reviewer.same_session",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.completed",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.live_provider_calls",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "reviewer.source_report_sha256",
+                  "value": {
+                    "stringValue": "3270c827068120b25716538c2a65046eb939c9174e9ecfdb105c860236c7e25e"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c8c425a7053caaceb72b9af113b1732d",
+              "spanId": "55f6e3e820da882e",
+              "name": "freehand.model",
+              "kind": 1,
+              "startTimeUnixNano": "1796799961568999936",
+              "endTimeUnixNano": "1796799961572999936",
+              "attributes": [
+                {
+                  "key": "langfuse.observation.type",
+                  "value": {
+                    "stringValue": "generation"
+                  }
+                },
+                {
+                  "key": "evidence.scope",
+                  "value": {
+                    "stringValue": "SYNTHETIC_FIXTURE"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "reviewer.mock",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.replay",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.request_index",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "reviewer.request_bytes",
+                  "value": {
+                    "intValue": "3141"
+                  }
+                },
+                {
+                  "key": "reviewer.response_bytes",
+                  "value": {
+                    "intValue": "579"
+                  }
+                },
+                {
+                  "key": "reviewer.stream_done",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.native_request_match",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "101"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "12"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cached_input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "5963679914755018"
+            },
+            {
+              "traceId": "c8c425a7053caaceb72b9af113b1732d",
+              "spanId": "cbad020dd0724001",
+              "name": "freehand.model",
+              "kind": 1,
+              "startTimeUnixNano": "1796799961582000128",
+              "endTimeUnixNano": "1796799961584000000",
+              "attributes": [
+                {
+                  "key": "langfuse.observation.type",
+                  "value": {
+                    "stringValue": "generation"
+                  }
+                },
+                {
+                  "key": "evidence.scope",
+                  "value": {
+                    "stringValue": "SYNTHETIC_FIXTURE"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "reviewer.mock",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.replay",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.request_index",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "reviewer.request_bytes",
+                  "value": {
+                    "intValue": "3810"
+                  }
+                },
+                {
+                  "key": "reviewer.response_bytes",
+                  "value": {
+                    "intValue": "690"
+                  }
+                },
+                {
+                  "key": "reviewer.stream_done",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.native_request_match",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "102"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "12"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cached_input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "5963679914755018"
+            },
+            {
+              "traceId": "c8c425a7053caaceb72b9af113b1732d",
+              "spanId": "d46a457822f00ef3",
+              "name": "freehand.model",
+              "kind": 1,
+              "startTimeUnixNano": "1796799961938999808",
+              "endTimeUnixNano": "1796799961943000064",
+              "attributes": [
+                {
+                  "key": "langfuse.observation.type",
+                  "value": {
+                    "stringValue": "generation"
+                  }
+                },
+                {
+                  "key": "evidence.scope",
+                  "value": {
+                    "stringValue": "SYNTHETIC_FIXTURE"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "reviewer.mock",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.replay",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.request_index",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "reviewer.request_bytes",
+                  "value": {
+                    "intValue": "3909"
+                  }
+                },
+                {
+                  "key": "reviewer.response_bytes",
+                  "value": {
+                    "intValue": "349"
+                  }
+                },
+                {
+                  "key": "reviewer.stream_done",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.native_request_match",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "103"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "12"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cached_input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "5963679914755018"
+            },
+            {
+              "traceId": "c8c425a7053caaceb72b9af113b1732d",
+              "spanId": "6babf87493c68e95",
+              "name": "freehand.context_edit",
+              "kind": 1,
+              "startTimeUnixNano": "1796799961616000000",
+              "endTimeUnixNano": "1796799961616000000",
+              "attributes": [
+                {
+                  "key": "langfuse.observation.type",
+                  "value": {
+                    "stringValue": "span"
+                  }
+                },
+                {
+                  "key": "evidence.scope",
+                  "value": {
+                    "stringValue": "SYNTHETIC_FIXTURE"
+                  }
+                },
+                {
+                  "key": "reviewer.replay",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "reviewer.removed_items",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "reviewer.retained_items_verified",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "reviewer.added_items",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "reviewer.result_items",
+                  "value": {
+                    "intValue": "1"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "5963679914755018"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

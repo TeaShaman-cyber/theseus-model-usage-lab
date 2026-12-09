@@ -1,0 +1,11 @@
+{
+  "trace_id": "c8c425a7053caaceb72b9af113b1732d",
+  "span_count": 5,
+  "kind": "retrospective synthetic metadata",
+  "source_report_sha256": "3270c827068120b25716538c2a65046eb939c9174e9ecfdb105c860236c7e25e",
+  "live_provider_calls": 0,
+  "export": {
+    "grafana": 200,
+    "langfuse": 200
+  }
+}

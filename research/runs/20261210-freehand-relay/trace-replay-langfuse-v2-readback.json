@@ -1,0 +1,35 @@
+{
+  "http": 200,
+  "observations": [
+    {
+      "id": "d46a457822f00ef3",
+      "traceId": "c8c425a7053caaceb72b9af113b1732d",
+      "name": "freehand.model",
+      "type": "GENERATION"
+    },
+    {
+      "id": "6babf87493c68e95",
+      "traceId": "c8c425a7053caaceb72b9af113b1732d",
+      "name": "freehand.context_edit",
+      "type": "SPAN"
+    },
+    {
+      "id": "cbad020dd0724001",
+      "traceId": "c8c425a7053caaceb72b9af113b1732d",
+      "name": "freehand.model",
+      "type": "GENERATION"
+    },
+    {
+      "id": "55f6e3e820da882e",
+      "traceId": "c8c425a7053caaceb72b9af113b1732d",
+      "name": "freehand.model",
+      "type": "GENERATION"
+    },
+    {
+      "id": "5963679914755018",
+      "traceId": "c8c425a7053caaceb72b9af113b1732d",
+      "name": "freehand.replay",
+      "type": "AGENT"
+    }
+  ]
+}

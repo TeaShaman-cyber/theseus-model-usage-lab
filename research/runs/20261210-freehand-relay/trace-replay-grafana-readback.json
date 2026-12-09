@@ -1,0 +1,14 @@
+{
+  "trace_id": "c8c425a7053caaceb72b9af113b1732d",
+  "span_ids": [
+    "5963679914755018",
+    "55f6e3e820da882e",
+    "cbad020dd0724001",
+    "6babf87493c68e95",
+    "d46a457822f00ef3"
+  ],
+  "source": "independent Grafana Tempo get_tempo_trace result observed in current chat",
+  "root": "freehand.replay",
+  "context_edit_removed_items": 3,
+  "live_provider_calls": 0
+}
