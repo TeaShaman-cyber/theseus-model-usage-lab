@@ -1,0 +1,34 @@
+{
+  "original": {
+    "exit": 0,
+    "log": "----------------------------------------------------------------------\nRan 6 tests in 0.071s\n\nOK\n"
+  },
+  "accept_all_directories": {
+    "exit": 0,
+    "log": "----------------------------------------------------------------------\nRan 6 tests in 0.047s\n\nOK\n"
+  },
+  "weaken_directory_prefix": {
+    "exit": 0,
+    "log": "----------------------------------------------------------------------\nRan 6 tests in 0.037s\n\nOK\n"
+  },
+  "skip_file_navigation": {
+    "exit": 0,
+    "log": "----------------------------------------------------------------------\nRan 6 tests in 0.075s\n\nOK\n"
+  },
+  "extended_original": {
+    "exit": 0,
+    "log": "----------------------------------------------------------------------\nRan 8 tests in 0.038s\n\nOK\n"
+  },
+  "extended_accept_all_directories": {
+    "exit": 1,
+    "log": "======================================================================\nFAIL: test_negative_directory (tests.test_repository_map.RepositoryMapTest.test_negative_directory)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpcd50a4v9/tests/test_repository_map.py\", line 50, in test_negative_directory\n    with self.assertRaisesRegex(ValueError, \"MAP_PATH_MISSING: functions/router/\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 0.038s\n\nFAILED (failures=1)\n"
+  },
+  "extended_weaken_directory_prefix": {
+    "exit": 1,
+    "log": "======================================================================\nFAIL: test_negative_directory (tests.test_repository_map.RepositoryMapTest.test_negative_directory)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpcd50a4v9/tests/test_repository_map.py\", line 50, in test_negative_directory\n    with self.assertRaisesRegex(ValueError, \"MAP_PATH_MISSING: functions/router/\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 0.061s\n\nFAILED (failures=1)\n"
+  },
+  "extended_skip_file_navigation": {
+    "exit": 1,
+    "log": "======================================================================\nFAIL: test_negative_file_navigation (tests.test_repository_map.RepositoryMapTest.test_negative_file_navigation)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/tmpcd50a4v9/tests/test_repository_map.py\", line 55, in test_negative_file_navigation\n    with self.assertRaisesRegex(ValueError, \"MAP_NAVIGATION_MISSING: session_search/shard_integrity.py\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 0.055s\n\nFAILED (failures=1)\n"
+  }
+}
