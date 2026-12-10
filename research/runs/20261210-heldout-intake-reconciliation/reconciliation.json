@@ -1,0 +1,72 @@
+{
+  "candidate_pool_content_sha256": "82b3c989a604852c002e51b9e2c0c65aaa90dc1e87449d38dadefc62d904cc59",
+  "candidate_pool_file_sha256": "7189226c30ddda5ba11edd80a8309b418ac53e60a7f8852fd99d5c9de3a9e3fc",
+  "cases": [
+    {
+      "case_id": "ss-pr530-f1d377b8",
+      "discovery_reason": "existing PostHog Session Search source does not expose inline pull_request_comments; no new warehouse source added",
+      "discovery_route": "native-github-fallback",
+      "execution_receipt_present": true,
+      "failure_class": null,
+      "historical_body_read_by_reconciliation": false,
+      "pr": 530,
+      "repository": "TeaShaman-cyber/theseus-session-search-lab",
+      "review_complete": false,
+      "reviewed_sha": "f1d377b8e56dfda12c69732cf0382f1589ae0e89",
+      "terminal_recovery": "RECOVERED_REVIEW",
+      "terminal_status": "COMPLETED"
+    },
+    {
+      "case_id": "ss-pr504-3515f46f",
+      "discovery_reason": "existing PostHog Session Search source does not expose inline pull_request_comments; no new warehouse source added",
+      "discovery_route": "native-github-fallback",
+      "execution_receipt_present": true,
+      "failure_class": "INVALID_FINDING_ANCHOR",
+      "historical_body_read_by_reconciliation": false,
+      "pr": 504,
+      "repository": "TeaShaman-cyber/theseus-session-search-lab",
+      "review_complete": false,
+      "reviewed_sha": "3515f46f92f6327ec929c759ac01f4aa10d4db21",
+      "terminal_recovery": "RECOVERED_TEXT_NEEDS_REPAIR",
+      "terminal_status": "COMPLETED"
+    },
+    {
+      "candidate_selection_hash": "c89bda37504ca26983ddda053ee3fc4e1793282a82a379f225026c819da3c629",
+      "case_id": "dw-pr226-3445113b",
+      "comparator_comment_ids_match": true,
+      "comparator_paths_match": true,
+      "discovery_route": "posthog-existing-warehouse",
+      "execution_receipt_present": true,
+      "failure_class": "REQUEST_BUDGET_EXHAUSTED_NO_FINAL",
+      "historical_body_read_by_reconciliation": false,
+      "pr": 226,
+      "repository": "TeaShaman-cyber/theseus-dreaming-worker",
+      "review_complete": false,
+      "reviewed_sha": "3445113b9701a296912478d424c422f10b668d38",
+      "terminal_recovery": "NO_FINAL_LOCAL",
+      "terminal_status": "INCOMPLETE"
+    },
+    {
+      "candidate_selection_hash": "b612e3ac17cef3ccc624d0fee3bc112d38c9a157fe9c0a4cfc4a3c2e2b59840d",
+      "case_id": "dw-pr212-949425a7",
+      "comparator_comment_ids_match": true,
+      "comparator_paths_match": true,
+      "discovery_route": "posthog-existing-warehouse",
+      "execution_receipt_present": false,
+      "historical_body_read_by_reconciliation": false,
+      "pr": 212,
+      "repository": "TeaShaman-cyber/theseus-dreaming-worker",
+      "reviewed_sha": "949425a7b75762ab915024da41a15c7d422da120"
+    }
+  ],
+  "cohort_changed": false,
+  "execution_receipts_observed": 3,
+  "frozen_cohort_commit": "4329011da53be5941be97b2b0f89dbb1615fc2b1",
+  "frozen_cohort_sha256": "57561d3a6422d26d59a2a1f6b52610521688af42f0bcf8264211ecd2976671a5",
+  "historical_review_bodies_read_by_reconciliation": false,
+  "intake_lineage_commit": "0f6235a9c076189d8f3cc2abcc35ecaf38484212",
+  "issue": 39,
+  "pending_execution_receipts": 1,
+  "reconciliation_model_calls": 0,
+  "schema": "theseus-heldout-intake-reconciliation-v2"
+}
