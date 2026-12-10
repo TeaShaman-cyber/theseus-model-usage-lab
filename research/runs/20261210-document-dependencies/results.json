@@ -1,0 +1,163 @@
+{
+  "schema": "document-dependency-receipt-v1",
+  "plan_sha256": "c38b3896b6c445ff212fa9d153479a76ab5c3bf088a47ecb1f994915a9e8ecb3",
+  "runner_sha256": "63c33d4ba8d2b510dcfebf96618aaf2d3196798dc083ce4346bc215619b72df3",
+  "results": [
+    {
+      "case": "linked",
+      "arm": "static",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 337,
+        "completion_tokens": 141,
+        "total_tokens": 478,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "85bfb314e883d5c1fbce9551e5f0ba0c16122ea15de99af474b55f4d42604f19",
+      "seconds": 3.123,
+      "stream_sha256": "8ceb0d7151a4151391299655d475d71bfc1f189ededbdddebce9cbde3b306e2c",
+      "format_valid": true,
+      "exact_correct": false,
+      "answer_sha256": "59d135aec6f50b3ebf658b136f856e008364eb4e6cd6985a403a6ba1e5334b7d",
+      "tool_call_emitted": false,
+      "answer": "NEED_ARCHIVE;SOURCES=A-E",
+      "quota_delta": 337,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 337,
+        "output_tokens": 141
+      }
+    },
+    {
+      "case": "linked",
+      "arm": "expanded",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 204,
+        "total_tokens": 585,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "b8c1554d3f5126eff1c40b8ccd92e389cbb370d76665f9cbaa3d8bd5deb21f1b",
+      "seconds": 3.048,
+      "stream_sha256": "40d79c3f918764078db17c78aade34f074a8805ad62f3787e3d6e58d442b3b1f",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "c7fd9ff18038af0a18200e55fb742b28293835620f5e91b7a9b3c416a74cd65b",
+      "tool_call_emitted": false,
+      "answer": "TOTAL=300;SOURCES=A-C,A-E,A-F,A-U",
+      "quota_delta": 381,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 381,
+        "output_tokens": 204
+      }
+    },
+    {
+      "case": "linked",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 510,
+        "completion_tokens": 173,
+        "total_tokens": 683,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "7ec54c2abf8605d4cb46325c2016815ad1dfb88958d548da2a4cbe911e367b1c",
+      "seconds": 2.489,
+      "stream_sha256": "f68c6fb16ec443353535e2f0432f3d4e88cc1c0e51953e0ddd8ef7eafd4c39a9",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "c7fd9ff18038af0a18200e55fb742b28293835620f5e91b7a9b3c416a74cd65b",
+      "tool_call_emitted": false,
+      "answer": "TOTAL=300;SOURCES=A-C,A-E,A-F,A-U",
+      "quota_delta": 510,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 510,
+        "output_tokens": 173
+      }
+    },
+    {
+      "case": "unlinked",
+      "arm": "expanded",
+      "status": "INCOMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 306,
+        "completion_tokens": 1024,
+        "total_tokens": 1330,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "0d0316e1ef7dd60aeafeb9d22e5a9469d38ed4cd3deed1f7a0547981f018f1df",
+      "seconds": 10.491,
+      "stream_sha256": "0724b5951e890f6632483eec58902c42a6110b7546cfe8ffc2964158b3c74495",
+      "format_valid": false,
+      "exact_correct": false,
+      "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tool_call_emitted": false,
+      "answer": null,
+      "quota_delta": 306,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 306,
+        "output_tokens": 1024
+      }
+    },
+    {
+      "case": "unlinked",
+      "arm": "full",
+      "status": "NOT_ATTEMPTED"
+    },
+    {
+      "case": "unlinked",
+      "arm": "static",
+      "status": "NOT_ATTEMPTED"
+    },
+    {
+      "case": "missing",
+      "arm": "full",
+      "status": "NOT_ATTEMPTED"
+    },
+    {
+      "case": "missing",
+      "arm": "static",
+      "status": "NOT_ATTEMPTED"
+    },
+    {
+      "case": "missing",
+      "arm": "expanded",
+      "status": "NOT_ATTEMPTED"
+    }
+  ],
+  "attempted": 4,
+  "completed": 3,
+  "unstarted": 5,
+  "stop_reason": "OUTPUT_LIMIT_NO_FINAL",
+  "total_quota_delta": 1534,
+  "reported_cost_usd": 0,
+  "raw_stream_retained": false
+}
