@@ -103,6 +103,7 @@ class RepositoryBudget:
                        if self.model in (KIMI_MODEL, MIMO_MODEL, GLM_MODEL) else
                        (body.get("thinking") == {"type":"enabled"} and body.get("reasoning_effort") == "low"))
         if (self.failed or body.get("model") != native_model or body.get("stream") is not True
+                or type(body.get("n", 1)) is not int or body.get("n", 1) != 1
                 or type(body.get("max_tokens")) is not int
                 or not 1 <= body["max_tokens"] <= self.output_cap
                 or not thinking_ok

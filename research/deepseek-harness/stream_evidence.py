@@ -24,7 +24,15 @@ class StreamEvidence:
         row.update(stream_done=False, output_chars=0, reasoning_chars=0)
 
     def observe(self, event):
-        for choice in event.get("choices", []):
+        choices = event.get("choices", [])
+        # All current experimental profiles request a single completion.
+        # Reject ambiguity before accumulating or delivering any choice.
+        if (not isinstance(choices, list) or len(choices) > 1
+                or any(not isinstance(choice, dict)
+                       or type(choice.get("index", 0)) is not int
+                       or choice.get("index", 0) != 0 for choice in choices)):
+            raise ValueError("unsupported multiple or invalid response choices")
+        for choice in choices:
             self.observe_choice(choice)
         usage = event.get("usage")
         if isinstance(usage, dict):
