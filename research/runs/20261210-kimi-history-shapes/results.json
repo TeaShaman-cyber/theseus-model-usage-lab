@@ -1,0 +1,223 @@
+{
+  "results": [
+    {
+      "stage": "cross-turn",
+      "arm": "plain",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 46,
+        "total_tokens": 208
+      },
+      "cost": 0,
+      "request_sha256": "586a778362b4f347d32500021641b8c178fee770dd28677d41ceb5a8bb42371a",
+      "seconds": 7.634,
+      "stream_sha256": "399b3e909bd435ee6e18233a31fc04a117d54b01132ee59303f2ea1af712ba37",
+      "answer_category": "UNKNOWN",
+      "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "tool_call_emitted": false,
+      "quota_delta": 324
+    },
+    {
+      "stage": "cross-turn",
+      "arm": "structured",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 101,
+        "total_tokens": 263
+      },
+      "cost": 0,
+      "request_sha256": "914ed2b6b1e30298c9911ee18a60a6eba8b0886eb309c4635541768008b98413",
+      "seconds": 1.582,
+      "stream_sha256": "7d2788c1f6fd18dad35ccea1505af63275c97904f5b5db5e0ee28d21862ca61e",
+      "answer_category": "UNKNOWN",
+      "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "tool_call_emitted": false,
+      "quota_delta": 324
+    },
+    {
+      "stage": "cross-turn",
+      "arm": "negative",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 144,
+        "total_tokens": 306
+      },
+      "cost": 0,
+      "request_sha256": "50ca0b7fd727ab06048b1008db86ea4435cfe48dde5b98f251d1ff2b103bd570",
+      "seconds": 2.834,
+      "stream_sha256": "826a7936e37925d0cf29663e9250b83205c27945663e47b1405341afbb6a2ce5",
+      "answer_category": "UNKNOWN",
+      "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "tool_call_emitted": false,
+      "quota_delta": 324
+    },
+    {
+      "stage": "same-turn",
+      "arm": "plain",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 3,
+        "total_tokens": 161
+      },
+      "cost": 0,
+      "request_sha256": "fb702ae0d683fc600f851aae3a644f6d60c48bacea1d7a0e7959c900d9210b6c",
+      "seconds": 0.669,
+      "stream_sha256": "fde6f916131add317b7cdfbe901ddcf0a8b6b6b9eebd6f47eb66dc1c6513f568",
+      "answer_category": "UNKNOWN",
+      "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "tool_call_emitted": false,
+      "quota_delta": 316
+    },
+    {
+      "stage": "same-turn",
+      "arm": "structured",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 145,
+        "total_tokens": 303
+      },
+      "cost": 0,
+      "request_sha256": "31e1caf4a066afbc09869b96678604c1ee9033c3ddbd2c1a95b1cbedbd0f36bc",
+      "seconds": 2.534,
+      "stream_sha256": "3f5af7fa90465f0f90941605280b129aab57f2987de6e742dd3b516863b273c8",
+      "answer_category": "UNKNOWN",
+      "answer_sha256": "23759997b3c59884dc4c0ff5320d6301b0e7f63bf0f6483a7b54d7d43bc5ccd1",
+      "tool_call_emitted": false,
+      "quota_delta": 316
+    },
+    {
+      "stage": "same-turn",
+      "arm": "visible",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 169,
+        "completion_tokens": 78,
+        "total_tokens": 247
+      },
+      "cost": 0,
+      "request_sha256": "ddc796d26d99e53cd3f6389aa44a0d32c3cb3a44e2217f4bd27c5c1d259de091",
+      "seconds": 1.723,
+      "stream_sha256": "dd0127b6a7c3121bd49dad2e7b5370a3e43dd698c470e0bc147d4bcee6c03aec",
+      "answer_category": "LABEL",
+      "answer_sha256": "5d08a3d4394b50f504cadb98655ca56601085d402db29d5d91740500174f82e9",
+      "tool_call_emitted": false,
+      "quota_delta": 338
+    }
+  ],
+  "billing_readback": [
+    {
+      "stage": "cross-turn",
+      "arm": "plain",
+      "request_hash_verified": true,
+      "result_receipt_verified": true,
+      "billing_http": 200,
+      "cost": "0",
+      "currency": "USD",
+      "input_tokens": 162,
+      "output_tokens": 46,
+      "reasoning_tokens": null,
+      "input_matches": true,
+      "output_matches": true
+    },
+    {
+      "stage": "cross-turn",
+      "arm": "structured",
+      "request_hash_verified": true,
+      "result_receipt_verified": true,
+      "billing_http": 200,
+      "cost": "0",
+      "currency": "USD",
+      "input_tokens": 162,
+      "output_tokens": 101,
+      "reasoning_tokens": null,
+      "input_matches": true,
+      "output_matches": true
+    },
+    {
+      "stage": "cross-turn",
+      "arm": "negative",
+      "request_hash_verified": true,
+      "result_receipt_verified": true,
+      "billing_http": 200,
+      "cost": "0",
+      "currency": "USD",
+      "input_tokens": 162,
+      "output_tokens": 144,
+      "reasoning_tokens": null,
+      "input_matches": true,
+      "output_matches": true
+    },
+    {
+      "stage": "same-turn",
+      "arm": "plain",
+      "request_hash_verified": true,
+      "result_receipt_verified": true,
+      "billing_http": 200,
+      "cost": "0",
+      "currency": "USD",
+      "input_tokens": 158,
+      "output_tokens": 3,
+      "reasoning_tokens": null,
+      "input_matches": true,
+      "output_matches": true
+    },
+    {
+      "stage": "same-turn",
+      "arm": "structured",
+      "request_hash_verified": true,
+      "result_receipt_verified": true,
+      "billing_http": 200,
+      "cost": "0",
+      "currency": "USD",
+      "input_tokens": 158,
+      "output_tokens": 145,
+      "reasoning_tokens": null,
+      "input_matches": true,
+      "output_matches": true
+    },
+    {
+      "stage": "same-turn",
+      "arm": "visible",
+      "request_hash_verified": true,
+      "result_receipt_verified": true,
+      "billing_http": 200,
+      "cost": "0",
+      "currency": "USD",
+      "input_tokens": 169,
+      "output_tokens": 78,
+      "reasoning_tokens": null,
+      "input_matches": true,
+      "output_matches": true
+    }
+  ],
+  "totals": {
+    "requests": 6,
+    "prompt_tokens": 971,
+    "completion_tokens": 517,
+    "quota_delta": 1942,
+    "reported_cost_usd": 0
+  }
+}
