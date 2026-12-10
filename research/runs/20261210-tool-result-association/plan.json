@@ -1,0 +1,611 @@
+{
+  "schema": "synthetic-tool-result-association-v1",
+  "source_renderer": "DSH 9bf478edde5b14e6a15d3802a8834bdca83f2d97 formatReadOutput",
+  "note": "Fixed authored fictional catalogue and order documents, no actual tool execution; only read-result representation varies within pair.",
+  "fixtures": [
+    {
+      "case": "association-1",
+      "order": [
+        "native",
+        "json"
+      ],
+      "expected": "TOTAL=6899;PAIRS=27:28,31:29,35:11,46:14,47:15",
+      "expected_total": 6899,
+      "expected_pairs": [
+        [
+          27,
+          28
+        ],
+        [
+          31,
+          29
+        ],
+        [
+          35,
+          11
+        ],
+        [
+          46,
+          14
+        ],
+        [
+          47,
+          15
+        ]
+      ],
+      "requests": {
+        "native": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue and order reconciliation exercise. Use the already supplied read results. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Use the catalogue and orders documents. Include every fulfilled order whose matching catalogue item has category=tea and depot=north. Join on item; repeated items are separate orders. Compute the sum of units times price_cents, in integer cents. Return exactly TOTAL=<integer>;PAIRS=<order line>:<catalogue line>,<order line>:<catalogue line>,... sorted by increasing order line. Use 1-based source line numbers. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read_0",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-1.txt\"}"
+                  }
+                },
+                {
+                  "id": "call_fixture_read_1",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"orders-1.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_0",
+              "content": "<path>catalogue-1.txt</path>\n<type>file</type>\n<content>\n1: item=SKU-1-015; category=tea; depot=south; price_cents=604\n2: item=SKU-1-022; category=cup; depot=south; price_cents=256\n3: item=SKU-1-025; category=cup; depot=north; price_cents=187\n4: item=SKU-1-009; category=tea; depot=south; price_cents=239\n5: item=SKU-1-034; category=cup; depot=south; price_cents=288\n6: item=SKU-1-023; category=spice; depot=south; price_cents=778\n7: item=SKU-1-033; category=tea; depot=south; price_cents=409\n8: item=SKU-1-001; category=cup; depot=north; price_cents=605\n9: item=SKU-1-004; category=cup; depot=south; price_cents=406\n10: item=SKU-1-028; category=cup; depot=south; price_cents=473\n11: item=SKU-1-030; category=tea; depot=north; price_cents=158\n12: item=SKU-1-002; category=spice; depot=north; price_cents=260\n13: item=SKU-1-005; category=spice; depot=south; price_cents=408\n14: item=SKU-1-006; category=tea; depot=north; price_cents=521\n15: item=SKU-1-018; category=tea; depot=north; price_cents=455\n16: item=SKU-1-020; category=spice; depot=north; price_cents=616\n17: item=SKU-1-008; category=spice; depot=north; price_cents=531\n18: item=SKU-1-026; category=spice; depot=north; price_cents=420\n19: item=SKU-1-010; category=cup; depot=south; price_cents=767\n20: item=SKU-1-017; category=spice; depot=south; price_cents=841\n21: item=SKU-1-003; category=tea; depot=south; price_cents=216\n22: item=SKU-1-021; category=tea; depot=south; price_cents=474\n23: item=SKU-1-035; category=spice; depot=south; price_cents=831\n24: item=SKU-1-027; category=tea; depot=south; price_cents=380\n25: item=SKU-1-007; category=cup; depot=north; price_cents=750\n26: item=SKU-1-016; category=cup; depot=south; price_cents=330\n27: item=SKU-1-013; category=cup; depot=north; price_cents=727\n28: item=SKU-1-036; category=tea; depot=north; price_cents=255\n29: item=SKU-1-012; category=tea; depot=north; price_cents=551\n30: item=SKU-1-024; category=tea; depot=north; price_cents=793\n31: item=SKU-1-029; category=spice; depot=south; price_cents=408\n32: item=SKU-1-031; category=cup; depot=north; price_cents=466\n33: item=SKU-1-032; category=spice; depot=north; price_cents=376\n34: item=SKU-1-019; category=cup; depot=north; price_cents=255\n35: item=SKU-1-011; category=spice; depot=south; price_cents=327\n36: item=SKU-1-014; category=spice; depot=north; price_cents=320\n\n(End of file - total 36 lines)\n</content>"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_1",
+              "content": "<path>orders-1.txt</path>\n<type>file</type>\n<content>\n1: order=ORD-1-039; item=SKU-1-033; units=3; state=cancelled\n2: order=ORD-1-048; item=SKU-1-023; units=3; state=fulfilled\n3: order=ORD-1-016; item=SKU-1-010; units=1; state=cancelled\n4: order=ORD-1-030; item=SKU-1-004; units=5; state=cancelled\n5: order=ORD-1-042; item=SKU-1-034; units=5; state=fulfilled\n6: order=ORD-1-020; item=SKU-1-011; units=3; state=fulfilled\n7: order=ORD-1-043; item=SKU-1-009; units=4; state=fulfilled\n8: order=ORD-1-027; item=SKU-1-024; units=2; state=cancelled\n9: order=ORD-1-012; item=SKU-1-019; units=3; state=fulfilled\n10: order=ORD-1-017; item=SKU-1-025; units=5; state=fulfilled\n11: order=ORD-1-044; item=SKU-1-007; units=2; state=fulfilled\n12: order=ORD-1-014; item=SKU-1-008; units=3; state=fulfilled\n13: order=ORD-1-007; item=SKU-1-009; units=5; state=fulfilled\n14: order=ORD-1-028; item=SKU-1-015; units=3; state=fulfilled\n15: order=ORD-1-029; item=SKU-1-021; units=5; state=fulfilled\n16: order=ORD-1-008; item=SKU-1-018; units=5; state=cancelled\n17: order=ORD-1-026; item=SKU-1-020; units=4; state=cancelled\n18: order=ORD-1-034; item=SKU-1-031; units=2; state=cancelled\n19: order=ORD-1-023; item=SKU-1-009; units=1; state=cancelled\n20: order=ORD-1-009; item=SKU-1-016; units=5; state=cancelled\n21: order=ORD-1-015; item=SKU-1-035; units=3; state=cancelled\n22: order=ORD-1-046; item=SKU-1-023; units=2; state=fulfilled\n23: order=ORD-1-041; item=SKU-1-017; units=5; state=cancelled\n24: order=ORD-1-019; item=SKU-1-004; units=4; state=cancelled\n25: order=ORD-1-032; item=SKU-1-015; units=1; state=fulfilled\n26: order=ORD-1-021; item=SKU-1-033; units=2; state=fulfilled\n27: order=ORD-1-004; item=SKU-1-036; units=1; state=fulfilled\n28: order=ORD-1-047; item=SKU-1-014; units=5; state=fulfilled\n29: order=ORD-1-045; item=SKU-1-010; units=5; state=fulfilled\n30: order=ORD-1-033; item=SKU-1-010; units=5; state=cancelled\n31: order=ORD-1-005; item=SKU-1-012; units=3; state=fulfilled\n32: order=ORD-1-031; item=SKU-1-036; units=4; state=cancelled\n33: order=ORD-1-011; item=SKU-1-003; units=1; state=fulfilled\n34: order=ORD-1-037; item=SKU-1-028; units=5; state=fulfilled\n35: order=ORD-1-001; item=SKU-1-030; units=4; state=fulfilled\n36: order=ORD-1-006; item=SKU-1-018; units=3; state=cancelled\n37: order=ORD-1-035; item=SKU-1-008; units=3; state=fulfilled\n38: order=ORD-1-022; item=SKU-1-025; units=2; state=fulfilled\n39: order=ORD-1-018; item=SKU-1-017; units=4; state=fulfilled\n40: order=ORD-1-024; item=SKU-1-003; units=3; state=fulfilled\n41: order=ORD-1-013; item=SKU-1-034; units=3; state=fulfilled\n42: order=ORD-1-040; item=SKU-1-004; units=2; state=fulfilled\n43: order=ORD-1-010; item=SKU-1-005; units=2; state=cancelled\n44: order=ORD-1-036; item=SKU-1-010; units=2; state=cancelled\n45: order=ORD-1-038; item=SKU-1-031; units=4; state=cancelled\n46: order=ORD-1-002; item=SKU-1-006; units=4; state=fulfilled\n47: order=ORD-1-003; item=SKU-1-018; units=5; state=fulfilled\n48: order=ORD-1-025; item=SKU-1-009; units=2; state=cancelled\n\n(End of file - total 48 lines)\n</content>"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "json": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue and order reconciliation exercise. Use the already supplied read results. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Use the catalogue and orders documents. Include every fulfilled order whose matching catalogue item has category=tea and depot=north. Join on item; repeated items are separate orders. Compute the sum of units times price_cents, in integer cents. Return exactly TOTAL=<integer>;PAIRS=<order line>:<catalogue line>,<order line>:<catalogue line>,... sorted by increasing order line. Use 1-based source line numbers. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read_0",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-1.txt\"}"
+                  }
+                },
+                {
+                  "id": "call_fixture_read_1",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"orders-1.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_0",
+              "content": "{\"path\":\"catalogue-1.txt\",\"type\":\"file\",\"lines\":[[1,\"item=SKU-1-015; category=tea; depot=south; price_cents=604\"],[2,\"item=SKU-1-022; category=cup; depot=south; price_cents=256\"],[3,\"item=SKU-1-025; category=cup; depot=north; price_cents=187\"],[4,\"item=SKU-1-009; category=tea; depot=south; price_cents=239\"],[5,\"item=SKU-1-034; category=cup; depot=south; price_cents=288\"],[6,\"item=SKU-1-023; category=spice; depot=south; price_cents=778\"],[7,\"item=SKU-1-033; category=tea; depot=south; price_cents=409\"],[8,\"item=SKU-1-001; category=cup; depot=north; price_cents=605\"],[9,\"item=SKU-1-004; category=cup; depot=south; price_cents=406\"],[10,\"item=SKU-1-028; category=cup; depot=south; price_cents=473\"],[11,\"item=SKU-1-030; category=tea; depot=north; price_cents=158\"],[12,\"item=SKU-1-002; category=spice; depot=north; price_cents=260\"],[13,\"item=SKU-1-005; category=spice; depot=south; price_cents=408\"],[14,\"item=SKU-1-006; category=tea; depot=north; price_cents=521\"],[15,\"item=SKU-1-018; category=tea; depot=north; price_cents=455\"],[16,\"item=SKU-1-020; category=spice; depot=north; price_cents=616\"],[17,\"item=SKU-1-008; category=spice; depot=north; price_cents=531\"],[18,\"item=SKU-1-026; category=spice; depot=north; price_cents=420\"],[19,\"item=SKU-1-010; category=cup; depot=south; price_cents=767\"],[20,\"item=SKU-1-017; category=spice; depot=south; price_cents=841\"],[21,\"item=SKU-1-003; category=tea; depot=south; price_cents=216\"],[22,\"item=SKU-1-021; category=tea; depot=south; price_cents=474\"],[23,\"item=SKU-1-035; category=spice; depot=south; price_cents=831\"],[24,\"item=SKU-1-027; category=tea; depot=south; price_cents=380\"],[25,\"item=SKU-1-007; category=cup; depot=north; price_cents=750\"],[26,\"item=SKU-1-016; category=cup; depot=south; price_cents=330\"],[27,\"item=SKU-1-013; category=cup; depot=north; price_cents=727\"],[28,\"item=SKU-1-036; category=tea; depot=north; price_cents=255\"],[29,\"item=SKU-1-012; category=tea; depot=north; price_cents=551\"],[30,\"item=SKU-1-024; category=tea; depot=north; price_cents=793\"],[31,\"item=SKU-1-029; category=spice; depot=south; price_cents=408\"],[32,\"item=SKU-1-031; category=cup; depot=north; price_cents=466\"],[33,\"item=SKU-1-032; category=spice; depot=north; price_cents=376\"],[34,\"item=SKU-1-019; category=cup; depot=north; price_cents=255\"],[35,\"item=SKU-1-011; category=spice; depot=south; price_cents=327\"],[36,\"item=SKU-1-014; category=spice; depot=north; price_cents=320\"]],\"total_lines\":36,\"complete\":true}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_1",
+              "content": "{\"path\":\"orders-1.txt\",\"type\":\"file\",\"lines\":[[1,\"order=ORD-1-039; item=SKU-1-033; units=3; state=cancelled\"],[2,\"order=ORD-1-048; item=SKU-1-023; units=3; state=fulfilled\"],[3,\"order=ORD-1-016; item=SKU-1-010; units=1; state=cancelled\"],[4,\"order=ORD-1-030; item=SKU-1-004; units=5; state=cancelled\"],[5,\"order=ORD-1-042; item=SKU-1-034; units=5; state=fulfilled\"],[6,\"order=ORD-1-020; item=SKU-1-011; units=3; state=fulfilled\"],[7,\"order=ORD-1-043; item=SKU-1-009; units=4; state=fulfilled\"],[8,\"order=ORD-1-027; item=SKU-1-024; units=2; state=cancelled\"],[9,\"order=ORD-1-012; item=SKU-1-019; units=3; state=fulfilled\"],[10,\"order=ORD-1-017; item=SKU-1-025; units=5; state=fulfilled\"],[11,\"order=ORD-1-044; item=SKU-1-007; units=2; state=fulfilled\"],[12,\"order=ORD-1-014; item=SKU-1-008; units=3; state=fulfilled\"],[13,\"order=ORD-1-007; item=SKU-1-009; units=5; state=fulfilled\"],[14,\"order=ORD-1-028; item=SKU-1-015; units=3; state=fulfilled\"],[15,\"order=ORD-1-029; item=SKU-1-021; units=5; state=fulfilled\"],[16,\"order=ORD-1-008; item=SKU-1-018; units=5; state=cancelled\"],[17,\"order=ORD-1-026; item=SKU-1-020; units=4; state=cancelled\"],[18,\"order=ORD-1-034; item=SKU-1-031; units=2; state=cancelled\"],[19,\"order=ORD-1-023; item=SKU-1-009; units=1; state=cancelled\"],[20,\"order=ORD-1-009; item=SKU-1-016; units=5; state=cancelled\"],[21,\"order=ORD-1-015; item=SKU-1-035; units=3; state=cancelled\"],[22,\"order=ORD-1-046; item=SKU-1-023; units=2; state=fulfilled\"],[23,\"order=ORD-1-041; item=SKU-1-017; units=5; state=cancelled\"],[24,\"order=ORD-1-019; item=SKU-1-004; units=4; state=cancelled\"],[25,\"order=ORD-1-032; item=SKU-1-015; units=1; state=fulfilled\"],[26,\"order=ORD-1-021; item=SKU-1-033; units=2; state=fulfilled\"],[27,\"order=ORD-1-004; item=SKU-1-036; units=1; state=fulfilled\"],[28,\"order=ORD-1-047; item=SKU-1-014; units=5; state=fulfilled\"],[29,\"order=ORD-1-045; item=SKU-1-010; units=5; state=fulfilled\"],[30,\"order=ORD-1-033; item=SKU-1-010; units=5; state=cancelled\"],[31,\"order=ORD-1-005; item=SKU-1-012; units=3; state=fulfilled\"],[32,\"order=ORD-1-031; item=SKU-1-036; units=4; state=cancelled\"],[33,\"order=ORD-1-011; item=SKU-1-003; units=1; state=fulfilled\"],[34,\"order=ORD-1-037; item=SKU-1-028; units=5; state=fulfilled\"],[35,\"order=ORD-1-001; item=SKU-1-030; units=4; state=fulfilled\"],[36,\"order=ORD-1-006; item=SKU-1-018; units=3; state=cancelled\"],[37,\"order=ORD-1-035; item=SKU-1-008; units=3; state=fulfilled\"],[38,\"order=ORD-1-022; item=SKU-1-025; units=2; state=fulfilled\"],[39,\"order=ORD-1-018; item=SKU-1-017; units=4; state=fulfilled\"],[40,\"order=ORD-1-024; item=SKU-1-003; units=3; state=fulfilled\"],[41,\"order=ORD-1-013; item=SKU-1-034; units=3; state=fulfilled\"],[42,\"order=ORD-1-040; item=SKU-1-004; units=2; state=fulfilled\"],[43,\"order=ORD-1-010; item=SKU-1-005; units=2; state=cancelled\"],[44,\"order=ORD-1-036; item=SKU-1-010; units=2; state=cancelled\"],[45,\"order=ORD-1-038; item=SKU-1-031; units=4; state=cancelled\"],[46,\"order=ORD-1-002; item=SKU-1-006; units=4; state=fulfilled\"],[47,\"order=ORD-1-003; item=SKU-1-018; units=5; state=fulfilled\"],[48,\"order=ORD-1-025; item=SKU-1-009; units=2; state=cancelled\"]],\"total_lines\":48,\"complete\":true}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "tool_result_bytes": {
+        "native": 5445,
+        "json": 5665
+      },
+      "request_sha256": {
+        "native": "31d393e5b688bd3758c9894327a1a9744680e59f546ce11182f30302480d2624",
+        "json": "d6674849afec0f21afedcdb34d098be0fc3319faa4c8b6b0df80757199c1572b"
+      }
+    },
+    {
+      "case": "association-2",
+      "order": [
+        "json",
+        "native"
+      ],
+      "expected": "TOTAL=9083;PAIRS=10:17,13:35,22:36,32:3,33:30,37:1",
+      "expected_total": 9083,
+      "expected_pairs": [
+        [
+          10,
+          17
+        ],
+        [
+          13,
+          35
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          33,
+          30
+        ],
+        [
+          37,
+          1
+        ]
+      ],
+      "requests": {
+        "native": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue and order reconciliation exercise. Use the already supplied read results. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Use the catalogue and orders documents. Include every fulfilled order whose matching catalogue item has category=tea and depot=north. Join on item; repeated items are separate orders. Compute the sum of units times price_cents, in integer cents. Return exactly TOTAL=<integer>;PAIRS=<order line>:<catalogue line>,<order line>:<catalogue line>,... sorted by increasing order line. Use 1-based source line numbers. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read_0",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-2.txt\"}"
+                  }
+                },
+                {
+                  "id": "call_fixture_read_1",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"orders-2.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_0",
+              "content": "<path>catalogue-2.txt</path>\n<type>file</type>\n<content>\n1: item=SKU-2-024; category=tea; depot=north; price_cents=631\n2: item=SKU-2-035; category=spice; depot=south; price_cents=203\n3: item=SKU-2-018; category=tea; depot=north; price_cents=347\n4: item=SKU-2-017; category=spice; depot=south; price_cents=585\n5: item=SKU-2-015; category=tea; depot=south; price_cents=243\n6: item=SKU-2-002; category=spice; depot=north; price_cents=421\n7: item=SKU-2-003; category=tea; depot=south; price_cents=401\n8: item=SKU-2-031; category=cup; depot=north; price_cents=450\n9: item=SKU-2-016; category=cup; depot=south; price_cents=485\n10: item=SKU-2-011; category=spice; depot=south; price_cents=741\n11: item=SKU-2-032; category=spice; depot=north; price_cents=428\n12: item=SKU-2-028; category=cup; depot=south; price_cents=553\n13: item=SKU-2-013; category=cup; depot=north; price_cents=123\n14: item=SKU-2-010; category=cup; depot=south; price_cents=664\n15: item=SKU-2-007; category=cup; depot=north; price_cents=772\n16: item=SKU-2-014; category=spice; depot=north; price_cents=195\n17: item=SKU-2-006; category=tea; depot=north; price_cents=815\n18: item=SKU-2-026; category=spice; depot=north; price_cents=672\n19: item=SKU-2-009; category=tea; depot=south; price_cents=763\n20: item=SKU-2-033; category=tea; depot=south; price_cents=701\n21: item=SKU-2-023; category=spice; depot=south; price_cents=210\n22: item=SKU-2-004; category=cup; depot=south; price_cents=211\n23: item=SKU-2-001; category=cup; depot=north; price_cents=386\n24: item=SKU-2-008; category=spice; depot=north; price_cents=608\n25: item=SKU-2-019; category=cup; depot=north; price_cents=614\n26: item=SKU-2-020; category=spice; depot=north; price_cents=495\n27: item=SKU-2-027; category=tea; depot=south; price_cents=613\n28: item=SKU-2-029; category=spice; depot=south; price_cents=785\n29: item=SKU-2-034; category=cup; depot=south; price_cents=207\n30: item=SKU-2-030; category=tea; depot=north; price_cents=383\n31: item=SKU-2-021; category=tea; depot=south; price_cents=411\n32: item=SKU-2-025; category=cup; depot=north; price_cents=553\n33: item=SKU-2-022; category=cup; depot=south; price_cents=707\n34: item=SKU-2-005; category=spice; depot=south; price_cents=271\n35: item=SKU-2-012; category=tea; depot=north; price_cents=773\n36: item=SKU-2-036; category=tea; depot=north; price_cents=791\n\n(End of file - total 36 lines)\n</content>"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_1",
+              "content": "<path>orders-2.txt</path>\n<type>file</type>\n<content>\n1: order=ORD-2-021; item=SKU-2-025; units=3; state=fulfilled\n2: order=ORD-2-027; item=SKU-2-007; units=4; state=fulfilled\n3: order=ORD-2-007; item=SKU-2-028; units=2; state=cancelled\n4: order=ORD-2-045; item=SKU-2-005; units=3; state=fulfilled\n5: order=ORD-2-014; item=SKU-2-010; units=2; state=cancelled\n6: order=ORD-2-019; item=SKU-2-027; units=3; state=fulfilled\n7: order=ORD-2-011; item=SKU-2-025; units=3; state=fulfilled\n8: order=ORD-2-031; item=SKU-2-010; units=5; state=fulfilled\n9: order=ORD-2-008; item=SKU-2-023; units=1; state=cancelled\n10: order=ORD-2-003; item=SKU-2-006; units=1; state=fulfilled\n11: order=ORD-2-041; item=SKU-2-004; units=3; state=fulfilled\n12: order=ORD-2-044; item=SKU-2-015; units=1; state=fulfilled\n13: order=ORD-2-005; item=SKU-2-012; units=3; state=fulfilled\n14: order=ORD-2-024; item=SKU-2-007; units=2; state=fulfilled\n15: order=ORD-2-033; item=SKU-2-022; units=2; state=fulfilled\n16: order=ORD-2-035; item=SKU-2-023; units=4; state=cancelled\n17: order=ORD-2-036; item=SKU-2-019; units=1; state=fulfilled\n18: order=ORD-2-030; item=SKU-2-010; units=3; state=fulfilled\n19: order=ORD-2-023; item=SKU-2-014; units=5; state=fulfilled\n20: order=ORD-2-039; item=SKU-2-007; units=1; state=fulfilled\n21: order=ORD-2-040; item=SKU-2-029; units=3; state=fulfilled\n22: order=ORD-2-006; item=SKU-2-036; units=2; state=fulfilled\n23: order=ORD-2-009; item=SKU-2-005; units=5; state=cancelled\n24: order=ORD-2-029; item=SKU-2-019; units=3; state=fulfilled\n25: order=ORD-2-042; item=SKU-2-032; units=1; state=cancelled\n26: order=ORD-2-012; item=SKU-2-019; units=2; state=cancelled\n27: order=ORD-2-026; item=SKU-2-036; units=2; state=cancelled\n28: order=ORD-2-022; item=SKU-2-009; units=2; state=cancelled\n29: order=ORD-2-047; item=SKU-2-033; units=1; state=fulfilled\n30: order=ORD-2-013; item=SKU-2-017; units=5; state=fulfilled\n31: order=ORD-2-025; item=SKU-2-008; units=3; state=cancelled\n32: order=ORD-2-002; item=SKU-2-018; units=2; state=fulfilled\n33: order=ORD-2-004; item=SKU-2-030; units=3; state=fulfilled\n34: order=ORD-2-046; item=SKU-2-017; units=1; state=cancelled\n35: order=ORD-2-010; item=SKU-2-004; units=2; state=fulfilled\n36: order=ORD-2-048; item=SKU-2-011; units=1; state=cancelled\n37: order=ORD-2-001; item=SKU-2-024; units=4; state=fulfilled\n38: order=ORD-2-043; item=SKU-2-036; units=4; state=cancelled\n39: order=ORD-2-015; item=SKU-2-014; units=2; state=cancelled\n40: order=ORD-2-028; item=SKU-2-012; units=3; state=cancelled\n41: order=ORD-2-037; item=SKU-2-030; units=2; state=cancelled\n42: order=ORD-2-032; item=SKU-2-010; units=4; state=fulfilled\n43: order=ORD-2-038; item=SKU-2-028; units=2; state=fulfilled\n44: order=ORD-2-020; item=SKU-2-008; units=5; state=cancelled\n45: order=ORD-2-034; item=SKU-2-009; units=4; state=cancelled\n46: order=ORD-2-016; item=SKU-2-025; units=3; state=cancelled\n47: order=ORD-2-018; item=SKU-2-023; units=1; state=fulfilled\n48: order=ORD-2-017; item=SKU-2-014; units=3; state=fulfilled\n\n(End of file - total 48 lines)\n</content>"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "json": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue and order reconciliation exercise. Use the already supplied read results. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Use the catalogue and orders documents. Include every fulfilled order whose matching catalogue item has category=tea and depot=north. Join on item; repeated items are separate orders. Compute the sum of units times price_cents, in integer cents. Return exactly TOTAL=<integer>;PAIRS=<order line>:<catalogue line>,<order line>:<catalogue line>,... sorted by increasing order line. Use 1-based source line numbers. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read_0",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-2.txt\"}"
+                  }
+                },
+                {
+                  "id": "call_fixture_read_1",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"orders-2.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_0",
+              "content": "{\"path\":\"catalogue-2.txt\",\"type\":\"file\",\"lines\":[[1,\"item=SKU-2-024; category=tea; depot=north; price_cents=631\"],[2,\"item=SKU-2-035; category=spice; depot=south; price_cents=203\"],[3,\"item=SKU-2-018; category=tea; depot=north; price_cents=347\"],[4,\"item=SKU-2-017; category=spice; depot=south; price_cents=585\"],[5,\"item=SKU-2-015; category=tea; depot=south; price_cents=243\"],[6,\"item=SKU-2-002; category=spice; depot=north; price_cents=421\"],[7,\"item=SKU-2-003; category=tea; depot=south; price_cents=401\"],[8,\"item=SKU-2-031; category=cup; depot=north; price_cents=450\"],[9,\"item=SKU-2-016; category=cup; depot=south; price_cents=485\"],[10,\"item=SKU-2-011; category=spice; depot=south; price_cents=741\"],[11,\"item=SKU-2-032; category=spice; depot=north; price_cents=428\"],[12,\"item=SKU-2-028; category=cup; depot=south; price_cents=553\"],[13,\"item=SKU-2-013; category=cup; depot=north; price_cents=123\"],[14,\"item=SKU-2-010; category=cup; depot=south; price_cents=664\"],[15,\"item=SKU-2-007; category=cup; depot=north; price_cents=772\"],[16,\"item=SKU-2-014; category=spice; depot=north; price_cents=195\"],[17,\"item=SKU-2-006; category=tea; depot=north; price_cents=815\"],[18,\"item=SKU-2-026; category=spice; depot=north; price_cents=672\"],[19,\"item=SKU-2-009; category=tea; depot=south; price_cents=763\"],[20,\"item=SKU-2-033; category=tea; depot=south; price_cents=701\"],[21,\"item=SKU-2-023; category=spice; depot=south; price_cents=210\"],[22,\"item=SKU-2-004; category=cup; depot=south; price_cents=211\"],[23,\"item=SKU-2-001; category=cup; depot=north; price_cents=386\"],[24,\"item=SKU-2-008; category=spice; depot=north; price_cents=608\"],[25,\"item=SKU-2-019; category=cup; depot=north; price_cents=614\"],[26,\"item=SKU-2-020; category=spice; depot=north; price_cents=495\"],[27,\"item=SKU-2-027; category=tea; depot=south; price_cents=613\"],[28,\"item=SKU-2-029; category=spice; depot=south; price_cents=785\"],[29,\"item=SKU-2-034; category=cup; depot=south; price_cents=207\"],[30,\"item=SKU-2-030; category=tea; depot=north; price_cents=383\"],[31,\"item=SKU-2-021; category=tea; depot=south; price_cents=411\"],[32,\"item=SKU-2-025; category=cup; depot=north; price_cents=553\"],[33,\"item=SKU-2-022; category=cup; depot=south; price_cents=707\"],[34,\"item=SKU-2-005; category=spice; depot=south; price_cents=271\"],[35,\"item=SKU-2-012; category=tea; depot=north; price_cents=773\"],[36,\"item=SKU-2-036; category=tea; depot=north; price_cents=791\"]],\"total_lines\":36,\"complete\":true}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_1",
+              "content": "{\"path\":\"orders-2.txt\",\"type\":\"file\",\"lines\":[[1,\"order=ORD-2-021; item=SKU-2-025; units=3; state=fulfilled\"],[2,\"order=ORD-2-027; item=SKU-2-007; units=4; state=fulfilled\"],[3,\"order=ORD-2-007; item=SKU-2-028; units=2; state=cancelled\"],[4,\"order=ORD-2-045; item=SKU-2-005; units=3; state=fulfilled\"],[5,\"order=ORD-2-014; item=SKU-2-010; units=2; state=cancelled\"],[6,\"order=ORD-2-019; item=SKU-2-027; units=3; state=fulfilled\"],[7,\"order=ORD-2-011; item=SKU-2-025; units=3; state=fulfilled\"],[8,\"order=ORD-2-031; item=SKU-2-010; units=5; state=fulfilled\"],[9,\"order=ORD-2-008; item=SKU-2-023; units=1; state=cancelled\"],[10,\"order=ORD-2-003; item=SKU-2-006; units=1; state=fulfilled\"],[11,\"order=ORD-2-041; item=SKU-2-004; units=3; state=fulfilled\"],[12,\"order=ORD-2-044; item=SKU-2-015; units=1; state=fulfilled\"],[13,\"order=ORD-2-005; item=SKU-2-012; units=3; state=fulfilled\"],[14,\"order=ORD-2-024; item=SKU-2-007; units=2; state=fulfilled\"],[15,\"order=ORD-2-033; item=SKU-2-022; units=2; state=fulfilled\"],[16,\"order=ORD-2-035; item=SKU-2-023; units=4; state=cancelled\"],[17,\"order=ORD-2-036; item=SKU-2-019; units=1; state=fulfilled\"],[18,\"order=ORD-2-030; item=SKU-2-010; units=3; state=fulfilled\"],[19,\"order=ORD-2-023; item=SKU-2-014; units=5; state=fulfilled\"],[20,\"order=ORD-2-039; item=SKU-2-007; units=1; state=fulfilled\"],[21,\"order=ORD-2-040; item=SKU-2-029; units=3; state=fulfilled\"],[22,\"order=ORD-2-006; item=SKU-2-036; units=2; state=fulfilled\"],[23,\"order=ORD-2-009; item=SKU-2-005; units=5; state=cancelled\"],[24,\"order=ORD-2-029; item=SKU-2-019; units=3; state=fulfilled\"],[25,\"order=ORD-2-042; item=SKU-2-032; units=1; state=cancelled\"],[26,\"order=ORD-2-012; item=SKU-2-019; units=2; state=cancelled\"],[27,\"order=ORD-2-026; item=SKU-2-036; units=2; state=cancelled\"],[28,\"order=ORD-2-022; item=SKU-2-009; units=2; state=cancelled\"],[29,\"order=ORD-2-047; item=SKU-2-033; units=1; state=fulfilled\"],[30,\"order=ORD-2-013; item=SKU-2-017; units=5; state=fulfilled\"],[31,\"order=ORD-2-025; item=SKU-2-008; units=3; state=cancelled\"],[32,\"order=ORD-2-002; item=SKU-2-018; units=2; state=fulfilled\"],[33,\"order=ORD-2-004; item=SKU-2-030; units=3; state=fulfilled\"],[34,\"order=ORD-2-046; item=SKU-2-017; units=1; state=cancelled\"],[35,\"order=ORD-2-010; item=SKU-2-004; units=2; state=fulfilled\"],[36,\"order=ORD-2-048; item=SKU-2-011; units=1; state=cancelled\"],[37,\"order=ORD-2-001; item=SKU-2-024; units=4; state=fulfilled\"],[38,\"order=ORD-2-043; item=SKU-2-036; units=4; state=cancelled\"],[39,\"order=ORD-2-015; item=SKU-2-014; units=2; state=cancelled\"],[40,\"order=ORD-2-028; item=SKU-2-012; units=3; state=cancelled\"],[41,\"order=ORD-2-037; item=SKU-2-030; units=2; state=cancelled\"],[42,\"order=ORD-2-032; item=SKU-2-010; units=4; state=fulfilled\"],[43,\"order=ORD-2-038; item=SKU-2-028; units=2; state=fulfilled\"],[44,\"order=ORD-2-020; item=SKU-2-008; units=5; state=cancelled\"],[45,\"order=ORD-2-034; item=SKU-2-009; units=4; state=cancelled\"],[46,\"order=ORD-2-016; item=SKU-2-025; units=3; state=cancelled\"],[47,\"order=ORD-2-018; item=SKU-2-023; units=1; state=fulfilled\"],[48,\"order=ORD-2-017; item=SKU-2-014; units=3; state=fulfilled\"]],\"total_lines\":48,\"complete\":true}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "tool_result_bytes": {
+        "native": 5445,
+        "json": 5665
+      },
+      "request_sha256": {
+        "native": "99c4c8970e03c703ae018fbcdcd3e323196a463929839a4c2d96eb63d7969154",
+        "json": "336b54c0c513aced5b8c2e0ee682ae18afdc07867a8ff18bcad460e7d1ca52d1"
+      }
+    },
+    {
+      "case": "association-3",
+      "order": [
+        "native",
+        "json"
+      ],
+      "expected": "TOTAL=10005;PAIRS=17:10,24:18,26:3,30:6,35:3,39:20,45:30",
+      "expected_total": 10005,
+      "expected_pairs": [
+        [
+          17,
+          10
+        ],
+        [
+          24,
+          18
+        ],
+        [
+          26,
+          3
+        ],
+        [
+          30,
+          6
+        ],
+        [
+          35,
+          3
+        ],
+        [
+          39,
+          20
+        ],
+        [
+          45,
+          30
+        ]
+      ],
+      "requests": {
+        "native": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue and order reconciliation exercise. Use the already supplied read results. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Use the catalogue and orders documents. Include every fulfilled order whose matching catalogue item has category=tea and depot=north. Join on item; repeated items are separate orders. Compute the sum of units times price_cents, in integer cents. Return exactly TOTAL=<integer>;PAIRS=<order line>:<catalogue line>,<order line>:<catalogue line>,... sorted by increasing order line. Use 1-based source line numbers. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read_0",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-3.txt\"}"
+                  }
+                },
+                {
+                  "id": "call_fixture_read_1",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"orders-3.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_0",
+              "content": "<path>catalogue-3.txt</path>\n<type>file</type>\n<content>\n1: item=SKU-3-003; category=tea; depot=south; price_cents=402\n2: item=SKU-3-005; category=spice; depot=south; price_cents=591\n3: item=SKU-3-036; category=tea; depot=north; price_cents=225\n4: item=SKU-3-021; category=tea; depot=south; price_cents=325\n5: item=SKU-3-028; category=cup; depot=south; price_cents=244\n6: item=SKU-3-024; category=tea; depot=north; price_cents=146\n7: item=SKU-3-016; category=cup; depot=south; price_cents=161\n8: item=SKU-3-023; category=spice; depot=south; price_cents=637\n9: item=SKU-3-031; category=cup; depot=north; price_cents=708\n10: item=SKU-3-012; category=tea; depot=north; price_cents=324\n11: item=SKU-3-020; category=spice; depot=north; price_cents=821\n12: item=SKU-3-025; category=cup; depot=north; price_cents=388\n13: item=SKU-3-035; category=spice; depot=south; price_cents=458\n14: item=SKU-3-014; category=spice; depot=north; price_cents=716\n15: item=SKU-3-032; category=spice; depot=north; price_cents=849\n16: item=SKU-3-029; category=spice; depot=south; price_cents=121\n17: item=SKU-3-026; category=spice; depot=north; price_cents=743\n18: item=SKU-3-006; category=tea; depot=north; price_cents=716\n19: item=SKU-3-019; category=cup; depot=north; price_cents=215\n20: item=SKU-3-030; category=tea; depot=north; price_cents=676\n21: item=SKU-3-009; category=tea; depot=south; price_cents=232\n22: item=SKU-3-011; category=spice; depot=south; price_cents=462\n23: item=SKU-3-010; category=cup; depot=south; price_cents=131\n24: item=SKU-3-033; category=tea; depot=south; price_cents=536\n25: item=SKU-3-002; category=spice; depot=north; price_cents=473\n26: item=SKU-3-034; category=cup; depot=south; price_cents=182\n27: item=SKU-3-017; category=spice; depot=south; price_cents=119\n28: item=SKU-3-022; category=cup; depot=south; price_cents=469\n29: item=SKU-3-004; category=cup; depot=south; price_cents=647\n30: item=SKU-3-018; category=tea; depot=north; price_cents=168\n31: item=SKU-3-007; category=cup; depot=north; price_cents=584\n32: item=SKU-3-027; category=tea; depot=south; price_cents=179\n33: item=SKU-3-013; category=cup; depot=north; price_cents=434\n34: item=SKU-3-001; category=cup; depot=north; price_cents=400\n35: item=SKU-3-008; category=spice; depot=north; price_cents=717\n36: item=SKU-3-015; category=tea; depot=south; price_cents=227\n\n(End of file - total 36 lines)\n</content>"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_1",
+              "content": "<path>orders-3.txt</path>\n<type>file</type>\n<content>\n1: order=ORD-3-018; item=SKU-3-031; units=2; state=cancelled\n2: order=ORD-3-025; item=SKU-3-005; units=5; state=fulfilled\n3: order=ORD-3-011; item=SKU-3-035; units=3; state=fulfilled\n4: order=ORD-3-035; item=SKU-3-027; units=5; state=fulfilled\n5: order=ORD-3-029; item=SKU-3-036; units=3; state=cancelled\n6: order=ORD-3-015; item=SKU-3-002; units=1; state=cancelled\n7: order=ORD-3-031; item=SKU-3-023; units=3; state=cancelled\n8: order=ORD-3-022; item=SKU-3-023; units=4; state=fulfilled\n9: order=ORD-3-036; item=SKU-3-023; units=1; state=fulfilled\n10: order=ORD-3-026; item=SKU-3-011; units=5; state=fulfilled\n11: order=ORD-3-040; item=SKU-3-016; units=2; state=cancelled\n12: order=ORD-3-032; item=SKU-3-035; units=3; state=cancelled\n13: order=ORD-3-027; item=SKU-3-014; units=3; state=fulfilled\n14: order=ORD-3-020; item=SKU-3-022; units=4; state=cancelled\n15: order=ORD-3-028; item=SKU-3-033; units=2; state=fulfilled\n16: order=ORD-3-014; item=SKU-3-024; units=5; state=cancelled\n17: order=ORD-3-003; item=SKU-3-012; units=5; state=fulfilled\n18: order=ORD-3-044; item=SKU-3-017; units=3; state=fulfilled\n19: order=ORD-3-038; item=SKU-3-011; units=2; state=fulfilled\n20: order=ORD-3-037; item=SKU-3-033; units=3; state=cancelled\n21: order=ORD-3-010; item=SKU-3-024; units=2; state=cancelled\n22: order=ORD-3-008; item=SKU-3-025; units=4; state=fulfilled\n23: order=ORD-3-024; item=SKU-3-023; units=3; state=cancelled\n24: order=ORD-3-004; item=SKU-3-006; units=5; state=fulfilled\n25: order=ORD-3-048; item=SKU-3-004; units=1; state=fulfilled\n26: order=ORD-3-001; item=SKU-3-036; units=4; state=fulfilled\n27: order=ORD-3-034; item=SKU-3-035; units=1; state=fulfilled\n28: order=ORD-3-023; item=SKU-3-033; units=4; state=fulfilled\n29: order=ORD-3-046; item=SKU-3-003; units=2; state=fulfilled\n30: order=ORD-3-002; item=SKU-3-024; units=4; state=fulfilled\n31: order=ORD-3-021; item=SKU-3-003; units=3; state=fulfilled\n32: order=ORD-3-030; item=SKU-3-013; units=5; state=fulfilled\n33: order=ORD-3-013; item=SKU-3-004; units=4; state=cancelled\n34: order=ORD-3-017; item=SKU-3-024; units=2; state=cancelled\n35: order=ORD-3-007; item=SKU-3-036; units=5; state=fulfilled\n36: order=ORD-3-042; item=SKU-3-008; units=2; state=fulfilled\n37: order=ORD-3-043; item=SKU-3-018; units=1; state=cancelled\n38: order=ORD-3-045; item=SKU-3-007; units=5; state=fulfilled\n39: order=ORD-3-005; item=SKU-3-030; units=3; state=fulfilled\n40: order=ORD-3-033; item=SKU-3-033; units=3; state=cancelled\n41: order=ORD-3-047; item=SKU-3-029; units=4; state=fulfilled\n42: order=ORD-3-009; item=SKU-3-024; units=1; state=cancelled\n43: order=ORD-3-039; item=SKU-3-024; units=3; state=cancelled\n44: order=ORD-3-016; item=SKU-3-017; units=2; state=cancelled\n45: order=ORD-3-006; item=SKU-3-018; units=1; state=fulfilled\n46: order=ORD-3-012; item=SKU-3-028; units=1; state=cancelled\n47: order=ORD-3-019; item=SKU-3-016; units=5; state=cancelled\n48: order=ORD-3-041; item=SKU-3-013; units=1; state=fulfilled\n\n(End of file - total 48 lines)\n</content>"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "json": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue and order reconciliation exercise. Use the already supplied read results. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Use the catalogue and orders documents. Include every fulfilled order whose matching catalogue item has category=tea and depot=north. Join on item; repeated items are separate orders. Compute the sum of units times price_cents, in integer cents. Return exactly TOTAL=<integer>;PAIRS=<order line>:<catalogue line>,<order line>:<catalogue line>,... sorted by increasing order line. Use 1-based source line numbers. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read_0",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-3.txt\"}"
+                  }
+                },
+                {
+                  "id": "call_fixture_read_1",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"orders-3.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_0",
+              "content": "{\"path\":\"catalogue-3.txt\",\"type\":\"file\",\"lines\":[[1,\"item=SKU-3-003; category=tea; depot=south; price_cents=402\"],[2,\"item=SKU-3-005; category=spice; depot=south; price_cents=591\"],[3,\"item=SKU-3-036; category=tea; depot=north; price_cents=225\"],[4,\"item=SKU-3-021; category=tea; depot=south; price_cents=325\"],[5,\"item=SKU-3-028; category=cup; depot=south; price_cents=244\"],[6,\"item=SKU-3-024; category=tea; depot=north; price_cents=146\"],[7,\"item=SKU-3-016; category=cup; depot=south; price_cents=161\"],[8,\"item=SKU-3-023; category=spice; depot=south; price_cents=637\"],[9,\"item=SKU-3-031; category=cup; depot=north; price_cents=708\"],[10,\"item=SKU-3-012; category=tea; depot=north; price_cents=324\"],[11,\"item=SKU-3-020; category=spice; depot=north; price_cents=821\"],[12,\"item=SKU-3-025; category=cup; depot=north; price_cents=388\"],[13,\"item=SKU-3-035; category=spice; depot=south; price_cents=458\"],[14,\"item=SKU-3-014; category=spice; depot=north; price_cents=716\"],[15,\"item=SKU-3-032; category=spice; depot=north; price_cents=849\"],[16,\"item=SKU-3-029; category=spice; depot=south; price_cents=121\"],[17,\"item=SKU-3-026; category=spice; depot=north; price_cents=743\"],[18,\"item=SKU-3-006; category=tea; depot=north; price_cents=716\"],[19,\"item=SKU-3-019; category=cup; depot=north; price_cents=215\"],[20,\"item=SKU-3-030; category=tea; depot=north; price_cents=676\"],[21,\"item=SKU-3-009; category=tea; depot=south; price_cents=232\"],[22,\"item=SKU-3-011; category=spice; depot=south; price_cents=462\"],[23,\"item=SKU-3-010; category=cup; depot=south; price_cents=131\"],[24,\"item=SKU-3-033; category=tea; depot=south; price_cents=536\"],[25,\"item=SKU-3-002; category=spice; depot=north; price_cents=473\"],[26,\"item=SKU-3-034; category=cup; depot=south; price_cents=182\"],[27,\"item=SKU-3-017; category=spice; depot=south; price_cents=119\"],[28,\"item=SKU-3-022; category=cup; depot=south; price_cents=469\"],[29,\"item=SKU-3-004; category=cup; depot=south; price_cents=647\"],[30,\"item=SKU-3-018; category=tea; depot=north; price_cents=168\"],[31,\"item=SKU-3-007; category=cup; depot=north; price_cents=584\"],[32,\"item=SKU-3-027; category=tea; depot=south; price_cents=179\"],[33,\"item=SKU-3-013; category=cup; depot=north; price_cents=434\"],[34,\"item=SKU-3-001; category=cup; depot=north; price_cents=400\"],[35,\"item=SKU-3-008; category=spice; depot=north; price_cents=717\"],[36,\"item=SKU-3-015; category=tea; depot=south; price_cents=227\"]],\"total_lines\":36,\"complete\":true}"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read_1",
+              "content": "{\"path\":\"orders-3.txt\",\"type\":\"file\",\"lines\":[[1,\"order=ORD-3-018; item=SKU-3-031; units=2; state=cancelled\"],[2,\"order=ORD-3-025; item=SKU-3-005; units=5; state=fulfilled\"],[3,\"order=ORD-3-011; item=SKU-3-035; units=3; state=fulfilled\"],[4,\"order=ORD-3-035; item=SKU-3-027; units=5; state=fulfilled\"],[5,\"order=ORD-3-029; item=SKU-3-036; units=3; state=cancelled\"],[6,\"order=ORD-3-015; item=SKU-3-002; units=1; state=cancelled\"],[7,\"order=ORD-3-031; item=SKU-3-023; units=3; state=cancelled\"],[8,\"order=ORD-3-022; item=SKU-3-023; units=4; state=fulfilled\"],[9,\"order=ORD-3-036; item=SKU-3-023; units=1; state=fulfilled\"],[10,\"order=ORD-3-026; item=SKU-3-011; units=5; state=fulfilled\"],[11,\"order=ORD-3-040; item=SKU-3-016; units=2; state=cancelled\"],[12,\"order=ORD-3-032; item=SKU-3-035; units=3; state=cancelled\"],[13,\"order=ORD-3-027; item=SKU-3-014; units=3; state=fulfilled\"],[14,\"order=ORD-3-020; item=SKU-3-022; units=4; state=cancelled\"],[15,\"order=ORD-3-028; item=SKU-3-033; units=2; state=fulfilled\"],[16,\"order=ORD-3-014; item=SKU-3-024; units=5; state=cancelled\"],[17,\"order=ORD-3-003; item=SKU-3-012; units=5; state=fulfilled\"],[18,\"order=ORD-3-044; item=SKU-3-017; units=3; state=fulfilled\"],[19,\"order=ORD-3-038; item=SKU-3-011; units=2; state=fulfilled\"],[20,\"order=ORD-3-037; item=SKU-3-033; units=3; state=cancelled\"],[21,\"order=ORD-3-010; item=SKU-3-024; units=2; state=cancelled\"],[22,\"order=ORD-3-008; item=SKU-3-025; units=4; state=fulfilled\"],[23,\"order=ORD-3-024; item=SKU-3-023; units=3; state=cancelled\"],[24,\"order=ORD-3-004; item=SKU-3-006; units=5; state=fulfilled\"],[25,\"order=ORD-3-048; item=SKU-3-004; units=1; state=fulfilled\"],[26,\"order=ORD-3-001; item=SKU-3-036; units=4; state=fulfilled\"],[27,\"order=ORD-3-034; item=SKU-3-035; units=1; state=fulfilled\"],[28,\"order=ORD-3-023; item=SKU-3-033; units=4; state=fulfilled\"],[29,\"order=ORD-3-046; item=SKU-3-003; units=2; state=fulfilled\"],[30,\"order=ORD-3-002; item=SKU-3-024; units=4; state=fulfilled\"],[31,\"order=ORD-3-021; item=SKU-3-003; units=3; state=fulfilled\"],[32,\"order=ORD-3-030; item=SKU-3-013; units=5; state=fulfilled\"],[33,\"order=ORD-3-013; item=SKU-3-004; units=4; state=cancelled\"],[34,\"order=ORD-3-017; item=SKU-3-024; units=2; state=cancelled\"],[35,\"order=ORD-3-007; item=SKU-3-036; units=5; state=fulfilled\"],[36,\"order=ORD-3-042; item=SKU-3-008; units=2; state=fulfilled\"],[37,\"order=ORD-3-043; item=SKU-3-018; units=1; state=cancelled\"],[38,\"order=ORD-3-045; item=SKU-3-007; units=5; state=fulfilled\"],[39,\"order=ORD-3-005; item=SKU-3-030; units=3; state=fulfilled\"],[40,\"order=ORD-3-033; item=SKU-3-033; units=3; state=cancelled\"],[41,\"order=ORD-3-047; item=SKU-3-029; units=4; state=fulfilled\"],[42,\"order=ORD-3-009; item=SKU-3-024; units=1; state=cancelled\"],[43,\"order=ORD-3-039; item=SKU-3-024; units=3; state=cancelled\"],[44,\"order=ORD-3-016; item=SKU-3-017; units=2; state=cancelled\"],[45,\"order=ORD-3-006; item=SKU-3-018; units=1; state=fulfilled\"],[46,\"order=ORD-3-012; item=SKU-3-028; units=1; state=cancelled\"],[47,\"order=ORD-3-019; item=SKU-3-016; units=5; state=cancelled\"],[48,\"order=ORD-3-041; item=SKU-3-013; units=1; state=fulfilled\"]],\"total_lines\":48,\"complete\":true}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "tool_result_bytes": {
+        "native": 5445,
+        "json": 5665
+      },
+      "request_sha256": {
+        "native": "e5a46e3c87ffe6f5d369f162661c473aead26c2eac68a92f4d25f6c8027e029f",
+        "json": "ac1029680967637c09932b30ef48f98d793ec7c6a66d1806ccc23855e26e55c1"
+      }
+    }
+  ],
+  "max_attempts": 6
+}
