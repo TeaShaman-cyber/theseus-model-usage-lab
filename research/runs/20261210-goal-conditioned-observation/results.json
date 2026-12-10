@@ -1,0 +1,712 @@
+{
+  "aggregate_cost": {
+    "declared_change": {
+      "all": 5760,
+      "cheap_stop": 2718,
+      "fixed_stop": 2494,
+      "learned_guarded": 2494,
+      "learned_unchecked": 1788
+    },
+    "hidden_drift": {
+      "all": 4896,
+      "cheap_stop": 1667,
+      "fixed_stop": 1515,
+      "learned_guarded": 1283,
+      "learned_unchecked": 1283
+    },
+    "recurring": {
+      "all": 4896,
+      "cheap_stop": 1309,
+      "fixed_stop": 1781,
+      "learned_guarded": 925,
+      "learned_unchecked": 925
+    }
+  },
+  "calibration_acquisition_cost": 816,
+  "calibration_policy_replays": 3456,
+  "calibration_sha256": "b0ddcb44d37195352bd34512e8299421751198e9dce91d387b1e0d0e57f236d0",
+  "controls": {
+    "cases": 17280,
+    "correct_answers": 13248,
+    "justified_abstentions": 4032
+  },
+  "results": [
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1632,
+      "goal": "fee",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 543,
+      "goal": "fee",
+      "mode": "fixed_stop",
+      "observations": 208,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 307,
+      "goal": "fee",
+      "mode": "cheap_stop",
+      "observations": 136,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "CANDIDATE",
+      "correct": 96,
+      "cost": 307,
+      "goal": "fee",
+      "mode": "learned_guarded",
+      "observations": 136,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 307,
+      "goal": "fee",
+      "mode": "learned_unchecked",
+      "observations": 136,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1632,
+      "goal": "units",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 864,
+      "goal": "units",
+      "mode": "fixed_stop",
+      "observations": 288,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 864,
+      "goal": "units",
+      "mode": "cheap_stop",
+      "observations": 288,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "CANDIDATE",
+      "correct": 96,
+      "cost": 480,
+      "goal": "units",
+      "mode": "learned_guarded",
+      "observations": 96,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 480,
+      "goal": "units",
+      "mode": "learned_unchecked",
+      "observations": 96,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1632,
+      "goal": "chargeable",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 374,
+      "goal": "chargeable",
+      "mode": "fixed_stop",
+      "observations": 182,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 138,
+      "goal": "chargeable",
+      "mode": "cheap_stop",
+      "observations": 110,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "CANDIDATE",
+      "correct": 96,
+      "cost": 138,
+      "goal": "chargeable",
+      "mode": "learned_guarded",
+      "observations": 110,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 138,
+      "goal": "chargeable",
+      "mode": "learned_unchecked",
+      "observations": 110,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "recurring"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1632,
+      "goal": "fee",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 358,
+      "goal": "fee",
+      "mode": "fixed_stop",
+      "observations": 111,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 434,
+      "goal": "fee",
+      "mode": "cheap_stop",
+      "observations": 197,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "CANDIDATE",
+      "correct": 96,
+      "cost": 434,
+      "goal": "fee",
+      "mode": "learned_guarded",
+      "observations": 197,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 434,
+      "goal": "fee",
+      "mode": "learned_unchecked",
+      "observations": 197,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1632,
+      "goal": "units",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 864,
+      "goal": "units",
+      "mode": "fixed_stop",
+      "observations": 288,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 864,
+      "goal": "units",
+      "mode": "cheap_stop",
+      "observations": 288,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "CANDIDATE",
+      "correct": 96,
+      "cost": 480,
+      "goal": "units",
+      "mode": "learned_guarded",
+      "observations": 96,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 480,
+      "goal": "units",
+      "mode": "learned_unchecked",
+      "observations": 96,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1632,
+      "goal": "chargeable",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 293,
+      "goal": "chargeable",
+      "mode": "fixed_stop",
+      "observations": 101,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 369,
+      "goal": "chargeable",
+      "mode": "cheap_stop",
+      "observations": 187,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "CANDIDATE",
+      "correct": 96,
+      "cost": 369,
+      "goal": "chargeable",
+      "mode": "learned_guarded",
+      "observations": 187,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 369,
+      "goal": "chargeable",
+      "mode": "learned_unchecked",
+      "observations": 187,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "hidden_drift"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1920,
+      "goal": "fee",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 736,
+      "goal": "fee",
+      "mode": "fixed_stop",
+      "observations": 201,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1111,
+      "goal": "fee",
+      "mode": "cheap_stop",
+      "observations": 276,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "UNKNOWN",
+      "correct": 96,
+      "cost": 736,
+      "goal": "fee",
+      "mode": "learned_guarded",
+      "observations": 201,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 719,
+      "goal": "fee",
+      "mode": "learned_unchecked",
+      "observations": 129,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1920,
+      "goal": "units",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1152,
+      "goal": "units",
+      "mode": "fixed_stop",
+      "observations": 288,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 576,
+      "goal": "units",
+      "mode": "cheap_stop",
+      "observations": 192,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "UNKNOWN",
+      "correct": 96,
+      "cost": 1152,
+      "goal": "units",
+      "mode": "learned_guarded",
+      "observations": 288,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 480,
+      "goal": "units",
+      "mode": "learned_unchecked",
+      "observations": 96,
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1920,
+      "goal": "chargeable",
+      "mode": "all",
+      "observations": 384,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 606,
+      "goal": "chargeable",
+      "mode": "fixed_stop",
+      "observations": 181,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 1031,
+      "goal": "chargeable",
+      "mode": "cheap_stop",
+      "observations": 266,
+      "order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "UNKNOWN",
+      "correct": 96,
+      "cost": 606,
+      "goal": "chargeable",
+      "mode": "learned_guarded",
+      "observations": 181,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    },
+    {
+      "admission": "FIXED_CONTROL",
+      "correct": 96,
+      "cost": 589,
+      "goal": "chargeable",
+      "mode": "learned_unchecked",
+      "observations": 109,
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "scenario": "declared_change"
+    }
+  ],
+  "reveal_answer_checks": 4320,
+  "schema": "finite-observation-economy-v1"
+}

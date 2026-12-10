@@ -1,0 +1,118 @@
+{
+  "status": "POST_REVEAL",
+  "rows": [
+    {
+      "scenario": "recurring",
+      "goal": "fee",
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "cost": 307,
+      "correct": 96
+    },
+    {
+      "scenario": "recurring",
+      "goal": "units",
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "cost": 480,
+      "correct": 96
+    },
+    {
+      "scenario": "recurring",
+      "goal": "chargeable",
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "cost": 138,
+      "correct": 96
+    },
+    {
+      "scenario": "hidden_drift",
+      "goal": "fee",
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "cost": 434,
+      "correct": 96
+    },
+    {
+      "scenario": "hidden_drift",
+      "goal": "units",
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "cost": 480,
+      "correct": 96
+    },
+    {
+      "scenario": "hidden_drift",
+      "goal": "chargeable",
+      "order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "cost": 369,
+      "correct": 96
+    },
+    {
+      "scenario": "declared_change",
+      "goal": "fee",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": 736,
+      "correct": 96
+    },
+    {
+      "scenario": "declared_change",
+      "goal": "units",
+      "order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "cost": 480,
+      "correct": 96
+    },
+    {
+      "scenario": "declared_change",
+      "goal": "chargeable",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cost": 606,
+      "correct": 96
+    }
+  ],
+  "aggregate": {
+    "recurring": 925,
+    "hidden_drift": 1283,
+    "declared_change": 1822
+  }
+}
