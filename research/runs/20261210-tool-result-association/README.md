@@ -19,3 +19,25 @@ billing, quota and latency. Stop on failed admission, unexpected tool
 execution request, ambiguous delivery or charge.
 No global superiority claim from three pairs. This measures fixed
 result presentation, not end-to-end harness performance.
+
+## Observed results
+
+| Arm | Exact tasks | Evidence pairs | Input tokens | Output tokens | Sum seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native | 3/3 | 18/18 | 8529 | 1095 | 10.830 |
+| JSON | 3/3 | 18/18 | 8733 | 1305 | 11.814 |
+
+No false/missing evidence pairs; all six strict answers, completed
+streams and billing readbacks passed. JSON adds 68 input tokens in
+each pair (2.39% aggregate). Subscription debit observed 17262;
+recorded monetary cost zero. No actual tool execution or retry.
+Unknown upstream identity; one realization per arm. Correctness is
+at ceiling in both pilots. Timing/output counts are descriptive.
+Neither global equivalence nor superiority is established. Keep
+the native renderer as baseline. No production change.
+
+Exact plan was regenerated on reviewer VM with the committed
+generator and matching SHA256 before inference. Sanitized result
+receipts were transferred to main VM and independently checked.
+Raw SSE not retained; stream digests are observed, not replayable.
+No account balances or request IDs committed.
