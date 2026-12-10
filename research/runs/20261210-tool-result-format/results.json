@@ -1,0 +1,205 @@
+{
+  "schema": "synthetic-tool-result-format-receipt-v1",
+  "plan_sha256": "7cc95f9544a580c7e36dc00fa2b5458f8e9c882e5b0ebaac988dc67195b9646e",
+  "results": [
+    {
+      "case": "catalogue-1",
+      "arm": "native",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1312,
+        "completion_tokens": 33,
+        "total_tokens": 1345
+      },
+      "cost": 0,
+      "request_sha256": "2edcf15f45fa33be1f1903fd337016a1c5f4936b27a138d956d2fd3207781449",
+      "seconds": 2.154,
+      "stream_sha256": "20155aa7d5fcdb0e72091bacd146f3fd0ebda1d667b9acc14011eb733cac25f2",
+      "correct": true,
+      "format_valid": true,
+      "answer_sha256": "a62f660ab3c3f878a117101937328680765c5b55295ea9a526a569fe73be58a0",
+      "tool_call_emitted": false,
+      "answer": "CARD-1-099@11",
+      "quota_delta": 1312,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1312,
+        "output_tokens": 33
+      }
+    },
+    {
+      "case": "catalogue-1",
+      "arm": "json",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1336,
+        "completion_tokens": 24,
+        "total_tokens": 1360
+      },
+      "cost": 0,
+      "request_sha256": "4d193ca98a0502889356cf74a6fbe548952ff17738a9b5e3b404185fd2cb0b25",
+      "seconds": 2.791,
+      "stream_sha256": "de1f2d75a979b7ed3c5443121cfee741f1d9bb8ccc8d0f01590a8fd0ea98d1b9",
+      "correct": true,
+      "format_valid": true,
+      "answer_sha256": "a62f660ab3c3f878a117101937328680765c5b55295ea9a526a569fe73be58a0",
+      "tool_call_emitted": false,
+      "answer": "CARD-1-099@11",
+      "quota_delta": 1336,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1336,
+        "output_tokens": 24
+      }
+    },
+    {
+      "case": "catalogue-2",
+      "arm": "json",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1337,
+        "completion_tokens": 55,
+        "total_tokens": 1392
+      },
+      "cost": 0,
+      "request_sha256": "089e4093e30af0cf77a1b6dfd5c658252c102c87ec6fd5e3d7f4ac8f2520c982",
+      "seconds": 3.232,
+      "stream_sha256": "11179376db4c53012c9e6638d67ba4587c740b4d78237b7e9f82cf9b7262c2bc",
+      "correct": true,
+      "format_valid": true,
+      "answer_sha256": "eecdc4d0f27b54cbfc4a5824469df14f8f261e63bc9b2767c82a299b625b122b",
+      "tool_call_emitted": false,
+      "answer": "CARD-2-017@24",
+      "quota_delta": 1337,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1337,
+        "output_tokens": 55
+      }
+    },
+    {
+      "case": "catalogue-2",
+      "arm": "native",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1313,
+        "completion_tokens": 15,
+        "total_tokens": 1328
+      },
+      "cost": 0,
+      "request_sha256": "b50aa5adecf6724ca70296404a2a8bd19681e7063dae154c42ad4562ac5cef29",
+      "seconds": 2.679,
+      "stream_sha256": "e2f19450ef4f3f948f52a4e4f19dbd44f37486d985fcd4d4e3d0d4f10348573d",
+      "correct": true,
+      "format_valid": true,
+      "answer_sha256": "eecdc4d0f27b54cbfc4a5824469df14f8f261e63bc9b2767c82a299b625b122b",
+      "tool_call_emitted": false,
+      "answer": "CARD-2-017@24",
+      "quota_delta": 1313,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1313,
+        "output_tokens": 15
+      }
+    },
+    {
+      "case": "catalogue-3",
+      "arm": "native",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1313,
+        "completion_tokens": 10,
+        "total_tokens": 1323
+      },
+      "cost": 0,
+      "request_sha256": "618afbc13cf4fd15cb20d94c5aeae54a8c174a75a66fab02784550ebf1912fbc",
+      "seconds": 1.649,
+      "stream_sha256": "3c95233a772b2f0a5924f8686747ca3dc499bb7cc66ee670bdd8cb3c9c91e487",
+      "correct": true,
+      "format_valid": true,
+      "answer_sha256": "8ed3aef927d59973953a566eafe77e6c6ef5530b6d3a8b3420e0526af93c0c5c",
+      "tool_call_emitted": false,
+      "answer": "CARD-3-018@30",
+      "quota_delta": 1313,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1313,
+        "output_tokens": 10
+      }
+    },
+    {
+      "case": "catalogue-3",
+      "arm": "json",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1337,
+        "completion_tokens": 39,
+        "total_tokens": 1376
+      },
+      "cost": 0,
+      "request_sha256": "f1a9b9c604ba5a32187d32c0cd557a3150a4fc1169fefa82d00704811e2662a4",
+      "seconds": 2.21,
+      "stream_sha256": "7cd4eb47b45487cc7761080b1e988bdc29b4380891c9291eadc782ae928b31d2",
+      "correct": true,
+      "format_valid": true,
+      "answer_sha256": "8ed3aef927d59973953a566eafe77e6c6ef5530b6d3a8b3420e0526af93c0c5c",
+      "tool_call_emitted": false,
+      "answer": "CARD-3-018@30",
+      "quota_delta": 1337,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1337,
+        "output_tokens": 39
+      }
+    }
+  ],
+  "aggregate": {
+    "native": {
+      "correct": 3,
+      "completed": 3,
+      "input_tokens": 3938,
+      "output_tokens": 58,
+      "seconds": 6.482
+    },
+    "json": {
+      "correct": 3,
+      "completed": 3,
+      "input_tokens": 4010,
+      "output_tokens": 118,
+      "seconds": 8.233
+    }
+  },
+  "total_quota_delta": 7948,
+  "reported_cost_usd": 0,
+  "raw_stream_retained": false
+}

@@ -1,0 +1,452 @@
+{
+  "schema": "synthetic-tool-result-format-v1",
+  "source_renderer": "DSH 9bf478edde5b14e6a15d3802a8834bdca83f2d97 formatReadOutput",
+  "note": "Authored fixed read-result replay; no actual tool execution or model-generated historical reasoning. Synthetic schema, not exact full DSH prompt.",
+  "fixtures": [
+    {
+      "case": "catalogue-1",
+      "expected": "CARD-1-099@11",
+      "order": [
+        "native",
+        "json"
+      ],
+      "requests": {
+        "native": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue lookup exercise. Use the already supplied read result. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Find the unique fictional catalogue record with shelf=S2, color=green, batch=B3, status=available. Return exactly ITEM@LINE, using its item field and source line number. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-1.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read",
+              "content": "<path>catalogue-1.txt</path>\n<type>file</type>\n<content>\n1: item=CARD-1-030; shelf=S1; color=amber; batch=B1; status=available\n2: item=CARD-1-047; shelf=S1; color=blue; batch=B2; status=available\n3: item=CARD-1-064; shelf=S1; color=green; batch=B3; status=available\n4: item=CARD-1-081; shelf=S1; color=white; batch=B4; status=available\n5: item=CARD-1-098; shelf=S1; color=amber; batch=B5; status=available\n6: item=CARD-1-014; shelf=S1; color=blue; batch=B6; status=available\n7: item=CARD-1-031; shelf=S1; color=green; batch=B7; status=available\n8: item=CARD-1-048; shelf=S1; color=white; batch=B8; status=available\n9: item=CARD-1-065; shelf=S2; color=amber; batch=B1; status=available\n10: item=CARD-1-082; shelf=S2; color=blue; batch=B2; status=available\n11: item=CARD-1-099; shelf=S2; color=green; batch=B3; status=available\n12: item=CARD-1-015; shelf=S2; color=white; batch=B4; status=available\n13: item=CARD-1-032; shelf=S2; color=amber; batch=B5; status=available\n14: item=CARD-1-049; shelf=S2; color=blue; batch=B6; status=available\n15: item=CARD-1-066; shelf=S2; color=green; batch=B7; status=available\n16: item=CARD-1-083; shelf=S2; color=white; batch=B8; status=available\n17: item=CARD-1-100; shelf=S3; color=amber; batch=B1; status=reserved\n18: item=CARD-1-016; shelf=S3; color=blue; batch=B2; status=reserved\n19: item=CARD-1-033; shelf=S3; color=green; batch=B3; status=reserved\n20: item=CARD-1-050; shelf=S3; color=white; batch=B4; status=reserved\n21: item=CARD-1-067; shelf=S3; color=amber; batch=B5; status=reserved\n22: item=CARD-1-084; shelf=S3; color=blue; batch=B6; status=reserved\n23: item=CARD-1-000; shelf=S3; color=green; batch=B7; status=reserved\n24: item=CARD-1-017; shelf=S3; color=white; batch=B8; status=reserved\n25: item=CARD-1-034; shelf=S4; color=amber; batch=B1; status=reserved\n26: item=CARD-1-051; shelf=S4; color=blue; batch=B2; status=reserved\n27: item=CARD-1-068; shelf=S4; color=green; batch=B3; status=reserved\n28: item=CARD-1-085; shelf=S4; color=white; batch=B4; status=reserved\n29: item=CARD-1-001; shelf=S4; color=amber; batch=B5; status=reserved\n30: item=CARD-1-018; shelf=S4; color=blue; batch=B6; status=reserved\n31: item=CARD-1-035; shelf=S4; color=green; batch=B7; status=reserved\n32: item=CARD-1-052; shelf=S4; color=white; batch=B8; status=reserved\n\n(End of file - total 32 lines)\n</content>"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "json": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue lookup exercise. Use the already supplied read result. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Find the unique fictional catalogue record with shelf=S2, color=green, batch=B3, status=available. Return exactly ITEM@LINE, using its item field and source line number. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-1.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read",
+              "content": "{\"path\":\"catalogue-1.txt\",\"type\":\"file\",\"lines\":[[1,\"item=CARD-1-030; shelf=S1; color=amber; batch=B1; status=available\"],[2,\"item=CARD-1-047; shelf=S1; color=blue; batch=B2; status=available\"],[3,\"item=CARD-1-064; shelf=S1; color=green; batch=B3; status=available\"],[4,\"item=CARD-1-081; shelf=S1; color=white; batch=B4; status=available\"],[5,\"item=CARD-1-098; shelf=S1; color=amber; batch=B5; status=available\"],[6,\"item=CARD-1-014; shelf=S1; color=blue; batch=B6; status=available\"],[7,\"item=CARD-1-031; shelf=S1; color=green; batch=B7; status=available\"],[8,\"item=CARD-1-048; shelf=S1; color=white; batch=B8; status=available\"],[9,\"item=CARD-1-065; shelf=S2; color=amber; batch=B1; status=available\"],[10,\"item=CARD-1-082; shelf=S2; color=blue; batch=B2; status=available\"],[11,\"item=CARD-1-099; shelf=S2; color=green; batch=B3; status=available\"],[12,\"item=CARD-1-015; shelf=S2; color=white; batch=B4; status=available\"],[13,\"item=CARD-1-032; shelf=S2; color=amber; batch=B5; status=available\"],[14,\"item=CARD-1-049; shelf=S2; color=blue; batch=B6; status=available\"],[15,\"item=CARD-1-066; shelf=S2; color=green; batch=B7; status=available\"],[16,\"item=CARD-1-083; shelf=S2; color=white; batch=B8; status=available\"],[17,\"item=CARD-1-100; shelf=S3; color=amber; batch=B1; status=reserved\"],[18,\"item=CARD-1-016; shelf=S3; color=blue; batch=B2; status=reserved\"],[19,\"item=CARD-1-033; shelf=S3; color=green; batch=B3; status=reserved\"],[20,\"item=CARD-1-050; shelf=S3; color=white; batch=B4; status=reserved\"],[21,\"item=CARD-1-067; shelf=S3; color=amber; batch=B5; status=reserved\"],[22,\"item=CARD-1-084; shelf=S3; color=blue; batch=B6; status=reserved\"],[23,\"item=CARD-1-000; shelf=S3; color=green; batch=B7; status=reserved\"],[24,\"item=CARD-1-017; shelf=S3; color=white; batch=B8; status=reserved\"],[25,\"item=CARD-1-034; shelf=S4; color=amber; batch=B1; status=reserved\"],[26,\"item=CARD-1-051; shelf=S4; color=blue; batch=B2; status=reserved\"],[27,\"item=CARD-1-068; shelf=S4; color=green; batch=B3; status=reserved\"],[28,\"item=CARD-1-085; shelf=S4; color=white; batch=B4; status=reserved\"],[29,\"item=CARD-1-001; shelf=S4; color=amber; batch=B5; status=reserved\"],[30,\"item=CARD-1-018; shelf=S4; color=blue; batch=B6; status=reserved\"],[31,\"item=CARD-1-035; shelf=S4; color=green; batch=B7; status=reserved\"],[32,\"item=CARD-1-052; shelf=S4; color=white; batch=B8; status=reserved\"]],\"total_lines\":32,\"complete\":true}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "tool_result_bytes": {
+        "native": 2338,
+        "json": 2418
+      },
+      "request_sha256": {
+        "native": "2edcf15f45fa33be1f1903fd337016a1c5f4936b27a138d956d2fd3207781449",
+        "json": "4d193ca98a0502889356cf74a6fbe548952ff17738a9b5e3b404185fd2cb0b25"
+      }
+    },
+    {
+      "case": "catalogue-2",
+      "expected": "CARD-2-017@24",
+      "order": [
+        "json",
+        "native"
+      ],
+      "requests": {
+        "native": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue lookup exercise. Use the already supplied read result. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Find the unique fictional catalogue record with shelf=S3, color=white, batch=B8, status=reserved. Return exactly ITEM@LINE, using its item field and source line number. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-2.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read",
+              "content": "<path>catalogue-2.txt</path>\n<type>file</type>\n<content>\n1: item=CARD-2-030; shelf=S1; color=amber; batch=B1; status=available\n2: item=CARD-2-047; shelf=S1; color=blue; batch=B2; status=available\n3: item=CARD-2-064; shelf=S1; color=green; batch=B3; status=available\n4: item=CARD-2-081; shelf=S1; color=white; batch=B4; status=available\n5: item=CARD-2-098; shelf=S1; color=amber; batch=B5; status=available\n6: item=CARD-2-014; shelf=S1; color=blue; batch=B6; status=available\n7: item=CARD-2-031; shelf=S1; color=green; batch=B7; status=available\n8: item=CARD-2-048; shelf=S1; color=white; batch=B8; status=available\n9: item=CARD-2-065; shelf=S2; color=amber; batch=B1; status=available\n10: item=CARD-2-082; shelf=S2; color=blue; batch=B2; status=available\n11: item=CARD-2-099; shelf=S2; color=green; batch=B3; status=available\n12: item=CARD-2-015; shelf=S2; color=white; batch=B4; status=available\n13: item=CARD-2-032; shelf=S2; color=amber; batch=B5; status=available\n14: item=CARD-2-049; shelf=S2; color=blue; batch=B6; status=available\n15: item=CARD-2-066; shelf=S2; color=green; batch=B7; status=available\n16: item=CARD-2-083; shelf=S2; color=white; batch=B8; status=available\n17: item=CARD-2-100; shelf=S3; color=amber; batch=B1; status=reserved\n18: item=CARD-2-016; shelf=S3; color=blue; batch=B2; status=reserved\n19: item=CARD-2-033; shelf=S3; color=green; batch=B3; status=reserved\n20: item=CARD-2-050; shelf=S3; color=white; batch=B4; status=reserved\n21: item=CARD-2-067; shelf=S3; color=amber; batch=B5; status=reserved\n22: item=CARD-2-084; shelf=S3; color=blue; batch=B6; status=reserved\n23: item=CARD-2-000; shelf=S3; color=green; batch=B7; status=reserved\n24: item=CARD-2-017; shelf=S3; color=white; batch=B8; status=reserved\n25: item=CARD-2-034; shelf=S4; color=amber; batch=B1; status=reserved\n26: item=CARD-2-051; shelf=S4; color=blue; batch=B2; status=reserved\n27: item=CARD-2-068; shelf=S4; color=green; batch=B3; status=reserved\n28: item=CARD-2-085; shelf=S4; color=white; batch=B4; status=reserved\n29: item=CARD-2-001; shelf=S4; color=amber; batch=B5; status=reserved\n30: item=CARD-2-018; shelf=S4; color=blue; batch=B6; status=reserved\n31: item=CARD-2-035; shelf=S4; color=green; batch=B7; status=reserved\n32: item=CARD-2-052; shelf=S4; color=white; batch=B8; status=reserved\n\n(End of file - total 32 lines)\n</content>"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "json": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue lookup exercise. Use the already supplied read result. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Find the unique fictional catalogue record with shelf=S3, color=white, batch=B8, status=reserved. Return exactly ITEM@LINE, using its item field and source line number. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-2.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read",
+              "content": "{\"path\":\"catalogue-2.txt\",\"type\":\"file\",\"lines\":[[1,\"item=CARD-2-030; shelf=S1; color=amber; batch=B1; status=available\"],[2,\"item=CARD-2-047; shelf=S1; color=blue; batch=B2; status=available\"],[3,\"item=CARD-2-064; shelf=S1; color=green; batch=B3; status=available\"],[4,\"item=CARD-2-081; shelf=S1; color=white; batch=B4; status=available\"],[5,\"item=CARD-2-098; shelf=S1; color=amber; batch=B5; status=available\"],[6,\"item=CARD-2-014; shelf=S1; color=blue; batch=B6; status=available\"],[7,\"item=CARD-2-031; shelf=S1; color=green; batch=B7; status=available\"],[8,\"item=CARD-2-048; shelf=S1; color=white; batch=B8; status=available\"],[9,\"item=CARD-2-065; shelf=S2; color=amber; batch=B1; status=available\"],[10,\"item=CARD-2-082; shelf=S2; color=blue; batch=B2; status=available\"],[11,\"item=CARD-2-099; shelf=S2; color=green; batch=B3; status=available\"],[12,\"item=CARD-2-015; shelf=S2; color=white; batch=B4; status=available\"],[13,\"item=CARD-2-032; shelf=S2; color=amber; batch=B5; status=available\"],[14,\"item=CARD-2-049; shelf=S2; color=blue; batch=B6; status=available\"],[15,\"item=CARD-2-066; shelf=S2; color=green; batch=B7; status=available\"],[16,\"item=CARD-2-083; shelf=S2; color=white; batch=B8; status=available\"],[17,\"item=CARD-2-100; shelf=S3; color=amber; batch=B1; status=reserved\"],[18,\"item=CARD-2-016; shelf=S3; color=blue; batch=B2; status=reserved\"],[19,\"item=CARD-2-033; shelf=S3; color=green; batch=B3; status=reserved\"],[20,\"item=CARD-2-050; shelf=S3; color=white; batch=B4; status=reserved\"],[21,\"item=CARD-2-067; shelf=S3; color=amber; batch=B5; status=reserved\"],[22,\"item=CARD-2-084; shelf=S3; color=blue; batch=B6; status=reserved\"],[23,\"item=CARD-2-000; shelf=S3; color=green; batch=B7; status=reserved\"],[24,\"item=CARD-2-017; shelf=S3; color=white; batch=B8; status=reserved\"],[25,\"item=CARD-2-034; shelf=S4; color=amber; batch=B1; status=reserved\"],[26,\"item=CARD-2-051; shelf=S4; color=blue; batch=B2; status=reserved\"],[27,\"item=CARD-2-068; shelf=S4; color=green; batch=B3; status=reserved\"],[28,\"item=CARD-2-085; shelf=S4; color=white; batch=B4; status=reserved\"],[29,\"item=CARD-2-001; shelf=S4; color=amber; batch=B5; status=reserved\"],[30,\"item=CARD-2-018; shelf=S4; color=blue; batch=B6; status=reserved\"],[31,\"item=CARD-2-035; shelf=S4; color=green; batch=B7; status=reserved\"],[32,\"item=CARD-2-052; shelf=S4; color=white; batch=B8; status=reserved\"]],\"total_lines\":32,\"complete\":true}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "tool_result_bytes": {
+        "native": 2338,
+        "json": 2418
+      },
+      "request_sha256": {
+        "native": "b50aa5adecf6724ca70296404a2a8bd19681e7063dae154c42ad4562ac5cef29",
+        "json": "089e4093e30af0cf77a1b6dfd5c658252c102c87ec6fd5e3d7f4ac8f2520c982"
+      }
+    },
+    {
+      "case": "catalogue-3",
+      "expected": "CARD-3-018@30",
+      "order": [
+        "native",
+        "json"
+      ],
+      "requests": {
+        "native": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue lookup exercise. Use the already supplied read result. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Find the unique fictional catalogue record with shelf=S4, color=blue, batch=B6, status=reserved. Return exactly ITEM@LINE, using its item field and source line number. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-3.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read",
+              "content": "<path>catalogue-3.txt</path>\n<type>file</type>\n<content>\n1: item=CARD-3-030; shelf=S1; color=amber; batch=B1; status=available\n2: item=CARD-3-047; shelf=S1; color=blue; batch=B2; status=available\n3: item=CARD-3-064; shelf=S1; color=green; batch=B3; status=available\n4: item=CARD-3-081; shelf=S1; color=white; batch=B4; status=available\n5: item=CARD-3-098; shelf=S1; color=amber; batch=B5; status=available\n6: item=CARD-3-014; shelf=S1; color=blue; batch=B6; status=available\n7: item=CARD-3-031; shelf=S1; color=green; batch=B7; status=available\n8: item=CARD-3-048; shelf=S1; color=white; batch=B8; status=available\n9: item=CARD-3-065; shelf=S2; color=amber; batch=B1; status=available\n10: item=CARD-3-082; shelf=S2; color=blue; batch=B2; status=available\n11: item=CARD-3-099; shelf=S2; color=green; batch=B3; status=available\n12: item=CARD-3-015; shelf=S2; color=white; batch=B4; status=available\n13: item=CARD-3-032; shelf=S2; color=amber; batch=B5; status=available\n14: item=CARD-3-049; shelf=S2; color=blue; batch=B6; status=available\n15: item=CARD-3-066; shelf=S2; color=green; batch=B7; status=available\n16: item=CARD-3-083; shelf=S2; color=white; batch=B8; status=available\n17: item=CARD-3-100; shelf=S3; color=amber; batch=B1; status=reserved\n18: item=CARD-3-016; shelf=S3; color=blue; batch=B2; status=reserved\n19: item=CARD-3-033; shelf=S3; color=green; batch=B3; status=reserved\n20: item=CARD-3-050; shelf=S3; color=white; batch=B4; status=reserved\n21: item=CARD-3-067; shelf=S3; color=amber; batch=B5; status=reserved\n22: item=CARD-3-084; shelf=S3; color=blue; batch=B6; status=reserved\n23: item=CARD-3-000; shelf=S3; color=green; batch=B7; status=reserved\n24: item=CARD-3-017; shelf=S3; color=white; batch=B8; status=reserved\n25: item=CARD-3-034; shelf=S4; color=amber; batch=B1; status=reserved\n26: item=CARD-3-051; shelf=S4; color=blue; batch=B2; status=reserved\n27: item=CARD-3-068; shelf=S4; color=green; batch=B3; status=reserved\n28: item=CARD-3-085; shelf=S4; color=white; batch=B4; status=reserved\n29: item=CARD-3-001; shelf=S4; color=amber; batch=B5; status=reserved\n30: item=CARD-3-018; shelf=S4; color=blue; batch=B6; status=reserved\n31: item=CARD-3-035; shelf=S4; color=green; batch=B7; status=reserved\n32: item=CARD-3-052; shelf=S4; color=white; batch=B8; status=reserved\n\n(End of file - total 32 lines)\n</content>"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "json": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a fictional catalogue lookup exercise. Use the already supplied read result. Answer in the exact requested format. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Find the unique fictional catalogue record with shelf=S4, color=blue, batch=B6, status=reserved. Return exactly ITEM@LINE, using its item field and source line number. No explanation."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "reasoning_content": "",
+              "tool_calls": [
+                {
+                  "id": "call_fixture_read",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"catalogue-3.txt\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture_read",
+              "content": "{\"path\":\"catalogue-3.txt\",\"type\":\"file\",\"lines\":[[1,\"item=CARD-3-030; shelf=S1; color=amber; batch=B1; status=available\"],[2,\"item=CARD-3-047; shelf=S1; color=blue; batch=B2; status=available\"],[3,\"item=CARD-3-064; shelf=S1; color=green; batch=B3; status=available\"],[4,\"item=CARD-3-081; shelf=S1; color=white; batch=B4; status=available\"],[5,\"item=CARD-3-098; shelf=S1; color=amber; batch=B5; status=available\"],[6,\"item=CARD-3-014; shelf=S1; color=blue; batch=B6; status=available\"],[7,\"item=CARD-3-031; shelf=S1; color=green; batch=B7; status=available\"],[8,\"item=CARD-3-048; shelf=S1; color=white; batch=B8; status=available\"],[9,\"item=CARD-3-065; shelf=S2; color=amber; batch=B1; status=available\"],[10,\"item=CARD-3-082; shelf=S2; color=blue; batch=B2; status=available\"],[11,\"item=CARD-3-099; shelf=S2; color=green; batch=B3; status=available\"],[12,\"item=CARD-3-015; shelf=S2; color=white; batch=B4; status=available\"],[13,\"item=CARD-3-032; shelf=S2; color=amber; batch=B5; status=available\"],[14,\"item=CARD-3-049; shelf=S2; color=blue; batch=B6; status=available\"],[15,\"item=CARD-3-066; shelf=S2; color=green; batch=B7; status=available\"],[16,\"item=CARD-3-083; shelf=S2; color=white; batch=B8; status=available\"],[17,\"item=CARD-3-100; shelf=S3; color=amber; batch=B1; status=reserved\"],[18,\"item=CARD-3-016; shelf=S3; color=blue; batch=B2; status=reserved\"],[19,\"item=CARD-3-033; shelf=S3; color=green; batch=B3; status=reserved\"],[20,\"item=CARD-3-050; shelf=S3; color=white; batch=B4; status=reserved\"],[21,\"item=CARD-3-067; shelf=S3; color=amber; batch=B5; status=reserved\"],[22,\"item=CARD-3-084; shelf=S3; color=blue; batch=B6; status=reserved\"],[23,\"item=CARD-3-000; shelf=S3; color=green; batch=B7; status=reserved\"],[24,\"item=CARD-3-017; shelf=S3; color=white; batch=B8; status=reserved\"],[25,\"item=CARD-3-034; shelf=S4; color=amber; batch=B1; status=reserved\"],[26,\"item=CARD-3-051; shelf=S4; color=blue; batch=B2; status=reserved\"],[27,\"item=CARD-3-068; shelf=S4; color=green; batch=B3; status=reserved\"],[28,\"item=CARD-3-085; shelf=S4; color=white; batch=B4; status=reserved\"],[29,\"item=CARD-3-001; shelf=S4; color=amber; batch=B5; status=reserved\"],[30,\"item=CARD-3-018; shelf=S4; color=blue; batch=B6; status=reserved\"],[31,\"item=CARD-3-035; shelf=S4; color=green; batch=B7; status=reserved\"],[32,\"item=CARD-3-052; shelf=S4; color=white; batch=B8; status=reserved\"]],\"total_lines\":32,\"complete\":true}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Read a text file with line numbers.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    },
+                    "offset": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "tool_result_bytes": {
+        "native": 2338,
+        "json": 2418
+      },
+      "request_sha256": {
+        "native": "618afbc13cf4fd15cb20d94c5aeae54a8c174a75a66fab02784550ebf1912fbc",
+        "json": "f1a9b9c604ba5a32187d32c0cd557a3150a4fc1169fefa82d00704811e2662a4"
+      }
+    }
+  ],
+  "max_attempts": 6
+}
