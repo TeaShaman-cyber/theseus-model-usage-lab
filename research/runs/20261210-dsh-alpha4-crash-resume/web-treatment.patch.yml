@@ -1,0 +1,44 @@
+- id: permission
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: never
+    defaultPreset: read-only
+- insert:
+    - id: preset-crash-fixture
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: crash-fixture
+        name: Crash fixture
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a deterministic synthetic fixture.
+              complete: true
+              includeRuntimeContext: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+- insert:
+    - id: session-auto-resume
+      name: '@deepseek-ai/dsh-session-auto-resume'
+      config:
+        policy: resume
+        unsettledPolicy: resume
+        settleMs: 0
+        concurrency: 1
+        selectionLimit: 10

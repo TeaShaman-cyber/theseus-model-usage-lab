@@ -1,0 +1,375 @@
+{
+  "alpha4": {
+    "headless-explicit-resume": {
+      "control": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "attempts": [
+          1,
+          1,
+          1
+        ],
+        "first_resume_receipt_visible": [
+          null,
+          null,
+          null
+        ],
+        "same_session_verified": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "crash": {
+        "applied_effects": [
+          2,
+          2,
+          2
+        ],
+        "attempts": [
+          2,
+          2,
+          2
+        ],
+        "first_resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session_verified": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "dedup": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "attempts": [
+          2,
+          2,
+          2
+        ],
+        "first_resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session_verified": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      }
+    },
+    "web-official-auto-resume": {
+      "control": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "attempts": [
+          1,
+          1,
+          1
+        ],
+        "first_resume_receipt_visible": [
+          null,
+          null,
+          null
+        ],
+        "same_session_verified": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "crash": {
+        "applied_effects": [
+          2,
+          2,
+          1
+        ],
+        "attempts": [
+          2,
+          2,
+          1
+        ],
+        "first_resume_receipt_visible": [
+          false,
+          false,
+          true
+        ],
+        "same_session_verified": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "dedup": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "attempts": [
+          2,
+          2,
+          1
+        ],
+        "first_resume_receipt_visible": [
+          false,
+          false,
+          true
+        ],
+        "same_session_verified": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      }
+    }
+  },
+  "bounded_conclusion": "DSH 0.2.3-alpha.4 does not deterministically preserve completed tool-effect evidence across the tested SIGKILL boundary. Core headless explicit-resume behavior matches the frozen rc.5 failure. The official web/session-controller auto-resume path restored the receipt in 1/3 primary crash trials but lost it in 2/3, despite a durable auto-resume marker and successful same-session continuation in all three. This does not establish an exactly-once guarantee or a real-model retry rate; destination idempotency/dedup remains necessary for irreversible effects.",
+  "frozen_comparator": {
+    "dsh_0_2_2_rc_5": {
+      "control": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          1,
+          1,
+          1
+        ],
+        "initial_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_exit": [
+          null,
+          null,
+          null
+        ],
+        "resume_receipt_visible": [
+          null,
+          null,
+          null
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "crash": {
+        "applied_effects": [
+          2,
+          2,
+          2
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "dedup": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      }
+    },
+    "freehand_0_1_5": {
+      "control": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          1,
+          1,
+          1
+        ],
+        "initial_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_exit": [
+          null,
+          null,
+          null
+        ],
+        "resume_receipt_visible": [
+          null,
+          null,
+          null
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "crash": {
+        "applied_effects": [
+          2,
+          2,
+          2
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "dedup": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      }
+    },
+    "sha256": "0f90d26ea1ac053f7aa050ceb5bfa23c8215d65996433c25b70eba9ac24bec59",
+    "source": "research/runs/20261210-matched-crash-effect/summary.json"
+  },
+  "headline": {
+    "alpha4_core_headless": "crash 3/3 repeated effect; first resumed request lacked receipt 3/3",
+    "alpha4_official_auto_resume": "crash 2/3 repeated effect and 1/3 preserved receipt/effect exactly once; marker and official continuation succeeded 3/3",
+    "destination_dedup": "alpha4 auto-resume dedup: attempts [2,2,1], applied effects [1,1,1]"
+  },
+  "mechanism": {
+    "bounded_explanation": "Live receipt visibility can precede crash-durable persistence; background draining may or may not win the race before SIGKILL.",
+    "experiment_boundary": "SIGKILL occurs after live session/events exposes the correlated receipt but before any next provider request/pre-step begins",
+    "facts": [
+      "tool scheduler publishes completed tool/result via synchronous Session.append",
+      "Session.append hot path does not block on I/O; persistence listeners buffer asynchronously",
+      "JSONL live session/event routing enqueues into a batching window; session/flush is the durability barrier",
+      "session-checkpoint-policy flushes the preceding response/result batch at agent/pre-step before the next request",
+      "upstream contract states durable execution intent is not an exactly-once effect guarantee and recommends idempotency keys for side-effecting tools"
+    ],
+    "status": "SOURCE_CONFIRMED"
+  },
+  "pre_primary_pilots_counted": false,
+  "primary_trial_count": 18,
+  "schema": "dsh-alpha4-crash-resume-v1",
+  "status": "MEASURED_PRIMARY_3_REPEATS_PER_CELL",
+  "treatment_difference": "The official auto-resume package requires a production sessionController and does not activate in the headless profile. Its measured arm therefore uses the web Host Remote API with a custom read-only agent preset, while the core arm uses headless explicit resume."
+}
