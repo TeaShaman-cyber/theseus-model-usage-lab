@@ -2391,7 +2391,7 @@
     123,
     138
   ],
-  "observed_at": "2026-12-10T13:12:19.052751Z",
+  "observed_at": "2026-12-10T13:20:11.343174Z",
   "query_sha256": "15ad5fae327aaccf083b44a1dd5a05a19af4a0a2adc0d639f320797af0aa07ac",
   "row_count": 166,
   "schema": "theseus-reviewer-cohort-pool-v1",

@@ -102,13 +102,26 @@ class CohortIntakeTests(unittest.TestCase):
         fake = json.dumps({"results": HEADER + row(1, 200, "a" * 40)})
         completed = type("P", (), {"returncode": 0, "stdout": fake, "stderr": ""})()
         with patch("cohort_intake.subprocess.run", return_value=completed) as run:
-            results = cohort_intake.run_posthog("/governed/posthog-cli", "SELECT fixture")
+            results = cohort_intake.run_posthog("SELECT fixture")
         self.assertTrue(results.startswith("id|"))
         args = run.call_args.args[0]
         self.assertEqual(
             args[:5],
-            ["/governed/posthog-cli", "api", "call", "--json", "execute-sql"],
+            [cohort_intake.GOVERNED_CLI, "api", "call", "--json", "execute-sql"],
         )
+
+    def test_cli_contract_has_no_runtime_path_overrides(self):
+        import subprocess
+        import sys
+
+        proc = subprocess.run(
+            [sys.executable, "cohort_intake.py", "--help"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertNotIn("--posthog-cli", proc.stdout)
+        self.assertNotIn("--output", proc.stdout)
 
     def test_live_runner_does_not_echo_failure_body(self):
         completed = type(
@@ -122,7 +135,7 @@ class CohortIntakeTests(unittest.TestCase):
             patch("cohort_intake.subprocess.run", return_value=completed),
             self.assertRaisesRegex(RuntimeError, "^POSTHOG_QUERY_FAILED$"),
         ):
-            cohort_intake.run_posthog("/governed/posthog-cli", "SELECT fixture")
+            cohort_intake.run_posthog("SELECT fixture")
 
 
 if __name__ == "__main__":

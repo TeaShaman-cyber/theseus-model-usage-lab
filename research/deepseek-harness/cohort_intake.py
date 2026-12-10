@@ -20,6 +20,7 @@ from pathlib import Path
 
 SCHEMA = "theseus-reviewer-cohort-pool-v1"
 PROJECT_ID = 649512
+GOVERNED_CLI = str(Path.home() / ".local/bin/posthog-cli")
 SOURCE_TABLE = (
     "dreamingworkergithub_teashaman-cyber_theseus-dreaming-worker"
     "__pull_request_comments"
@@ -228,7 +229,7 @@ def manifest_from_results(
     }
 
 
-def run_posthog(cli: str, query: str) -> str:
+def run_posthog(query: str) -> str:
     payload = json.dumps(
         {
             "query": query,
@@ -242,7 +243,7 @@ def run_posthog(cli: str, query: str) -> str:
         separators=(",", ":"),
     )
     proc = subprocess.run(
-        [cli, "api", "call", "--json", "execute-sql", payload],
+        [GOVERNED_CLI, "api", "call", "--json", "execute-sql", payload],
         capture_output=True,
         text=True,
         timeout=90,
@@ -261,9 +262,9 @@ def run_posthog(cli: str, query: str) -> str:
     return results
 
 
-def read_cli_version(cli: str) -> str:
+def read_cli_version() -> str:
     proc = subprocess.run(
-        [cli, "--version"],
+        [GOVERNED_CLI, "--version"],
         capture_output=True,
         text=True,
         timeout=15,
@@ -277,22 +278,9 @@ def read_cli_version(cli: str) -> str:
     return version
 
 
-def _write_json(path: Path, value: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    raw = json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
-    tmp = path.with_name("." + path.name + ".tmp")
-    tmp.write_text(raw)
-    tmp.replace(path)
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Build a metadata-only reviewer candidate pool from PostHog."
-    )
-    parser.add_argument(
-        "--posthog-cli",
-        default=str(Path.home() / ".local/bin/posthog-cli"),
-        help="Governed PostHog CLI launcher.",
     )
     parser.add_argument("--row-limit", type=int, default=500)
     parser.add_argument(
@@ -302,25 +290,21 @@ def main(argv: list[str] | None = None) -> int:
         default=[],
         help="Additional Dreaming Worker PR number to exclude.",
     )
-    parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
 
     excluded = set(DEFAULT_EXCLUDED_PRS)
     excluded.update(args.exclude_pr)
     query = build_query(args.row_limit)
-    results = run_posthog(args.posthog_cli, query)
+    results = run_posthog(query)
     observed_at = datetime.now(UTC).isoformat().replace("+00:00", "Z")
     manifest = manifest_from_results(
         results,
         query=query,
         observed_at=observed_at,
         excluded_prs=excluded,
-        cli_version=read_cli_version(args.posthog_cli),
+        cli_version=read_cli_version(),
     )
-    if args.output:
-        _write_json(args.output, manifest)
-    else:
-        print(json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False))
+    print(json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False))
     return 0
 
 
