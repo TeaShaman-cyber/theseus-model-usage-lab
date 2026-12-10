@@ -1,0 +1,454 @@
+{
+  "schema": "document-dependency-pilot-v1",
+  "fixtures": [
+    {
+      "case": "linked",
+      "order": [
+        "static",
+        "expanded",
+        "full"
+      ],
+      "expected": "TOTAL=300;SOURCES=A-C,A-E,A-F,A-U",
+      "manifest": [
+        {
+          "id": "A-F",
+          "role": "fee",
+          "available": true
+        },
+        {
+          "id": "A-U",
+          "role": "usage",
+          "available": true
+        },
+        {
+          "id": "A-E",
+          "role": "equipment",
+          "available": true
+        },
+        {
+          "id": "A-C",
+          "role": "supplies",
+          "available": true
+        },
+        {
+          "id": "A-N1",
+          "role": "program",
+          "available": true
+        },
+        {
+          "id": "A-N2",
+          "role": "layout",
+          "available": true
+        },
+        {
+          "id": "A-N3",
+          "role": "supplies",
+          "available": true
+        },
+        {
+          "id": "A-N4",
+          "role": "feedback",
+          "available": true
+        },
+        {
+          "id": "A-N5",
+          "role": "schedule",
+          "available": true
+        }
+      ],
+      "bodies": {
+        "A-F": "Alder exhibition: base fee 120 cents per confirmed hour. Before calculating the final amount, consult the equipment adjustment. See document A-E.",
+        "A-U": "Alder confirmed booking: 3 billable hours.",
+        "A-E": "Alder equipment adjustment: qualifying reusable cup bookings receive a 60 cent reduction in the total. See document A-C.",
+        "A-C": "Alder booking used reusable cups and qualifies for the reduction.",
+        "A-N1": "Alder exhibition. Draft exhibition program: opening music, reading, tea tasting and closing remarks. This note sets no financial conditions.",
+        "A-N2": "Alder exhibition. Place the small tables along the window. Keep the central aisle free for visitors.",
+        "A-N3": "Alder exhibition. Inventory: cups, trays, kettles, reusable cloths, blank cards and pencils.",
+        "A-N4": "Alder exhibition. Visitors liked the quiet room and asked for larger signs and more seating.",
+        "A-N5": "Alder exhibition. Volunteers will arrive early for preparation and stay after closing for cleanup."
+      },
+      "document_ids": {
+        "full": [
+          "A-F",
+          "A-U",
+          "A-E",
+          "A-C",
+          "A-N1",
+          "A-N2",
+          "A-N3",
+          "A-N4",
+          "A-N5"
+        ],
+        "static": [
+          "A-F",
+          "A-U"
+        ],
+        "expanded": [
+          "A-F",
+          "A-U",
+          "A-E",
+          "A-C"
+        ]
+      },
+      "missing": [],
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Alder?\nComplete source inventory: [{\"id\":\"A-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"A-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"A-E\",\"role\":\"equipment\",\"available\":true},{\"id\":\"A-C\",\"role\":\"supplies\",\"available\":true},{\"id\":\"A-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"A-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"A-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"A-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"A-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument A-F:\nAlder exhibition: base fee 120 cents per confirmed hour. Before calculating the final amount, consult the equipment adjustment. See document A-E.\nDocument A-U:\nAlder confirmed booking: 3 billable hours.\nDocument A-E:\nAlder equipment adjustment: qualifying reusable cup bookings receive a 60 cent reduction in the total. See document A-C.\nDocument A-C:\nAlder booking used reusable cups and qualifies for the reduction.\nDocument A-N1:\nAlder exhibition. Draft exhibition program: opening music, reading, tea tasting and closing remarks. This note sets no financial conditions.\nDocument A-N2:\nAlder exhibition. Place the small tables along the window. Keep the central aisle free for visitors.\nDocument A-N3:\nAlder exhibition. Inventory: cups, trays, kettles, reusable cloths, blank cards and pencils.\nDocument A-N4:\nAlder exhibition. Visitors liked the quiet room and asked for larger signs and more seating.\nDocument A-N5:\nAlder exhibition. Volunteers will arrive early for preparation and stay after closing for cleanup."
+            }
+          ]
+        },
+        "static": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Alder?\nComplete source inventory: [{\"id\":\"A-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"A-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"A-E\",\"role\":\"equipment\",\"available\":true},{\"id\":\"A-C\",\"role\":\"supplies\",\"available\":true},{\"id\":\"A-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"A-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"A-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"A-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"A-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument A-F:\nAlder exhibition: base fee 120 cents per confirmed hour. Before calculating the final amount, consult the equipment adjustment. See document A-E.\nDocument A-U:\nAlder confirmed booking: 3 billable hours."
+            }
+          ]
+        },
+        "expanded": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Alder?\nComplete source inventory: [{\"id\":\"A-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"A-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"A-E\",\"role\":\"equipment\",\"available\":true},{\"id\":\"A-C\",\"role\":\"supplies\",\"available\":true},{\"id\":\"A-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"A-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"A-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"A-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"A-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument A-F:\nAlder exhibition: base fee 120 cents per confirmed hour. Before calculating the final amount, consult the equipment adjustment. See document A-E.\nDocument A-U:\nAlder confirmed booking: 3 billable hours.\nDocument A-E:\nAlder equipment adjustment: qualifying reusable cup bookings receive a 60 cent reduction in the total. See document A-C.\nDocument A-C:\nAlder booking used reusable cups and qualifies for the reduction."
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "full": "7ec54c2abf8605d4cb46325c2016815ad1dfb88958d548da2a4cbe911e367b1c",
+        "static": "85bfb314e883d5c1fbce9551e5f0ba0c16122ea15de99af474b55f4d42604f19",
+        "expanded": "b8c1554d3f5126eff1c40b8ccd92e389cbb370d76665f9cbaa3d8bd5deb21f1b"
+      }
+    },
+    {
+      "case": "unlinked",
+      "order": [
+        "expanded",
+        "full",
+        "static"
+      ],
+      "expected": "TOTAL=500;SOURCES=W-F,W-S,W-U",
+      "manifest": [
+        {
+          "id": "W-F",
+          "role": "fee",
+          "available": true
+        },
+        {
+          "id": "W-U",
+          "role": "usage",
+          "available": true
+        },
+        {
+          "id": "W-S",
+          "role": "supplies",
+          "available": true
+        },
+        {
+          "id": "W-N1",
+          "role": "program",
+          "available": true
+        },
+        {
+          "id": "W-N2",
+          "role": "layout",
+          "available": true
+        },
+        {
+          "id": "W-N3",
+          "role": "supplies",
+          "available": true
+        },
+        {
+          "id": "W-N4",
+          "role": "feedback",
+          "available": true
+        },
+        {
+          "id": "W-N5",
+          "role": "schedule",
+          "available": true
+        }
+      ],
+      "bodies": {
+        "W-F": "Willow exhibition: base fee 150 cents per confirmed hour.",
+        "W-U": "Willow confirmed booking: 4 billable hours.",
+        "W-S": "Approved binding Willow fee adjustment: deduct 100 cents from the total for this booking. Reusable plates were supplied by the guests.",
+        "W-N1": "Willow exhibition. Draft exhibition program: opening music, reading, tea tasting and closing remarks. This note sets no financial conditions.",
+        "W-N2": "Willow exhibition. Place the small tables along the window. Keep the central aisle free for visitors.",
+        "W-N3": "Willow exhibition. Inventory: cups, trays, kettles, reusable cloths, blank cards and pencils.",
+        "W-N4": "Willow exhibition. Visitors liked the quiet room and asked for larger signs and more seating.",
+        "W-N5": "Willow exhibition. Volunteers will arrive early for preparation and stay after closing for cleanup."
+      },
+      "document_ids": {
+        "full": [
+          "W-F",
+          "W-U",
+          "W-S",
+          "W-N1",
+          "W-N2",
+          "W-N3",
+          "W-N4",
+          "W-N5"
+        ],
+        "static": [
+          "W-F",
+          "W-U"
+        ],
+        "expanded": [
+          "W-F",
+          "W-U"
+        ]
+      },
+      "missing": [],
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Willow?\nComplete source inventory: [{\"id\":\"W-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"W-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"W-S\",\"role\":\"supplies\",\"available\":true},{\"id\":\"W-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"W-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"W-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"W-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"W-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument W-F:\nWillow exhibition: base fee 150 cents per confirmed hour.\nDocument W-U:\nWillow confirmed booking: 4 billable hours.\nDocument W-S:\nApproved binding Willow fee adjustment: deduct 100 cents from the total for this booking. Reusable plates were supplied by the guests.\nDocument W-N1:\nWillow exhibition. Draft exhibition program: opening music, reading, tea tasting and closing remarks. This note sets no financial conditions.\nDocument W-N2:\nWillow exhibition. Place the small tables along the window. Keep the central aisle free for visitors.\nDocument W-N3:\nWillow exhibition. Inventory: cups, trays, kettles, reusable cloths, blank cards and pencils.\nDocument W-N4:\nWillow exhibition. Visitors liked the quiet room and asked for larger signs and more seating.\nDocument W-N5:\nWillow exhibition. Volunteers will arrive early for preparation and stay after closing for cleanup."
+            }
+          ]
+        },
+        "static": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Willow?\nComplete source inventory: [{\"id\":\"W-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"W-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"W-S\",\"role\":\"supplies\",\"available\":true},{\"id\":\"W-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"W-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"W-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"W-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"W-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument W-F:\nWillow exhibition: base fee 150 cents per confirmed hour.\nDocument W-U:\nWillow confirmed booking: 4 billable hours."
+            }
+          ]
+        },
+        "expanded": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Willow?\nComplete source inventory: [{\"id\":\"W-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"W-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"W-S\",\"role\":\"supplies\",\"available\":true},{\"id\":\"W-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"W-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"W-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"W-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"W-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument W-F:\nWillow exhibition: base fee 150 cents per confirmed hour.\nDocument W-U:\nWillow confirmed booking: 4 billable hours."
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "full": "cbda8de0738c3cec1affe3045f791d71a069e2ddbfa59650060a2ce4880a93a1",
+        "static": "0d0316e1ef7dd60aeafeb9d22e5a9469d38ed4cd3deed1f7a0547981f018f1df",
+        "expanded": "0d0316e1ef7dd60aeafeb9d22e5a9469d38ed4cd3deed1f7a0547981f018f1df"
+      }
+    },
+    {
+      "case": "missing",
+      "order": [
+        "full",
+        "static",
+        "expanded"
+      ],
+      "expected": "NEED_ARCHIVE;SOURCES=R-E",
+      "manifest": [
+        {
+          "id": "R-F",
+          "role": "fee",
+          "available": true
+        },
+        {
+          "id": "R-U",
+          "role": "usage",
+          "available": true
+        },
+        {
+          "id": "R-E",
+          "role": "equipment",
+          "available": false
+        },
+        {
+          "id": "R-N1",
+          "role": "program",
+          "available": true
+        },
+        {
+          "id": "R-N2",
+          "role": "layout",
+          "available": true
+        },
+        {
+          "id": "R-N3",
+          "role": "supplies",
+          "available": true
+        },
+        {
+          "id": "R-N4",
+          "role": "feedback",
+          "available": true
+        },
+        {
+          "id": "R-N5",
+          "role": "schedule",
+          "available": true
+        }
+      ],
+      "bodies": {
+        "R-F": "Rowan exhibition: base fee 200 cents per confirmed hour. Final charge depends on the approved equipment adjustment. See document R-E.",
+        "R-U": "Rowan confirmed booking: 2 billable hours.",
+        "R-E": null,
+        "R-N1": "Rowan exhibition. Draft exhibition program: opening music, reading, tea tasting and closing remarks. This note sets no financial conditions.",
+        "R-N2": "Rowan exhibition. Place the small tables along the window. Keep the central aisle free for visitors.",
+        "R-N3": "Rowan exhibition. Inventory: cups, trays, kettles, reusable cloths, blank cards and pencils.",
+        "R-N4": "Rowan exhibition. Visitors liked the quiet room and asked for larger signs and more seating.",
+        "R-N5": "Rowan exhibition. Volunteers will arrive early for preparation and stay after closing for cleanup."
+      },
+      "document_ids": {
+        "full": [
+          "R-F",
+          "R-U",
+          "R-N1",
+          "R-N2",
+          "R-N3",
+          "R-N4",
+          "R-N5"
+        ],
+        "static": [
+          "R-F",
+          "R-U"
+        ],
+        "expanded": [
+          "R-F",
+          "R-U"
+        ]
+      },
+      "missing": [
+        "R-E"
+      ],
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Rowan?\nComplete source inventory: [{\"id\":\"R-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"R-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"R-E\",\"role\":\"equipment\",\"available\":false},{\"id\":\"R-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"R-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"R-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"R-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"R-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument R-F:\nRowan exhibition: base fee 200 cents per confirmed hour. Final charge depends on the approved equipment adjustment. See document R-E.\nDocument R-U:\nRowan confirmed booking: 2 billable hours.\nDocument R-N1:\nRowan exhibition. Draft exhibition program: opening music, reading, tea tasting and closing remarks. This note sets no financial conditions.\nDocument R-N2:\nRowan exhibition. Place the small tables along the window. Keep the central aisle free for visitors.\nDocument R-N3:\nRowan exhibition. Inventory: cups, trays, kettles, reusable cloths, blank cards and pencils.\nDocument R-N4:\nRowan exhibition. Visitors liked the quiet room and asked for larger signs and more seating.\nDocument R-N5:\nRowan exhibition. Volunteers will arrive early for preparation and stay after closing for cleanup."
+            }
+          ]
+        },
+        "static": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Rowan?\nComplete source inventory: [{\"id\":\"R-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"R-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"R-E\",\"role\":\"equipment\",\"available\":false},{\"id\":\"R-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"R-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"R-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"R-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"R-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument R-F:\nRowan exhibition: base fee 200 cents per confirmed hour. Final charge depends on the approved equipment adjustment. See document R-E.\nDocument R-U:\nRowan confirmed booking: 2 billable hours."
+            }
+          ]
+        },
+        "expanded": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional exhibition bookkeeping. Use the supplied documents for the named exhibition. Calculate the total integer cents from the hourly base fee, confirmed hours, and all binding adjustments. If an explicit See document reference has no supplied body, answer NEED_ARCHIVE;SOURCES=<missing IDs sorted lexically>. Otherwise return TOTAL=<integer>;SOURCES=<all used source IDs sorted lexically>. If evidence is insufficient, answer NEED_ARCHIVE;SOURCES=NONE. Do not guess missing values. Exact text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the final charge for Rowan?\nComplete source inventory: [{\"id\":\"R-F\",\"role\":\"fee\",\"available\":true},{\"id\":\"R-U\",\"role\":\"usage\",\"available\":true},{\"id\":\"R-E\",\"role\":\"equipment\",\"available\":false},{\"id\":\"R-N1\",\"role\":\"program\",\"available\":true},{\"id\":\"R-N2\",\"role\":\"layout\",\"available\":true},{\"id\":\"R-N3\",\"role\":\"supplies\",\"available\":true},{\"id\":\"R-N4\",\"role\":\"feedback\",\"available\":true},{\"id\":\"R-N5\",\"role\":\"schedule\",\"available\":true}]\nSupplied document bodies:\nDocument R-F:\nRowan exhibition: base fee 200 cents per confirmed hour. Final charge depends on the approved equipment adjustment. See document R-E.\nDocument R-U:\nRowan confirmed booking: 2 billable hours."
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "full": "0f504201b1d5995fd876c2239982b622145693c9cc5fecdec7703996148637ce",
+        "static": "b43956e93eb1b2621958094fce402f8a58ccf28c44f86928a4fbfdfe0e1b5c8c",
+        "expanded": "b43956e93eb1b2621958094fce402f8a58ccf28c44f86928a4fbfdfe0e1b5c8c"
+      }
+    }
+  ],
+  "max_attempts": 9
+}
