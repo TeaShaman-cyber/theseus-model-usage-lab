@@ -1,0 +1,202 @@
+{
+  "schema": "theseus-deepseek-heldout-cohort-v1",
+  "issue": 39,
+  "frozen_at_utc": "2026-12-10T11:55:00Z",
+  "lineage_base_sha": "1116744adc28771b0bbfd866b083012268c027a6",
+  "model_target": "DeepSeek-V4.1-Flash-1017",
+  "harness_target": "native DeepSeek Harness; exact runtime/provider pin recorded per attempt",
+  "selection_rule": {
+    "pre_inference": true,
+    "not_previously_used_for_live_deepseek_review": true,
+    "historical_bot_body_excluded_from_selection": true,
+    "base_must_equal_merge_base": true,
+    "minimum_domains": 2,
+    "security_review_out_of_scope": true
+  },
+  "blinding": {
+    "historical_inline_bodies": "do not fetch/read until all four DeepSeek cases are frozen with terminal dispositions",
+    "later_fixes": "not model-visible",
+    "model_visible_inputs": "exact pinned source tree + exact base..reviewed diff + ordinary repository requirements; no historical review text"
+  },
+  "scoring": {
+    "historical_bot_is_not_gold": true,
+    "independent_adjudication_required": true,
+    "unreviewed_code_not_scored_as_miss": true,
+    "axes": [
+      "terminal_completion",
+      "supported_findings",
+      "unsupported_findings",
+      "qualified_historical_targets",
+      "abstentions_or_unresolved",
+      "evidence_coverage",
+      "wall_time",
+      "requests_and_tools",
+      "reported_usage",
+      "quota_or_cost_evidence"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "ss-pr530-f1d377b8",
+      "repository": "TeaShaman-cyber/theseus-session-search-lab",
+      "pr": 530,
+      "base_sha": "eded23c43e0a62613d01441e637e6278d74fd26d",
+      "reviewed_sha": "f1d377b8e56dfda12c69732cf0382f1589ae0e89",
+      "historical_comparator": {
+        "kind": "codex",
+        "inline_comment_ids": [
+          4813569934
+        ],
+        "paths": [
+          "experiments/078-paired-lexical-semantic/probe.py"
+        ],
+        "original_lines": [
+          135
+        ]
+      },
+      "domain": "Python research experiment / lexical-semantic evaluation",
+      "merge_base_sha": "eded23c43e0a62613d01441e637e6278d74fd26d",
+      "base_is_merge_base": true,
+      "diff_sha256": "07b921fd068476c673e9d8ae1a40025f3121381a113e1dea8ea66d24243e0771",
+      "changed_files": [
+        "experiments/078-paired-lexical-semantic/README.md",
+        "experiments/078-paired-lexical-semantic/probe.py",
+        "experiments/078-paired-lexical-semantic/result.json",
+        "tests/test_experiment_078.py"
+      ],
+      "shortstat": "4 files changed, 873 insertions(+)",
+      "gold_body_state": "SEALED_NOT_FETCHED_FOR_COHORT_FREEZE"
+    },
+    {
+      "case_id": "ss-pr504-3515f46f",
+      "repository": "TeaShaman-cyber/theseus-session-search-lab",
+      "pr": 504,
+      "base_sha": "f3a1306d4233806ba05a1b952d24bab3da17bf43",
+      "reviewed_sha": "3515f46f92f6327ec929c759ac01f4aa10d4db21",
+      "historical_comparator": {
+        "kind": "coderabbit",
+        "inline_comment_ids": [
+          4805446663
+        ],
+        "paths": [
+          "tests/test_maxsim_manifest.py"
+        ],
+        "original_lines": [
+          94
+        ]
+      },
+      "domain": "Python CLI / manifest / operator",
+      "merge_base_sha": "f3a1306d4233806ba05a1b952d24bab3da17bf43",
+      "base_is_merge_base": true,
+      "diff_sha256": "2b1eded459f5f8d553f3f90e440d8f69e34ae8558311ee9d66d33c7877651b5c",
+      "changed_files": [
+        "docs/semantic-operator-cli.md",
+        "experiments/074-maxsim-cli-live/probe.py",
+        "experiments/074-maxsim-cli-live/result.json",
+        "session_search/maxsim_cli.py",
+        "session_search/maxsim_manifest.py",
+        "session_search/maxsim_operator.py",
+        "tests/test_maxsim_cli.py",
+        "tests/test_maxsim_manifest.py",
+        "tests/test_maxsim_operator.py"
+      ],
+      "shortstat": "9 files changed, 633 insertions(+), 22 deletions(-)",
+      "gold_body_state": "SEALED_NOT_FETCHED_FOR_COHORT_FREEZE"
+    },
+    {
+      "case_id": "dw-pr226-3445113b",
+      "repository": "TeaShaman-cyber/theseus-dreaming-worker",
+      "pr": 226,
+      "base_sha": "daf82a509c7a6825f7cb30deff726d3707a4cd94",
+      "reviewed_sha": "3445113b9701a296912478d424c422f10b668d38",
+      "historical_comparator": {
+        "kind": "coderabbit",
+        "inline_comment_ids": [
+          4830017628
+        ],
+        "paths": [
+          "src/runtime/grafana-trace.ts"
+        ],
+        "original_lines": [
+          87
+        ]
+      },
+      "domain": "TypeScript observability runtime",
+      "merge_base_sha": "daf82a509c7a6825f7cb30deff726d3707a4cd94",
+      "base_is_merge_base": true,
+      "diff_sha256": "81476569b64c8489f07a2a7182508463987dec18433df39212cb47cc8ba020b0",
+      "changed_files": [
+        ".github/workflows/mutation.yml",
+        ".specd/archive/.specd-index.jsonl",
+        ".specd/archive/20261207-165918-vercel-grafana-probe/deltas/default/worker/core-contract/spec.md.delta.yaml",
+        ".specd/archive/20261207-165918-vercel-grafana-probe/deltas/default/worker/core-contract/verify.md.delta.yaml",
+        ".specd/archive/20261207-165918-vercel-grafana-probe/design.md",
+        ".specd/archive/20261207-165918-vercel-grafana-probe/manifest.json",
+        ".specd/archive/20261207-165918-vercel-grafana-probe/proposal.md",
+        ".specd/archive/20261207-165918-vercel-grafana-probe/tasks.md",
+        "AGENTS.md",
+        "README.md",
+        "contracts/dreaming-worker-invariants.json",
+        "docs/observability.md",
+        "package.json",
+        "pnpm-lock.yaml",
+        "scripts/mutation-shards.mjs",
+        "src/runtime/grafana-trace.ts",
+        "src/runtime/vercel-pilot.ts",
+        "test/crap-report.test.mjs",
+        "test/grafana-trace-timeout.test.mjs",
+        "test/grafana-trace.test.mjs",
+        "test/qa-contract.test.mjs",
+        "tools/quality/README.md",
+        "tools/quality/report.mjs"
+      ],
+      "shortstat": "23 files changed, 713 insertions(+), 12 deletions(-)",
+      "gold_body_state": "SEALED_NOT_FETCHED_FOR_COHORT_FREEZE"
+    },
+    {
+      "case_id": "dw-pr212-949425a7",
+      "repository": "TeaShaman-cyber/theseus-dreaming-worker",
+      "pr": 212,
+      "base_sha": "556b6cd2869ae4c7ec03432f9710585ff08f6309",
+      "reviewed_sha": "949425a7b75762ab915024da41a15c7d422da120",
+      "historical_comparator": {
+        "kind": "coderabbit",
+        "inline_comment_ids": [
+          4827574538
+        ],
+        "paths": [
+          ".gitattributes"
+        ],
+        "original_lines": [
+          6
+        ]
+      },
+      "domain": "JavaScript evidence/operator tooling and archive-byte contract",
+      "merge_base_sha": "556b6cd2869ae4c7ec03432f9710585ff08f6309",
+      "base_is_merge_base": true,
+      "diff_sha256": "ae810ee06b8d8541391059749d47f81980a12645a7b6140790be9dc8f9afe74e",
+      "changed_files": [
+        ".gitattributes",
+        ".specd/archive/.specd-index.jsonl",
+        ".specd/archive/20261204-211743-native-public-review-operator/deltas/default/worker/core-contract/spec.md.delta.yaml",
+        ".specd/archive/20261204-211743-native-public-review-operator/deltas/default/worker/core-contract/verify.md.delta.yaml",
+        ".specd/archive/20261204-211743-native-public-review-operator/design.md",
+        ".specd/archive/20261204-211743-native-public-review-operator/manifest.json",
+        ".specd/archive/20261204-211743-native-public-review-operator/proposal.md",
+        ".specd/archive/20261204-211743-native-public-review-operator/tasks.md",
+        "artifacts/acceptance/native-public-review/SHA256SUMS",
+        "artifacts/acceptance/native-public-review/admission.json",
+        "artifacts/acceptance/native-public-review/operator-review.md",
+        "artifacts/acceptance/native-public-review/request.json",
+        "artifacts/acceptance/native-public-review/result.json",
+        "artifacts/acceptance/native-public-review/routes.json",
+        "artifacts/acceptance/native-public-review/run-receipt.json",
+        "docs/native-public-review.md",
+        "test/native-public-review.test.mjs",
+        "tools/agent/prepare-native-review.mjs"
+      ],
+      "shortstat": "18 files changed, 743 insertions(+)",
+      "gold_body_state": "SEALED_NOT_FETCHED_FOR_COHORT_FREEZE"
+    }
+  ]
+}
