@@ -1,7 +1,7 @@
 import importlib.util
 import json
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("alpha4_crash_effect", HERE / "alpha4_crash_effect.py")

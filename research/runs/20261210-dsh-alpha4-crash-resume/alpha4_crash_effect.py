@@ -332,7 +332,8 @@ class WebHost:
             raise ValueError("WEB_RPC_ENVELOPE")
         result = envelope.get("result")
         if not isinstance(result, dict):
-            raise ValueError("WEB_RPC_RESULT")
+            # External Host protocol failure, not a caller argument type error.
+            raise ValueError("WEB_RPC_RESULT")  # noqa: TRY004
         return result
 
     def terminate(self) -> tuple[int, str]:
