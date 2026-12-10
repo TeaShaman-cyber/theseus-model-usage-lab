@@ -1,0 +1,15 @@
+..................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 290 tests in 22.919s
+
+OK
+dsh incomplete {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': False, 'stream_done': False, 'outcome': 'transport_error', 'capture_status': 'NOT_SAVED', 'delivery': 'FAILED', 'usage': None, 'output_chars': 1, 'final_exists': False}
+freehand incomplete {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': False, 'stream_done': False, 'outcome': 'transport_error', 'capture_status': 'NOT_SAVED', 'delivery': 'FAILED', 'usage': None, 'output_chars': 1, 'final_exists': False}
+dsh missing usage {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': True, 'stream_done': True, 'outcome': 'stop', 'capture_status': 'SAVED', 'delivery': 'WRITTEN', 'usage': None, 'output_chars': 1, 'final_exists': True}
+freehand missing usage {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': True, 'stream_done': True, 'outcome': 'stop', 'capture_status': 'SAVED', 'delivery': 'WRITTEN', 'usage': None, 'output_chars': 1, 'final_exists': True}
+dsh multiple choices {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': False, 'stream_done': False, 'outcome': 'transport_error', 'capture_status': 'NOT_SAVED', 'delivery': 'FAILED', 'usage': None, 'output_chars': 0, 'final_exists': False}
+freehand multiple choices {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': False, 'stream_done': False, 'outcome': 'transport_error', 'capture_status': 'NOT_SAVED', 'delivery': 'FAILED', 'usage': None, 'output_chars': 0, 'final_exists': False}
+dsh n=2 {'http': 400, 'provider_requests': 0, 'n': None, 'done_delivered': False, 'stream_done': None, 'outcome': None, 'capture_status': None, 'delivery': None, 'usage': None, 'output_chars': None, 'final_exists': False}
+freehand n=2 {'http': 400, 'provider_requests': 0, 'n': None, 'done_delivered': False, 'stream_done': None, 'outcome': None, 'capture_status': None, 'delivery': None, 'usage': None, 'output_chars': None, 'final_exists': False}
+dsh normal {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': True, 'stream_done': True, 'outcome': 'stop', 'capture_status': 'SAVED', 'delivery': 'WRITTEN', 'usage': {'prompt_tokens': 12, 'completion_tokens': 2}, 'output_chars': 1, 'final_exists': True}
+freehand normal {'http': 200, 'provider_requests': 1, 'n': None, 'done_delivered': True, 'stream_done': True, 'outcome': 'stop', 'capture_status': 'SAVED', 'delivery': 'WRITTEN', 'usage': {'prompt_tokens': 12, 'completion_tokens': 2}, 'output_chars': 1, 'final_exists': True}

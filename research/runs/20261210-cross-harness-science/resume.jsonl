@@ -1,0 +1,1 @@
+{"first_exit": 1, "resume_exit": 0, "same_session": true, "resume_completed": true, "requests": [{"original_user": 1, "continuation_user": 0, "read_result": 0, "read_call_id": 0}, {"original_user": 1, "continuation_user": 0, "read_result": 1, "read_call_id": 1}, {"original_user": 1, "continuation_user": 1, "read_result": 1, "read_call_id": 1}], "source_unchanged": true}
