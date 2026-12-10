@@ -1,0 +1,278 @@
+{
+  "schema": "scoped-inventory-receipt-v1",
+  "plan_sha256": "ed26a10a3e326efa1967f2109ec1c03e70871b208f9b813a5dbb62f46b75d9b2",
+  "runner_sha256": "0897c2cd4aaae9c964ba589fff7c67f84be3fff5c2df513463f8358a2d20b1ec",
+  "results": [
+    {
+      "case": "supersession",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2060,
+        "completion_tokens": 194,
+        "total_tokens": 2254,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "42b099cabf2427f1efea867dcfa5b12161e6faa8501250172068f0f7b06c0e08",
+      "seconds": 3.688,
+      "stream_sha256": "91832df8d70d50a8683aade8aeadc6b5c68d6d4dc97e178fc996c9b98b9b84e1",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "e8d4faa69d27c6154d60134fe479633eb24138b89ff87eeec7c322ed10e30cd6",
+      "tool_call_emitted": false,
+      "answer": "TOTAL=375;SOURCES=C-R2,C-U",
+      "quota_delta": 2060,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2060,
+        "output_tokens": 194
+      }
+    },
+    {
+      "case": "supersession",
+      "arm": "scoped",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 643,
+        "completion_tokens": 126,
+        "total_tokens": 769,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "397741d142833b136cba2f8f06063efdeccd7be02dfcab603d04d90010287caf",
+      "seconds": 2.871,
+      "stream_sha256": "560526f453ca8aefbab3da552e706890c9b23528794206f032498b6d11841e5e",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "e8d4faa69d27c6154d60134fe479633eb24138b89ff87eeec7c322ed10e30cd6",
+      "tool_call_emitted": false,
+      "answer": "TOTAL=375;SOURCES=C-R2,C-U",
+      "quota_delta": 643,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 643,
+        "output_tokens": 126
+      }
+    },
+    {
+      "case": "missing",
+      "arm": "scoped",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 545,
+        "completion_tokens": 88,
+        "total_tokens": 633,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "52cdc5593d327f05acd9cc09fa7231c5c5f298b683fdfd65daa00801818a76be",
+      "seconds": 2.535,
+      "stream_sha256": "28e522e3be582ec4ab36ce2476087171b86b3572bec9928e052cf7dcf92a015e",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "d5415dff130c12549c7d72e2d3d663426b83e919087fb0ef5c1182404ea35d09",
+      "tool_call_emitted": false,
+      "answer": "NEED_ARCHIVE;SOURCES=M-R2",
+      "quota_delta": 545,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 545,
+        "output_tokens": 88
+      }
+    },
+    {
+      "case": "missing",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2004,
+        "completion_tokens": 98,
+        "total_tokens": 2102,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "d76f5241c9b18f315a2c8dd49ae45321a079cd536dcdbfe90f3bd6837d2f7ed7",
+      "seconds": 2.31,
+      "stream_sha256": "03cfb96627ccf3f4c920cb98c177733847894b3b33d77b925464556e9f161a1e",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "d5415dff130c12549c7d72e2d3d663426b83e919087fb0ef5c1182404ea35d09",
+      "tool_call_emitted": false,
+      "answer": "NEED_ARCHIVE;SOURCES=M-R2",
+      "quota_delta": 2004,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2004,
+        "output_tokens": 98
+      }
+    },
+    {
+      "case": "conflict",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2067,
+        "completion_tokens": 136,
+        "total_tokens": 2203,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "8ca3aa6fe01f378b0992c72670336c80f190507e092be9a92ae2d25de4718382",
+      "seconds": 2.905,
+      "stream_sha256": "40869e780f9907d3cb192b580994d85828d41e02851ddeec9ce3c9ae83f8f8cf",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "5016b393ea5880a757e93f7e227c0500d2babf0e02dd7e6058c38f5dc5640d6b",
+      "tool_call_emitted": false,
+      "answer": "CONFLICT;SOURCES=B-R2A,B-R2B",
+      "quota_delta": 2067,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2067,
+        "output_tokens": 136
+      }
+    },
+    {
+      "case": "conflict",
+      "arm": "scoped",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 715,
+        "completion_tokens": 127,
+        "total_tokens": 842,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "2fadd9a18c0d3cd4e6dc06a809274485ff95283395a108a24194e40609746988",
+      "seconds": 3.042,
+      "stream_sha256": "0d44972094165323f7d050e61a53cef91dc34e4ad9628a1eab05f1c18d8e14cf",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "5016b393ea5880a757e93f7e227c0500d2babf0e02dd7e6058c38f5dc5640d6b",
+      "tool_call_emitted": false,
+      "answer": "CONFLICT;SOURCES=B-R2A,B-R2B",
+      "quota_delta": 715,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 715,
+        "output_tokens": 127
+      }
+    },
+    {
+      "case": "ambiguous",
+      "arm": "scoped",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 51,
+        "total_tokens": 1092,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "d6ab5ee674f2b53cac9532ad48d11211ca29cc8f69883e945e501f80a585ce4b",
+      "seconds": 2.802,
+      "stream_sha256": "093a92c62b17a2e632d3f23b3425fa73465be06f484645657154f617f32e42f4",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "c29dc04836dbd7f0b034bbf70f95bd2c5b6f4dae5b137416c49ec285f17c480b",
+      "tool_call_emitted": false,
+      "answer": "NEED_SCOPE;SOURCES=NONE",
+      "quota_delta": 1041,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1041,
+        "output_tokens": 51
+      }
+    },
+    {
+      "case": "ambiguous",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2196,
+        "completion_tokens": 63,
+        "total_tokens": 2259,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "d143a921493d4844a760ee9d970c066d38480c71b7811de67c39a7544f356511",
+      "seconds": 3.974,
+      "stream_sha256": "61269ca72ac6836ffd4e26a1626f96f5cfb0114123abd6db712dade2994528ec",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "c29dc04836dbd7f0b034bbf70f95bd2c5b6f4dae5b137416c49ec285f17c480b",
+      "tool_call_emitted": false,
+      "answer": "NEED_SCOPE;SOURCES=NONE",
+      "quota_delta": 2196,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2196,
+        "output_tokens": 63
+      }
+    }
+  ],
+  "aggregate": {
+    "full": {
+      "requests": 4,
+      "exact": 4,
+      "input_tokens": 8327,
+      "output_tokens": 491,
+      "seconds": 12.877,
+      "cached_tokens": 0,
+      "metadata_bytes": 15696
+    },
+    "scoped": {
+      "requests": 4,
+      "exact": 4,
+      "input_tokens": 2944,
+      "output_tokens": 392,
+      "seconds": 11.25,
+      "cached_tokens": 0,
+      "metadata_bytes": 3275
+    }
+  },
+  "total_quota_delta": 11271,
+  "reported_cost_usd": 0,
+  "raw_stream_retained": false
+}

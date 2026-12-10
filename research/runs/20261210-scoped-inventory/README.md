@@ -26,3 +26,31 @@ cap 1024. Same exact answer and source IDs as prior calibration. No actual
 tools, retry, paid fallback, external document retrieval or production
 change. Measure input/output tokens, billing readback, quota, cache,
 exact answers and descriptive latency. Do not repair answers.
+
+## Observed results
+
+| Arm | Exact responses | Input tokens | Output tokens | Sum model seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Full inventory | 4/4 | 8327 | 491 | 12.877 |
+| Scoped inventory | 4/4 | 2944 | 392 | 11.250 |
+
+Metadata bytes 15696 versus 3275 (-79.13%); input reduction 64.65%.
+All eight HTTP200/DONE/stop, exact responses and source identifiers,
+explicit cached_tokens=0, matched same-key billing readbacks, zero
+reported monetary cost, combined observed quota debit 11271.
+One realization per condition, reused calibration questions, unknown
+effective upstream and effort. Timing is descriptive only.
+The proof obligation is projection equality against an independently
+supplied current authority and requested scope, not the digest alone.
+A self-consistent incomplete authority passes its own verification;
+incorrect role metadata and undiscovered semantic dependencies remain
+outside the guarantee. No external retrieval, natural-language scope
+selection or production change. Raw SSE not retained, digests are
+recorded observations.
+
+Frozen source and 12 focused tests verified on both VMs. Sanitized
+receipts transferred to primary VM, hash and all eight receipts checked.
+Next discriminator: independently authored collection with cross-role
+dependencies, ambiguous scope and imperfect metadata. Compare explicit
+scope-resolution/expansion against a full context baseline and charge
+every additional acquisition and model call. No automatic promotion.
