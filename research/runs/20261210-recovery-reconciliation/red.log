@@ -1,0 +1,19 @@
+test_reconcile (unittest.loader._FailedTest.test_reconcile) ... ERROR
+
+======================================================================
+ERROR: test_reconcile (unittest.loader._FailedTest.test_reconcile)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_reconcile
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/mul-reconciliation-B4cIyi/research/runs/20261210-recovery-reconciliation/test_reconcile.py", line 3, in <module>
+    from reconcile import classify
+ModuleNotFoundError: No module named 'reconcile'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

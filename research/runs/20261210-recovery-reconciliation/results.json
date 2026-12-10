@@ -1,0 +1,313 @@
+{
+  "counts": {
+    "final": {
+      "APPLIED_UNRECONCILED": 12,
+      "DUPLICATE": 6
+    },
+    "retrospective_prefix": {
+      "APPLIED_UNRECONCILED": 12
+    }
+  },
+  "observations": [
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "control",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 1,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "control",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 2,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "control",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 3,
+      "version": "014"
+    },
+    {
+      "count": 2,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "crash",
+      "status": "DUPLICATE",
+      "terminal": true,
+      "trial": 1,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "crash",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 1,
+      "version": "014"
+    },
+    {
+      "count": 2,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "crash",
+      "status": "DUPLICATE",
+      "terminal": true,
+      "trial": 2,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "crash",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 2,
+      "version": "014"
+    },
+    {
+      "count": 2,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "crash",
+      "status": "DUPLICATE",
+      "terminal": true,
+      "trial": 3,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "crash",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 3,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 1,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 1,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 2,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 2,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 3,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 3,
+      "version": "014"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "control",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 1,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "control",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 2,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "control",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 3,
+      "version": "015"
+    },
+    {
+      "count": 2,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "crash",
+      "status": "DUPLICATE",
+      "terminal": true,
+      "trial": 1,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "crash",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 1,
+      "version": "015"
+    },
+    {
+      "count": 2,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "crash",
+      "status": "DUPLICATE",
+      "terminal": true,
+      "trial": 2,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "crash",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 2,
+      "version": "015"
+    },
+    {
+      "count": 2,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "crash",
+      "status": "DUPLICATE",
+      "terminal": true,
+      "trial": 3,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "crash",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 3,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 1,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 1,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 2,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 2,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "final",
+      "receipt": "unbound",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": true,
+      "trial": 3,
+      "version": "015"
+    },
+    {
+      "count": 1,
+      "phase": "retrospective_prefix",
+      "receipt": "absent",
+      "scenario": "dedup",
+      "status": "APPLIED_UNRECONCILED",
+      "terminal": false,
+      "trial": 3,
+      "version": "015"
+    }
+  ]
+}

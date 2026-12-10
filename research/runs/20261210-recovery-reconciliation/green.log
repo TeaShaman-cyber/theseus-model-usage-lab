@@ -1,0 +1,13 @@
+test_absence_requires_authoritative_complete_scope (test_reconcile.EvidenceTests.test_absence_requires_authoritative_complete_scope) ... ok
+test_contradictions_are_not_success (test_reconcile.EvidenceTests.test_contradictions_are_not_success) ... ok
+test_duplicate_even_if_terminal_success (test_reconcile.EvidenceTests.test_duplicate_even_if_terminal_success) ... ok
+test_historical_replay (test_reconcile.EvidenceTests.test_historical_replay) ... ok
+test_invalid_facts (test_reconcile.EvidenceTests.test_invalid_facts) ... ok
+test_matched_completed (test_reconcile.EvidenceTests.test_matched_completed) ... ok
+test_no_completion_without_all_three_evidence_dimensions (test_reconcile.EvidenceTests.test_no_completion_without_all_three_evidence_dimensions) ... ok
+test_single_effect_without_complete_evidence (test_reconcile.EvidenceTests.test_single_effect_without_complete_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
