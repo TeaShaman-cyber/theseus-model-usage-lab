@@ -28,7 +28,7 @@
   "pr": 212,
   "repository": "TeaShaman-cyber/theseus-dreaming-worker",
   "review_diff_sha256": "ae810ee06b8d8541391059749d47f81980a12645a7b6140790be9dc8f9afe74e",
-  "runner_sha256": "eb45ed70258c161637d5407c4a745406d811f564c5e80116c057011de4fb31d0",
+  "runner_sha256": "b91cffee573785476271fdd43cc9293aaa06f684068a3d7ab03ab79ff79dd8e1",
   "schema": "theseus-deepseek-heldout-case-v1",
   "scope_guard_sha256": "2a04412ab7e0b163bdac8a20d89aa3c1c9f04ed088eb09e3af66367185978976",
   "selection_diff_sha256": "ae810ee06b8d8541391059749d47f81980a12645a7b6140790be9dc8f9afe74e",

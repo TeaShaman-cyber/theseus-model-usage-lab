@@ -135,6 +135,13 @@ def no_conflicting_reported_cost(rows: list[dict]) -> bool:
     return True
 
 
+def safe_telemetry(recorder, result: dict) -> dict:
+    try:
+        return finish_attempt(recorder, result, mode="bounded")
+    except Exception as exc:
+        return {"status": "UNAVAILABLE", "error": type(exc).__name__}
+
+
 def subscription_snapshot(*, required: bool = True) -> dict:
     try:
         usage = nano_subscription_usage()
@@ -629,7 +636,7 @@ def run_phase(case_id: str, phase: int) -> dict:
             )
             result["no_conflicting_reported_cost"] = no_conflicting_reported_cost(budget.requests)
             result["request_count"] = len(budget.requests)
-            result["telemetry"] = finish_attempt(recorder, result, mode="bounded")
+            result["telemetry"] = safe_telemetry(recorder, result)
             save_new(destination / "result.json", result)
             if phase == 1 and clean_budget_stop(result):
                 save_new(

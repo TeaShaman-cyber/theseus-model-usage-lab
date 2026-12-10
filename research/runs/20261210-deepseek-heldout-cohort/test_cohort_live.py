@@ -67,6 +67,19 @@ class CohortLiveContractTests(unittest.TestCase):
         changed["turns"][0]["stream_done"] = False
         self.assertFalse(self.mod.clean_budget_stop(changed))
 
+    def test_telemetry_failure_is_advisory(self):
+        class Boom:
+            pass
+        old = self.mod.finish_attempt
+        try:
+            def fail(*args, **kwargs):
+                raise OSError("collector unavailable")
+            self.mod.finish_attempt = fail
+            row = self.mod.safe_telemetry(Boom(), {"status": "COMPLETED"})
+            self.assertEqual(row, {"status": "UNAVAILABLE", "error": "OSError"})
+        finally:
+            self.mod.finish_attempt = old
+
     def test_launcher_uses_one_current_harness_root_and_no_old_experiment_imports(self):
         text = MODULE.read_text()
         self.assertIn("research/deepseek-harness", text)
