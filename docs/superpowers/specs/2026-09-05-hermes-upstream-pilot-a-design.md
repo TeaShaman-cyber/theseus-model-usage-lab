@@ -1,11 +1,17 @@
 # Hermes Upstream Pilot A — Evidence-Backed Fix for #100973
 
-**Date:** 2026-09-05  
-**Status:** approved architecture, pending implementation plan  
-**Research parent:** `TeaShaman-cyber/theseus-model-usage-lab#9`  
-**Cross-project parent:** `TeaShaman-cyber/theseus-research#6`  
-**Credential research:** `TeaShaman-cyber/theseus-model-usage-lab#6`  
+**Date:** 2026-09-05
+**Status:** approved architecture, pending implementation plan
+**Research parent:** `TeaShaman-cyber/theseus-model-usage-lab#9`
+**Cross-project parent:** `TeaShaman-cyber/theseus-research#6`
+**Credential research:** `TeaShaman-cyber/theseus-model-usage-lab#6`
 **Upstream pilot:** `NousResearch/hermes-agent#100973`
+
+## Currentness checkpoint — 2026-12-10
+
+The upstream issue remains OPEN. Current `NousResearch/hermes-agent` `main` was rechecked at `770108ef16638b5bbedc279ec6aa7e65e4c881f6`; `agent/coding_context.py` still contains both the project-instruction precedence rule and the later categorical `don't commit, push, or rewrite history unless asked` rule. Pilot A therefore remains a live design, not historical-only documentation.
+
+Merging this document records the approved experiment architecture only. It does not create a fork, expose credentials, run provider inference, submit an upstream PR, or authorize implementation outside issue #11.
 
 ## 1. Purpose
 
@@ -79,9 +85,9 @@ Thus “Run workflow” authorizes evaluation of an already-reviewed object, not
 
 ## 6. Pilot target and patch boundary
 
-Upstream repository: `NousResearch/hermes-agent`  
-Issue: `#100973`  
-Affected source identified by the issue: `agent/coding_context.py`  
+Upstream repository: `NousResearch/hermes-agent`
+Issue: `#100973`
+Affected source identified by the issue: `agent/coding_context.py`
 Expected regression-test surface: `tests/agent/test_coding_context.py`
 
 The exact upstream base SHA is captured immediately before implementation and appears in every receipt. If upstream changes materially before submission, the candidate is re-evaluated rather than carrying stale evidence forward.
