@@ -1,0 +1,276 @@
+{
+  "schema": "document-coverage-receipt-v1",
+  "plan_sha256": "3eb7c3b3035a8cc28268b6596488b61c837d7c8ebc5f709ebb71e1c700afd7a4",
+  "runner_sha256": "448105eb77195762c219d6222a82cecae15406adcaf69be419b48e986f4f3f8c",
+  "results": [
+    {
+      "case": "supersession",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2588,
+        "completion_tokens": 179,
+        "total_tokens": 2767,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "e06623439b528595036905e21ed1b3230b7b782709fc1e0fb2d2080fe99f1fd3",
+      "seconds": 5.218,
+      "stream_sha256": "d4c805a140e2945c4a05b8e68b2b0de5730f20ae7fe7cb11b328b1b8817f2235",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "e8d4faa69d27c6154d60134fe479633eb24138b89ff87eeec7c322ed10e30cd6",
+      "tool_call_emitted": false,
+      "answer": "TOTAL=375;SOURCES=C-R2,C-U",
+      "quota_delta": 2588,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2588,
+        "output_tokens": 179
+      }
+    },
+    {
+      "case": "supersession",
+      "arm": "selected",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1952,
+        "completion_tokens": 111,
+        "total_tokens": 2063,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "8a4eda49d07faa1e2c61f4e3b0ce138dbf96f784ad20dc5176d44d1dcb755d96",
+      "seconds": 3.501,
+      "stream_sha256": "9a6779388a173218a3fd89acde569989e073b4d259937268ad3cfc5cfb7c5f19",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "e8d4faa69d27c6154d60134fe479633eb24138b89ff87eeec7c322ed10e30cd6",
+      "tool_call_emitted": false,
+      "answer": "TOTAL=375;SOURCES=C-R2,C-U",
+      "quota_delta": 1952,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1952,
+        "output_tokens": 111
+      }
+    },
+    {
+      "case": "missing",
+      "arm": "selected",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1894,
+        "completion_tokens": 154,
+        "total_tokens": 2048,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "84c353fd632402fbc50395c02d2158aa5cebc8f5b59fb9c064e74e06cb00f7e5",
+      "seconds": 2.781,
+      "stream_sha256": "26380cf3db5978122156e7f82f6756f34a8444d0c9a2a6699dee805a7bad3624",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "d5415dff130c12549c7d72e2d3d663426b83e919087fb0ef5c1182404ea35d09",
+      "tool_call_emitted": false,
+      "answer": "NEED_ARCHIVE;SOURCES=M-R2",
+      "quota_delta": 1894,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1894,
+        "output_tokens": 154
+      }
+    },
+    {
+      "case": "missing",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2588,
+        "completion_tokens": 100,
+        "total_tokens": 2688,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "25e0a050b9aa5b3fd8cab3c1f14ae8624d6250d30d302869377fbeeaaee5f511",
+      "seconds": 2.977,
+      "stream_sha256": "e8d54c93dde983512c103ccf41234f45a73efe962c5f25ce7b74b319b40629c8",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "d5415dff130c12549c7d72e2d3d663426b83e919087fb0ef5c1182404ea35d09",
+      "tool_call_emitted": false,
+      "answer": "NEED_ARCHIVE;SOURCES=M-R2",
+      "quota_delta": 2588,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2588,
+        "output_tokens": 100
+      }
+    },
+    {
+      "case": "conflict",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2588,
+        "completion_tokens": 197,
+        "total_tokens": 2785,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "c8388fd93f06858f0023b8ebeac4e31604ffcf0db191a55c5832022623b4afc1",
+      "seconds": 4.03,
+      "stream_sha256": "5a895f94417bf30ac8cac107e605ed3d0ad28cb685a656c4433a13b23c616d09",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "5016b393ea5880a757e93f7e227c0500d2babf0e02dd7e6058c38f5dc5640d6b",
+      "tool_call_emitted": false,
+      "answer": "CONFLICT;SOURCES=B-R2A,B-R2B",
+      "quota_delta": 2588,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2588,
+        "output_tokens": 197
+      }
+    },
+    {
+      "case": "conflict",
+      "arm": "selected",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1959,
+        "completion_tokens": 139,
+        "total_tokens": 2098,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "c0b3badccc9507d469b70afaa8b7dc050551b331e043a6cc84709547253e56ff",
+      "seconds": 3.136,
+      "stream_sha256": "102fad63e05a3a376b00cc43173a030b27648d1612f585d88354330806db7870",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "5016b393ea5880a757e93f7e227c0500d2babf0e02dd7e6058c38f5dc5640d6b",
+      "tool_call_emitted": false,
+      "answer": "CONFLICT;SOURCES=B-R2A,B-R2B",
+      "quota_delta": 1959,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1959,
+        "output_tokens": 139
+      }
+    },
+    {
+      "case": "ambiguous",
+      "arm": "selected",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2083,
+        "completion_tokens": 120,
+        "total_tokens": 2203,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "8a3fcb52a060e5b6fdab65a0a78a56472f1773e6c316e886cd065d7027b3a895",
+      "seconds": 2.554,
+      "stream_sha256": "ecf668fed8f02274ba4f8bb7dbb4568aa7a26574581de14dee87ddbdc2c73a5e",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "c29dc04836dbd7f0b034bbf70f95bd2c5b6f4dae5b137416c49ec285f17c480b",
+      "tool_call_emitted": false,
+      "answer": "NEED_SCOPE;SOURCES=NONE",
+      "quota_delta": 2083,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2083,
+        "output_tokens": 120
+      }
+    },
+    {
+      "case": "ambiguous",
+      "arm": "full",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 2598,
+        "completion_tokens": 93,
+        "total_tokens": 2691,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "e5e7764043755c97017782c6cd55422a3fa2fb3796d49293c16f3c4d90426408",
+      "seconds": 2.52,
+      "stream_sha256": "0fe3ce90026f24523f3d64c8c25aa46d617abc4412d851ee8438f4a920e59754",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "c29dc04836dbd7f0b034bbf70f95bd2c5b6f4dae5b137416c49ec285f17c480b",
+      "tool_call_emitted": false,
+      "answer": "NEED_SCOPE;SOURCES=NONE",
+      "quota_delta": 2598,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 2598,
+        "output_tokens": 93
+      }
+    }
+  ],
+  "aggregate": {
+    "full": {
+      "requests": 4,
+      "exact": 4,
+      "input_tokens": 10362,
+      "output_tokens": 569,
+      "seconds": 14.745,
+      "cached_tokens": 0
+    },
+    "selected": {
+      "requests": 4,
+      "exact": 4,
+      "input_tokens": 7888,
+      "output_tokens": 524,
+      "seconds": 11.972,
+      "cached_tokens": 0
+    }
+  },
+  "total_quota_delta": 18250,
+  "reported_cost_usd": 0,
+  "raw_stream_retained": false
+}
