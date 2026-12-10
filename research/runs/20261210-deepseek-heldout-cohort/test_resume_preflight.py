@@ -80,6 +80,18 @@ class ResumePreflightTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.mod.repair_patch_write_state(state, "fixture")
 
+    def test_combined_preflight_repairs_known_resume_permissions_before_phase2(self):
+        with tempfile.TemporaryDirectory() as td:
+            state, retained = self.fixture(Path(td))
+            patch = retained / "review.patch.yml"
+            patch.write_text("phase1 relay port")
+            patch.chmod(0o444)
+            receipt = self.mod.repair_combined_state(state, "fixture")
+            self.assertEqual(oct(retained.stat().st_mode & 0o777), "0o755")
+            self.assertEqual(oct(patch.stat().st_mode & 0o777), "0o644")
+            self.assertFalse((state / "phase2").exists())
+            self.assertEqual(receipt["provider_requests_before_repair"], 0)
+
     def test_refuses_after_phase2_state_exists(self):
         with tempfile.TemporaryDirectory() as td:
             state, _ = self.fixture(Path(td))

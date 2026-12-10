@@ -148,16 +148,70 @@ def repair_patch_write_state(state: Path, case_id: str) -> dict:
     }
 
 
+def repair_combined_state(state: Path, case_id: str) -> dict:
+    state = Path(state)
+    if (state / "phase2").exists():
+        raise ValueError("phase2 state already exists; combined repair is proactive only")
+
+    runtime = json.loads((state / "runtime.json").read_bytes())
+    checkpoint = json.loads((state / "checkpoint.json").read_bytes())
+    phase1_path = state / "phase1/result.json"
+    phase1 = json.loads(phase1_path.read_bytes())
+    phase1_sha = digest(phase1_path)
+    if checkpoint.get("phase1_sha256") != phase1_sha:
+        raise ValueError("phase1/checkpoint digest mismatch")
+    if not cohort_live.clean_budget_stop(phase1):
+        raise ValueError("phase1 is not an eligible clean budget stop")
+
+    root = Path(runtime["root"])
+    info = root.lstat()
+    patch = root / "review.patch.yml"
+    patch_info = patch.lstat()
+    if (not stat.S_ISDIR(info.st_mode) or root.is_symlink()
+            or not stat.S_ISREG(patch_info.st_mode) or patch.is_symlink()):
+        raise ValueError("invalid retained resume objects")
+    root_before = stat.S_IMODE(info.st_mode)
+    patch_before = stat.S_IMODE(patch_info.st_mode)
+    if root_before != 0o700 or patch_before != 0o444:
+        raise ValueError("unexpected retained resume permissions")
+
+    root.chmod(0o755)
+    patch.chmod(0o644)
+    if stat.S_IMODE(root.stat().st_mode) != 0o755:
+        raise ValueError("retained root permission repair failed")
+    if stat.S_IMODE(patch.stat().st_mode) != 0o644:
+        raise ValueError("retained patch permission repair failed")
+
+    return {
+        "schema": "theseus-deepseek-heldout-resume-preflight-v3",
+        "case_id": case_id,
+        "phase1_sha256": phase1_sha,
+        "checkpoint_sha256": digest(state / "checkpoint.json"),
+        "runner_sha256": hashlib.sha256((HERE / "cohort_live.py").read_bytes()).hexdigest(),
+        "provider_requests_before_repair": 0,
+        "root_before_mode": format(root_before, "04o"),
+        "root_after_mode": "0755",
+        "patch_before_mode": format(patch_before, "04o"),
+        "patch_after_mode": "0644",
+        "repair": "proactive_known_resume_permission_repairs",
+        "epoch_ns": time.time_ns(),
+    }
+
+
 def main(argv: list[str]) -> int:
     if len(argv) not in (2, 3):
-        raise SystemExit("usage: resume_preflight.py CASE_ID [patch-write]")
+        raise SystemExit("usage: resume_preflight.py CASE_ID [patch-write|combined]")
     case_id = argv[1]
     state = cohort_live._runtime_case_dir(case_id)
     if len(argv) == 3:
-        if argv[2] != "patch-write":
+        if argv[2] == "patch-write":
+            receipt = repair_patch_write_state(state, case_id)
+            path = state / "resume-repair-02.json"
+        elif argv[2] == "combined":
+            receipt = repair_combined_state(state, case_id)
+            path = state / "resume-repair-combined.json"
+        else:
             raise SystemExit("unknown repair mode")
-        receipt = repair_patch_write_state(state, case_id)
-        path = state / "resume-repair-02.json"
     else:
         receipt = repair_state(state, case_id)
         path = state / "resume-repair.json"
