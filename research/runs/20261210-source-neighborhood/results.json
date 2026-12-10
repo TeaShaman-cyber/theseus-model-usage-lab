@@ -1,0 +1,3654 @@
+{
+  "controls": {
+    "absent": {
+      "archived_hybrid5": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 5,
+        "occurrences": 5,
+        "read_bytes": 461,
+        "unique_bytes": 461
+      },
+      "full": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 39,
+        "occurrences": 39,
+        "read_bytes": 3218,
+        "unique_bytes": 2853
+      },
+      "interleave3_expand": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 15,
+        "occurrences": 15,
+        "read_bytes": 1188,
+        "unique_bytes": 1188
+      },
+      "interleave5": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 5,
+        "occurrences": 5,
+        "read_bytes": 461,
+        "unique_bytes": 461
+      },
+      "recall1_expand": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 3,
+        "occurrences": 3,
+        "read_bytes": 421,
+        "unique_bytes": 421
+      },
+      "recall5": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 1,
+        "occurrences": 1,
+        "read_bytes": 159,
+        "unique_bytes": 159
+      },
+      "semantic1_expand": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 12,
+        "occurrences": 12,
+        "read_bytes": 767,
+        "unique_bytes": 767
+      },
+      "semantic3_expand": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 18,
+        "occurrences": 18,
+        "read_bytes": 1420,
+        "unique_bytes": 1420
+      },
+      "semantic5": {
+        "complete": false,
+        "hits": 0,
+        "irrelevant": 5,
+        "occurrences": 5,
+        "read_bytes": 362,
+        "unique_bytes": 362
+      }
+    },
+    "exact": {
+      "archived_hybrid5": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 4,
+        "occurrences": 6,
+        "read_bytes": 448,
+        "unique_bytes": 360
+      },
+      "full": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 37,
+        "occurrences": 39,
+        "read_bytes": 3218,
+        "unique_bytes": 2853
+      },
+      "interleave3_expand": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 16,
+        "occurrences": 18,
+        "read_bytes": 1377,
+        "unique_bytes": 1289
+      },
+      "interleave5": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 4,
+        "occurrences": 6,
+        "read_bytes": 448,
+        "unique_bytes": 360
+      },
+      "recall1_expand": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 4,
+        "occurrences": 6,
+        "read_bytes": 610,
+        "unique_bytes": 522
+      },
+      "recall5": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 2,
+        "occurrences": 4,
+        "read_bytes": 328,
+        "unique_bytes": 240
+      },
+      "semantic1_expand": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 4,
+        "occurrences": 6,
+        "read_bytes": 610,
+        "unique_bytes": 522
+      },
+      "semantic3_expand": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 16,
+        "occurrences": 18,
+        "read_bytes": 1377,
+        "unique_bytes": 1289
+      },
+      "semantic5": {
+        "complete": true,
+        "hits": 2,
+        "irrelevant": 4,
+        "occurrences": 6,
+        "read_bytes": 448,
+        "unique_bytes": 360
+      }
+    }
+  },
+  "dense_rank_checks": 18,
+  "results": [
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "cursor-b",
+            "retry-a",
+            "lease-b",
+            "noise-1",
+            "refresh-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 371,
+          "unique_bytes": 371
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11",
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1227,
+          "unique_bytes": 1227
+        },
+        "interleave5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "noise-1",
+            "lease-b",
+            "cursor-b",
+            "refresh-x",
+            "copy-lease",
+            "lease-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 467,
+          "unique_bytes": 379
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 12,
+          "occurrences": 12,
+          "read_bytes": 767,
+          "unique_bytes": 767
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-1",
+            "cursor-b",
+            "refresh-x",
+            "retry-a",
+            "ranking-a"
+          ],
+          "irrelevant": 5,
+          "occurrences": 5,
+          "read_bytes": 359,
+          "unique_bytes": 359
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 245,
+          "unique_bytes": 245
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 825,
+          "unique_bytes": 737
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-b",
+            "cursor-b",
+            "copy-lease",
+            "lease-a",
+            "noise-7",
+            "retry-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 506,
+          "unique_bytes": 418
+        }
+      },
+      "gold": [
+        "lease-a",
+        "lease-b"
+      ],
+      "lang": "en",
+      "query": "lease-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-b",
+            "cursor-b",
+            "refresh-b",
+            "copy-lease",
+            "lease-a",
+            "coverage-a",
+            "copy-coverage"
+          ],
+          "irrelevant": 5,
+          "occurrences": 7,
+          "read_bytes": 748,
+          "unique_bytes": 512
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 674,
+          "unique_bytes": 674
+        },
+        "interleave5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-b",
+            "cursor-b",
+            "refresh-b",
+            "copy-lease",
+            "lease-a",
+            "coverage-a",
+            "copy-coverage"
+          ],
+          "irrelevant": 5,
+          "occurrences": 7,
+          "read_bytes": 748,
+          "unique_bytes": 512
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [],
+          "irrelevant": 0,
+          "occurrences": 0,
+          "read_bytes": 0,
+          "unique_bytes": 0
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [],
+          "irrelevant": 0,
+          "occurrences": 0,
+          "read_bytes": 0,
+          "unique_bytes": 0
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 245,
+          "unique_bytes": 245
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 674,
+          "unique_bytes": 674
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-b",
+            "cursor-b",
+            "refresh-b",
+            "copy-lease",
+            "lease-a",
+            "coverage-a",
+            "copy-coverage"
+          ],
+          "irrelevant": 5,
+          "occurrences": 7,
+          "read_bytes": 748,
+          "unique_bytes": 512
+        }
+      },
+      "gold": [
+        "lease-a",
+        "lease-b"
+      ],
+      "lang": "ru",
+      "query": "lease-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-b",
+            "refresh-x",
+            "cursor-b",
+            "noise-8",
+            "refresh-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 365,
+          "unique_bytes": 365
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1214,
+          "unique_bytes": 1214
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-b",
+            "cursor-b",
+            "noise-8",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 365,
+          "unique_bytes": 365
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 232,
+          "unique_bytes": 232
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-b",
+            "noise-8",
+            "refresh-x",
+            "cursor-a",
+            "retry-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 336,
+          "unique_bytes": 336
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 215,
+          "unique_bytes": 215
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 429,
+          "unique_bytes": 429
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "cursor-b",
+            "refresh-b",
+            "refresh-x",
+            "ranking-b",
+            "lease-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 410,
+          "unique_bytes": 410
+        }
+      },
+      "gold": [
+        "cursor-a",
+        "cursor-b"
+      ],
+      "lang": "en",
+      "query": "cursor-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "cursor-b",
+            "coverage-b",
+            "refresh-b",
+            "conflict-b",
+            "copy-conflict",
+            "refresh-x"
+          ],
+          "irrelevant": 5,
+          "occurrences": 6,
+          "read_bytes": 639,
+          "unique_bytes": 510
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict"
+          ],
+          "irrelevant": 10,
+          "occurrences": 12,
+          "read_bytes": 1320,
+          "unique_bytes": 1043
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "coverage-b",
+            "cursor-b",
+            "conflict-b",
+            "copy-conflict",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 5,
+          "occurrences": 6,
+          "read_bytes": 639,
+          "unique_bytes": 510
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 421,
+          "unique_bytes": 421
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-b",
+            "conflict-b",
+            "copy-conflict"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 417,
+          "unique_bytes": 288
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 215,
+          "unique_bytes": 215
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 429,
+          "unique_bytes": 429
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "cursor-b",
+            "refresh-b",
+            "refresh-x",
+            "ranking-b",
+            "noise-8"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 365,
+          "unique_bytes": 365
+        }
+      },
+      "gold": [
+        "cursor-a",
+        "cursor-b"
+      ],
+      "lang": "ru",
+      "query": "cursor-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "cursor-a",
+            "cursor-b",
+            "noise-5"
+          ],
+          "irrelevant": 3,
+          "occurrences": 5,
+          "read_bytes": 400,
+          "unique_bytes": 400
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 438,
+          "unique_bytes": 438
+        },
+        "interleave5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "cursor-a",
+            "noise-5",
+            "cursor-b"
+          ],
+          "irrelevant": 3,
+          "occurrences": 5,
+          "read_bytes": 400,
+          "unique_bytes": 400
+        },
+        "recall1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "retry-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 223,
+          "unique_bytes": 223
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "retry-a",
+            "cursor-a",
+            "noise-5",
+            "ranking-a",
+            "revision-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 360,
+          "unique_bytes": 360
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "retry-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 223,
+          "unique_bytes": 223
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 438,
+          "unique_bytes": 438
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-b",
+            "retry-a",
+            "cursor-b",
+            "lease-b",
+            "refresh-b"
+          ],
+          "irrelevant": 3,
+          "occurrences": 5,
+          "read_bytes": 450,
+          "unique_bytes": 450
+        }
+      },
+      "gold": [
+        "retry-a",
+        "retry-b"
+      ],
+      "lang": "en",
+      "query": "retry-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-b",
+            "coverage-b",
+            "retry-a",
+            "conflict-x",
+            "copy-lease",
+            "lease-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 592,
+          "unique_bytes": 504
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "retry-a",
+            "retry-b",
+            "retry-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 644,
+          "unique_bytes": 644
+        },
+        "interleave5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-b",
+            "retry-b",
+            "retry-a",
+            "conflict-x",
+            "copy-lease",
+            "lease-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 592,
+          "unique_bytes": 504
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 421,
+          "unique_bytes": 421
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-b"
+          ],
+          "irrelevant": 1,
+          "occurrences": 1,
+          "read_bytes": 159,
+          "unique_bytes": 159
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "retry-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 223,
+          "unique_bytes": 223
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 542,
+          "unique_bytes": 542
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "retry-b",
+            "retry-a",
+            "conflict-x",
+            "copy-lease",
+            "lease-a",
+            "lease-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 528,
+          "unique_bytes": 440
+        }
+      },
+      "gold": [
+        "retry-a",
+        "retry-b"
+      ],
+      "lang": "ru",
+      "query": "retry-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "ranking-a",
+            "noise-8",
+            "ranking-b",
+            "retry-x",
+            "retry-b"
+          ],
+          "irrelevant": 5,
+          "occurrences": 5,
+          "read_bytes": 369,
+          "unique_bytes": 369
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 15,
+          "occurrences": 15,
+          "read_bytes": 999,
+          "unique_bytes": 999
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-8",
+            "ranking-b",
+            "ranking-a",
+            "retry-x",
+            "retry-b"
+          ],
+          "irrelevant": 5,
+          "occurrences": 5,
+          "read_bytes": 369,
+          "unique_bytes": 369
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 12,
+          "occurrences": 12,
+          "read_bytes": 767,
+          "unique_bytes": 767
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-8",
+            "ranking-a",
+            "retry-x",
+            "cursor-a",
+            "copy-lease",
+            "lease-a"
+          ],
+          "irrelevant": 6,
+          "occurrences": 6,
+          "read_bytes": 430,
+          "unique_bytes": 342
+        },
+        "semantic1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 232,
+          "unique_bytes": 232
+        },
+        "semantic3_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "retry-a",
+            "retry-b",
+            "retry-x"
+          ],
+          "irrelevant": 6,
+          "occurrences": 6,
+          "read_bytes": 455,
+          "unique_bytes": 455
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-b",
+            "ranking-a",
+            "retry-b",
+            "revision-b",
+            "cursor-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 450,
+          "unique_bytes": 450
+        }
+      },
+      "gold": [
+        "revision-a",
+        "revision-b"
+      ],
+      "lang": "en",
+      "query": "revision-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "revision-b",
+            "ranking-a",
+            "cursor-b",
+            "ranking-b",
+            "retry-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 450,
+          "unique_bytes": 450
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 664,
+          "unique_bytes": 664
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "revision-b",
+            "ranking-a",
+            "cursor-b",
+            "ranking-b",
+            "retry-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 450,
+          "unique_bytes": 450
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [],
+          "irrelevant": 0,
+          "occurrences": 0,
+          "read_bytes": 0,
+          "unique_bytes": 0
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [],
+          "irrelevant": 0,
+          "occurrences": 0,
+          "read_bytes": 0,
+          "unique_bytes": 0
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "revision-a",
+            "revision-b",
+            "revision-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 217,
+          "unique_bytes": 217
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 664,
+          "unique_bytes": 664
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "revision-b",
+            "ranking-a",
+            "cursor-b",
+            "ranking-b",
+            "retry-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 450,
+          "unique_bytes": 450
+        }
+      },
+      "gold": [
+        "revision-a",
+        "revision-b"
+      ],
+      "lang": "ru",
+      "query": "revision-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-a",
+            "noise-7",
+            "coverage-b",
+            "refresh-x",
+            "retry-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 435,
+          "unique_bytes": 435
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1420,
+          "unique_bytes": 1420
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-a",
+            "coverage-b",
+            "noise-7",
+            "refresh-x",
+            "retry-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 435,
+          "unique_bytes": 435
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 232,
+          "unique_bytes": 232
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "ranking-a",
+            "noise-7",
+            "retry-a",
+            "cursor-b",
+            "revision-b"
+          ],
+          "irrelevant": 5,
+          "occurrences": 5,
+          "read_bytes": 415,
+          "unique_bytes": 415
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 421,
+          "unique_bytes": 421
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1402,
+          "unique_bytes": 1402
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "coverage-b",
+            "refresh-x",
+            "noise-7",
+            "ranking-a",
+            "ranking-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 448,
+          "unique_bytes": 448
+        }
+      },
+      "gold": [
+        "coverage-a",
+        "coverage-b"
+      ],
+      "lang": "en",
+      "query": "coverage-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-b",
+            "refresh-x",
+            "conflict-b",
+            "copy-conflict",
+            "coverage-a",
+            "copy-coverage",
+            "noise-7"
+          ],
+          "irrelevant": 5,
+          "occurrences": 7,
+          "read_bytes": 826,
+          "unique_bytes": 549
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 10,
+          "occurrences": 12,
+          "read_bytes": 1319,
+          "unique_bytes": 1042
+        },
+        "interleave5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-b",
+            "conflict-b",
+            "copy-conflict",
+            "refresh-x",
+            "coverage-a",
+            "copy-coverage",
+            "noise-7"
+          ],
+          "irrelevant": 5,
+          "occurrences": 7,
+          "read_bytes": 826,
+          "unique_bytes": 549
+        },
+        "recall1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 421,
+          "unique_bytes": 421
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "coverage-b",
+            "conflict-b",
+            "copy-conflict"
+          ],
+          "irrelevant": 2,
+          "occurrences": 3,
+          "read_bytes": 417,
+          "unique_bytes": 288
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 421,
+          "unique_bytes": 421
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 1000,
+          "unique_bytes": 852
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-b",
+            "refresh-x",
+            "coverage-a",
+            "copy-coverage",
+            "noise-7",
+            "noise-10"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 632,
+          "unique_bytes": 484
+        }
+      },
+      "gold": [
+        "coverage-a",
+        "coverage-b"
+      ],
+      "lang": "ru",
+      "query": "coverage-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "refresh-b",
+            "noise-7",
+            "cursor-b",
+            "revision-b",
+            "retry-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 444,
+          "unique_bytes": 444
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "revision-a",
+            "revision-b",
+            "revision-x"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1198,
+          "unique_bytes": 1198
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "noise-7",
+            "refresh-b",
+            "revision-b",
+            "retry-b",
+            "ranking-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 444,
+          "unique_bytes": 444
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 12,
+          "occurrences": 12,
+          "read_bytes": 767,
+          "unique_bytes": 767
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "noise-7",
+            "revision-b",
+            "ranking-a",
+            "cursor-b",
+            "refresh-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 433,
+          "unique_bytes": 433
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 214,
+          "unique_bytes": 214
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 652,
+          "unique_bytes": 652
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "refresh-b",
+            "retry-b",
+            "cursor-b",
+            "lease-b",
+            "noise-7"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 442,
+          "unique_bytes": 442
+        }
+      },
+      "gold": [
+        "refresh-a",
+        "refresh-b"
+      ],
+      "lang": "en",
+      "query": "refresh-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "refresh-b",
+            "coverage-b",
+            "retry-b",
+            "conflict-b",
+            "copy-conflict",
+            "cursor-b"
+          ],
+          "irrelevant": 5,
+          "occurrences": 6,
+          "read_bytes": 692,
+          "unique_bytes": 563
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict"
+          ],
+          "irrelevant": 10,
+          "occurrences": 12,
+          "read_bytes": 1319,
+          "unique_bytes": 1042
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "coverage-b",
+            "refresh-b",
+            "conflict-b",
+            "copy-conflict",
+            "retry-b",
+            "cursor-b"
+          ],
+          "irrelevant": 5,
+          "occurrences": 6,
+          "read_bytes": 692,
+          "unique_bytes": 563
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 421,
+          "unique_bytes": 421
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-b",
+            "conflict-b",
+            "copy-conflict"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 417,
+          "unique_bytes": 288
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 214,
+          "unique_bytes": 214
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 652,
+          "unique_bytes": 652
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "refresh-b",
+            "retry-b",
+            "cursor-b",
+            "revision-x",
+            "noise-7"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 401,
+          "unique_bytes": 401
+        }
+      },
+      "gold": [
+        "refresh-a",
+        "refresh-b"
+      ],
+      "lang": "ru",
+      "query": "refresh-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-x",
+            "retry-b",
+            "refresh-b",
+            "noise-8",
+            "ranking-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 391,
+          "unique_bytes": 391
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1213,
+          "unique_bytes": 1213
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-x",
+            "refresh-b",
+            "noise-8",
+            "ranking-b",
+            "cursor-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 369,
+          "unique_bytes": 369
+        },
+        "recall1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 232,
+          "unique_bytes": 232
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "ranking-x",
+            "noise-8",
+            "cursor-a",
+            "retry-b",
+            "copy-lease",
+            "lease-a"
+          ],
+          "irrelevant": 6,
+          "occurrences": 6,
+          "read_bytes": 448,
+          "unique_bytes": 360
+        },
+        "semantic1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 214,
+          "unique_bytes": 214
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 446,
+          "unique_bytes": 446
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "refresh-b",
+            "ranking-b",
+            "refresh-a",
+            "ranking-x",
+            "retry-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 416,
+          "unique_bytes": 416
+        }
+      },
+      "gold": [
+        "ranking-a",
+        "ranking-b"
+      ],
+      "lang": "en",
+      "query": "ranking-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-b",
+            "refresh-b",
+            "refresh-a",
+            "retry-b",
+            "noise-6"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 416,
+          "unique_bytes": 416
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 446,
+          "unique_bytes": 446
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-b",
+            "refresh-b",
+            "refresh-a",
+            "retry-b",
+            "noise-6"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 416,
+          "unique_bytes": 416
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [],
+          "irrelevant": 0,
+          "occurrences": 0,
+          "read_bytes": 0,
+          "unique_bytes": 0
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [],
+          "irrelevant": 0,
+          "occurrences": 0,
+          "read_bytes": 0,
+          "unique_bytes": 0
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 232,
+          "unique_bytes": 232
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 446,
+          "unique_bytes": 446
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "ranking-b",
+            "refresh-b",
+            "refresh-a",
+            "retry-b",
+            "noise-6"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 416,
+          "unique_bytes": 416
+        }
+      },
+      "gold": [
+        "ranking-a",
+        "ranking-b"
+      ],
+      "lang": "ru",
+      "query": "ranking-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "refresh-x",
+            "noise-6",
+            "revision-x",
+            "conflict-b",
+            "copy-conflict"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 516,
+          "unique_bytes": 387
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "revision-a",
+            "revision-b",
+            "revision-x"
+          ],
+          "irrelevant": 18,
+          "occurrences": 18,
+          "read_bytes": 1198,
+          "unique_bytes": 1198
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "noise-6",
+            "refresh-x",
+            "revision-x",
+            "conflict-b",
+            "copy-conflict",
+            "refresh-a"
+          ],
+          "irrelevant": 5,
+          "occurrences": 6,
+          "read_bytes": 484,
+          "unique_bytes": 355
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 12,
+          "occurrences": 12,
+          "read_bytes": 767,
+          "unique_bytes": 767
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 1,
+          "ids": [
+            "noise-6",
+            "revision-x",
+            "refresh-a",
+            "ranking-b",
+            "conflict-a"
+          ],
+          "irrelevant": 4,
+          "occurrences": 5,
+          "read_bytes": 385,
+          "unique_bytes": 385
+        },
+        "semantic1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 214,
+          "unique_bytes": 214
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 898,
+          "unique_bytes": 769
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "refresh-x",
+            "conflict-b",
+            "copy-conflict",
+            "conflict-a",
+            "revision-b",
+            "retry-b"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 597,
+          "unique_bytes": 468
+        }
+      },
+      "gold": [
+        "conflict-a",
+        "conflict-b"
+      ],
+      "lang": "en",
+      "query": "conflict-en"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "conflict-b",
+            "copy-conflict",
+            "conflict-x",
+            "refresh-x",
+            "noise-9"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 577,
+          "unique_bytes": 448
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1451,
+          "unique_bytes": 1322
+        },
+        "interleave5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "conflict-b",
+            "copy-conflict",
+            "noise-9",
+            "refresh-x",
+            "conflict-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 577,
+          "unique_bytes": 448
+        },
+        "recall1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "conflict-b",
+            "conflict-x"
+          ],
+          "irrelevant": 1,
+          "occurrences": 3,
+          "read_bytes": 319,
+          "unique_bytes": 319
+        },
+        "recall5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "copy-conflict",
+            "conflict-b",
+            "noise-9",
+            "conflict-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 5,
+          "read_bytes": 536,
+          "unique_bytes": 407
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 684,
+          "unique_bytes": 555
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x"
+          ],
+          "irrelevant": 7,
+          "occurrences": 9,
+          "read_bytes": 898,
+          "unique_bytes": 769
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "conflict-b",
+            "copy-conflict",
+            "conflict-a",
+            "refresh-x",
+            "retry-b",
+            "conflict-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 583,
+          "unique_bytes": 454
+        }
+      },
+      "gold": [
+        "conflict-a",
+        "conflict-b"
+      ],
+      "lang": "ru",
+      "query": "conflict-ru"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "copy-lease",
+            "lease-a",
+            "noise-3",
+            "lease-b",
+            "noise-0",
+            "noise-10"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 448,
+          "unique_bytes": 360
+        },
+        "full": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 37,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1377,
+          "unique_bytes": 1289
+        },
+        "interleave5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "copy-lease",
+            "noise-3",
+            "lease-b",
+            "noise-0",
+            "noise-10"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 448,
+          "unique_bytes": 360
+        },
+        "recall1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 610,
+          "unique_bytes": 522
+        },
+        "recall5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "lease-a",
+            "copy-lease",
+            "noise-3",
+            "lease-b"
+          ],
+          "irrelevant": 2,
+          "occurrences": 4,
+          "read_bytes": 328,
+          "unique_bytes": 240
+        },
+        "semantic1_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "lease-a",
+            "lease-b",
+            "lease-x"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 610,
+          "unique_bytes": 522
+        },
+        "semantic3_expand": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 16,
+          "occurrences": 18,
+          "read_bytes": 1377,
+          "unique_bytes": 1289
+        },
+        "semantic5": {
+          "complete": true,
+          "hits": 2,
+          "ids": [
+            "copy-lease",
+            "lease-a",
+            "lease-b",
+            "noise-3",
+            "noise-0",
+            "noise-10"
+          ],
+          "irrelevant": 4,
+          "occurrences": 6,
+          "read_bytes": 448,
+          "unique_bytes": 360
+        }
+      },
+      "gold": [
+        "lease-a",
+        "lease-b"
+      ],
+      "lang": "control",
+      "query": "exact"
+    },
+    {
+      "arms": {
+        "archived_hybrid5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "coverage-b",
+            "coverage-x",
+            "ranking-a",
+            "retry-x"
+          ],
+          "irrelevant": 5,
+          "occurrences": 5,
+          "read_bytes": 461,
+          "unique_bytes": 461
+        },
+        "full": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "lease-a",
+            "lease-b",
+            "lease-x",
+            "cursor-a",
+            "cursor-b",
+            "cursor-x",
+            "retry-a",
+            "retry-b",
+            "retry-x",
+            "revision-a",
+            "revision-b",
+            "revision-x",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "refresh-a",
+            "refresh-b",
+            "refresh-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x",
+            "conflict-a",
+            "conflict-b",
+            "conflict-x",
+            "copy-lease",
+            "copy-coverage",
+            "copy-conflict",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 39,
+          "occurrences": 39,
+          "read_bytes": 3218,
+          "unique_bytes": 2853
+        },
+        "interleave3_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 15,
+          "occurrences": 15,
+          "read_bytes": 1188,
+          "unique_bytes": 1188
+        },
+        "interleave5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-b",
+            "noise-0",
+            "coverage-x",
+            "ranking-a",
+            "retry-x"
+          ],
+          "irrelevant": 5,
+          "occurrences": 5,
+          "read_bytes": 461,
+          "unique_bytes": 461
+        },
+        "recall1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-a",
+            "coverage-b",
+            "coverage-x"
+          ],
+          "irrelevant": 3,
+          "occurrences": 3,
+          "read_bytes": 421,
+          "unique_bytes": 421
+        },
+        "recall5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "coverage-b"
+          ],
+          "irrelevant": 1,
+          "occurrences": 1,
+          "read_bytes": 159,
+          "unique_bytes": 159
+        },
+        "semantic1_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11"
+          ],
+          "irrelevant": 12,
+          "occurrences": 12,
+          "read_bytes": 767,
+          "unique_bytes": 767
+        },
+        "semantic3_expand": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "noise-1",
+            "noise-2",
+            "noise-3",
+            "noise-4",
+            "noise-5",
+            "noise-6",
+            "noise-7",
+            "noise-8",
+            "noise-9",
+            "noise-10",
+            "noise-11",
+            "coverage-a",
+            "coverage-b",
+            "coverage-x",
+            "ranking-a",
+            "ranking-b",
+            "ranking-x"
+          ],
+          "irrelevant": 18,
+          "occurrences": 18,
+          "read_bytes": 1420,
+          "unique_bytes": 1420
+        },
+        "semantic5": {
+          "complete": false,
+          "hits": 0,
+          "ids": [
+            "noise-0",
+            "coverage-x",
+            "ranking-a",
+            "retry-x",
+            "cursor-x"
+          ],
+          "irrelevant": 5,
+          "occurrences": 5,
+          "read_bytes": 362,
+          "unique_bytes": 362
+        }
+      },
+      "gold": [],
+      "lang": "control",
+      "query": "absent"
+    }
+  ],
+  "source_commit": "393d14c1e5a260abb511e0925cc474e27f4b77de",
+  "source_execution": "f26a029fc10a9af819fdf62cc23e8603d33498fa",
+  "source_sha": "23921124ecf027b2912cebad1e6272d95cc1bce185cc0652868ef1ec628492d4",
+  "summary": {
+    "archived_hybrid5": {
+      "complete": 6,
+      "hits": 21,
+      "irrelevant": 68,
+      "occurrences": 89,
+      "read_bytes": 8231,
+      "unique_bytes": 7114
+    },
+    "full": {
+      "complete": 16,
+      "hits": 32,
+      "irrelevant": 592,
+      "occurrences": 624,
+      "read_bytes": 51488,
+      "unique_bytes": 45648
+    },
+    "interleave3_expand": {
+      "complete": 14,
+      "hits": 28,
+      "irrelevant": 185,
+      "occurrences": 213,
+      "read_bytes": 16744,
+      "unique_bytes": 15784
+    },
+    "interleave5": {
+      "complete": 6,
+      "hits": 21,
+      "irrelevant": 69,
+      "occurrences": 90,
+      "read_bytes": 8273,
+      "unique_bytes": 7068
+    },
+    "recall1_expand": {
+      "complete": 4,
+      "hits": 8,
+      "irrelevant": 67,
+      "occurrences": 75,
+      "read_bytes": 5990,
+      "unique_bytes": 5990
+    },
+    "recall5": {
+      "complete": 1,
+      "hits": 7,
+      "irrelevant": 50,
+      "occurrences": 57,
+      "read_bytes": 5112,
+      "unique_bytes": 4420
+    },
+    "semantic1_expand": {
+      "complete": 13,
+      "hits": 26,
+      "irrelevant": 25,
+      "occurrences": 51,
+      "read_bytes": 4429,
+      "unique_bytes": 4300
+    },
+    "semantic3_expand": {
+      "complete": 15,
+      "hits": 30,
+      "irrelevant": 102,
+      "occurrences": 132,
+      "read_bytes": 10850,
+      "unique_bytes": 10356
+    },
+    "semantic5": {
+      "complete": 7,
+      "hits": 23,
+      "irrelevant": 64,
+      "occurrences": 87,
+      "read_bytes": 7842,
+      "unique_bytes": 7024
+    }
+  },
+  "vectors_sha": "612eb7d6a4b598df7f02955c89172e46456360887ac244e4092b73e6de694b34"
+}
