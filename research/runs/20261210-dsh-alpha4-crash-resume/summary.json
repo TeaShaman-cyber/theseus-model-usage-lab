@@ -372,4 +372,4 @@
   "schema": "dsh-alpha4-crash-resume-v1",
   "status": "MEASURED_PRIMARY_3_REPEATS_PER_CELL",
   "treatment_difference": "The official auto-resume package requires a production sessionController and does not activate in the headless profile. Its measured arm therefore uses the web Host Remote API with a custom read-only agent preset, while the core arm uses headless explicit resume."
-}\n
+}

@@ -114,6 +114,22 @@ class Alpha4CrashEffectTests(unittest.TestCase):
             thread.join()
         self.assertTrue(got["receipt_visible"])
 
+    def test_archived_json_artifacts_are_parseable(self):
+        for name in (
+            "primary-results.jsonl",
+            "headless-results.jsonl",
+            "auto-resume-results.jsonl",
+        ):
+            rows = [
+                json.loads(line)
+                for line in (HERE / name).read_text().splitlines()
+                if line.strip()
+            ]
+            self.assertTrue(rows, name)
+        summary = json.loads((HERE / "summary.json").read_text())
+        self.assertEqual(summary["schema"], "dsh-alpha4-crash-resume-v1")
+        self.assertEqual(summary["primary_trial_count"], 18)
+
     def test_auto_resume_summary_requires_marker_continuation_and_terminal(self):
         facts = {
             "marker_before_kill": True,
