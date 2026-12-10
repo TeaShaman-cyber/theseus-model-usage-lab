@@ -1,0 +1,1 @@
+Cedar hall rental tariff, revision 2. Corrected approved hourly rate: 125 cents. Replaces revision 1; the rate is in integer cents per confirmed hour.

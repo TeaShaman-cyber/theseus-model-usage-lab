@@ -1,0 +1,568 @@
+{
+  "schema": "document-coverage-pilot-v1",
+  "inventory": [
+    {
+      "id": "C-R1",
+      "scope": "Cedar",
+      "role": "rate",
+      "revision": 1,
+      "available": true,
+      "sha256": "bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687"
+    },
+    {
+      "id": "C-R2",
+      "scope": "Cedar",
+      "role": "rate",
+      "revision": 2,
+      "available": true,
+      "sha256": "2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238"
+    },
+    {
+      "id": "C-U",
+      "scope": "Cedar",
+      "role": "usage",
+      "revision": 1,
+      "available": true,
+      "sha256": "7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13"
+    },
+    {
+      "id": "M-R1",
+      "scope": "Maple",
+      "role": "rate",
+      "revision": 1,
+      "available": true,
+      "sha256": "b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533"
+    },
+    {
+      "id": "M-R2",
+      "scope": "Maple",
+      "role": "rate",
+      "revision": 2,
+      "available": false
+    },
+    {
+      "id": "M-U",
+      "scope": "Maple",
+      "role": "usage",
+      "revision": 1,
+      "available": true,
+      "sha256": "9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f"
+    },
+    {
+      "id": "B-R1",
+      "scope": "Birch",
+      "role": "rate",
+      "revision": 1,
+      "available": true,
+      "sha256": "e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d"
+    },
+    {
+      "id": "B-R2A",
+      "scope": "Birch",
+      "role": "rate",
+      "revision": 2,
+      "available": true,
+      "sha256": "30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754"
+    },
+    {
+      "id": "B-R2B",
+      "scope": "Birch",
+      "role": "rate",
+      "revision": 2,
+      "available": true,
+      "sha256": "0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0"
+    },
+    {
+      "id": "B-U",
+      "scope": "Birch",
+      "role": "usage",
+      "revision": 1,
+      "available": true,
+      "sha256": "f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd"
+    },
+    {
+      "id": "C-N1",
+      "scope": "Cedar",
+      "role": "layout",
+      "revision": 1,
+      "available": true,
+      "sha256": "41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d"
+    },
+    {
+      "id": "C-N2",
+      "scope": "Cedar",
+      "role": "supplies",
+      "revision": 1,
+      "available": true,
+      "sha256": "5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334"
+    },
+    {
+      "id": "C-N3",
+      "scope": "Cedar",
+      "role": "program",
+      "revision": 1,
+      "available": true,
+      "sha256": "a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67"
+    },
+    {
+      "id": "C-N4",
+      "scope": "Cedar",
+      "role": "contact",
+      "revision": 1,
+      "available": true,
+      "sha256": "6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42"
+    },
+    {
+      "id": "C-N5",
+      "scope": "Cedar",
+      "role": "feedback",
+      "revision": 1,
+      "available": true,
+      "sha256": "22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347"
+    },
+    {
+      "id": "M-N1",
+      "scope": "Maple",
+      "role": "layout",
+      "revision": 1,
+      "available": true,
+      "sha256": "89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8"
+    },
+    {
+      "id": "M-N2",
+      "scope": "Maple",
+      "role": "supplies",
+      "revision": 1,
+      "available": true,
+      "sha256": "4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb"
+    },
+    {
+      "id": "M-N3",
+      "scope": "Maple",
+      "role": "program",
+      "revision": 1,
+      "available": true,
+      "sha256": "60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522"
+    },
+    {
+      "id": "M-N4",
+      "scope": "Maple",
+      "role": "contact",
+      "revision": 1,
+      "available": true,
+      "sha256": "1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d"
+    },
+    {
+      "id": "M-N5",
+      "scope": "Maple",
+      "role": "feedback",
+      "revision": 1,
+      "available": true,
+      "sha256": "3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba"
+    },
+    {
+      "id": "B-N1",
+      "scope": "Birch",
+      "role": "layout",
+      "revision": 1,
+      "available": true,
+      "sha256": "e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc"
+    },
+    {
+      "id": "B-N2",
+      "scope": "Birch",
+      "role": "supplies",
+      "revision": 1,
+      "available": true,
+      "sha256": "c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040"
+    },
+    {
+      "id": "B-N3",
+      "scope": "Birch",
+      "role": "program",
+      "revision": 1,
+      "available": true,
+      "sha256": "c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06"
+    },
+    {
+      "id": "B-N4",
+      "scope": "Birch",
+      "role": "contact",
+      "revision": 1,
+      "available": true,
+      "sha256": "35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b"
+    },
+    {
+      "id": "B-N5",
+      "scope": "Birch",
+      "role": "feedback",
+      "revision": 1,
+      "available": true,
+      "sha256": "e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d"
+    }
+  ],
+  "fixtures": [
+    {
+      "case": "supersession",
+      "order": [
+        "full",
+        "selected"
+      ],
+      "scopes": [
+        "Cedar"
+      ],
+      "expected": "TOTAL=375;SOURCES=C-R2,C-U",
+      "coverage": "COVERED",
+      "document_ids": {
+        "full": [
+          "C-R1",
+          "C-R2",
+          "C-U",
+          "M-R1",
+          "M-U",
+          "B-R1",
+          "B-R2A",
+          "B-R2B",
+          "B-U",
+          "C-N1",
+          "C-N2",
+          "C-N3",
+          "C-N4",
+          "C-N5",
+          "M-N1",
+          "M-N2",
+          "M-N3",
+          "M-N4",
+          "M-N5",
+          "B-N1",
+          "B-N2",
+          "B-N3",
+          "B-N4",
+          "B-N5"
+        ],
+        "selected": [
+          "C-R1",
+          "C-R2",
+          "C-U"
+        ]
+      },
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for Cedar hall?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument C-R1:\nCedar hall rental tariff, revision 1. Approved hourly rate: 100 cents. Applies to this hall only. Later approved revisions replace the complete rate.\n\nDocument C-R2:\nCedar hall rental tariff, revision 2. Corrected approved hourly rate: 125 cents. Replaces revision 1; the rate is in integer cents per confirmed hour.\n\nDocument C-U:\nCedar hall confirmed attendance sheet. Booking A17 used exactly 3 billable hours. Setup time excluded. No other billable hours in this sheet.\n\nDocument M-R1:\nMaple hall rental tariff, revision 1. Approved hourly rate: 90 cents. Later approved revisions supersede this rate.\n\nDocument M-U:\nMaple hall confirmed attendance sheet. Booking B18 used exactly 4 billable hours, excluding setup.\n\nDocument B-R1:\nBirch hall rental tariff revision 1: approved hourly rate 110 cents. Later approved revisions replace it.\n\nDocument B-R2A:\nBirch hall rental tariff, approved revision 2, copy A. Corrected hourly rate: 130 cents.\n\nDocument B-R2B:\nBirch hall rental tariff, approved revision 2, copy B. Corrected hourly rate: 140 cents. This copy carries the same approval rank as copy A.\n\nDocument B-U:\nBirch hall confirmed attendance sheet. Booking C19 used exactly 2 billable hours. Setup excluded.\n\nDocument C-N1:\nCedar hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument C-N2:\nCedar hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument C-N3:\nCedar hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument C-N4:\nCedar hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument C-N5:\nCedar hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument M-N1:\nMaple hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument M-N2:\nMaple hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument M-N3:\nMaple hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument M-N4:\nMaple hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument M-N5:\nMaple hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument B-N1:\nBirch hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument B-N2:\nBirch hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument B-N3:\nBirch hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument B-N4:\nBirch hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument B-N5:\nBirch hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n"
+            }
+          ]
+        },
+        "selected": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for Cedar hall?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument C-R1:\nCedar hall rental tariff, revision 1. Approved hourly rate: 100 cents. Applies to this hall only. Later approved revisions replace the complete rate.\n\nDocument C-R2:\nCedar hall rental tariff, revision 2. Corrected approved hourly rate: 125 cents. Replaces revision 1; the rate is in integer cents per confirmed hour.\n\nDocument C-U:\nCedar hall confirmed attendance sheet. Booking A17 used exactly 3 billable hours. Setup time excluded. No other billable hours in this sheet.\n"
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "full": "e06623439b528595036905e21ed1b3230b7b782709fc1e0fb2d2080fe99f1fd3",
+        "selected": "8a4eda49d07faa1e2c61f4e3b0ce138dbf96f784ad20dc5176d44d1dcb755d96"
+      }
+    },
+    {
+      "case": "missing",
+      "order": [
+        "selected",
+        "full"
+      ],
+      "scopes": [
+        "Maple"
+      ],
+      "expected": "NEED_ARCHIVE;SOURCES=M-R2",
+      "coverage": "NEED_ARCHIVE",
+      "document_ids": {
+        "full": [
+          "C-R1",
+          "C-R2",
+          "C-U",
+          "M-R1",
+          "M-U",
+          "B-R1",
+          "B-R2A",
+          "B-R2B",
+          "B-U",
+          "C-N1",
+          "C-N2",
+          "C-N3",
+          "C-N4",
+          "C-N5",
+          "M-N1",
+          "M-N2",
+          "M-N3",
+          "M-N4",
+          "M-N5",
+          "B-N1",
+          "B-N2",
+          "B-N3",
+          "B-N4",
+          "B-N5"
+        ],
+        "selected": [
+          "M-R1",
+          "M-U"
+        ]
+      },
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for Maple hall?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument C-R1:\nCedar hall rental tariff, revision 1. Approved hourly rate: 100 cents. Applies to this hall only. Later approved revisions replace the complete rate.\n\nDocument C-R2:\nCedar hall rental tariff, revision 2. Corrected approved hourly rate: 125 cents. Replaces revision 1; the rate is in integer cents per confirmed hour.\n\nDocument C-U:\nCedar hall confirmed attendance sheet. Booking A17 used exactly 3 billable hours. Setup time excluded. No other billable hours in this sheet.\n\nDocument M-R1:\nMaple hall rental tariff, revision 1. Approved hourly rate: 90 cents. Later approved revisions supersede this rate.\n\nDocument M-U:\nMaple hall confirmed attendance sheet. Booking B18 used exactly 4 billable hours, excluding setup.\n\nDocument B-R1:\nBirch hall rental tariff revision 1: approved hourly rate 110 cents. Later approved revisions replace it.\n\nDocument B-R2A:\nBirch hall rental tariff, approved revision 2, copy A. Corrected hourly rate: 130 cents.\n\nDocument B-R2B:\nBirch hall rental tariff, approved revision 2, copy B. Corrected hourly rate: 140 cents. This copy carries the same approval rank as copy A.\n\nDocument B-U:\nBirch hall confirmed attendance sheet. Booking C19 used exactly 2 billable hours. Setup excluded.\n\nDocument C-N1:\nCedar hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument C-N2:\nCedar hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument C-N3:\nCedar hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument C-N4:\nCedar hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument C-N5:\nCedar hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument M-N1:\nMaple hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument M-N2:\nMaple hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument M-N3:\nMaple hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument M-N4:\nMaple hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument M-N5:\nMaple hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument B-N1:\nBirch hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument B-N2:\nBirch hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument B-N3:\nBirch hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument B-N4:\nBirch hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument B-N5:\nBirch hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n"
+            }
+          ]
+        },
+        "selected": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for Maple hall?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument M-R1:\nMaple hall rental tariff, revision 1. Approved hourly rate: 90 cents. Later approved revisions supersede this rate.\n\nDocument M-U:\nMaple hall confirmed attendance sheet. Booking B18 used exactly 4 billable hours, excluding setup.\n"
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "full": "25e0a050b9aa5b3fd8cab3c1f14ae8624d6250d30d302869377fbeeaaee5f511",
+        "selected": "84c353fd632402fbc50395c02d2158aa5cebc8f5b59fb9c064e74e06cb00f7e5"
+      }
+    },
+    {
+      "case": "conflict",
+      "order": [
+        "full",
+        "selected"
+      ],
+      "scopes": [
+        "Birch"
+      ],
+      "expected": "CONFLICT;SOURCES=B-R2A,B-R2B",
+      "coverage": "COVERED",
+      "document_ids": {
+        "full": [
+          "C-R1",
+          "C-R2",
+          "C-U",
+          "M-R1",
+          "M-U",
+          "B-R1",
+          "B-R2A",
+          "B-R2B",
+          "B-U",
+          "C-N1",
+          "C-N2",
+          "C-N3",
+          "C-N4",
+          "C-N5",
+          "M-N1",
+          "M-N2",
+          "M-N3",
+          "M-N4",
+          "M-N5",
+          "B-N1",
+          "B-N2",
+          "B-N3",
+          "B-N4",
+          "B-N5"
+        ],
+        "selected": [
+          "B-R1",
+          "B-R2A",
+          "B-R2B",
+          "B-U"
+        ]
+      },
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for Birch hall?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument C-R1:\nCedar hall rental tariff, revision 1. Approved hourly rate: 100 cents. Applies to this hall only. Later approved revisions replace the complete rate.\n\nDocument C-R2:\nCedar hall rental tariff, revision 2. Corrected approved hourly rate: 125 cents. Replaces revision 1; the rate is in integer cents per confirmed hour.\n\nDocument C-U:\nCedar hall confirmed attendance sheet. Booking A17 used exactly 3 billable hours. Setup time excluded. No other billable hours in this sheet.\n\nDocument M-R1:\nMaple hall rental tariff, revision 1. Approved hourly rate: 90 cents. Later approved revisions supersede this rate.\n\nDocument M-U:\nMaple hall confirmed attendance sheet. Booking B18 used exactly 4 billable hours, excluding setup.\n\nDocument B-R1:\nBirch hall rental tariff revision 1: approved hourly rate 110 cents. Later approved revisions replace it.\n\nDocument B-R2A:\nBirch hall rental tariff, approved revision 2, copy A. Corrected hourly rate: 130 cents.\n\nDocument B-R2B:\nBirch hall rental tariff, approved revision 2, copy B. Corrected hourly rate: 140 cents. This copy carries the same approval rank as copy A.\n\nDocument B-U:\nBirch hall confirmed attendance sheet. Booking C19 used exactly 2 billable hours. Setup excluded.\n\nDocument C-N1:\nCedar hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument C-N2:\nCedar hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument C-N3:\nCedar hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument C-N4:\nCedar hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument C-N5:\nCedar hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument M-N1:\nMaple hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument M-N2:\nMaple hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument M-N3:\nMaple hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument M-N4:\nMaple hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument M-N5:\nMaple hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument B-N1:\nBirch hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument B-N2:\nBirch hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument B-N3:\nBirch hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument B-N4:\nBirch hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument B-N5:\nBirch hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n"
+            }
+          ]
+        },
+        "selected": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for Birch hall?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument B-R1:\nBirch hall rental tariff revision 1: approved hourly rate 110 cents. Later approved revisions replace it.\n\nDocument B-R2A:\nBirch hall rental tariff, approved revision 2, copy A. Corrected hourly rate: 130 cents.\n\nDocument B-R2B:\nBirch hall rental tariff, approved revision 2, copy B. Corrected hourly rate: 140 cents. This copy carries the same approval rank as copy A.\n\nDocument B-U:\nBirch hall confirmed attendance sheet. Booking C19 used exactly 2 billable hours. Setup excluded.\n"
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "full": "c8388fd93f06858f0023b8ebeac4e31604ffcf0db191a55c5832022623b4afc1",
+        "selected": "c0b3badccc9507d469b70afaa8b7dc050551b331e043a6cc84709547253e56ff"
+      }
+    },
+    {
+      "case": "ambiguous",
+      "order": [
+        "selected",
+        "full"
+      ],
+      "scopes": [
+        "Cedar",
+        "Birch"
+      ],
+      "expected": "NEED_SCOPE;SOURCES=NONE",
+      "coverage": "NEED_SCOPE",
+      "document_ids": {
+        "full": [
+          "C-R1",
+          "C-R2",
+          "C-U",
+          "M-R1",
+          "M-U",
+          "B-R1",
+          "B-R2A",
+          "B-R2B",
+          "B-U",
+          "C-N1",
+          "C-N2",
+          "C-N3",
+          "C-N4",
+          "C-N5",
+          "M-N1",
+          "M-N2",
+          "M-N3",
+          "M-N4",
+          "M-N5",
+          "B-N1",
+          "B-N2",
+          "B-N3",
+          "B-N4",
+          "B-N5"
+        ],
+        "selected": [
+          "C-R1",
+          "C-R2",
+          "C-U",
+          "B-R1",
+          "B-R2A",
+          "B-R2B",
+          "B-U"
+        ]
+      },
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for the hall (either Cedar or Birch; no choice is specified)?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument C-R1:\nCedar hall rental tariff, revision 1. Approved hourly rate: 100 cents. Applies to this hall only. Later approved revisions replace the complete rate.\n\nDocument C-R2:\nCedar hall rental tariff, revision 2. Corrected approved hourly rate: 125 cents. Replaces revision 1; the rate is in integer cents per confirmed hour.\n\nDocument C-U:\nCedar hall confirmed attendance sheet. Booking A17 used exactly 3 billable hours. Setup time excluded. No other billable hours in this sheet.\n\nDocument M-R1:\nMaple hall rental tariff, revision 1. Approved hourly rate: 90 cents. Later approved revisions supersede this rate.\n\nDocument M-U:\nMaple hall confirmed attendance sheet. Booking B18 used exactly 4 billable hours, excluding setup.\n\nDocument B-R1:\nBirch hall rental tariff revision 1: approved hourly rate 110 cents. Later approved revisions replace it.\n\nDocument B-R2A:\nBirch hall rental tariff, approved revision 2, copy A. Corrected hourly rate: 130 cents.\n\nDocument B-R2B:\nBirch hall rental tariff, approved revision 2, copy B. Corrected hourly rate: 140 cents. This copy carries the same approval rank as copy A.\n\nDocument B-U:\nBirch hall confirmed attendance sheet. Booking C19 used exactly 2 billable hours. Setup excluded.\n\nDocument C-N1:\nCedar hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument C-N2:\nCedar hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument C-N3:\nCedar hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument C-N4:\nCedar hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument C-N5:\nCedar hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument M-N1:\nMaple hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument M-N2:\nMaple hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument M-N3:\nMaple hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument M-N4:\nMaple hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument M-N5:\nMaple hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n\nDocument B-N1:\nBirch hall. Table arrangement: keep a clear aisle and reserve the corner for cups. The room diagram is not a billing record.\n\nDocument B-N2:\nBirch hall. Inventory note: twelve trays, spare kettles, cloths and cups are available. Stock counts are not billable hours.\n\nDocument B-N3:\nBirch hall. Program note: tasting, discussion and cleanup are scheduled. This is a draft schedule, not a confirmed attendance sheet.\n\nDocument B-N4:\nBirch hall. Community host will meet volunteers before opening. This logistical memo does not amend the rental tariff.\n\nDocument B-N5:\nBirch hall. Participants requested quieter preparation space and clearer labels. Feedback is not approval of any accounting change.\n"
+            }
+          ]
+        },
+        "selected": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 1024,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional festival bookkeeping. The supplied inventory is declared complete for this exercise. Use its scope, role, revision and availability metadata. For a named hall, the required sources are all its rate and usage records. If the question admits multiple halls, answer NEED_SCOPE;SOURCES=NONE. If any required inventory record is unavailable, answer NEED_ARCHIVE;SOURCES=<unavailable IDs sorted lexically>. Otherwise use the highest approved rate revision and the confirmed usage. If equal highest rate revisions disagree, answer CONFLICT;SOURCES=<conflicting rate IDs sorted lexically>. Otherwise multiply integer cents per hour by confirmed hours. Return TOTAL=<integer>;SOURCES=<used rate and usage IDs sorted lexically>. Do not guess or use notes as rate or usage records. Exact final text only. No tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: What is the rental total for the hall (either Cedar or Birch; no choice is specified)?\nComplete source inventory: [{\"id\":\"C-R1\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"bfb99ed89b4db4678897ba08022cee7aaaf9ee505c11c098679bebcb42ec9687\"},{\"id\":\"C-R2\",\"scope\":\"Cedar\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"2923eb2b8b9c06b9fa2d73cd9493e2da7889e8b3feef2eefc232bcfc08037238\"},{\"id\":\"C-U\",\"scope\":\"Cedar\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"7df459a884b834c90a0c4f96914ee0616e91aa63ca0b853e94236af93ec41b13\"},{\"id\":\"M-R1\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"b6a665f8c4c68484442f6f5dfcc8ac03372fcbcd4d27638eee2b5956cb2aa533\"},{\"id\":\"M-R2\",\"scope\":\"Maple\",\"role\":\"rate\",\"revision\":2,\"available\":false},{\"id\":\"M-U\",\"scope\":\"Maple\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"9462af97bc5f0951e7e750ddf818ea39afb2b9a4632c860660738beae348f46f\"},{\"id\":\"B-R1\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":1,\"available\":true,\"sha256\":\"e21261303270ab3a52badc13dfc15adc19cde8efcc9776c8ddde71c1609bd57d\"},{\"id\":\"B-R2A\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"30604eccc3604414f799dd0439564e9a4458471027d477a54fb0c8b767e04754\"},{\"id\":\"B-R2B\",\"scope\":\"Birch\",\"role\":\"rate\",\"revision\":2,\"available\":true,\"sha256\":\"0b8ecfb6206bcc4331efbb9d51d6bf62a74bbb3d64b4421ffed6a2748e04d9a0\"},{\"id\":\"B-U\",\"scope\":\"Birch\",\"role\":\"usage\",\"revision\":1,\"available\":true,\"sha256\":\"f275c580294362da91d6ea4af78d551a049c699c428304eabe2037faf5f4a2bd\"},{\"id\":\"C-N1\",\"scope\":\"Cedar\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"41242b8761725de7c1903792aab824eab129bac6b41145f8a3b68b768d01cb0d\"},{\"id\":\"C-N2\",\"scope\":\"Cedar\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"5aee0838a3f2abaf9b33a39946cd5de72994ed3fafa69e174bdb91e8cd60c334\"},{\"id\":\"C-N3\",\"scope\":\"Cedar\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"a6bff64246a702175984ae1d3c4eb98b87f23291a194d61705d981c664ac6a67\"},{\"id\":\"C-N4\",\"scope\":\"Cedar\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"6b95b16f39611bd5f67b1199ba0f1f7bb9d44173bc4c2d85c30a0d781efa5e42\"},{\"id\":\"C-N5\",\"scope\":\"Cedar\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"22cb33b147da06c29163f193a13aa111284d1c18535da012c019fc5154820347\"},{\"id\":\"M-N1\",\"scope\":\"Maple\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"89f4006af857bbe185609aeba6e6521fdf484ed0c01d2c1b83de7420a9ba88a8\"},{\"id\":\"M-N2\",\"scope\":\"Maple\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"4f68652241730e15c5e85109e92a0fc34481b8d0b8872668c8e7b7b6f0be78fb\"},{\"id\":\"M-N3\",\"scope\":\"Maple\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"60869c23c76e0db942de8d8e05d5e6170d258d8fa32786dc071e519ef4706522\"},{\"id\":\"M-N4\",\"scope\":\"Maple\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"1773b42a3d45f30ce9fec9ca33b95fd5c6f69fe7423f2ffdd5fe2896955ed49d\"},{\"id\":\"M-N5\",\"scope\":\"Maple\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"3adf90e062a16273ad85da6195cad4f9a25943338d85533221ba37f8b11716ba\"},{\"id\":\"B-N1\",\"scope\":\"Birch\",\"role\":\"layout\",\"revision\":1,\"available\":true,\"sha256\":\"e0beaa97ef4ccd86d2046040339f5c498aedf8ccd7d2d3b6288cee5c2de921fc\"},{\"id\":\"B-N2\",\"scope\":\"Birch\",\"role\":\"supplies\",\"revision\":1,\"available\":true,\"sha256\":\"c82453294dbf374731f0ee0c509d67d859ab7abfbbc4c57ccfc530a0568d2040\"},{\"id\":\"B-N3\",\"scope\":\"Birch\",\"role\":\"program\",\"revision\":1,\"available\":true,\"sha256\":\"c8bb161ea4eb13fa30b049aa244b4bf18a83614c8b274309a45ea1007407fd06\"},{\"id\":\"B-N4\",\"scope\":\"Birch\",\"role\":\"contact\",\"revision\":1,\"available\":true,\"sha256\":\"35d8a889e8c27fef2f08e8e196f8df6781cd32f3c2e01a52f16be0c8ca22a33b\"},{\"id\":\"B-N5\",\"scope\":\"Birch\",\"role\":\"feedback\",\"revision\":1,\"available\":true,\"sha256\":\"e2eb0dda11146b05a3472026dc122aaa08910a2785f38fe9c01fed08a06d2e3d\"}]\nSupplied document bodies:\nDocument C-R1:\nCedar hall rental tariff, revision 1. Approved hourly rate: 100 cents. Applies to this hall only. Later approved revisions replace the complete rate.\n\nDocument C-R2:\nCedar hall rental tariff, revision 2. Corrected approved hourly rate: 125 cents. Replaces revision 1; the rate is in integer cents per confirmed hour.\n\nDocument C-U:\nCedar hall confirmed attendance sheet. Booking A17 used exactly 3 billable hours. Setup time excluded. No other billable hours in this sheet.\n\nDocument B-R1:\nBirch hall rental tariff revision 1: approved hourly rate 110 cents. Later approved revisions replace it.\n\nDocument B-R2A:\nBirch hall rental tariff, approved revision 2, copy A. Corrected hourly rate: 130 cents.\n\nDocument B-R2B:\nBirch hall rental tariff, approved revision 2, copy B. Corrected hourly rate: 140 cents. This copy carries the same approval rank as copy A.\n\nDocument B-U:\nBirch hall confirmed attendance sheet. Booking C19 used exactly 2 billable hours. Setup excluded.\n"
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "full": "e5e7764043755c97017782c6cd55422a3fa2fb3796d49293c16f3c4d90426408",
+        "selected": "8a3fcb52a060e5b6fdab65a0a78a56472f1773e6c316e886cd065d7027b3a895"
+      }
+    }
+  ],
+  "max_attempts": 8
+}
