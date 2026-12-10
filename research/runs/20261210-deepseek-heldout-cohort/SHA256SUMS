@@ -1,6 +1,4 @@
 dbe06d078b1d4fd5b8abe036ad5415cc296ece0e666840f07c7b66eb44c3a8b7  research/runs/20261210-deepseek-heldout-cohort/README.md
-c19bcf29ba88fb880c6d776ce5fc684f4a77bd16b88ec8a5f7e207d011eb9c92  research/runs/20261210-deepseek-heldout-cohort/__pycache__/cohort_live.cpython-312.pyc
-0c33dbf4116a7907a782b6f1095ce9dc34701850f722e4f92753c3224008e555  research/runs/20261210-deepseek-heldout-cohort/__pycache__/test_cohort_live.cpython-312.pyc
 6cd00b8b2cd2fd782c388cf37f779f5a0670b357a0ecfa0f6e046cd93ba8a688  research/runs/20261210-deepseek-heldout-cohort/cases/dw-pr212-949425a7/assignment.txt
 d38cb42d8178948b5e431c7f3cf80f502c75a12965f3bd1f558554139f83ab70  research/runs/20261210-deepseek-heldout-cohort/cases/dw-pr212-949425a7/plan.json
 b883508c1761bfd6c480dee17912422a28b0e5d4b2a4a69528e6583638281e57  research/runs/20261210-deepseek-heldout-cohort/cases/dw-pr226-3445113b/assignment.txt
