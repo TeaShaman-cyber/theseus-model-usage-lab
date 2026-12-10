@@ -17,6 +17,25 @@ stale or incomplete; other repo sources expose review summaries, not
 necessarily inline comments. Retrieve original comment, base/head and
 repair from GitHub by exact identity.
 
+## 2026-12-10 held-out intake route (#39)
+
+The free-tier-safe v1 intake reuses the already-synced Dreaming Worker GitHub
+warehouse source through the governed exe.dev posthog-cli wrapper. Do not use a
+Signals Scout for this path: historical manual dispatches failed with an
+internal PostHog HTTP 429 before a run was created, and current PostHog
+Self-driving pricing has no recurring free tier after the initial trial.
+
+The collector in cohort_intake.py requests metadata only and rejects any result
+shape containing a body column. PRs 123 and 138 are excluded because they were
+already used for historical calibration. A live read-only smoke on 2026-12-10
+produced 166 comment metadata rows and 77 PR-revision candidates across 47
+Dreaming Worker PRs. The archived candidate pool is under
+research/runs/20261210-reviewer-cohort-intake/.
+
+This pool is not the held-out cohort. GitHub exact source, review identity and
+deterministic witness must still be qualified independently before selection.
+No model inference occurs during intake.
+
 ## Evidence contract
 
 - Candidate: repo, PR, original commit, comment ID, file, line.

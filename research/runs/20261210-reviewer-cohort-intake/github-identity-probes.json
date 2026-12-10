@@ -1,0 +1,99 @@
+{
+  "rows": [
+    {
+      "comment_id": 4714084867,
+      "created_at": "2026-11-26T23:14:01Z",
+      "finding_body_read": false,
+      "identity_checks": {
+        "comment_id": true,
+        "original_sha": true,
+        "path": true,
+        "pr_url": true,
+        "reviewer": true,
+        "source_exists": true
+      },
+      "original_commit_id": "668440e38042bcc130e61a6f2a7c3076c47fe64c",
+      "original_line": 48,
+      "path": "research/decision-slicing/extract.mjs",
+      "pr_merged_at": "2026-11-27T00:01:02Z",
+      "pr_number": 98,
+      "pr_state": "closed",
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "reviewer": "chatgpt-codex-connector[bot]",
+      "source_blob_sha": "145e3cc97e25c42ce7accf717a191faf8e1b6638",
+      "source_size": 6778
+    },
+    {
+      "comment_id": 4655549227,
+      "created_at": "2026-11-21T23:34:09Z",
+      "finding_body_read": false,
+      "identity_checks": {
+        "comment_id": true,
+        "original_sha": true,
+        "path": true,
+        "pr_url": true,
+        "reviewer": true,
+        "source_exists": true
+      },
+      "original_commit_id": "a3df9ba994c65f936bf3dbaf41c61b938a2b78d9",
+      "original_line": 260,
+      "path": "src/dreaming/openai-provider-adapter.ts",
+      "pr_merged_at": "2026-11-21T23:56:30Z",
+      "pr_number": 18,
+      "pr_state": "closed",
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "reviewer": "chatgpt-codex-connector[bot]",
+      "source_blob_sha": "cc7eae3786e9bbf3a345fc5f3742fb8f9069a5fa",
+      "source_size": 13596
+    },
+    {
+      "comment_id": 4733556792,
+      "created_at": "2026-11-29T22:50:12Z",
+      "finding_body_read": false,
+      "identity_checks": {
+        "comment_id": true,
+        "original_sha": true,
+        "path": true,
+        "pr_url": true,
+        "reviewer": true,
+        "source_exists": true
+      },
+      "original_commit_id": "cb0fab155e3ca087422999255f2e0cab708da587",
+      "original_line": 23,
+      "path": "research/evidence-preparation/pilot.mjs",
+      "pr_merged_at": "2026-11-30T19:08:44Z",
+      "pr_number": 137,
+      "pr_state": "closed",
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "reviewer": "chatgpt-codex-connector[bot]",
+      "source_blob_sha": "a3e942b4cb1865dab8527cd3cb2dbf911ec92bb7",
+      "source_size": 7354
+    },
+    {
+      "comment_id": 4746944632,
+      "created_at": "2026-11-30T23:24:29Z",
+      "finding_body_read": false,
+      "identity_checks": {
+        "comment_id": true,
+        "original_sha": true,
+        "path": true,
+        "pr_url": true,
+        "reviewer": true,
+        "source_exists": true
+      },
+      "original_commit_id": "99f2d149addbeb510515c0600f1105a401ad768f",
+      "original_line": 137,
+      "path": "research/evidence-workspace/relation_specialization.py",
+      "pr_number": 167,
+      "repo": "TeaShaman-cyber/theseus-dreaming-worker",
+      "reviewer": "chatgpt-codex-connector[bot]",
+      "source_blob_sha": "e00450fabcc8ff87634cded1ecd19522374ef1bd",
+      "source_size": 9828
+    }
+  ],
+  "schema": "theseus-reviewer-cohort-identity-probe-v1",
+  "selection": {
+    "finding_bodies_read": false,
+    "rule": "first 3 candidates by candidate-pool order plus first candidate with a .py path"
+  }
+}
