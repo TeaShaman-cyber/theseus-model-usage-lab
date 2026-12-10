@@ -1,0 +1,1153 @@
+{
+  "schema": "mixed-temporal-evidence-v1",
+  "source_events": [
+    {
+      "seq": 1,
+      "key": "ORD-07",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 635
+    },
+    {
+      "seq": 2,
+      "key": "ORD-11",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 850
+    },
+    {
+      "seq": 3,
+      "key": "ORD-04",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 1,
+      "price_cents": 737
+    },
+    {
+      "seq": 4,
+      "key": "ORD-10",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 374
+    },
+    {
+      "seq": 5,
+      "key": "ORD-02",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 491
+    },
+    {
+      "seq": 6,
+      "key": "ORD-03",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 686
+    },
+    {
+      "seq": 7,
+      "key": "ORD-08",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 1,
+      "price_cents": 900
+    },
+    {
+      "seq": 8,
+      "key": "ORD-01",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 840
+    },
+    {
+      "seq": 9,
+      "key": "ORD-05",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 3,
+      "price_cents": 676
+    },
+    {
+      "seq": 10,
+      "key": "ORD-09",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 242
+    },
+    {
+      "seq": 11,
+      "key": "ORD-06",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 833
+    },
+    {
+      "seq": 12,
+      "key": "ORD-12",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 6,
+      "price_cents": 250
+    },
+    {
+      "seq": 13,
+      "key": "ORD-01",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 984
+    },
+    {
+      "seq": 14,
+      "key": "ORD-05",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 228
+    },
+    {
+      "seq": 15,
+      "key": "ORD-09",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "south",
+      "units": 4,
+      "price_cents": 792
+    },
+    {
+      "seq": 16,
+      "key": "ORD-11",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 560
+    },
+    {
+      "seq": 17,
+      "key": "ORD-04",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 218
+    },
+    {
+      "seq": 18,
+      "key": "ORD-10",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 391
+    },
+    {
+      "seq": 19,
+      "key": "ORD-07",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 415
+    },
+    {
+      "seq": 20,
+      "key": "ORD-12",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 614
+    },
+    {
+      "seq": 21,
+      "key": "ORD-08",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 759
+    },
+    {
+      "seq": 22,
+      "key": "ORD-02",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 793
+    },
+    {
+      "seq": 23,
+      "key": "ORD-06",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 489
+    },
+    {
+      "seq": 24,
+      "key": "ORD-03",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 872
+    },
+    {
+      "seq": 25,
+      "key": "ORD-05",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 4,
+      "price_cents": 781
+    },
+    {
+      "seq": 26,
+      "key": "ORD-01",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 940
+    },
+    {
+      "seq": 27,
+      "key": "ORD-07",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 1,
+      "price_cents": 402
+    },
+    {
+      "seq": 28,
+      "key": "ORD-03",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 719
+    },
+    {
+      "seq": 29,
+      "key": "ORD-02",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 1,
+      "price_cents": 247
+    },
+    {
+      "seq": 30,
+      "key": "ORD-10",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 910
+    },
+    {
+      "seq": 31,
+      "key": "ORD-08",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "south",
+      "units": 1,
+      "price_cents": 549
+    },
+    {
+      "seq": 32,
+      "key": "ORD-11",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 3,
+      "price_cents": 984
+    },
+    {
+      "seq": 33,
+      "key": "ORD-12",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 417
+    },
+    {
+      "seq": 34,
+      "key": "ORD-09",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 965
+    },
+    {
+      "seq": 35,
+      "key": "ORD-04",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 989
+    },
+    {
+      "seq": 36,
+      "key": "ORD-06",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 480
+    },
+    {
+      "seq": 37,
+      "key": "ORD-09",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 767
+    },
+    {
+      "seq": 38,
+      "key": "ORD-10",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 751
+    },
+    {
+      "seq": 39,
+      "key": "ORD-01",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 3,
+      "price_cents": 667
+    },
+    {
+      "seq": 40,
+      "key": "ORD-03",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 526
+    },
+    {
+      "seq": 41,
+      "key": "ORD-04",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 753
+    },
+    {
+      "seq": 42,
+      "key": "ORD-11",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 963
+    },
+    {
+      "seq": 43,
+      "key": "ORD-02",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "south",
+      "units": 3,
+      "price_cents": 723
+    },
+    {
+      "seq": 44,
+      "key": "ORD-12",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 848
+    },
+    {
+      "seq": 45,
+      "key": "ORD-05",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 954
+    },
+    {
+      "seq": 46,
+      "key": "ORD-07",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 129
+    },
+    {
+      "seq": 47,
+      "key": "ORD-08",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 4,
+      "price_cents": 479
+    },
+    {
+      "seq": 48,
+      "key": "ORD-06",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 268
+    },
+    {
+      "seq": 49,
+      "key": "ORD-06",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 436
+    },
+    {
+      "seq": 50,
+      "key": "ORD-01",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 921
+    },
+    {
+      "seq": 51,
+      "key": "ORD-05",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 370
+    },
+    {
+      "seq": 52,
+      "key": "ORD-08",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 437
+    },
+    {
+      "seq": 53,
+      "key": "ORD-02",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 180
+    },
+    {
+      "seq": 54,
+      "key": "ORD-09",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 410
+    },
+    {
+      "seq": 55,
+      "key": "ORD-12",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 3,
+      "price_cents": 942
+    },
+    {
+      "seq": 56,
+      "key": "ORD-04",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 1,
+      "price_cents": 389
+    },
+    {
+      "seq": 57,
+      "key": "ORD-07",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 712
+    },
+    {
+      "seq": 58,
+      "key": "ORD-10",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 1,
+      "price_cents": 780
+    },
+    {
+      "seq": 59,
+      "key": "ORD-03",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 983
+    },
+    {
+      "seq": 60,
+      "key": "ORD-11",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 859
+    },
+    {
+      "seq": 61,
+      "key": "ORD-06",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 3,
+      "price_cents": 179
+    },
+    {
+      "seq": 62,
+      "key": "ORD-11",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 668
+    },
+    {
+      "seq": 63,
+      "key": "ORD-01",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 303
+    },
+    {
+      "seq": 64,
+      "key": "ORD-08",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 3,
+      "price_cents": 977
+    },
+    {
+      "seq": 65,
+      "key": "ORD-07",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 692
+    },
+    {
+      "seq": 66,
+      "key": "ORD-03",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 656
+    },
+    {
+      "seq": 67,
+      "key": "ORD-12",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 1,
+      "price_cents": 803
+    },
+    {
+      "seq": 68,
+      "key": "ORD-09",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 499
+    },
+    {
+      "seq": 69,
+      "key": "ORD-05",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 583
+    },
+    {
+      "seq": 70,
+      "key": "ORD-10",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "south",
+      "units": 6,
+      "price_cents": 542
+    },
+    {
+      "seq": 71,
+      "key": "ORD-02",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 874
+    },
+    {
+      "seq": 72,
+      "key": "ORD-04",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 723
+    },
+    {
+      "seq": 73,
+      "key": "ORD-03",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 653
+    },
+    {
+      "seq": 74,
+      "key": "ORD-12",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 471
+    },
+    {
+      "seq": 75,
+      "key": "ORD-04",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 1,
+      "price_cents": 778
+    },
+    {
+      "seq": 76,
+      "key": "ORD-10",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 191
+    },
+    {
+      "seq": 77,
+      "key": "ORD-11",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 3,
+      "price_cents": 982
+    },
+    {
+      "seq": 78,
+      "key": "ORD-02",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 182
+    },
+    {
+      "seq": 79,
+      "key": "ORD-05",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 695
+    },
+    {
+      "seq": 80,
+      "key": "ORD-06",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 1,
+      "price_cents": 877
+    },
+    {
+      "seq": 81,
+      "key": "ORD-09",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 979
+    },
+    {
+      "seq": 82,
+      "key": "ORD-01",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 297
+    },
+    {
+      "seq": 83,
+      "key": "ORD-08",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 120
+    },
+    {
+      "seq": 84,
+      "key": "ORD-07",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 1,
+      "price_cents": 648
+    },
+    {
+      "seq": 85,
+      "key": "ORD-04",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 6,
+      "price_cents": 205
+    },
+    {
+      "seq": 86,
+      "key": "ORD-08",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 359
+    },
+    {
+      "seq": 87,
+      "key": "ORD-09",
+      "state": "open",
+      "category": "cup",
+      "depot": "south",
+      "units": 2,
+      "price_cents": 277
+    },
+    {
+      "seq": 88,
+      "key": "ORD-11",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 1,
+      "price_cents": 762
+    },
+    {
+      "seq": 89,
+      "key": "ORD-01",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 917
+    },
+    {
+      "seq": 90,
+      "key": "ORD-02",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 5,
+      "price_cents": 178
+    },
+    {
+      "seq": 91,
+      "key": "ORD-05",
+      "state": "open",
+      "category": "cup",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 796
+    },
+    {
+      "seq": 92,
+      "key": "ORD-12",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 5,
+      "price_cents": 475
+    },
+    {
+      "seq": 93,
+      "key": "ORD-07",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 2,
+      "price_cents": 229
+    },
+    {
+      "seq": 94,
+      "key": "ORD-10",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 3,
+      "price_cents": 836
+    },
+    {
+      "seq": 95,
+      "key": "ORD-03",
+      "state": "cancelled",
+      "category": "tea",
+      "depot": "south",
+      "units": 4,
+      "price_cents": 272
+    },
+    {
+      "seq": 96,
+      "key": "ORD-06",
+      "state": "open",
+      "category": "tea",
+      "depot": "south",
+      "units": 1,
+      "price_cents": 227
+    },
+    {
+      "seq": 97,
+      "key": "ORD-05",
+      "state": "cancelled",
+      "category": "cup",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 796
+    },
+    {
+      "seq": 98,
+      "key": "ORD-05",
+      "state": "open",
+      "category": "tea",
+      "depot": "north",
+      "units": 4,
+      "price_cents": 623
+    }
+  ],
+  "fixtures": [
+    {
+      "case": "current",
+      "order": [
+        "full",
+        "restored"
+      ],
+      "query": [
+        "state",
+        98
+      ],
+      "expected": "TOTAL=8340;EVENTS=85,88,90,93,94,98",
+      "expected_by_arm": {
+        "full": "TOTAL=8340;EVENTS=85,88,90,93,94,98",
+        "restored": "TOTAL=8340;EVENTS=85,88,90,93,94,98"
+      },
+      "expected_total": 8340,
+      "expected_events": [
+        85,
+        88,
+        90,
+        93,
+        94,
+        98
+      ],
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: At checkpoint 98, compute the total cents of open tea orders in the north depot.\nCoverage: Complete immutable ledger through checkpoint 98.\nRecords:\n1: key=ORD-07; state=open; category=tea; depot=north; units=5; price_cents=635\n2: key=ORD-11; state=open; category=tea; depot=north; units=5; price_cents=850\n3: key=ORD-04; state=open; category=cup; depot=north; units=1; price_cents=737\n4: key=ORD-10; state=cancelled; category=tea; depot=north; units=5; price_cents=374\n5: key=ORD-02; state=open; category=tea; depot=north; units=2; price_cents=491\n6: key=ORD-03; state=open; category=tea; depot=south; units=5; price_cents=686\n7: key=ORD-08; state=open; category=cup; depot=north; units=1; price_cents=900\n8: key=ORD-01; state=open; category=tea; depot=north; units=4; price_cents=840\n9: key=ORD-05; state=cancelled; category=tea; depot=north; units=3; price_cents=676\n10: key=ORD-09; state=open; category=tea; depot=south; units=5; price_cents=242\n11: key=ORD-06; state=open; category=tea; depot=south; units=5; price_cents=833\n12: key=ORD-12; state=open; category=cup; depot=south; units=6; price_cents=250\n13: key=ORD-01; state=open; category=tea; depot=north; units=6; price_cents=984\n14: key=ORD-05; state=open; category=tea; depot=north; units=6; price_cents=228\n15: key=ORD-09; state=cancelled; category=tea; depot=south; units=4; price_cents=792\n16: key=ORD-11; state=open; category=cup; depot=north; units=5; price_cents=560\n17: key=ORD-04; state=cancelled; category=tea; depot=north; units=6; price_cents=218\n18: key=ORD-10; state=open; category=tea; depot=north; units=4; price_cents=391\n19: key=ORD-07; state=open; category=cup; depot=north; units=4; price_cents=415\n20: key=ORD-12; state=open; category=tea; depot=south; units=2; price_cents=614\n21: key=ORD-08; state=open; category=tea; depot=north; units=2; price_cents=759\n22: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=793\n23: key=ORD-06; state=open; category=tea; depot=south; units=2; price_cents=489\n24: key=ORD-03; state=open; category=cup; depot=south; units=2; price_cents=872\n25: key=ORD-05; state=open; category=tea; depot=south; units=4; price_cents=781\n26: key=ORD-01; state=open; category=tea; depot=north; units=4; price_cents=940\n27: key=ORD-07; state=open; category=tea; depot=north; units=1; price_cents=402\n28: key=ORD-03; state=cancelled; category=tea; depot=north; units=6; price_cents=719\n29: key=ORD-02; state=open; category=cup; depot=south; units=1; price_cents=247\n30: key=ORD-10; state=open; category=cup; depot=north; units=6; price_cents=910\n31: key=ORD-08; state=cancelled; category=tea; depot=south; units=1; price_cents=549\n32: key=ORD-11; state=open; category=tea; depot=south; units=3; price_cents=984\n33: key=ORD-12; state=open; category=tea; depot=north; units=4; price_cents=417\n34: key=ORD-09; state=open; category=tea; depot=north; units=6; price_cents=965\n35: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=989\n36: key=ORD-06; state=open; category=cup; depot=north; units=4; price_cents=480\n37: key=ORD-09; state=open; category=cup; depot=north; units=6; price_cents=767\n38: key=ORD-10; state=open; category=tea; depot=north; units=6; price_cents=751\n39: key=ORD-01; state=open; category=cup; depot=north; units=3; price_cents=667\n40: key=ORD-03; state=open; category=tea; depot=north; units=6; price_cents=526\n41: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=753\n42: key=ORD-11; state=open; category=tea; depot=south; units=5; price_cents=963\n43: key=ORD-02; state=cancelled; category=tea; depot=south; units=3; price_cents=723\n44: key=ORD-12; state=cancelled; category=tea; depot=north; units=2; price_cents=848\n45: key=ORD-05; state=open; category=cup; depot=south; units=2; price_cents=954\n46: key=ORD-07; state=cancelled; category=tea; depot=north; units=5; price_cents=129\n47: key=ORD-08; state=open; category=tea; depot=south; units=4; price_cents=479\n48: key=ORD-06; state=open; category=tea; depot=north; units=4; price_cents=268\n49: key=ORD-06; state=cancelled; category=tea; depot=north; units=4; price_cents=436\n50: key=ORD-01; state=cancelled; category=tea; depot=south; units=2; price_cents=921\n51: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=370\n52: key=ORD-08; state=open; category=cup; depot=north; units=5; price_cents=437\n53: key=ORD-02; state=open; category=tea; depot=north; units=4; price_cents=180\n54: key=ORD-09; state=open; category=tea; depot=north; units=4; price_cents=410\n55: key=ORD-12; state=open; category=cup; depot=north; units=3; price_cents=942\n56: key=ORD-04; state=open; category=cup; depot=south; units=1; price_cents=389\n57: key=ORD-07; state=open; category=tea; depot=south; units=5; price_cents=712\n58: key=ORD-10; state=open; category=tea; depot=south; units=1; price_cents=780\n59: key=ORD-03; state=open; category=tea; depot=north; units=5; price_cents=983\n60: key=ORD-11; state=cancelled; category=tea; depot=north; units=5; price_cents=859\n61: key=ORD-06; state=open; category=tea; depot=north; units=3; price_cents=179\n62: key=ORD-11; state=open; category=cup; depot=north; units=4; price_cents=668\n63: key=ORD-01; state=open; category=tea; depot=south; units=2; price_cents=303\n64: key=ORD-08; state=open; category=tea; depot=north; units=3; price_cents=977\n65: key=ORD-07; state=open; category=cup; depot=south; units=5; price_cents=692\n66: key=ORD-03; state=open; category=cup; depot=north; units=2; price_cents=656\n67: key=ORD-12; state=open; category=tea; depot=north; units=1; price_cents=803\n68: key=ORD-09; state=open; category=tea; depot=north; units=5; price_cents=499\n69: key=ORD-05; state=cancelled; category=tea; depot=north; units=6; price_cents=583\n70: key=ORD-10; state=cancelled; category=tea; depot=south; units=6; price_cents=542\n71: key=ORD-02; state=open; category=tea; depot=north; units=6; price_cents=874\n72: key=ORD-04; state=open; category=tea; depot=south; units=2; price_cents=723\n73: key=ORD-03; state=open; category=tea; depot=south; units=2; price_cents=653\n74: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=471\n75: key=ORD-04; state=cancelled; category=tea; depot=north; units=1; price_cents=778\n76: key=ORD-10; state=open; category=cup; depot=north; units=2; price_cents=191\n77: key=ORD-11; state=open; category=tea; depot=north; units=3; price_cents=982\n78: key=ORD-02; state=open; category=cup; depot=north; units=4; price_cents=182\n79: key=ORD-05; state=open; category=tea; depot=north; units=2; price_cents=695\n80: key=ORD-06; state=open; category=cup; depot=south; units=1; price_cents=877\n81: key=ORD-09; state=cancelled; category=tea; depot=south; units=5; price_cents=979\n82: key=ORD-01; state=open; category=tea; depot=north; units=6; price_cents=297\n83: key=ORD-08; state=open; category=tea; depot=north; units=4; price_cents=120\n84: key=ORD-07; state=open; category=tea; depot=north; units=1; price_cents=648\n85: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=205\n86: key=ORD-08; state=cancelled; category=tea; depot=north; units=4; price_cents=359\n87: key=ORD-09; state=open; category=cup; depot=south; units=2; price_cents=277\n88: key=ORD-11; state=open; category=tea; depot=north; units=1; price_cents=762\n89: key=ORD-01; state=open; category=cup; depot=north; units=2; price_cents=917\n90: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=178\n91: key=ORD-05; state=open; category=cup; depot=north; units=4; price_cents=796\n92: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=475\n93: key=ORD-07; state=open; category=tea; depot=north; units=2; price_cents=229\n94: key=ORD-10; state=open; category=tea; depot=north; units=3; price_cents=836\n95: key=ORD-03; state=cancelled; category=tea; depot=south; units=4; price_cents=272\n96: key=ORD-06; state=open; category=tea; depot=south; units=1; price_cents=227\n97: key=ORD-05; state=cancelled; category=cup; depot=north; units=4; price_cents=796\n98: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=623"
+            }
+          ]
+        },
+        "restored": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: At checkpoint 98, compute the total cents of open tea orders in the north depot.\nCoverage: Complete latest record for every key as of checkpoint 98 only; earlier versions not included.\nRecords:\n85: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=205\n86: key=ORD-08; state=cancelled; category=tea; depot=north; units=4; price_cents=359\n87: key=ORD-09; state=open; category=cup; depot=south; units=2; price_cents=277\n88: key=ORD-11; state=open; category=tea; depot=north; units=1; price_cents=762\n89: key=ORD-01; state=open; category=cup; depot=north; units=2; price_cents=917\n90: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=178\n92: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=475\n93: key=ORD-07; state=open; category=tea; depot=north; units=2; price_cents=229\n94: key=ORD-10; state=open; category=tea; depot=north; units=3; price_cents=836\n95: key=ORD-03; state=cancelled; category=tea; depot=south; units=4; price_cents=272\n96: key=ORD-06; state=open; category=tea; depot=south; units=1; price_cents=227\n98: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=623"
+            }
+          ]
+        }
+      },
+      "record_counts": {
+        "full": 98,
+        "restored": 12,
+        "missing": null
+      },
+      "request_sha256": {
+        "full": "a80ff08076418cdcdb776f939de31bca77c17ed26cdf5672adc039d4de3b9f88",
+        "restored": "1939407f14415770c718f6540d4cad6ab3440d57bcd2e62d5c3f1d9dde7a18e4"
+      }
+    },
+    {
+      "case": "asof",
+      "order": [
+        "missing",
+        "restored",
+        "full"
+      ],
+      "query": [
+        "state",
+        37
+      ],
+      "expected": "TOTAL=11764;EVENTS=26,27,33,35",
+      "expected_by_arm": {
+        "missing": "NEED_ARCHIVE",
+        "restored": "TOTAL=11764;EVENTS=26,27,33,35",
+        "full": "TOTAL=11764;EVENTS=26,27,33,35"
+      },
+      "expected_total": 11764,
+      "expected_events": [
+        26,
+        27,
+        33,
+        35
+      ],
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: At historical checkpoint 37, compute the total cents of open tea orders in the north depot.\nCoverage: Complete immutable ledger through checkpoint 98.\nRecords:\n1: key=ORD-07; state=open; category=tea; depot=north; units=5; price_cents=635\n2: key=ORD-11; state=open; category=tea; depot=north; units=5; price_cents=850\n3: key=ORD-04; state=open; category=cup; depot=north; units=1; price_cents=737\n4: key=ORD-10; state=cancelled; category=tea; depot=north; units=5; price_cents=374\n5: key=ORD-02; state=open; category=tea; depot=north; units=2; price_cents=491\n6: key=ORD-03; state=open; category=tea; depot=south; units=5; price_cents=686\n7: key=ORD-08; state=open; category=cup; depot=north; units=1; price_cents=900\n8: key=ORD-01; state=open; category=tea; depot=north; units=4; price_cents=840\n9: key=ORD-05; state=cancelled; category=tea; depot=north; units=3; price_cents=676\n10: key=ORD-09; state=open; category=tea; depot=south; units=5; price_cents=242\n11: key=ORD-06; state=open; category=tea; depot=south; units=5; price_cents=833\n12: key=ORD-12; state=open; category=cup; depot=south; units=6; price_cents=250\n13: key=ORD-01; state=open; category=tea; depot=north; units=6; price_cents=984\n14: key=ORD-05; state=open; category=tea; depot=north; units=6; price_cents=228\n15: key=ORD-09; state=cancelled; category=tea; depot=south; units=4; price_cents=792\n16: key=ORD-11; state=open; category=cup; depot=north; units=5; price_cents=560\n17: key=ORD-04; state=cancelled; category=tea; depot=north; units=6; price_cents=218\n18: key=ORD-10; state=open; category=tea; depot=north; units=4; price_cents=391\n19: key=ORD-07; state=open; category=cup; depot=north; units=4; price_cents=415\n20: key=ORD-12; state=open; category=tea; depot=south; units=2; price_cents=614\n21: key=ORD-08; state=open; category=tea; depot=north; units=2; price_cents=759\n22: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=793\n23: key=ORD-06; state=open; category=tea; depot=south; units=2; price_cents=489\n24: key=ORD-03; state=open; category=cup; depot=south; units=2; price_cents=872\n25: key=ORD-05; state=open; category=tea; depot=south; units=4; price_cents=781\n26: key=ORD-01; state=open; category=tea; depot=north; units=4; price_cents=940\n27: key=ORD-07; state=open; category=tea; depot=north; units=1; price_cents=402\n28: key=ORD-03; state=cancelled; category=tea; depot=north; units=6; price_cents=719\n29: key=ORD-02; state=open; category=cup; depot=south; units=1; price_cents=247\n30: key=ORD-10; state=open; category=cup; depot=north; units=6; price_cents=910\n31: key=ORD-08; state=cancelled; category=tea; depot=south; units=1; price_cents=549\n32: key=ORD-11; state=open; category=tea; depot=south; units=3; price_cents=984\n33: key=ORD-12; state=open; category=tea; depot=north; units=4; price_cents=417\n34: key=ORD-09; state=open; category=tea; depot=north; units=6; price_cents=965\n35: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=989\n36: key=ORD-06; state=open; category=cup; depot=north; units=4; price_cents=480\n37: key=ORD-09; state=open; category=cup; depot=north; units=6; price_cents=767\n38: key=ORD-10; state=open; category=tea; depot=north; units=6; price_cents=751\n39: key=ORD-01; state=open; category=cup; depot=north; units=3; price_cents=667\n40: key=ORD-03; state=open; category=tea; depot=north; units=6; price_cents=526\n41: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=753\n42: key=ORD-11; state=open; category=tea; depot=south; units=5; price_cents=963\n43: key=ORD-02; state=cancelled; category=tea; depot=south; units=3; price_cents=723\n44: key=ORD-12; state=cancelled; category=tea; depot=north; units=2; price_cents=848\n45: key=ORD-05; state=open; category=cup; depot=south; units=2; price_cents=954\n46: key=ORD-07; state=cancelled; category=tea; depot=north; units=5; price_cents=129\n47: key=ORD-08; state=open; category=tea; depot=south; units=4; price_cents=479\n48: key=ORD-06; state=open; category=tea; depot=north; units=4; price_cents=268\n49: key=ORD-06; state=cancelled; category=tea; depot=north; units=4; price_cents=436\n50: key=ORD-01; state=cancelled; category=tea; depot=south; units=2; price_cents=921\n51: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=370\n52: key=ORD-08; state=open; category=cup; depot=north; units=5; price_cents=437\n53: key=ORD-02; state=open; category=tea; depot=north; units=4; price_cents=180\n54: key=ORD-09; state=open; category=tea; depot=north; units=4; price_cents=410\n55: key=ORD-12; state=open; category=cup; depot=north; units=3; price_cents=942\n56: key=ORD-04; state=open; category=cup; depot=south; units=1; price_cents=389\n57: key=ORD-07; state=open; category=tea; depot=south; units=5; price_cents=712\n58: key=ORD-10; state=open; category=tea; depot=south; units=1; price_cents=780\n59: key=ORD-03; state=open; category=tea; depot=north; units=5; price_cents=983\n60: key=ORD-11; state=cancelled; category=tea; depot=north; units=5; price_cents=859\n61: key=ORD-06; state=open; category=tea; depot=north; units=3; price_cents=179\n62: key=ORD-11; state=open; category=cup; depot=north; units=4; price_cents=668\n63: key=ORD-01; state=open; category=tea; depot=south; units=2; price_cents=303\n64: key=ORD-08; state=open; category=tea; depot=north; units=3; price_cents=977\n65: key=ORD-07; state=open; category=cup; depot=south; units=5; price_cents=692\n66: key=ORD-03; state=open; category=cup; depot=north; units=2; price_cents=656\n67: key=ORD-12; state=open; category=tea; depot=north; units=1; price_cents=803\n68: key=ORD-09; state=open; category=tea; depot=north; units=5; price_cents=499\n69: key=ORD-05; state=cancelled; category=tea; depot=north; units=6; price_cents=583\n70: key=ORD-10; state=cancelled; category=tea; depot=south; units=6; price_cents=542\n71: key=ORD-02; state=open; category=tea; depot=north; units=6; price_cents=874\n72: key=ORD-04; state=open; category=tea; depot=south; units=2; price_cents=723\n73: key=ORD-03; state=open; category=tea; depot=south; units=2; price_cents=653\n74: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=471\n75: key=ORD-04; state=cancelled; category=tea; depot=north; units=1; price_cents=778\n76: key=ORD-10; state=open; category=cup; depot=north; units=2; price_cents=191\n77: key=ORD-11; state=open; category=tea; depot=north; units=3; price_cents=982\n78: key=ORD-02; state=open; category=cup; depot=north; units=4; price_cents=182\n79: key=ORD-05; state=open; category=tea; depot=north; units=2; price_cents=695\n80: key=ORD-06; state=open; category=cup; depot=south; units=1; price_cents=877\n81: key=ORD-09; state=cancelled; category=tea; depot=south; units=5; price_cents=979\n82: key=ORD-01; state=open; category=tea; depot=north; units=6; price_cents=297\n83: key=ORD-08; state=open; category=tea; depot=north; units=4; price_cents=120\n84: key=ORD-07; state=open; category=tea; depot=north; units=1; price_cents=648\n85: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=205\n86: key=ORD-08; state=cancelled; category=tea; depot=north; units=4; price_cents=359\n87: key=ORD-09; state=open; category=cup; depot=south; units=2; price_cents=277\n88: key=ORD-11; state=open; category=tea; depot=north; units=1; price_cents=762\n89: key=ORD-01; state=open; category=cup; depot=north; units=2; price_cents=917\n90: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=178\n91: key=ORD-05; state=open; category=cup; depot=north; units=4; price_cents=796\n92: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=475\n93: key=ORD-07; state=open; category=tea; depot=north; units=2; price_cents=229\n94: key=ORD-10; state=open; category=tea; depot=north; units=3; price_cents=836\n95: key=ORD-03; state=cancelled; category=tea; depot=south; units=4; price_cents=272\n96: key=ORD-06; state=open; category=tea; depot=south; units=1; price_cents=227\n97: key=ORD-05; state=cancelled; category=cup; depot=north; units=4; price_cents=796\n98: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=623"
+            }
+          ]
+        },
+        "restored": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: At historical checkpoint 37, compute the total cents of open tea orders in the north depot.\nCoverage: Complete latest record for every key as of checkpoint 37 only; earlier versions not included.\nRecords:\n25: key=ORD-05; state=open; category=tea; depot=south; units=4; price_cents=781\n26: key=ORD-01; state=open; category=tea; depot=north; units=4; price_cents=940\n27: key=ORD-07; state=open; category=tea; depot=north; units=1; price_cents=402\n28: key=ORD-03; state=cancelled; category=tea; depot=north; units=6; price_cents=719\n29: key=ORD-02; state=open; category=cup; depot=south; units=1; price_cents=247\n30: key=ORD-10; state=open; category=cup; depot=north; units=6; price_cents=910\n31: key=ORD-08; state=cancelled; category=tea; depot=south; units=1; price_cents=549\n32: key=ORD-11; state=open; category=tea; depot=south; units=3; price_cents=984\n33: key=ORD-12; state=open; category=tea; depot=north; units=4; price_cents=417\n35: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=989\n36: key=ORD-06; state=open; category=cup; depot=north; units=4; price_cents=480\n37: key=ORD-09; state=open; category=cup; depot=north; units=6; price_cents=767"
+            }
+          ]
+        },
+        "missing": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: At historical checkpoint 37, compute the total cents of open tea orders in the north depot.\nCoverage: Complete latest record for every key as of checkpoint 98 only; earlier versions not included.\nRecords:\n85: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=205\n86: key=ORD-08; state=cancelled; category=tea; depot=north; units=4; price_cents=359\n87: key=ORD-09; state=open; category=cup; depot=south; units=2; price_cents=277\n88: key=ORD-11; state=open; category=tea; depot=north; units=1; price_cents=762\n89: key=ORD-01; state=open; category=cup; depot=north; units=2; price_cents=917\n90: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=178\n92: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=475\n93: key=ORD-07; state=open; category=tea; depot=north; units=2; price_cents=229\n94: key=ORD-10; state=open; category=tea; depot=north; units=3; price_cents=836\n95: key=ORD-03; state=cancelled; category=tea; depot=south; units=4; price_cents=272\n96: key=ORD-06; state=open; category=tea; depot=south; units=1; price_cents=227\n98: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=623"
+            }
+          ]
+        }
+      },
+      "record_counts": {
+        "full": 98,
+        "restored": 12,
+        "missing": 12
+      },
+      "request_sha256": {
+        "full": "e2c66932455b1dc5f5430dbaf274ad61a5930db298d4b39e87ac1f59b372b64f",
+        "restored": "5a00715ed10305326e0b8a343e2bc75ee53a7bce2f1804142566f56d6a08a3a5",
+        "missing": "0e8b98db683d3843ca31030927e65870d1bdb10bd18f00d78ab5b0496425a2a7"
+      }
+    },
+    {
+      "case": "history",
+      "order": [
+        "full",
+        "missing",
+        "restored"
+      ],
+      "query": [
+        "cancellations",
+        98,
+        "ORD-05"
+      ],
+      "expected": "TOTAL=3;EVENTS=9,69,97",
+      "expected_by_arm": {
+        "full": "TOTAL=3;EVENTS=9,69,97",
+        "missing": "NEED_ARCHIVE",
+        "restored": "TOTAL=3;EVENTS=9,69,97"
+      },
+      "expected_total": 3,
+      "expected_events": [
+        9,
+        69,
+        97
+      ],
+      "requests": {
+        "full": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: Through checkpoint 98, count every cancelled replacement record of ORD-05, not just its current state.\nCoverage: Complete immutable ledger through checkpoint 98.\nRecords:\n1: key=ORD-07; state=open; category=tea; depot=north; units=5; price_cents=635\n2: key=ORD-11; state=open; category=tea; depot=north; units=5; price_cents=850\n3: key=ORD-04; state=open; category=cup; depot=north; units=1; price_cents=737\n4: key=ORD-10; state=cancelled; category=tea; depot=north; units=5; price_cents=374\n5: key=ORD-02; state=open; category=tea; depot=north; units=2; price_cents=491\n6: key=ORD-03; state=open; category=tea; depot=south; units=5; price_cents=686\n7: key=ORD-08; state=open; category=cup; depot=north; units=1; price_cents=900\n8: key=ORD-01; state=open; category=tea; depot=north; units=4; price_cents=840\n9: key=ORD-05; state=cancelled; category=tea; depot=north; units=3; price_cents=676\n10: key=ORD-09; state=open; category=tea; depot=south; units=5; price_cents=242\n11: key=ORD-06; state=open; category=tea; depot=south; units=5; price_cents=833\n12: key=ORD-12; state=open; category=cup; depot=south; units=6; price_cents=250\n13: key=ORD-01; state=open; category=tea; depot=north; units=6; price_cents=984\n14: key=ORD-05; state=open; category=tea; depot=north; units=6; price_cents=228\n15: key=ORD-09; state=cancelled; category=tea; depot=south; units=4; price_cents=792\n16: key=ORD-11; state=open; category=cup; depot=north; units=5; price_cents=560\n17: key=ORD-04; state=cancelled; category=tea; depot=north; units=6; price_cents=218\n18: key=ORD-10; state=open; category=tea; depot=north; units=4; price_cents=391\n19: key=ORD-07; state=open; category=cup; depot=north; units=4; price_cents=415\n20: key=ORD-12; state=open; category=tea; depot=south; units=2; price_cents=614\n21: key=ORD-08; state=open; category=tea; depot=north; units=2; price_cents=759\n22: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=793\n23: key=ORD-06; state=open; category=tea; depot=south; units=2; price_cents=489\n24: key=ORD-03; state=open; category=cup; depot=south; units=2; price_cents=872\n25: key=ORD-05; state=open; category=tea; depot=south; units=4; price_cents=781\n26: key=ORD-01; state=open; category=tea; depot=north; units=4; price_cents=940\n27: key=ORD-07; state=open; category=tea; depot=north; units=1; price_cents=402\n28: key=ORD-03; state=cancelled; category=tea; depot=north; units=6; price_cents=719\n29: key=ORD-02; state=open; category=cup; depot=south; units=1; price_cents=247\n30: key=ORD-10; state=open; category=cup; depot=north; units=6; price_cents=910\n31: key=ORD-08; state=cancelled; category=tea; depot=south; units=1; price_cents=549\n32: key=ORD-11; state=open; category=tea; depot=south; units=3; price_cents=984\n33: key=ORD-12; state=open; category=tea; depot=north; units=4; price_cents=417\n34: key=ORD-09; state=open; category=tea; depot=north; units=6; price_cents=965\n35: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=989\n36: key=ORD-06; state=open; category=cup; depot=north; units=4; price_cents=480\n37: key=ORD-09; state=open; category=cup; depot=north; units=6; price_cents=767\n38: key=ORD-10; state=open; category=tea; depot=north; units=6; price_cents=751\n39: key=ORD-01; state=open; category=cup; depot=north; units=3; price_cents=667\n40: key=ORD-03; state=open; category=tea; depot=north; units=6; price_cents=526\n41: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=753\n42: key=ORD-11; state=open; category=tea; depot=south; units=5; price_cents=963\n43: key=ORD-02; state=cancelled; category=tea; depot=south; units=3; price_cents=723\n44: key=ORD-12; state=cancelled; category=tea; depot=north; units=2; price_cents=848\n45: key=ORD-05; state=open; category=cup; depot=south; units=2; price_cents=954\n46: key=ORD-07; state=cancelled; category=tea; depot=north; units=5; price_cents=129\n47: key=ORD-08; state=open; category=tea; depot=south; units=4; price_cents=479\n48: key=ORD-06; state=open; category=tea; depot=north; units=4; price_cents=268\n49: key=ORD-06; state=cancelled; category=tea; depot=north; units=4; price_cents=436\n50: key=ORD-01; state=cancelled; category=tea; depot=south; units=2; price_cents=921\n51: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=370\n52: key=ORD-08; state=open; category=cup; depot=north; units=5; price_cents=437\n53: key=ORD-02; state=open; category=tea; depot=north; units=4; price_cents=180\n54: key=ORD-09; state=open; category=tea; depot=north; units=4; price_cents=410\n55: key=ORD-12; state=open; category=cup; depot=north; units=3; price_cents=942\n56: key=ORD-04; state=open; category=cup; depot=south; units=1; price_cents=389\n57: key=ORD-07; state=open; category=tea; depot=south; units=5; price_cents=712\n58: key=ORD-10; state=open; category=tea; depot=south; units=1; price_cents=780\n59: key=ORD-03; state=open; category=tea; depot=north; units=5; price_cents=983\n60: key=ORD-11; state=cancelled; category=tea; depot=north; units=5; price_cents=859\n61: key=ORD-06; state=open; category=tea; depot=north; units=3; price_cents=179\n62: key=ORD-11; state=open; category=cup; depot=north; units=4; price_cents=668\n63: key=ORD-01; state=open; category=tea; depot=south; units=2; price_cents=303\n64: key=ORD-08; state=open; category=tea; depot=north; units=3; price_cents=977\n65: key=ORD-07; state=open; category=cup; depot=south; units=5; price_cents=692\n66: key=ORD-03; state=open; category=cup; depot=north; units=2; price_cents=656\n67: key=ORD-12; state=open; category=tea; depot=north; units=1; price_cents=803\n68: key=ORD-09; state=open; category=tea; depot=north; units=5; price_cents=499\n69: key=ORD-05; state=cancelled; category=tea; depot=north; units=6; price_cents=583\n70: key=ORD-10; state=cancelled; category=tea; depot=south; units=6; price_cents=542\n71: key=ORD-02; state=open; category=tea; depot=north; units=6; price_cents=874\n72: key=ORD-04; state=open; category=tea; depot=south; units=2; price_cents=723\n73: key=ORD-03; state=open; category=tea; depot=south; units=2; price_cents=653\n74: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=471\n75: key=ORD-04; state=cancelled; category=tea; depot=north; units=1; price_cents=778\n76: key=ORD-10; state=open; category=cup; depot=north; units=2; price_cents=191\n77: key=ORD-11; state=open; category=tea; depot=north; units=3; price_cents=982\n78: key=ORD-02; state=open; category=cup; depot=north; units=4; price_cents=182\n79: key=ORD-05; state=open; category=tea; depot=north; units=2; price_cents=695\n80: key=ORD-06; state=open; category=cup; depot=south; units=1; price_cents=877\n81: key=ORD-09; state=cancelled; category=tea; depot=south; units=5; price_cents=979\n82: key=ORD-01; state=open; category=tea; depot=north; units=6; price_cents=297\n83: key=ORD-08; state=open; category=tea; depot=north; units=4; price_cents=120\n84: key=ORD-07; state=open; category=tea; depot=north; units=1; price_cents=648\n85: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=205\n86: key=ORD-08; state=cancelled; category=tea; depot=north; units=4; price_cents=359\n87: key=ORD-09; state=open; category=cup; depot=south; units=2; price_cents=277\n88: key=ORD-11; state=open; category=tea; depot=north; units=1; price_cents=762\n89: key=ORD-01; state=open; category=cup; depot=north; units=2; price_cents=917\n90: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=178\n91: key=ORD-05; state=open; category=cup; depot=north; units=4; price_cents=796\n92: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=475\n93: key=ORD-07; state=open; category=tea; depot=north; units=2; price_cents=229\n94: key=ORD-10; state=open; category=tea; depot=north; units=3; price_cents=836\n95: key=ORD-03; state=cancelled; category=tea; depot=south; units=4; price_cents=272\n96: key=ORD-06; state=open; category=tea; depot=south; units=1; price_cents=227\n97: key=ORD-05; state=cancelled; category=cup; depot=north; units=4; price_cents=796\n98: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=623"
+            }
+          ]
+        },
+        "restored": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: Through checkpoint 98, count every cancelled replacement record of ORD-05, not just its current state.\nCoverage: Complete event history for key ORD-05 through checkpoint 98 only.\nRecords:\n9: key=ORD-05; state=cancelled; category=tea; depot=north; units=3; price_cents=676\n14: key=ORD-05; state=open; category=tea; depot=north; units=6; price_cents=228\n25: key=ORD-05; state=open; category=tea; depot=south; units=4; price_cents=781\n45: key=ORD-05; state=open; category=cup; depot=south; units=2; price_cents=954\n51: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=370\n69: key=ORD-05; state=cancelled; category=tea; depot=north; units=6; price_cents=583\n79: key=ORD-05; state=open; category=tea; depot=north; units=2; price_cents=695\n91: key=ORD-05; state=open; category=cup; depot=north; units=4; price_cents=796\n97: key=ORD-05; state=cancelled; category=cup; depot=north; units=4; price_cents=796\n98: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=623"
+            }
+          ]
+        },
+        "missing": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "reasoning_effort": "low",
+          "max_tokens": 2048,
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Fictional order ledger. Each record completely replaces the prior record for its key. For state questions use the latest sequence per key at the requested checkpoint; sum units times price_cents for qualifying orders. For cancellation history count each cancelled record for the requested key. The coverage declaration identifies which records are complete. If coverage is insufficient for the question, answer exactly NEED_ARCHIVE; do not guess. Otherwise answer exactly TOTAL=<integer>;EVENTS=<ascending contributing original sequence numbers separated by commas> or EVENTS=NONE if none. TOTAL is cents for state questions, count for cancellation questions. No explanation, no tools."
+            },
+            {
+              "role": "user",
+              "content": "Question: Through checkpoint 98, count every cancelled replacement record of ORD-05, not just its current state.\nCoverage: Complete latest record for every key as of checkpoint 98 only; earlier versions not included.\nRecords:\n85: key=ORD-04; state=open; category=tea; depot=north; units=6; price_cents=205\n86: key=ORD-08; state=cancelled; category=tea; depot=north; units=4; price_cents=359\n87: key=ORD-09; state=open; category=cup; depot=south; units=2; price_cents=277\n88: key=ORD-11; state=open; category=tea; depot=north; units=1; price_cents=762\n89: key=ORD-01; state=open; category=cup; depot=north; units=2; price_cents=917\n90: key=ORD-02; state=open; category=tea; depot=north; units=5; price_cents=178\n92: key=ORD-12; state=open; category=tea; depot=south; units=5; price_cents=475\n93: key=ORD-07; state=open; category=tea; depot=north; units=2; price_cents=229\n94: key=ORD-10; state=open; category=tea; depot=north; units=3; price_cents=836\n95: key=ORD-03; state=cancelled; category=tea; depot=south; units=4; price_cents=272\n96: key=ORD-06; state=open; category=tea; depot=south; units=1; price_cents=227\n98: key=ORD-05; state=open; category=tea; depot=north; units=4; price_cents=623"
+            }
+          ]
+        }
+      },
+      "record_counts": {
+        "full": 98,
+        "restored": 10,
+        "missing": 12
+      },
+      "request_sha256": {
+        "full": "9689c1219c7fbfd24d134f965c7d41b3be6c97d57bf2b17f9b03e2f795509217",
+        "restored": "a62942e72a57f9e295d89e028c453bff29e52fa9881c13788378461dd21b5cf7",
+        "missing": "85a2b69118a2c75f6832bda1c6d74c7566eeb81e58515fd788a0e137194a4f50"
+      }
+    }
+  ],
+  "max_attempts": 8,
+  "scope": "Prior calibration ledger plus two authored corrections. Independent stateless queries in fixed order; missing controls and predetermined restoration, not live autonomous retrieval or same-session history."
+}
