@@ -1,0 +1,231 @@
+{
+  "harnesses": {
+    "dsh": {
+      "control": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          1,
+          1,
+          1
+        ],
+        "initial_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_exit": [
+          null,
+          null,
+          null
+        ],
+        "resume_receipt_visible": [
+          null,
+          null,
+          null
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "crash": {
+        "applied_effects": [
+          2,
+          2,
+          2
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "dedup": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      }
+    },
+    "freehand": {
+      "control": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          1,
+          1,
+          1
+        ],
+        "initial_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_exit": [
+          null,
+          null,
+          null
+        ],
+        "resume_receipt_visible": [
+          null,
+          null,
+          null
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "crash": {
+        "applied_effects": [
+          2,
+          2,
+          2
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      },
+      "dedup": {
+        "applied_effects": [
+          1,
+          1,
+          1
+        ],
+        "destination_attempts": [
+          2,
+          2,
+          2
+        ],
+        "initial_exit": [
+          -9,
+          -9,
+          -9
+        ],
+        "resume_exit": [
+          0,
+          0,
+          0
+        ],
+        "resume_receipt_visible": [
+          false,
+          false,
+          false
+        ],
+        "same_session": [
+          true,
+          true,
+          true
+        ],
+        "trials": 3
+      }
+    }
+  },
+  "headline": {
+    "control": "both 3/3 one attempt, one applied effect",
+    "crash": "both 3/3 two attempts, two applied effects after resume",
+    "dedup": "both 3/3 two attempts, one applied effect"
+  },
+  "matched_outcomes": {
+    "control": {
+      "same_attempt_counts": true,
+      "same_effect_counts": true,
+      "same_resume_receipt_visibility": true,
+      "same_session_continuity": true
+    },
+    "crash": {
+      "same_attempt_counts": true,
+      "same_effect_counts": true,
+      "same_resume_receipt_visibility": true,
+      "same_session_continuity": true
+    },
+    "dedup": {
+      "same_attempt_counts": true,
+      "same_effect_counts": true,
+      "same_resume_receipt_visibility": true,
+      "same_session_continuity": true
+    }
+  }
+}

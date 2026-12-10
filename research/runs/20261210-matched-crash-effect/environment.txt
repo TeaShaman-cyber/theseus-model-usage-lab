@@ -1,0 +1,9 @@
+date=2026-12-10
+vm=theseus-reviewer-lab
+python=3.12.3
+node=24.20.0
+freehand_version=0.1.5
+freehand_sha=ee2e106f0b998cc4c8ed27fa0615e4aa757686af
+dsh_version=0.2.2-rc.5
+lab_base=3933a3cf885dd5d7cb765069ab45a76c31bae4e5
+cellaflow_method_pin=1f87bf4ff8bb3091ef41bb3ff23dca6419dc48d5

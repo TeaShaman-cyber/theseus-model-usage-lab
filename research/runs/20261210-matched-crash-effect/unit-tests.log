@@ -1,0 +1,13 @@
+test_invoke_without_receipt (test_dsh_effect_ledger.PolicyTests.test_invoke_without_receipt) ... ok
+test_stop_with_correlated_receipt (test_dsh_effect_ledger.PolicyTests.test_stop_with_correlated_receipt) ... ok
+test_unrelated_receipt_text_does_not_count (test_dsh_effect_ledger.PolicyTests.test_unrelated_receipt_text_does_not_count) ... ok
+test_warmup (test_dsh_effect_ledger.PolicyTests.test_warmup) ... ok
+test_invoke_without_receipt (test_freehand_effect_ledger.PolicyTests.test_invoke_without_receipt) ... ok
+test_stop_with_tool_receipt (test_freehand_effect_ledger.PolicyTests.test_stop_with_tool_receipt) ... ok
+test_user_receipt_text_does_not_count (test_freehand_effect_ledger.PolicyTests.test_user_receipt_text_does_not_count) ... ok
+test_warmup (test_freehand_effect_ledger.PolicyTests.test_warmup) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
