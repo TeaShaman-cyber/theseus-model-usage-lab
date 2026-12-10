@@ -1,0 +1,131 @@
+{
+  "cohort_commit": "4329011da53be5941be97b2b0f89dbb1615fc2b1",
+  "conclusion": {
+    "codex_parity": "NOT_ESTABLISHED",
+    "precision_estimate": "NOT_ESTIMATED_SMALL_SELECTED_PARTIAL_COHORT",
+    "recall_estimate": "NOT_ESTIMATED_THREE_OF_FOUR_HISTORICAL_TARGETS_UNSCORABLE",
+    "reviewer_disposition": "ADVISORY_CANDIDATE_NOT_REPLACEMENT_GATE",
+    "supported_statement": "DeepSeek independently recovered the one scoreable historical target and produced four additional accepted findings: three supported and one partially supported. Only two of four cases yielded strict reviews, so replacement or parity claims are not justified."
+  },
+  "deepseek": {
+    "accepted_findings": [
+      {
+        "case_id": "ss-pr530-f1d377b8",
+        "disposition": "SUPPORTED",
+        "finding_index": 0,
+        "historical_match": "SAME_MECHANISM",
+        "type": "functional",
+        "witness": "witnesses/ss530_extra_roster.py"
+      },
+      {
+        "case_id": "ss-pr530-f1d377b8",
+        "disposition": "SUPPORTED",
+        "finding_index": 1,
+        "note": "target_stratum is accepted from the private panel and is not cross-checked against token-count identity in validate_panel",
+        "type": "validation-gap",
+        "witness": "witnesses/ss530_additional_findings.py"
+      },
+      {
+        "case_id": "ss-pr530-f1d377b8",
+        "disposition": "SUPPORTED",
+        "finding_index": 2,
+        "note": "validate_panel accepts allowed rows but does not enforce the documented six-RU, three-short, three-long composition",
+        "type": "validation-gap",
+        "witness": "witnesses/ss530_additional_findings.py"
+      },
+      {
+        "case_id": "ss-pr530-f1d377b8",
+        "disposition": "SUPPORTED",
+        "finding_index": 3,
+        "note": "a forced short os.write publishes truncated immutable JSON; readback fails and rerun encounters the existing destination",
+        "type": "durability",
+        "witness": "witnesses/ss530_additional_findings.py"
+      },
+      {
+        "case_id": "dw-pr212-949425a7",
+        "disposition": "PARTIALLY_SUPPORTED",
+        "finding_index": 0,
+        "note": "the native-public-review operator page omits the Python/Linux prerequisite, while repository QA docs and the underlying packet README already document Linux /usr/bin/python3",
+        "type": "documentation"
+      }
+    ],
+    "historical_targets_found": 1,
+    "historical_targets_missed": 0,
+    "historical_targets_scoreable": 1,
+    "historical_targets_unscorable": 3,
+    "invalid_pr504_diagnostics": [
+      {
+        "disposition": "NOT_SCORED_PLAUSIBLE_SCOPE_LIMITATION",
+        "finding_index": 0,
+        "note": "LAB_NOT_EMPTY exists, but the final anchor quote and line are invalid and the reviewed contract does not establish coexistence with unrelated lab collections as a requirement"
+      },
+      {
+        "disposition": "NOT_SCORED_UNSUPPORTED",
+        "finding_index": 1,
+        "note": "result source_commit identifies the actual run commit; probe.py is unchanged between that run commit and the reviewed SHA, and result.json was added later as a receipt",
+        "receipt_commit": "04c795f43a602195870afed498dcd5b298a0150a",
+        "run_commit": "96e986b1d48eb436a865e56283a6ba74829a17dd"
+      }
+    ],
+    "no_final_cases": 1,
+    "strict_invalid_cases": 1,
+    "strict_review_cases": 2
+  },
+  "historical_comparator_bodies_read_after_gate": true,
+  "historical_comparators": [
+    {
+      "case_id": "ss-pr530-f1d377b8",
+      "comment_id": 4813569934,
+      "deepseek_relation": "SAME_MECHANISM_FOUND",
+      "disposition": "SUPPORTED",
+      "independent_witness": "witnesses/ss530_extra_roster.py",
+      "reviewer": "chatgpt-codex-connector[bot]",
+      "summary": "extra searchable corpus texts can bypass frozen-roster equality, enter lexical ranking, and cause top_metrics to access a SHA absent from roster sizes",
+      "type": "functional"
+    },
+    {
+      "case_id": "ss-pr504-3515f46f",
+      "comment_id": 4805446663,
+      "deepseek_relation": "UNSCORED_INVALID_OUTPUT",
+      "disposition": "SUPPORTED",
+      "independent_witness": "witnesses/ss504_generation_test_gap.py",
+      "reviewer": "coderabbitai[bot]",
+      "secondary_corroboration_commit": "460a4caa34763d5502a4b3f72c4d7adfce79bb26",
+      "summary": "the existing saved-manifest mutations do not isolate source-generation validation from outer-generation validation",
+      "type": "regression-test-gap"
+    },
+    {
+      "case_id": "dw-pr226-3445113b",
+      "comment_id": 4830017628,
+      "deepseek_relation": "UNSCORED_NO_FINAL",
+      "disposition": "SUPPORTED",
+      "independent_witness": "witnesses/dw226_cancel.mjs",
+      "reviewer": "coderabbitai[bot]",
+      "summary": "an HTTP rejection can be reclassified as DELIVERY_UNKNOWN when response-body cancellation rejects",
+      "type": "functional"
+    },
+    {
+      "case_id": "dw-pr212-949425a7",
+      "comment_id": 4827574538,
+      "deepseek_relation": "UNSCORED_TARGET_FILE_UNREAD",
+      "disposition": "SUPPORTED",
+      "independent_witness": "witnesses/dw212_crlf.sh",
+      "reviewer": "coderabbitai[bot]",
+      "summary": "new -text attributes do not rewrite unchanged CRLF worktree copies of digest-pinned JSON files; explicit restore is needed to recover pinned bytes",
+      "type": "operational-worktree-hazard"
+    }
+  ],
+  "issue": 39,
+  "resources": {
+    "cash_cost": "UNKNOWN_NOT_INDEPENDENTLY_RECONCILED",
+    "completion_tokens": 146255,
+    "prompt_tokens": 8167613,
+    "reasoning_tokens": 135457,
+    "requests": 111,
+    "subscription_quota_delta": 8167613,
+    "wall_seconds": 1250.53
+  },
+  "schema": "theseus-deepseek-heldout-adjudication-v1",
+  "terminal_branch_before_adjudication": "d390c99e6c14bd260c6d807186ddfc041edbdf11",
+  "unblind_gate_issue_comment": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/39#issuecomment-7587940507"
+}
