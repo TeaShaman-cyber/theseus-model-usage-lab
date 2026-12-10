@@ -154,6 +154,21 @@ Pre-primary engineering pilots were used to qualify the Web Remote API,
 permission composition, crash detector, and startup-race handling. They are
 not included in the primary counts.
 
+## Primary runner provenance
+
+The 18 primary rows were generated with the runner bytes preserved at git
+commit 4fa9654f543c026f5df67f0262f03aebf305e7f7, where
+alpha4_crash_effect.py has SHA256
+6b6839a4c83ae89a5af1c2944b1f78ee9294d7778f2fe5beefbb898eddd7c250.
+
+After primary collection, static QA identified duplicated synthetic provider
+response construction already owned by the frozen matched fixture. A
+behavior-preserving refactor delegates that response generation to
+legacy.EffectMock while retaining only phase attribution and crash gating in
+the alpha.4 mock. A parity test locks the delegated provider response against
+the frozen fixture. The primary dataset was not regenerated or replaced after
+this QA refactor.
+
 ## Verification
 
 - Focused experiment unit tests: 6/6 PASS.

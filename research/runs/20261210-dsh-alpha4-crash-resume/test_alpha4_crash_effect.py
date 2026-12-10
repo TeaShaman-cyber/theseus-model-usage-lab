@@ -22,6 +22,22 @@ class Alpha4CrashEffectTests(unittest.TestCase):
         self.assertIn("name: '@deepseek-ai/dsh-session-auto-resume'", text)
         self.assertIn("unsettledPolicy: resume", text)
 
+    def test_phase_mock_provider_response_matches_frozen_fixture(self):
+        body = {
+            "model": module.MODEL,
+            "max_completion_tokens": 256,
+            "reasoning_effort": "low",
+            "thinking": {"type": "enabled"},
+            "messages": [{"role": "user", "content": module.TASK}],
+            "tools": [
+                {"function": {"name": name}}
+                for name in ("bash", "glob", "grep", "read")
+            ],
+        }
+        observed = module.PhaseEffectMock(1234).next(body)
+        expected = module.legacy.EffectMock(1234).next(body)
+        self.assertEqual(observed, expected)
+
     def test_receipt_event_requires_exact_correlated_tool_result(self):
         good = {
             "ok": True,

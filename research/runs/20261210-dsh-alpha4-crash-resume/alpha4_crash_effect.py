@@ -9,7 +9,6 @@ from __future__ import annotations
 import http.cookiejar
 import importlib.util
 import json
-import shlex
 import signal
 import subprocess
 import tempfile
@@ -120,6 +119,7 @@ class PhaseEffectMock:
         self.decisions: list[dict] = []
         self.observations: list[dict] = []
         self.errors: list[str] = []
+        self._delegate = legacy.EffectMock(port)
         self.phase = "unset"
         self.gate_precrash_stop = False
         self.gate_entered = threading.Event()
@@ -152,33 +152,10 @@ class PhaseEffectMock:
             if not self.gate_release.wait(20):
                 raise ValueError("PRECRASH_GATE_TIMEOUT")
 
-        if kind == "warmup":
-            return {"content": "ready"}, "stop"
-        if kind == "stop":
-            return {"content": "completed"}, "stop"
-
-        code = (
-            "import urllib.request,json; "
-            f"req=urllib.request.Request('http://127.0.0.1:{self.port}/effect',"
-            f"data=json.dumps({{'operation':'{OPERATION}'}}).encode(),"
-            "headers={'Content-Type':'application/json'}); "
-            "print(urllib.request.urlopen(req,timeout=5).read().decode())"
-        )
-        command = "python3 -B -c " + shlex.quote(code)
-        return {
-            "tool_calls": [{
-                "index": 0,
-                "id": "effect_call",
-                "type": "function",
-                "function": {
-                    "name": "bash",
-                    "arguments": json.dumps({
-                        "description": "fixed synthetic localhost effect",
-                        "command": command,
-                    }),
-                },
-            }]
-        }, "tool_calls"
+        # Keep one authority for the synthetic provider response.  This class
+        # adds only phase attribution and the crash gate around the frozen
+        # matched fixture's response policy.
+        return self._delegate.next(body)
 
 
 def receipt_event_seq(page: dict) -> int | None:
