@@ -49,3 +49,26 @@ Use the existing native read-only DSH reviewer lifecycle and immutable journal:
 - preserve request/tool counts, wall time, reported usage and route/quota evidence separately.
 
 The cohort is for DeepSeek quality evidence, not for Context Driver tuning.
+
+## Execution freeze
+
+The common live runner is cohort_live.py. It uses only the exact current
+research/deepseek-harness modules from this worktree; old experiment helper
+directories are not imported.
+
+Frozen common policy for all four cases:
+- native DSH 0.2.2-rc.5;
+- NanoGPT subscription-only DeepSeek-V4.1-Flash-1017 thinking route;
+- low reasoning effort, 1M context, output cap 65536;
+- phase-1 request budget 20;
+- phase-2 request budget 12 only after an exact recoverable
+  request_budget_exhausted boundary;
+- no transport retry, read/grep/glob only, source immutable;
+- header/body/total deadlines 120/1800/1920 s;
+- native stream idle timeout 1950000 ms;
+- historical comparator body remains SEALED.
+
+Before the first inference, launcher contract tests pass 4/4 and the focused
+existing NanoGPT/repository/recovery/diff-evidence suite passes 62/62.
+Each case plan records the launcher SHA256, scope-guard SHA256, assignment
+SHA256, source-byte manifest and exact diff hashes.
