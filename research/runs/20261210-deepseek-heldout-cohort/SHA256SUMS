@@ -12,6 +12,7 @@ b91cffee573785476271fdd43cc9293aaa06f684068a3d7ab03ab79ff79dd8e1  research/runs/
 3c25cddefb04ae91ed67440aaa86498cc505ae308c8f002b5d805c391d66d1e3  research/runs/20261210-deepseek-heldout-cohort/protocol-repair-01.md
 97ade67ec386bedd0e8c575a37fe63479601cc765a3c4f99eebf95af8972c638  research/runs/20261210-deepseek-heldout-cohort/protocol-repair-02.md
 04622935a5f007232ac1970a40c17bfc3f7dbf91589fcdf0a0d2c89d95049111  research/runs/20261210-deepseek-heldout-cohort/protocol-repair-03.md
+8295037242b1e799fec163aecef8309294deb41ed29df50f31cf8e4fb3066892  research/runs/20261210-deepseek-heldout-cohort/results/dw-pr226-3445113b.json
 a937cc5a23cbcc400c8115d1bdc91960a352c10125c7ba4e132782cc5d0ac81e  research/runs/20261210-deepseek-heldout-cohort/results/ss-pr504-3515f46f.json
 4fd055cd6f15410814c66a389ee65803e31cb803fd2909b94897807925c9a48f  research/runs/20261210-deepseek-heldout-cohort/results/ss-pr530-f1d377b8.json
 ae43393b67e9020f01e27e4f4092a390d5c2b8f7b6e411d75756189a3a693a31  research/runs/20261210-deepseek-heldout-cohort/resume_preflight.py
