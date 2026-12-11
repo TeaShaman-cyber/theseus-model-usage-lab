@@ -1,0 +1,135 @@
+{
+  "schema": "postfix-synthetic-alias-receipt-v1",
+  "plan_sha256": "04c1b622bcc693a62711bd8d80b9b5a9433f3e9dbd7065b30eaac33585884adf",
+  "runner_sha256": "56370857d57e1e498b6d94a557fa67d1df87bfba55e26e28c4b6ab84bf8b7981",
+  "results": [
+    {
+      "case": "pair-1",
+      "arm": "legacy",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 75,
+        "total_tokens": 1099,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "cd8a1fea05e0e0c8a2b428556e6130025f15d696f8c5fa3205001b3f2a1aeb99",
+      "seconds": 2.882,
+      "stream_sha256": "cc75ec85bb661b2516f2467f554998ae0fe9f01ca7464af45ade9de56fad8177",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "523b473a25901b1e6876fa4d2fdd62a0c72a2108a3e4a5a48e90eb5ad52426e5",
+      "tool_call_emitted": false,
+      "answer_category": "EXACT",
+      "quota_delta": 1024,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1024,
+        "output_tokens": 75
+      }
+    },
+    {
+      "case": "pair-1",
+      "arm": "canonical",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 72,
+        "total_tokens": 1096,
+        "cached_tokens": 768
+      },
+      "cost": 0,
+      "request_sha256": "a162f6fee840b83355a6c8c1792ab834d0694bed3a55ae8b211636da94b43615",
+      "seconds": 1.497,
+      "stream_sha256": "2c5b8ad4210c36dc039c05573b28fc26bd60ba9d2ebb01773b946d3f0de5d1c3",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "523b473a25901b1e6876fa4d2fdd62a0c72a2108a3e4a5a48e90eb5ad52426e5",
+      "tool_call_emitted": false,
+      "answer_category": "EXACT",
+      "quota_delta": 1024,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1024,
+        "output_tokens": 72
+      }
+    },
+    {
+      "case": "pair-2",
+      "arm": "canonical",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 115,
+        "total_tokens": 1139,
+        "cached_tokens": 768
+      },
+      "cost": 0,
+      "request_sha256": "a162f6fee840b83355a6c8c1792ab834d0694bed3a55ae8b211636da94b43615",
+      "seconds": 1.593,
+      "stream_sha256": "56404519506c751830e559544306ef3e0b6556b50db9cdb9ac59cf4a9031038f",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "523b473a25901b1e6876fa4d2fdd62a0c72a2108a3e4a5a48e90eb5ad52426e5",
+      "tool_call_emitted": false,
+      "answer_category": "EXACT",
+      "quota_delta": 1024,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1024,
+        "output_tokens": 115
+      }
+    },
+    {
+      "case": "pair-2",
+      "arm": "legacy",
+      "status": "COMPLETE",
+      "http": 200,
+      "stream_done": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 79,
+        "total_tokens": 1103,
+        "cached_tokens": 0
+      },
+      "cost": 0,
+      "request_sha256": "cd8a1fea05e0e0c8a2b428556e6130025f15d696f8c5fa3205001b3f2a1aeb99",
+      "seconds": 1.084,
+      "stream_sha256": "014cdd378ec49646c0f9a33d94f969fbf383d5f751fb9ca70be23ba6ae3b24e2",
+      "format_valid": true,
+      "exact_correct": true,
+      "answer_sha256": "523b473a25901b1e6876fa4d2fdd62a0c72a2108a3e4a5a48e90eb5ad52426e5",
+      "tool_call_emitted": false,
+      "answer_category": "EXACT",
+      "quota_delta": 1024,
+      "billing": {
+        "http": 200,
+        "cost": "0",
+        "currency": "USD",
+        "input_tokens": 1024,
+        "output_tokens": 79
+      }
+    }
+  ],
+  "verified_count": 4,
+  "quota_delta": 4096,
+  "reported_cost_usd": 0,
+  "raw_stream_retained": false
+}
