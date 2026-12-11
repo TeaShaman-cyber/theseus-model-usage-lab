@@ -1,0 +1,91 @@
+{
+  "status": "POST_REVEAL",
+  "summary": {
+    "hits": 11,
+    "complete": 4,
+    "body_bytes": 1940,
+    "irrelevant": 10
+  },
+  "results": [
+    {
+      "task": "seed",
+      "ids": [
+        "D01",
+        "D03",
+        "D06",
+        "D05"
+      ],
+      "hits": 2,
+      "complete": true,
+      "irrelevant": 2,
+      "body_bytes": 398
+    },
+    {
+      "task": "fee",
+      "ids": [
+        "D07",
+        "D08",
+        "D10",
+        "D11"
+      ],
+      "hits": 2,
+      "complete": false,
+      "irrelevant": 2,
+      "body_bytes": 329
+    },
+    {
+      "task": "kiln",
+      "ids": [
+        "D14",
+        "D13",
+        "D16",
+        "D17",
+        "D18"
+      ],
+      "hits": 2,
+      "complete": true,
+      "irrelevant": 3,
+      "body_bytes": 403
+    },
+    {
+      "task": "room",
+      "ids": [
+        "D24",
+        "D21",
+        "D19",
+        "D20",
+        "D22"
+      ],
+      "hits": 3,
+      "complete": true,
+      "irrelevant": 2,
+      "body_bytes": 471
+    },
+    {
+      "task": "conflict",
+      "ids": [
+        "D25",
+        "D26",
+        "D27"
+      ],
+      "hits": 2,
+      "complete": true,
+      "irrelevant": 1,
+      "body_bytes": 339
+    },
+    {
+      "task": "absent",
+      "ids": [
+        "D30",
+        "D25",
+        "D26",
+        "D29",
+        "D28"
+      ],
+      "hits": 0,
+      "complete": false,
+      "irrelevant": 5,
+      "body_bytes": 478
+    }
+  ]
+}

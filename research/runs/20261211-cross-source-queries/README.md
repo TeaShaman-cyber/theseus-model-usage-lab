@@ -22,3 +22,36 @@ integration absent on primary VM), no production index modification.
 No evidence-completeness or answer-correctness claim from ranking alone.
 Eight focused RED/GREEN tests. Report all outcomes including absent
 query noise and duplicate-budget effects without retrospective tuning.
+
+## Observed results
+
+SQLite 3.45.1 with FTS5. All five positive witness sets found by all
+policies (12/12 source identities). The sixth absent-topic control
+returns no required witnesses and is never scored as complete.
+No model was asked to answer the questions. This is coverage, not
+answer accuracy or proof of sufficiency.
+
+| Policy | Complete /5 | Required IDs /12 | Search calls | Returned rows | Irrelevant unique IDs | Body bytes | Sum median ns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | 5 | 12 | 0 | 150 | 138 | 13470 | 88294 |
+| Direct top6 | 5 | 12 | 5 | 30 | 18 | 2694 | 180655 |
+| Direct top12 | 5 | 12 | 5 | 43 | 31 | 4019 | 188879 |
+| Decomposed total6 | 5 | 12 | 11 | 30 | 9 | 1980 | 308449 |
+
+Decomposed retrieval reads 26.50% fewer body bytes than direct top6,
+but the sum of acquisition medians is 70.74% higher. This is a local
+in-memory experiment, not remote retrieval or end-to-end agent cost.
+Full is fast because the small corpus is already in memory.
+No evidence of better witness recall at the equal six-row budget:
+both are at ceiling. Duplicate hits reduce the number of unique
+documents in decomposed retrieval from 30 to 21. Absent question
+returns six unrelated IDs in direct6, five in parts6. Ranking alone
+cannot establish that a requested fact exists or is absent.
+
+Post-reveal diagnostic matches direct query's unique document count
+to the decomposed arm on each task. Direct matched count: 4/5 complete, 11/12 witnesses, 1940 body bytes. This diagnostic is not an independent replication.
+No hosted embeddings or inference; query formulation was manual and
+the author knew the corpus. No claim that decomposition generalizes.
+No production change. Next discriminator: independent query author
+and a harder collection with misleading similar sources and measured
+question-planning cost; compare actual semantic retrieval if available.
