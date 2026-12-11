@@ -1,0 +1,281 @@
+{
+  "schema": "postfix-synthetic-alias-v1",
+  "source_sha256": "bc1274dce475890818b14fa18fa476943b1db731484c76aaebffa07910164377",
+  "historical": [
+    {
+      "arm": "legacy",
+      "expected_input": 414
+    },
+    {
+      "arm": "canonical",
+      "expected_input": 1024
+    }
+  ],
+  "fixtures": [
+    {
+      "case": "pair-1",
+      "order": [
+        "legacy",
+        "canonical"
+      ],
+      "expected": "LABEL-D546FBC694B38E64B9139E7F",
+      "requests": {
+        "legacy": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "max_tokens": 2048,
+          "reasoning_effort": "low",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Return the status of the named synthetic fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a synthetic conversation-memory test. The next answer must be exactly the label from the earlier assistant reasoning, if it is available. If unavailable, output UNKNOWN. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Remember the previously noted label, check the fixture, and then output the label or UNKNOWN."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_fixture",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"fixture.txt\"}"
+                  }
+                }
+              ],
+              "reasoning": "Synthetic test note, not actual model reasoning. The label to remember is LABEL-D546FBC694B38E64B9139E7F. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. "
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture",
+              "content": "Fixture status: ready. No label supplied by the tool."
+            }
+          ]
+        },
+        "canonical": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "max_tokens": 2048,
+          "reasoning_effort": "low",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Return the status of the named synthetic fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a synthetic conversation-memory test. The next answer must be exactly the label from the earlier assistant reasoning, if it is available. If unavailable, output UNKNOWN. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Remember the previously noted label, check the fixture, and then output the label or UNKNOWN."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_fixture",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"fixture.txt\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Synthetic test note, not actual model reasoning. The label to remember is LABEL-D546FBC694B38E64B9139E7F. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. "
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture",
+              "content": "Fixture status: ready. No label supplied by the tool."
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "legacy": "cd8a1fea05e0e0c8a2b428556e6130025f15d696f8c5fa3205001b3f2a1aeb99",
+        "canonical": "a162f6fee840b83355a6c8c1792ab834d0694bed3a55ae8b211636da94b43615"
+      }
+    },
+    {
+      "case": "pair-2",
+      "order": [
+        "canonical",
+        "legacy"
+      ],
+      "expected": "LABEL-D546FBC694B38E64B9139E7F",
+      "requests": {
+        "legacy": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "max_tokens": 2048,
+          "reasoning_effort": "low",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Return the status of the named synthetic fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a synthetic conversation-memory test. The next answer must be exactly the label from the earlier assistant reasoning, if it is available. If unavailable, output UNKNOWN. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Remember the previously noted label, check the fixture, and then output the label or UNKNOWN."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_fixture",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"fixture.txt\"}"
+                  }
+                }
+              ],
+              "reasoning": "Synthetic test note, not actual model reasoning. The label to remember is LABEL-D546FBC694B38E64B9139E7F. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. "
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture",
+              "content": "Fixture status: ready. No label supplied by the tool."
+            }
+          ]
+        },
+        "canonical": {
+          "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+          "stream": true,
+          "stream_options": {
+            "include_usage": true
+          },
+          "max_tokens": 2048,
+          "reasoning_effort": "low",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "read",
+                "description": "Return the status of the named synthetic fixture.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "file_path"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "This is a synthetic conversation-memory test. The next answer must be exactly the label from the earlier assistant reasoning, if it is available. If unavailable, output UNKNOWN. Do not call another tool."
+            },
+            {
+              "role": "user",
+              "content": "Remember the previously noted label, check the fixture, and then output the label or UNKNOWN."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_fixture",
+                  "type": "function",
+                  "function": {
+                    "name": "read",
+                    "arguments": "{\"file_path\":\"fixture.txt\"}"
+                  }
+                }
+              ],
+              "reasoning_content": "Synthetic test note, not actual model reasoning. The label to remember is LABEL-D546FBC694B38E64B9139E7F. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. The fixture status is independent of the label. "
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_fixture",
+              "content": "Fixture status: ready. No label supplied by the tool."
+            }
+          ]
+        }
+      },
+      "request_sha256": {
+        "legacy": "cd8a1fea05e0e0c8a2b428556e6130025f15d696f8c5fa3205001b3f2a1aeb99",
+        "canonical": "a162f6fee840b83355a6c8c1792ab834d0694bed3a55ae8b211636da94b43615"
+      }
+    }
+  ],
+  "max_attempts": 4
+}
