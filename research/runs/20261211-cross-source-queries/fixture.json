@@ -1,0 +1,42 @@
+{
+  "documents": [
+    {"id":"D01","text":"Linden seed exchange: the approved base allocation is eight packets for each participating garden."},
+    {"id":"D02","text":"Linden community garden soil survey: the north bed is waterlogged; the south bed remains usable."},
+    {"id":"D03","text":"Linden seed exchange final registration: eleven participating gardens, excluding two visitors."},
+    {"id":"D04","text":"Linden seed exchange catering: eight plates per table and eleven tables."},
+    {"id":"D05","text":"Linden gardening workshop seed exchange publicity: allocation numbers will be confirmed in a separate notice."},
+    {"id":"D06","text":"Linden seed exchange previous season: six packets per garden. This historical notice has expired."},
+    {"id":"D07","text":"Hazel exhibition venue: the signed agreement sets a fee of 70 cents per occupied hour."},
+    {"id":"D08","text":"Hazel exhibition room booking: five occupied hours were confirmed by the steward."},
+    {"id":"D09","text":"Hazel exhibition equipment arrangement: the signed sustainability addendum reduces the total fee by 50 cents for this event."},
+    {"id":"D10","text":"Hazel exhibition venue advertising: reduced rental fees may be available; contact the coordinator."},
+    {"id":"D11","text":"Hazel exhibition venue cleaning: five volunteers have signed up."},
+    {"id":"D12","text":"Hazel exhibition last year: the rental charge was 300 cents."},
+    {"id":"D13","text":"Orchard ceramics club firing session: the kiln capacity limit is twenty cups."},
+    {"id":"D14","text":"Orchard ceramics club inventory: seventeen cups are already assigned to the next firing."},
+    {"id":"D15","text":"Orchard ceramics club glazing workshop: the capacity of the classroom is twenty participants."},
+    {"id":"D16","text":"Orchard ceramics club firing session agenda: discuss capacity and loading."},
+    {"id":"D17","text":"Orchard ceramics club archive: last summer a different kiln held thirty cups."},
+    {"id":"D18","text":"Orchard ceramics club gallery stock: seventeen display cups are not part of the firing."},
+    {"id":"D19","text":"Clover library reading circle: the current approved maximum group size is twelve people."},
+    {"id":"D20","text":"Clover library accessibility review: this week's session may use only the smaller room, which seats nine."},
+    {"id":"D21","text":"Clover library reading circle poster: the maximum group size is twelve people."},
+    {"id":"D22","text":"Clover library reading circle last month's attendance: nine people."},
+    {"id":"D23","text":"Clover library reading circle planning: bring twelve copies of the discussion text."},
+    {"id":"D24","text":"Clover library reading circle approval notice: the seating restriction must be respected even when the approved group size is larger."},
+    {"id":"D25","text":"Fern community concert: final approved sound check begins at four in the afternoon, revision two, signed by the event steward."},
+    {"id":"D26","text":"Fern community concert: final approved sound check begins at five in the afternoon, revision two, signed by the event steward."},
+    {"id":"D27","text":"Fern community concert sound check draft revision one suggested three in the afternoon."},
+    {"id":"D28","text":"Fern community concert publicity says the audience should arrive at six."},
+    {"id":"D29","text":"Fern community concert equipment list: microphones, stands and folding chairs."},
+    {"id":"D30","text":"Fern community concert final approved program contains several performances."}
+  ],
+  "tasks": [
+    {"id":"seed","question":"How many seed packets are needed for the Linden exchange?","direct":"Linden seed exchange packets participating gardens allocation","parts":["Linden seed packets approved allocation per garden","Linden exchange final registration participating gardens"],"gold":["D01","D03"],"expected":"88"},
+    {"id":"fee","question":"What is the final Hazel exhibition venue fee, including any binding adjustment?","direct":"Hazel exhibition venue final fee occupied hours binding adjustment","parts":["Hazel exhibition signed venue fee hourly rate","Hazel exhibition confirmed occupied hours","Hazel exhibition binding fee adjustment signed addendum"],"gold":["D07","D08","D09"],"expected":"300 cents"},
+    {"id":"kiln","question":"How many additional cups can go into the next Orchard kiln firing?","direct":"Orchard ceramics kiln next firing cups capacity assigned","parts":["Orchard kiln firing capacity limit","Orchard inventory cups assigned next firing"],"gold":["D13","D14"],"expected":"3"},
+    {"id":"room","question":"How many people can attend this week's Clover reading circle under all applicable restrictions?","direct":"Clover library reading circle this week group size seating restriction","parts":["Clover reading circle approved maximum group size","Clover this week room seating restriction applicability"],"gold":["D19","D20","D24"],"expected":"9"},
+    {"id":"conflict","question":"When is the final approved Fern sound check, or is the evidence inconsistent?","direct":"Fern concert final approved sound check revision signed","parts":["Fern concert sound check approved latest revision","Fern concert sound check conflicting approved times"],"gold":["D25","D26"],"expected":"CONFLICT"},
+    {"id":"absent","question":"What is the final approved insurance premium for the Fern concert?","direct":"Fern concert final approved insurance premium","parts":["Fern concert insurance policy","Fern concert approved insurance premium"],"gold":[],"expected":"UNKNOWN"}
+  ]
+}
