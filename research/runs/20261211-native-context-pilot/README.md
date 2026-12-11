@@ -29,3 +29,49 @@ history identity, input/output/cache usage and independent billing
 readback. Raw streams and session state stay local/private; only
 synthetic final findings and sanitized metrics in Git. No production
 modification or external telemetry export.
+
+## Observed results
+
+Reviewer VM: native DSH 0.2.2-rc.5, pinned Node 24.20.0.
+Six fixture tests and 38 existing GLM/NanoGPT/repository review tests
+passed before inference. All four native processes completed, 11
+provider requests with matched billing and 20 correlated tool calls;
+all 13 lines of the three source files delivered in each session.
+Exact wire reservation, response digests, native/provider history
+normalization and append-only history checked; final provider receipt
+matches native final; source unchanged. No retries or paid fallback.
+
+| Model / packet | Calls | Tools | Input | Output | Observed quota | Native seconds | Strict | Supported |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| DeepSeek full | 3 | 6 | 7686 | 641 | 7686 | 7.890 | no | yes |
+| DeepSeek compact | 3 | 5 | 5487 | 473 | 5487 | 5.343 | yes | yes |
+| GLM compact | 2 | 4 | 3052 | 871 | 6104 | 10.392 | no | yes |
+| GLM full | 3 | 5 | 6688 | 507 | 13376 | 9.996 | no | yes |
+
+All four final answers identify the sole introduced arithmetic defect
+at allocation.py:2, report the correct 88/104 witness and no extra
+findings. Independent execution of authored base/head confirms the
+witness. Three responses are enclosed in a single Markdown JSON fence,
+so the original strict parser rejects them. Post-hoc diagnostic removal
+of that envelope yields valid anchored reviews; original strict results
+are retained, no automatic repair or acceptance promotion. Unresolved
+questions remain in the original reports; strict acceptance here means
+schema/anchor parsing only, not a fully resolved review. Four supported
+findings are four observations of one known defect, not four different
+defects. No private reasoning or raw streams in Git; local retained
+native journals remain private. All reported costs zero. Observed
+subscription debit 32653 (GLM 2x input); input 22913, output 2492.
+Cache details not established by the retained aggregate usage fields
+(null is not zero).
+
+Within model, compact input reduction 28.61% DeepSeek and 54.37% GLM.
+GLM uses one fewer model request but does not reduce native elapsed
+time in this observation. Different model-specific effort settings
+(low/high), unknown effective upstream, one observation per arm.
+No model-ranking or causal generalization. Initial packet only, not
+compaction of actual cumulative tool history, no learned policy yet.
+Neither production reviewer nor parser changed. Next separate interface
+calibration from context intervention, and test a harder fresh benign
+functional task with distributed dependencies and a fixed-result
+control. Do not equate transport completion or semantic correctness
+with strict deployable reviewer acceptance.

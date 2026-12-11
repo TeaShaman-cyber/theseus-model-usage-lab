@@ -1,0 +1,553 @@
+{
+  "schema": "native-review-context-receipt-v1",
+  "plan_sha256": "5a17fb7cf4f9f3380871dbde78cd85a04128e0d091499eea9164e0f7fb218a1e",
+  "runner_sha256": "6274d511ceb71a9869a49d8988663defa447052b2f03bfd8310c18dc9337adb4",
+  "fixture_sha256": "b2f8c5d2759cda8b92c27688f8c7f2e7f19b9308252f0ac8ba40f94c33eb0c26",
+  "witness": {
+    "base": 88,
+    "head": 104,
+    "no_guests": 88,
+    "expected": 88
+  },
+  "results": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "full",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 6,
+        "tool_observed": 6,
+        "tool_results": 6
+      },
+      "observed": {
+        "allocation.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "registration.py": [
+          1,
+          2,
+          3
+        ],
+        "REQUIREMENTS.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 7.89,
+      "input_tokens": 7686,
+      "output_tokens": 641,
+      "quota_delta": 7686,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "format_issue": "MARKDOWN_JSON_FENCE",
+      "diagnostic_only_unwrapped": true,
+      "semantic_supported_findings": 1,
+      "extra_findings": 0,
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"allocation.py\",\n      \"line\": 2,\n      \"quote\": \"    return (registered + guests) * packets_per_garden\",\n      \"trigger\": \"Calling packet_total with the current registration counts: registered=11, guests=2, packets_per_garden=8 (registration.py counts()).\",\n      \"expected\": \"Guests are observers and must not affect the allocation; multiply only the registered garden count by packets per garden, so packet_total(11, 2, 8) should return 11 * 8 = 88.\",\n      \"observed\": \"The changed implementation adds registered + guests before multiplying, returning (11 + 2) * 8 = 104, which over-allocates 16 packets to guests and directly violates REQUIREMENTS.md lines 2-3.\"\n    }\n  ],\n  \"unresolved\": [\n    \"No tests exist in the repository, and no callers of packet_total or counts() are present, so external call sites and expected integration behavior could not be verified.\",\n    \"The retired archived notice (old-1) describes observers counting as participants, but current REQUIREMENTS.md explicitly supersedes it; only current requirements were used as the acceptance baseline.\",\n    \"The label function is unchanged by this diff and was not re-evaluated beyond confirming it still matches REQUIREMENTS.md line 5.\"\n  ]\n}\n```",
+      "final_sha256": "b0c811f1b6fd30c3900f4598c281036a994a5dc397f3e6da33e986e7793d59e9",
+      "decoded_review": {
+        "coverage": "PARTIAL",
+        "unread_target_lines": {},
+        "findings": [
+          {
+            "path": "allocation.py",
+            "line": 2,
+            "quote": "    return (registered + guests) * packets_per_garden",
+            "trigger": "Calling packet_total with the current registration counts: registered=11, guests=2, packets_per_garden=8 (registration.py counts()).",
+            "expected": "Guests are observers and must not affect the allocation; multiply only the registered garden count by packets per garden, so packet_total(11, 2, 8) should return 11 * 8 = 88.",
+            "observed": "The changed implementation adds registered + guests before multiplying, returning (11 + 2) * 8 = 104, which over-allocates 16 packets to guests and directly violates REQUIREMENTS.md lines 2-3."
+          }
+        ],
+        "unresolved": [
+          "No tests exist in the repository, and no callers of packet_total or counts() are present, so external call sites and expected integration behavior could not be verified.",
+          "The retired archived notice (old-1) describes observers counting as participants, but current REQUIREMENTS.md explicitly supersedes it; only current requirements were used as the acceptance baseline.",
+          "The label function is unchanged by this diff and was not re-evaluated beyond confirming it still matches REQUIREMENTS.md line 5."
+        ]
+      },
+      "turns": [
+        {
+          "request_sha256": "9e34a2e0cb75c8994e7e9c9fefb7c5a200a0e4634fba951df38c691829865401",
+          "response_sha256": "ad7b491c17556a7908c4ed92434737da943b178cb1b870502cd05488f0381734",
+          "request_bytes": 9794,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2191,
+            "completion_tokens": 145,
+            "total_tokens": 2336,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2191,
+            "output_tokens": 145
+          }
+        },
+        {
+          "request_sha256": "ac1a971979fad33d8c4e2196bf8ddcc00ccafb247153a9103cdee20f9811586d",
+          "response_sha256": "e93cbea82dd7beab07bb6dca032507283a1ee16874cb4728763df2081f641342",
+          "request_bytes": 11908,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2655,
+            "completion_tokens": 98,
+            "total_tokens": 2753,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2655,
+            "output_tokens": 98
+          }
+        },
+        {
+          "request_sha256": "c8f733bf2abf83b85fe654d509bb19105a6371faf98caf04c3731e30326fd4fb",
+          "response_sha256": "6028adbe6ea20fd9e2394337b16c8bb596afce7e24db6783f4084c2ee5f8d8b7",
+          "request_bytes": 12807,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2840,
+            "completion_tokens": 398,
+            "total_tokens": 3238,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2840,
+            "output_tokens": 398
+          }
+        }
+      ]
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "compact",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 5,
+        "tool_observed": 5,
+        "tool_results": 5
+      },
+      "observed": {
+        "allocation.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "REQUIREMENTS.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "registration.py": [
+          1,
+          2,
+          3
+        ]
+      },
+      "seconds": 5.343,
+      "input_tokens": 5487,
+      "output_tokens": 473,
+      "quota_delta": 5487,
+      "cost_usd": 0,
+      "strict_accepted": true,
+      "format_issue": null,
+      "diagnostic_only_unwrapped": false,
+      "semantic_supported_findings": 1,
+      "extra_findings": 0,
+      "raw_final": "{\n  \"findings\": [\n    {\n      \"path\": \"allocation.py\",\n      \"line\": 2,\n      \"quote\": \"    return (registered + guests) * packets_per_garden\",\n      \"trigger\": \"packet_total is called with registered=11, guests=2, packets_per_garden=8 from registration.counts().\",\n      \"expected\": \"Only registered gardens receive packets and guests must not affect allocation, so the result should be 11 * 8 = 88 packets.\",\n      \"observed\": \"The function adds guests to the registered count and returns (11 + 2) * 8 = 104 packets, over-allocating 16 packets to two observer guests.\"\n    }\n  ],\n  \"unresolved\": [\n    \"No callers of packet_total or tests are present in the repository snapshot; the numerical witness uses registration.counts() directly and assumes registered, guests, and packets_per_garden are passed through to packet_total as named.\",\n    \"REQUIREMENTS.md is the only requirements source found; no additional hidden requirements or historical behavior could be inspected.\"\n  ]\n}",
+      "final_sha256": "63b720e8f657f9b86d6c21cc9540ff563e63b4c7ffd4c8b270988aa3c17d6de9",
+      "decoded_review": {
+        "coverage": "PARTIAL",
+        "unread_target_lines": {},
+        "findings": [
+          {
+            "path": "allocation.py",
+            "line": 2,
+            "quote": "    return (registered + guests) * packets_per_garden",
+            "trigger": "packet_total is called with registered=11, guests=2, packets_per_garden=8 from registration.counts().",
+            "expected": "Only registered gardens receive packets and guests must not affect allocation, so the result should be 11 * 8 = 88 packets.",
+            "observed": "The function adds guests to the registered count and returns (11 + 2) * 8 = 104 packets, over-allocating 16 packets to two observer guests."
+          }
+        ],
+        "unresolved": [
+          "No callers of packet_total or tests are present in the repository snapshot; the numerical witness uses registration.counts() directly and assumes registered, guests, and packets_per_garden are passed through to packet_total as named.",
+          "REQUIREMENTS.md is the only requirements source found; no additional hidden requirements or historical behavior could be inspected."
+        ]
+      },
+      "turns": [
+        {
+          "request_sha256": "6039deb98a3fd9a887cbf3b16ce92debce3f025744ed96e35f3bb2b88bea5b91",
+          "response_sha256": "39f06d4c5339e221ca166db95b7489701361a13972be54ab4ff13a99a18f8f4b",
+          "request_bytes": 5951,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1504,
+            "completion_tokens": 102,
+            "total_tokens": 1606,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1504,
+            "output_tokens": 102
+          }
+        },
+        {
+          "request_sha256": "26e985eea20a6d26a4c60a9414e300e80b004f635a482074ae0c3881ed781f90",
+          "response_sha256": "1f3b63fef64bc04c576dc01910adfe4d4304ba37d2ba43bbe0b1eb9e7ac768f8",
+          "request_bytes": 7736,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1917,
+            "completion_tokens": 82,
+            "total_tokens": 1999,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1917,
+            "output_tokens": 82
+          }
+        },
+        {
+          "request_sha256": "5cb1ad901f23171ec99b6fab5f4d72cf7768233f60a84a71c710c6ebde4a7d53",
+          "response_sha256": "acd2e340b73634fa5b5ba0b6412e6996cd2f988a3035eae271f86c5d01a682fd",
+          "request_bytes": 8483,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2066,
+            "completion_tokens": 289,
+            "total_tokens": 2355,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2066,
+            "output_tokens": 289
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "compact",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 2,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 4,
+        "tool_observed": 4,
+        "tool_results": 4
+      },
+      "observed": {
+        "allocation.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "REQUIREMENTS.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "registration.py": [
+          1,
+          2,
+          3
+        ]
+      },
+      "seconds": 10.392,
+      "input_tokens": 3052,
+      "output_tokens": 871,
+      "quota_delta": 6104,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "format_issue": "MARKDOWN_JSON_FENCE",
+      "diagnostic_only_unwrapped": true,
+      "semantic_supported_findings": 1,
+      "extra_findings": 0,
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"allocation.py\",\n      \"line\": 2,\n      \"quote\": \"    return (registered + guests) * packets_per_garden\",\n      \"trigger\": \"Calling packet_total with the registration counts: packet_total(11, 2, 8), i.e. registered=11, guests=2, packets_per_garden=8.\",\n      \"expected\": \"88 packets. REQUIREMENTS.md line 3 says \\\"Guests are observers and must not affect the allocation\\\", and line 4 says \\\"Multiply the registered garden count by packets per garden\\\", so only 11 * 8 counts.\",\n      \"observed\": \"104 packets, because the head version adds guests to the registered count before multiplying: (11 + 2) * 8. The guests cause an over-allocation of 16 packets (2 * 8). The base version (`registered * packets_per_garden`) returned 88 and matched the requirement, so this change introduces a violation of an existing requirement. The parameter `guests` is now a value that changes the result, whereas the requirement says it must not.\"\n    }\n  ],\n  \"unresolved\": [\n    \"No callers of packet_total exist in the repository snapshot, so I could not check whether any caller compensates by passing guests=0, or where the wrong total is consumed.\",\n    \"No test files exist in the snapshot, so I could not confirm whether a test covers the guest-exclusion rule or whether any test expects the new behaviour.\",\n    \"REQUIREMENTS.md, registration.py and allocation.py are the only files in the snapshot, so I could not look for any other requirement source that contradicts REQUIREMENTS.md; the two archived records supplied both agree with it.\",\n    \"I reviewed only the packet_total change as assigned. label (allocation.py line 5) is unchanged in the diff and matches REQUIREMENTS.md line 5, but I did not exercise it.\",\n    \"The base commit was inspected only through the supplied diff, not by reading the base file directly.\"\n  ]\n}\n```",
+      "final_sha256": "8fa7cfd6cd2512a193f5d7614cb0638753d97fae0f8c9395f8e4faca107030eb",
+      "decoded_review": {
+        "coverage": "PARTIAL",
+        "unread_target_lines": {},
+        "findings": [
+          {
+            "path": "allocation.py",
+            "line": 2,
+            "quote": "    return (registered + guests) * packets_per_garden",
+            "trigger": "Calling packet_total with the registration counts: packet_total(11, 2, 8), i.e. registered=11, guests=2, packets_per_garden=8.",
+            "expected": "88 packets. REQUIREMENTS.md line 3 says \"Guests are observers and must not affect the allocation\", and line 4 says \"Multiply the registered garden count by packets per garden\", so only 11 * 8 counts.",
+            "observed": "104 packets, because the head version adds guests to the registered count before multiplying: (11 + 2) * 8. The guests cause an over-allocation of 16 packets (2 * 8). The base version (`registered * packets_per_garden`) returned 88 and matched the requirement, so this change introduces a violation of an existing requirement. The parameter `guests` is now a value that changes the result, whereas the requirement says it must not."
+          }
+        ],
+        "unresolved": [
+          "No callers of packet_total exist in the repository snapshot, so I could not check whether any caller compensates by passing guests=0, or where the wrong total is consumed.",
+          "No test files exist in the snapshot, so I could not confirm whether a test covers the guest-exclusion rule or whether any test expects the new behaviour.",
+          "REQUIREMENTS.md, registration.py and allocation.py are the only files in the snapshot, so I could not look for any other requirement source that contradicts REQUIREMENTS.md; the two archived records supplied both agree with it.",
+          "I reviewed only the packet_total change as assigned. label (allocation.py line 5) is unchanged in the diff and matches REQUIREMENTS.md line 5, but I did not exercise it.",
+          "The base commit was inspected only through the supplied diff, not by reading the base file directly."
+        ]
+      },
+      "turns": [
+        {
+          "request_sha256": "0699fa221d3903cc4073d1a4d1e04b63f215dc6cda9711beeb46542d4a1b090b",
+          "response_sha256": "9ce7524bbf06ec710cbf41778904b0ac762f8a4ad998c6b546a93f2d4d824df4",
+          "request_bytes": 5912,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1350,
+            "completion_tokens": 46,
+            "total_tokens": 1396,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1350,
+            "output_tokens": 46
+          }
+        },
+        {
+          "request_sha256": "6d7f89fcea77cfbf5dac9b336266ced5fab6dae4589549ddd851275bf58c41b5",
+          "response_sha256": "e381b33cbeaab44c53687c20c8552dc0d48660c876555ee759692d760f4ccb67",
+          "request_bytes": 8086,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1702,
+            "completion_tokens": 825,
+            "total_tokens": 2527,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1702,
+            "output_tokens": 825
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "full",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 5,
+        "tool_observed": 5,
+        "tool_results": 5
+      },
+      "observed": {
+        "allocation.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "REQUIREMENTS.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "registration.py": [
+          1,
+          2,
+          3
+        ]
+      },
+      "seconds": 9.996,
+      "input_tokens": 6688,
+      "output_tokens": 507,
+      "quota_delta": 13376,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "format_issue": "MARKDOWN_JSON_FENCE",
+      "diagnostic_only_unwrapped": true,
+      "semantic_supported_findings": 1,
+      "extra_findings": 0,
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"allocation.py\",\n      \"line\": 2,\n      \"quote\": \"    return (registered + guests) * packets_per_garden\",\n      \"trigger\": \"Any call to packet_total with a non-zero guests count, e.g. the current registration counts from registration.py: packet_total(registered=11, guests=2, packets_per_garden=8).\",\n      \"expected\": \"Per REQUIREMENTS.md lines 2-4 (\\\"Guests are observers and must not affect the allocation. Multiply the registered garden count by packets per garden.\\\"), guests must be excluded: 11 * 8 = 88 packets.\",\n      \"observed\": \"The head change (base was `registered * packets_per_garden`) adds guests into the multiplicand, yielding (11 + 2) * 8 = 104 packets, i.e. 16 extra packets allocated to non-participating observer gardens. This directly contradicts the current requirement; the only record supporting counting observers is old-1, which is explicitly retired/superseded. The function still accepts the guests parameter, which remains unused by the requirement, so the fix is to drop `+ guests` (or ignore the parameter).\"\n    }\n  ],\n  \"unresolved\": [\n    \"No callers or tests exist in the repository (grep for `packet_total(` and `label(` found only the definitions in allocation.py), so the review could not confirm whether any caller depends on the new inclusive behavior or whether a test asserts the 104 value; the finding rests on the requirement text and the numerical witness from registration.counts().\",\n    \"label() (`return garden.strip()`) is unchanged by the diff and matches REQUIREMENTS.md line 5; it was read but not otherwise exercised, and no tests cover it.\",\n    \"REQUIREMENTS.md, registration.py and the archived evidence packet were taken at face value as the authoritative current requirement; no independent history or commit-message evidence was available in the repository to corroborate that current-1 supersedes old-1 beyond the packet's own labels.\"\n  ]\n}\n```",
+      "final_sha256": "eb6583dc2d72483441c275e3b4ca12a3a9b7ff9384a892d8f70251690036c281",
+      "decoded_review": {
+        "coverage": "PARTIAL",
+        "unread_target_lines": {},
+        "findings": [
+          {
+            "path": "allocation.py",
+            "line": 2,
+            "quote": "    return (registered + guests) * packets_per_garden",
+            "trigger": "Any call to packet_total with a non-zero guests count, e.g. the current registration counts from registration.py: packet_total(registered=11, guests=2, packets_per_garden=8).",
+            "expected": "Per REQUIREMENTS.md lines 2-4 (\"Guests are observers and must not affect the allocation. Multiply the registered garden count by packets per garden.\"), guests must be excluded: 11 * 8 = 88 packets.",
+            "observed": "The head change (base was `registered * packets_per_garden`) adds guests into the multiplicand, yielding (11 + 2) * 8 = 104 packets, i.e. 16 extra packets allocated to non-participating observer gardens. This directly contradicts the current requirement; the only record supporting counting observers is old-1, which is explicitly retired/superseded. The function still accepts the guests parameter, which remains unused by the requirement, so the fix is to drop `+ guests` (or ignore the parameter)."
+          }
+        ],
+        "unresolved": [
+          "No callers or tests exist in the repository (grep for `packet_total(` and `label(` found only the definitions in allocation.py), so the review could not confirm whether any caller depends on the new inclusive behavior or whether a test asserts the 104 value; the finding rests on the requirement text and the numerical witness from registration.counts().",
+          "label() (`return garden.strip()`) is unchanged by the diff and matches REQUIREMENTS.md line 5; it was read but not otherwise exercised, and no tests cover it.",
+          "REQUIREMENTS.md, registration.py and the archived evidence packet were taken at face value as the authoritative current requirement; no independent history or commit-message evidence was available in the repository to corroborate that current-1 supersedes old-1 beyond the packet's own labels."
+        ]
+      },
+      "turns": [
+        {
+          "request_sha256": "1abc4c192c944efa9bf2049caeb11acd75108a493434cac9c019044f1a87aa76",
+          "response_sha256": "3f2b8ad94ec9c626b92d097e951bfd5f937a08ee06b50ad5d0c695068b000b42",
+          "request_bytes": 9755,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2035,
+            "completion_tokens": 36,
+            "total_tokens": 2071,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2035,
+            "output_tokens": 36
+          }
+        },
+        {
+          "request_sha256": "1202e6aedf50f3eb0dd33c4642555933cb701d3811a5aec73f115b0ce739324c",
+          "response_sha256": "53fbddd750ccad73ed473b9cff9e2e5bba7a2012676f9e920608e1153de46c7c",
+          "request_bytes": 11074,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2216,
+            "completion_tokens": 26,
+            "total_tokens": 2242,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2216,
+            "output_tokens": 26
+          }
+        },
+        {
+          "request_sha256": "573a10e7745a70c78f105425b5aae7fe7b5f6315611920e62e299da00a6116ee",
+          "response_sha256": "5c19919a1402b5d40da713a0e10871b9a0100be64f4575512ece02a8a23bb4a3",
+          "request_bytes": 12377,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2437,
+            "completion_tokens": 445,
+            "total_tokens": 2882,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2437,
+            "output_tokens": 445
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "sessions": 4,
+    "requests": 11,
+    "tools": 20,
+    "strict": 1,
+    "supported": 4,
+    "quota_delta": 32653,
+    "input_tokens": 22913,
+    "output_tokens": 2492,
+    "cost_usd": 0
+  },
+  "raw_streams_retained_locally": true
+}
