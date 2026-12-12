@@ -105,3 +105,16 @@ def aggregate_trials(rows: list[dict[str, Any]]) -> dict[str, dict[str, float | 
             "target_recovered": sum(int(score["target"]) for score in scores),
         }
     return out
+
+
+def aggregate_trials_by_budget(
+    rows: list[dict[str, Any]],
+) -> dict[str, dict[str, dict[str, float | int]]]:
+    grouped: dict[int, list[dict[str, Any]]] = {}
+    for row in rows:
+        budget = int(row["capsule_budget_bytes"])
+        grouped.setdefault(budget, []).append(row)
+    return {
+        str(budget): aggregate_trials(grouped[budget])
+        for budget in sorted(grouped)
+    }

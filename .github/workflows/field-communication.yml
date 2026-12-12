@@ -87,6 +87,7 @@ jobs:
               --seeds "$FIELD_SEEDS" \
               --capsule-bytes "$FIELD_CAPSULE_BYTES" \
               --max-new-tokens 64
+          cp /tmp/theseus-field-stage-a.json "$RECEIPT_DIR/stage-a.json"
           sha256sum "$RECEIPT_DIR/stage-a.json" > "$RECEIPT_DIR/SHA256SUMS"
           free -b > "$RECEIPT_DIR/memory-after.txt"
           df -B1 "$RUNNER_TEMP" > "$RECEIPT_DIR/disk-after.txt"

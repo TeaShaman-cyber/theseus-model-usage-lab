@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from pilot import aggregate_trials, run_trial
+from pilot import aggregate_trials, aggregate_trials_by_budget, run_trial
 from stage_a import generate_trial
 
 
@@ -84,6 +84,19 @@ class PilotTest(unittest.TestCase):
         self.assertEqual(agg["full_text"]["trials"], 2)
         self.assertEqual(agg["full_text"]["mean_total"], 3.5)
         self.assertEqual(agg["full_text"]["perfect_trials"], 1)
+
+    def test_aggregate_keeps_capsule_budgets_separate(self):
+        rows = [
+            {"capsule_budget_bytes": 32, "arms": {
+                "capsule": {"score": {"target": 0, "heartbeat": 0, "probe": 0, "hold": 0, "total": 0}},
+            }},
+            {"capsule_budget_bytes": 96, "arms": {
+                "capsule": {"score": {"target": 1, "heartbeat": 1, "probe": 1, "hold": 1, "total": 4}},
+            }},
+        ]
+        agg = aggregate_trials_by_budget(rows)
+        self.assertEqual(agg["32"]["capsule"]["mean_total"], 0.0)
+        self.assertEqual(agg["96"]["capsule"]["mean_total"], 4.0)
 
     def test_capsule_budget_is_enforced_after_agent_a_generation(self):
         trial = generate_trial(7)

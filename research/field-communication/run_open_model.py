@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-from collections.abc import Mapping
 import json
 import os
 from pathlib import Path
@@ -9,7 +8,7 @@ import platform
 import sys
 import time
 
-from pilot import aggregate_trials, run_trial
+from pilot import aggregate_trials, aggregate_trials_by_budget, run_trial
 from stage_a import generate_trial
 
 
@@ -30,11 +29,8 @@ def csv_ints(value: str) -> list[int]:
     return out
 
 
-def receipt_output_path(environ: Mapping[str, str]) -> Path:
-    root = environ.get("RECEIPT_DIR")
-    if not root:
-        raise RuntimeError("RECEIPT_DIR is required")
-    return Path(root) / "stage-a.json"
+def receipt_output_path() -> Path:
+    return Path("/tmp/theseus-field-stage-a.json")
 
 
 def main() -> int:
@@ -146,16 +142,14 @@ def main() -> int:
             ],
         },
         "aggregate": aggregate_trials(rows),
+        "aggregate_by_budget": aggregate_trials_by_budget(rows),
         "trials": rows,
         "generation_calls": calls,
         "wall_seconds": round(time.monotonic() - started, 6),
     }
 
-    output_path = receipt_output_path(os.environ)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = output_path.with_suffix(output_path.suffix + ".tmp")
-    tmp.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
-    tmp.replace(output_path)
+    output_path = receipt_output_path()
+    output_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
     return 0
 
 

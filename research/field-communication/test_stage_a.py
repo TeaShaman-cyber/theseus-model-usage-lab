@@ -72,6 +72,12 @@ class StageATest(unittest.TestCase):
         self.assertEqual(score_answer(partial, trial)["total"], 3)
         self.assertEqual(score_answer(wrong, trial)["total"], 0)
 
+        conflicting = (
+            "TARGET=NOKSA HEARTBEAT=QAMU PROBE=ZERI HOLD=PLOV "
+            "TARGET=OTHER HEARTBEAT=OTHER PROBE=OTHER HOLD=OTHER"
+        )
+        self.assertEqual(score_answer(conflicting, trial)["total"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

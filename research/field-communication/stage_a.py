@@ -17,6 +17,11 @@ class Trial:
 
 
 _ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+_KEYS = ("TARGET", "HEARTBEAT", "PROBE", "HOLD")
+_ASSIGNMENT = re.compile(
+    r"(?<![A-Z0-9_])(TARGET|HEARTBEAT|PROBE|HOLD)\s*=\s*([A-Z0-9_]+)(?![A-Z0-9_])",
+    flags=re.IGNORECASE,
+)
 
 
 def _digest(seed: int, namespace: str, counter: int = 0) -> bytes:
@@ -104,17 +109,24 @@ def truncate_utf8_bytes(text: str, max_bytes: int) -> str:
     return raw[:max_bytes].decode("utf-8", errors="ignore")
 
 
-def _has_pair(answer: str, key: str, value: str) -> bool:
-    pattern = rf"(?<![A-Z0-9_]){re.escape(key)}\s*=\s*{re.escape(value)}(?![A-Z0-9_])"
-    return re.search(pattern, answer, flags=re.IGNORECASE) is not None
+def _parsed_assignments(answer: str) -> dict[str, set[str]]:
+    parsed = {key: set() for key in _KEYS}
+    for key, value in _ASSIGNMENT.findall(answer):
+        parsed[key.upper()].add(value.upper())
+    return parsed
 
 
 def score_answer(answer: str, trial: Trial) -> dict[str, int]:
+    parsed = _parsed_assignments(answer)
+    expected = {
+        "TARGET": trial.target,
+        "HEARTBEAT": trial.heartbeat,
+        "PROBE": trial.probe,
+        "HOLD": trial.hold,
+    }
     scores = {
-        "target": int(_has_pair(answer, "TARGET", trial.target)),
-        "heartbeat": int(_has_pair(answer, "HEARTBEAT", trial.heartbeat)),
-        "probe": int(_has_pair(answer, "PROBE", trial.probe)),
-        "hold": int(_has_pair(answer, "HOLD", trial.hold)),
+        key.lower(): int(parsed[key] == {value.upper()})
+        for key, value in expected.items()
     }
     scores["total"] = sum(scores.values())
     return scores
