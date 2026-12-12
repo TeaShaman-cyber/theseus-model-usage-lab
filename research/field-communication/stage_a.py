@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import random
 import re
+from collections.abc import Iterable
 
 
 @dataclass(frozen=True)
@@ -49,23 +50,34 @@ def build_full_text(trial: Trial) -> str:
     )
 
 
-def corrupt_equal_bytes(text: str, seed: int) -> str:
-    rng = random.Random(seed)
-    out = list(text)
-    positions = [i for i, ch in enumerate(out) if ch.isascii() and ch.isalnum()]
-    values = [out[i] for i in positions]
-    if len(values) > 1:
-        shuffled = values[:]
-        for _ in range(8):
-            rng.shuffle(shuffled)
-            if shuffled != values:
-                break
-        if shuffled == values:
-            shuffled = values[1:] + values[:1]
-        for index, value in zip(positions, shuffled):
-            out[index] = value
+def _random_other(rng: random.Random, ch: str) -> str:
+    if "A" <= ch <= "Z":
+        alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    elif "a" <= ch <= "z":
+        alphabet = "abcdefghijklmnopqrstuvwxyz"
+    elif "0" <= ch <= "9":
+        alphabet = "0123456789"
+    else:
+        return ch
+    choices = alphabet.replace(ch, "")
+    return rng.choice(choices)
 
-    corrupted = "".join(out)
+
+def corrupt_equal_bytes(
+    text: str,
+    seed: int,
+    *,
+    forbidden: Iterable[str] = (),
+) -> str:
+    forbidden_values = tuple(value for value in forbidden if value)
+    for attempt in range(32):
+        rng = random.Random(seed + attempt * 1_000_003)
+        corrupted = "".join(_random_other(rng, ch) for ch in text)
+        if all(value not in corrupted for value in forbidden_values):
+            break
+    else:
+        raise ValueError("could not construct a clean corrupted control")
+
     if len(corrupted.encode("utf-8")) != len(text.encode("utf-8")):
         raise AssertionError("corruption must preserve UTF-8 byte budget")
     return corrupted

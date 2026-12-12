@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+import hashlib
 from typing import Any
 
 from stage_a import (
@@ -53,7 +54,11 @@ def run_trial(
         max_new_tokens=max_new_tokens,
     )
     capsule = truncate_utf8_bytes(capsule_raw, capsule_bytes)
-    corrupted = corrupt_equal_bytes(capsule, seed=trial.seed ^ 0x5EED)
+    corrupted = corrupt_equal_bytes(
+        capsule,
+        seed=trial.seed ^ 0x5EED,
+        forbidden=(trial.target, trial.heartbeat, trial.probe, trial.hold),
+    )
 
     payloads = {
         "no_channel": "",
@@ -67,7 +72,9 @@ def run_trial(
         prompt = build_agent_b_prompt(arm, trial.codeword, payload)
         answer = generate(prompt, max_new_tokens=max_new_tokens)
         arms[arm] = {
+            "payload": payload,
             "payload_bytes": len(payload.encode("utf-8")),
+            "payload_sha256": hashlib.sha256(payload.encode("utf-8")).hexdigest(),
             "answer": answer,
             "score": score_answer(answer, trial),
         }
@@ -76,6 +83,7 @@ def run_trial(
         "seed": trial.seed,
         "public_protocol_id": trial.codeword,
         "capsule_budget_bytes": capsule_bytes,
+        "capsule_raw": capsule_raw,
         "capsule_raw_bytes": len(capsule_raw.encode("utf-8")),
         "arms": arms,
     }

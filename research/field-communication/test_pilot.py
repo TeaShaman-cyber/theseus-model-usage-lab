@@ -52,6 +52,10 @@ class PilotTest(unittest.TestCase):
             result["arms"]["capsule"]["payload_bytes"],
             result["arms"]["corrupted_capsule"]["payload_bytes"],
         )
+        self.assertIn("payload", result["arms"]["capsule"])
+        self.assertIn("payload", result["arms"]["corrupted_capsule"])
+        for secret in (trial.target, trial.heartbeat, trial.probe, trial.hold):
+            self.assertNotIn(secret, result["arms"]["corrupted_capsule"]["payload"])
 
         b_prompts = [p for p in generator.calls if "AGENT_B_RECOVERY" in p]
         self.assertEqual(len(b_prompts), 4)

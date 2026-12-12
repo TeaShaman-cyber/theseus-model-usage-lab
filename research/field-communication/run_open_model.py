@@ -106,6 +106,11 @@ def main() -> int:
 
     receipt = {
         "schema": "theseus.field-communication.stage-a.v1",
+        "source": {
+            "git_sha": os.environ.get("GITHUB_SHA"),
+            "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        },
         "model": {
             "id": args.model,
             "requested_revision": args.revision,
