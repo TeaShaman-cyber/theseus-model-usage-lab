@@ -8,7 +8,7 @@ class RunnerContractTest(unittest.TestCase):
     def test_receipt_path_is_fixed_and_not_caller_controlled(self):
         self.assertEqual(
             receipt_output_path(),
-            Path("/tmp/theseus-field-stage-a.json"),
+            Path("research/field-communication/.stage-a.json"),
         )
 
 

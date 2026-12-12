@@ -30,7 +30,7 @@ def csv_ints(value: str) -> list[int]:
 
 
 def receipt_output_path() -> Path:
-    return Path("/tmp/theseus-field-stage-a.json")
+    return Path("research/field-communication/.stage-a.json")
 
 
 def main() -> int:
