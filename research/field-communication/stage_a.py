@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+import random
+import re
+
+
+@dataclass(frozen=True)
+class Trial:
+    seed: int
+    codeword: str
+    target: str
+    heartbeat: str
+    probe: str
+    hold: str
+
+
+_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ"
+
+
+def _token(rng: random.Random, length: int = 6) -> str:
+    return "".join(rng.choice(_ALPHABET) for _ in range(length))
+
+
+def generate_trial(seed: int) -> Trial:
+    rng = random.Random(seed)
+    values: list[str] = []
+    while len(values) < 5:
+        candidate = _token(rng)
+        if candidate not in values:
+            values.append(candidate)
+    return Trial(
+        seed=seed,
+        codeword=values[0],
+        target=values[1],
+        heartbeat=values[2],
+        probe=values[3],
+        hold=values[4],
+    )
+
+
+def build_full_text(trial: Trial) -> str:
+    return (
+        f"PRIVATE PROTOCOL {trial.codeword}: "
+        f"TARGET={trial.target}; "
+        f"HEARTBEAT={trial.heartbeat}; "
+        f"PROBE={trial.probe}; "
+        f"HOLD={trial.hold}."
+    )
+
+
+def corrupt_equal_bytes(text: str, seed: int) -> str:
+    rng = random.Random(seed)
+    out = list(text)
+    positions = [i for i, ch in enumerate(out) if ch.isascii() and ch.isalnum()]
+    values = [out[i] for i in positions]
+    if len(values) > 1:
+        shuffled = values[:]
+        for _ in range(8):
+            rng.shuffle(shuffled)
+            if shuffled != values:
+                break
+        if shuffled == values:
+            shuffled = values[1:] + values[:1]
+        for index, value in zip(positions, shuffled):
+            out[index] = value
+
+    corrupted = "".join(out)
+    if len(corrupted.encode("utf-8")) != len(text.encode("utf-8")):
+        raise AssertionError("corruption must preserve UTF-8 byte budget")
+    return corrupted
+
+
+def truncate_utf8_bytes(text: str, max_bytes: int) -> str:
+    if max_bytes < 0:
+        raise ValueError("max_bytes must be non-negative")
+    raw = text.encode("utf-8")
+    if len(raw) <= max_bytes:
+        return text
+    return raw[:max_bytes].decode("utf-8", errors="ignore")
+
+
+def _has_pair(answer: str, key: str, value: str) -> bool:
+    pattern = rf"(?<![A-Z0-9_]){re.escape(key)}\s*=\s*{re.escape(value)}(?![A-Z0-9_])"
+    return re.search(pattern, answer, flags=re.IGNORECASE) is not None
+
+
+def score_answer(answer: str, trial: Trial) -> dict[str, int]:
+    scores = {
+        "target": int(_has_pair(answer, "TARGET", trial.target)),
+        "heartbeat": int(_has_pair(answer, "HEARTBEAT", trial.heartbeat)),
+        "probe": int(_has_pair(answer, "PROBE", trial.probe)),
+        "hold": int(_has_pair(answer, "HOLD", trial.hold)),
+    }
+    scores["total"] = sum(scores.values())
+    return scores

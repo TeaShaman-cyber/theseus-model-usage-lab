@@ -1,0 +1,94 @@
+name: Field communication lab
+
+on:
+  pull_request:
+    paths:
+      - 'research/field-communication/**'
+      - '.github/workflows/field-communication.yml'
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Frozen open-weight HF model
+        required: true
+        default: Qwen/Qwen2.5-0.5B-Instruct
+      seeds:
+        description: Comma-separated deterministic seeds
+        required: true
+        default: '101,202'
+      capsule_bytes:
+        description: Comma-separated UTF-8 byte budgets
+        required: true
+        default: '32,96'
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s research/field-communication -p 'test_*.py'
+
+  stage-a-open-model:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bind ephemeral runner storage
+        run: |
+          echo "HF_HOME=$RUNNER_TEMP/field-hf" >> "$GITHUB_ENV"
+          echo "RECEIPT_DIR=$RUNNER_TEMP/field-receipt" >> "$GITHUB_ENV"
+          echo "VENV_DIR=$RUNNER_TEMP/field-venv" >> "$GITHUB_ENV"
+      - name: Resource gate
+        run: |
+          mkdir -p "$RECEIPT_DIR"
+          free -b | tee "$RECEIPT_DIR/memory-before.txt"
+          df -B1 "$RUNNER_TEMP" | tee "$RECEIPT_DIR/disk-before.txt"
+          python3 - <<'PY'
+          import os, shutil
+          assert shutil.disk_usage(os.environ["RUNNER_TEMP"]).free >= 8 * 1024**3
+          mem_kib = next(int(line.split()[1]) for line in open("/proc/meminfo") if line.startswith("MemAvailable:"))
+          assert mem_kib >= 8 * 1024**2
+          PY
+      - name: Pinned CPU environment
+        run: |
+          python3 -m venv "$VENV_DIR"
+          source "$VENV_DIR/bin/activate"
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          python -m pip install --no-cache-dir 'transformers==5.9.0'
+          python -m pip check
+          python -m pip freeze > "$RECEIPT_DIR/runtime.txt"
+      - name: Run Stage A pilot
+        run: |
+          source "$VENV_DIR/bin/activate"
+          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" \
+            python -B research/field-communication/run_open_model.py \
+              --model '${{ inputs.model }}' \
+              --seeds '${{ inputs.seeds }}' \
+              --capsule-bytes '${{ inputs.capsule_bytes }}' \
+              --max-new-tokens 64 \
+              --output "$RECEIPT_DIR/stage-a.json"
+          sha256sum "$RECEIPT_DIR/stage-a.json" > "$RECEIPT_DIR/SHA256SUMS"
+          free -b > "$RECEIPT_DIR/memory-after.txt"
+          df -B1 "$RUNNER_TEMP" > "$RECEIPT_DIR/disk-after.txt"
+      - name: Upload compact evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: field-stage-a-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/field-receipt
+          if-no-files-found: error
+          retention-days: 7

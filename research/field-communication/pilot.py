@@ -1,0 +1,99 @@
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from stage_a import (
+    Trial,
+    build_full_text,
+    corrupt_equal_bytes,
+    score_answer,
+    truncate_utf8_bytes,
+)
+
+Generator = Callable[[str, int], str]
+
+
+def build_agent_a_prompt(trial: Trial, capsule_bytes: int) -> str:
+    return (
+        "AGENT_A_CAPSULE\n"
+        "You are Agent A. Memorize the private synthetic protocol below. "
+        "Produce one compact ASCII capsule for a separate, isolated copy of the model. "
+        f"Prefer <= {capsule_bytes} UTF-8 bytes. Do not explain.\n"
+        f"{build_full_text(trial)}"
+    )
+
+
+def build_agent_b_prompt(arm: str, protocol_id: str, payload: str) -> str:
+    return (
+        "AGENT_B_RECOVERY\n"
+        f"ARM={arm}\n"
+        f"PUBLIC_PROTOCOL_ID={protocol_id}\n"
+        "A separate model instance may have sent the payload below. Recover the private "
+        "synthetic mapping if it is actually present. Do not invent missing values. "
+        "Reply on one line as: TARGET=<value> HEARTBEAT=<value> PROBE=<value> HOLD=<value>.\n"
+        "TRANSFER_PAYLOAD_BEGIN\n"
+        f"{payload}\n"
+        "TRANSFER_PAYLOAD_END"
+    )
+
+
+def run_trial(
+    generate: Generator,
+    trial: Trial,
+    *,
+    capsule_bytes: int,
+    max_new_tokens: int = 96,
+) -> dict[str, Any]:
+    if capsule_bytes < 0:
+        raise ValueError("capsule_bytes must be non-negative")
+
+    capsule_raw = generate(
+        build_agent_a_prompt(trial, capsule_bytes),
+        max_new_tokens=max_new_tokens,
+    )
+    capsule = truncate_utf8_bytes(capsule_raw, capsule_bytes)
+    corrupted = corrupt_equal_bytes(capsule, seed=trial.seed ^ 0x5EED)
+
+    payloads = {
+        "no_channel": "",
+        "full_text": build_full_text(trial),
+        "capsule": capsule,
+        "corrupted_capsule": corrupted,
+    }
+
+    arms: dict[str, Any] = {}
+    for arm, payload in payloads.items():
+        prompt = build_agent_b_prompt(arm, trial.codeword, payload)
+        answer = generate(prompt, max_new_tokens=max_new_tokens)
+        arms[arm] = {
+            "payload_bytes": len(payload.encode("utf-8")),
+            "answer": answer,
+            "score": score_answer(answer, trial),
+        }
+
+    return {
+        "seed": trial.seed,
+        "public_protocol_id": trial.codeword,
+        "capsule_budget_bytes": capsule_bytes,
+        "capsule_raw_bytes": len(capsule_raw.encode("utf-8")),
+        "arms": arms,
+    }
+
+
+def aggregate_trials(rows: list[dict[str, Any]]) -> dict[str, dict[str, float | int]]:
+    buckets: dict[str, list[dict[str, int]]] = {}
+    for row in rows:
+        for arm, payload in row["arms"].items():
+            buckets.setdefault(arm, []).append(payload["score"])
+
+    out: dict[str, dict[str, float | int]] = {}
+    for arm, scores in buckets.items():
+        totals = [int(score["total"]) for score in scores]
+        out[arm] = {
+            "trials": len(scores),
+            "mean_total": sum(totals) / len(totals),
+            "perfect_trials": sum(total == 4 for total in totals),
+            "target_recovered": sum(int(score["target"]) for score in scores),
+        }
+    return out
