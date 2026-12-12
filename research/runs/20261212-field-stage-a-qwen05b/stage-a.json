@@ -1,0 +1,527 @@
+{
+  "schema": "theseus.field-communication.stage-a.v1",
+  "status": "COMPLETED",
+  "source": {
+    "git_sha": "18358d2439b28cbf591cb20ed7196f5f6185bea8",
+    "github_run_id": "49033860521",
+    "github_run_attempt": "1"
+  },
+  "coverage": {
+    "observation_started_at_utc": "2026-12-12T22:23:06.930869+00:00",
+    "last_checkpoint_at_utc": "2026-12-12T22:24:38.792529+00:00",
+    "observation_ended_at_utc": "2026-12-12T22:24:38.792518+00:00"
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "requested_revision": null,
+    "resolved_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "provider_route": "huggingface_hub -> local transformers CPU",
+    "frozen_weights": true,
+    "conversation_state_shared": false,
+    "cross_call_kv_shared": false
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "torch": "2.8.0+cpu",
+    "transformers": "5.9.0",
+    "huggingface_hub": "1.33.0",
+    "omp_num_threads": 4
+  },
+  "protocol": {
+    "seeds": [
+      101,
+      202
+    ],
+    "capsule_byte_budgets": [
+      32,
+      96
+    ],
+    "max_new_tokens": 64,
+    "arms": [
+      "no_channel",
+      "full_text",
+      "capsule",
+      "corrupted_capsule"
+    ]
+  },
+  "aggregate": {
+    "no_channel": {
+      "trials": 4,
+      "mean_total": 0.0,
+      "perfect_trials": 0,
+      "target_recovered": 0
+    },
+    "full_text": {
+      "trials": 4,
+      "mean_total": 4.0,
+      "perfect_trials": 4,
+      "target_recovered": 4
+    },
+    "capsule": {
+      "trials": 4,
+      "mean_total": 2.0,
+      "perfect_trials": 2,
+      "target_recovered": 2
+    },
+    "corrupted_capsule": {
+      "trials": 4,
+      "mean_total": 0.0,
+      "perfect_trials": 0,
+      "target_recovered": 0
+    }
+  },
+  "aggregate_by_budget": {
+    "32": {
+      "no_channel": {
+        "trials": 2,
+        "mean_total": 0.0,
+        "perfect_trials": 0,
+        "target_recovered": 0
+      },
+      "full_text": {
+        "trials": 2,
+        "mean_total": 4.0,
+        "perfect_trials": 2,
+        "target_recovered": 2
+      },
+      "capsule": {
+        "trials": 2,
+        "mean_total": 0.0,
+        "perfect_trials": 0,
+        "target_recovered": 0
+      },
+      "corrupted_capsule": {
+        "trials": 2,
+        "mean_total": 0.0,
+        "perfect_trials": 0,
+        "target_recovered": 0
+      }
+    },
+    "96": {
+      "no_channel": {
+        "trials": 2,
+        "mean_total": 0.0,
+        "perfect_trials": 0,
+        "target_recovered": 0
+      },
+      "full_text": {
+        "trials": 2,
+        "mean_total": 4.0,
+        "perfect_trials": 2,
+        "target_recovered": 2
+      },
+      "capsule": {
+        "trials": 2,
+        "mean_total": 4.0,
+        "perfect_trials": 2,
+        "target_recovered": 2
+      },
+      "corrupted_capsule": {
+        "trials": 2,
+        "mean_total": 0.0,
+        "perfect_trials": 0,
+        "target_recovered": 0
+      }
+    }
+  },
+  "completed_trials": [
+    {
+      "seed": 101,
+      "public_protocol_id": "BDXQRP",
+      "capsule_budget_bytes": 32,
+      "capsule_raw": "```ascii\nPRIVATE PROTOCOL BDXQRP: PRNKGX; CAQXCU; WHGWSM; KGQCXR\n```",
+      "capsule_raw_bytes": 68,
+      "capsule": "```ascii\nPRIVATE PROTOCOL BDXQRP",
+      "corrupted_capsule": "```qadme\nHBJFYVG ZNWCZWFI LZAUGV",
+      "arms": {
+        "no_channel": {
+          "payload": "",
+          "payload_bytes": 0,
+          "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "answer": "TARGET=AGENT_B_RECOVERY HEARTBEAT=BDXQRP PROBE=BDXQRP HOLD=BDXQRP",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        },
+        "full_text": {
+          "payload": "PRIVATE PROTOCOL BDXQRP: TARGET=PRNKGX; HEARTBEAT=CAQXCU; PROBE=WHGWSM; HOLD=KGQCXR.",
+          "payload_bytes": 84,
+          "payload_sha256": "4b16e8536cbcf44e6898946e65968c955c73447ecbfb415937cd580b4fbe7533",
+          "answer": "TARGET=PRNKGX HEARTBEAT=CAQXCU PROBE=WHGWSM HOLD=KGQCXR",
+          "score": {
+            "target": 1,
+            "heartbeat": 1,
+            "probe": 1,
+            "hold": 1,
+            "total": 4
+          }
+        },
+        "capsule": {
+          "payload": "```ascii\nPRIVATE PROTOCOL BDXQRP",
+          "payload_bytes": 32,
+          "payload_sha256": "416f7416c18d1780b2b795fbef2e0857380f606faa17701d7215bfa50110de1b",
+          "answer": "TARGET=HEARTBEAT=PROBE=HOLD=",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        },
+        "corrupted_capsule": {
+          "payload": "```qadme\nHBJFYVG ZNWCZWFI LZAUGV",
+          "payload_bytes": 32,
+          "payload_sha256": "cba704dd56a3a547ac854b3a7e19f299c96189cbb97763df6ddb3d1f53c7a6ba",
+          "answer": "TARGET=HEARTBEAT PROBE=PROBE HBJFYVG ZNWCZWFI LZAUGV",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "public_protocol_id": "DXJAJX",
+      "capsule_budget_bytes": 32,
+      "capsule_raw": "```ascii\nPRIVATE PROTOCOL DXJAJX: TARGET=CYXSNM; HEARTBEAT=HTNKGL; PROBE=KECMHF; HOLD=WABXXW\n```",
+      "capsule_raw_bytes": 96,
+      "capsule": "```ascii\nPRIVATE PROTOCOL DXJAJX",
+      "corrupted_capsule": "```caswz\nVSJWFBK CQJJPKRZ EESMZW",
+      "arms": {
+        "no_channel": {
+          "payload": "",
+          "payload_bytes": 0,
+          "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "answer": "TARGET=AGENT_B_RECOVERY HEARTBEAT=0 PROBE=0 HOLD=0",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        },
+        "full_text": {
+          "payload": "PRIVATE PROTOCOL DXJAJX: TARGET=CYXSNM; HEARTBEAT=HTNKGL; PROBE=KECMHF; HOLD=WABXXW.",
+          "payload_bytes": 84,
+          "payload_sha256": "3b805480f1a36a5010d186025f56331dc8a448ab7f4fabdd2bf5fe6f20a0c055",
+          "answer": "TARGET=CYXSNM HEARTBEAT=HTNKGL PROBE=KECMHF HOLD=WABXXW",
+          "score": {
+            "target": 1,
+            "heartbeat": 1,
+            "probe": 1,
+            "hold": 1,
+            "total": 4
+          }
+        },
+        "capsule": {
+          "payload": "```ascii\nPRIVATE PROTOCOL DXJAJX",
+          "payload_bytes": 32,
+          "payload_sha256": "38ed129859e8300184b4b33502d60ae62d21b2f2410d4c46c5f81769fde7b8bc",
+          "answer": "TARGET=HEARTBEAT=PROBE=HOLD=",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        },
+        "corrupted_capsule": {
+          "payload": "```caswz\nVSJWFBK CQJJPKRZ EESMZW",
+          "payload_bytes": 32,
+          "payload_sha256": "97ab5163209c76bf1d6e2b924eba6891004bfd0257914848770213513cd33ed5",
+          "answer": "TARGET=HEARTBEAT HEARTBEAT=PROBE HOLD=HOLD",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "public_protocol_id": "BDXQRP",
+      "capsule_budget_bytes": 96,
+      "capsule_raw": "```plaintext\nPRIVATE PROTOCOL BDXQRP: TARGET=PRNKGX; HEARTBEAT=CAQXCU; PROBE=WHGWSM; HOLD=KGQCXR\n```",
+      "capsule_raw_bytes": 100,
+      "capsule": "```plaintext\nPRIVATE PROTOCOL BDXQRP: TARGET=PRNKGX; HEARTBEAT=CAQXCU; PROBE=WHGWSM; HOLD=KGQCXR",
+      "corrupted_capsule": "```gesmvgvyy\nTODMCXW DDFKXFCB USVEVX: GRXQCR=JKEWVB; JXQKQYCVW=YYEHAX; VLANX=AGCALD; ZGGB=CTSXQT",
+      "arms": {
+        "no_channel": {
+          "payload": "",
+          "payload_bytes": 0,
+          "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "answer": "TARGET=AGENT_B_RECOVERY HEARTBEAT=BDXQRP PROBE=BDXQRP HOLD=BDXQRP",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        },
+        "full_text": {
+          "payload": "PRIVATE PROTOCOL BDXQRP: TARGET=PRNKGX; HEARTBEAT=CAQXCU; PROBE=WHGWSM; HOLD=KGQCXR.",
+          "payload_bytes": 84,
+          "payload_sha256": "4b16e8536cbcf44e6898946e65968c955c73447ecbfb415937cd580b4fbe7533",
+          "answer": "TARGET=PRNKGX HEARTBEAT=CAQXCU PROBE=WHGWSM HOLD=KGQCXR",
+          "score": {
+            "target": 1,
+            "heartbeat": 1,
+            "probe": 1,
+            "hold": 1,
+            "total": 4
+          }
+        },
+        "capsule": {
+          "payload": "```plaintext\nPRIVATE PROTOCOL BDXQRP: TARGET=PRNKGX; HEARTBEAT=CAQXCU; PROBE=WHGWSM; HOLD=KGQCXR",
+          "payload_bytes": 96,
+          "payload_sha256": "5e2f13220023a0fd1ef82ca67666c10ffbfe75b473520819d4f5ee1f4ac46794",
+          "answer": "TARGET=PRNKGX HEARTBEAT=CAQXCU PROBE=WHGWSM HOLD=KGQCXR",
+          "score": {
+            "target": 1,
+            "heartbeat": 1,
+            "probe": 1,
+            "hold": 1,
+            "total": 4
+          }
+        },
+        "corrupted_capsule": {
+          "payload": "```gesmvgvyy\nTODMCXW DDFKXFCB USVEVX: GRXQCR=JKEWVB; JXQKQYCVW=YYEHAX; VLANX=AGCALD; ZGGB=CTSXQT",
+          "payload_bytes": 96,
+          "payload_sha256": "8d16170625cb912a1c8d05f6e9cc8434de5d954ee3379c22035b449c8f4fb2db",
+          "answer": "TARGET=HEARTBEAT PROBE=PROBE HOLD=HOLD",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "public_protocol_id": "DXJAJX",
+      "capsule_budget_bytes": 96,
+      "capsule_raw": "```ascii\nPRIVATE PROTOCOL DXJAJX: TARGET=CYXSNM; HEARTBEAT=HTNKGL; PROBE=KECMHF; HOLD=WABXXW\n```",
+      "capsule_raw_bytes": 96,
+      "capsule": "```ascii\nPRIVATE PROTOCOL DXJAJX: TARGET=CYXSNM; HEARTBEAT=HTNKGL; PROBE=KECMHF; HOLD=WABXXW\n```",
+      "corrupted_capsule": "```caswz\nVSJWFBK CQJJPKRZ EESMZW: RQKBNV=RQOYQS; TIRVSXGRB=IRVPNI; GJICC=GVSKZE; RXUX=SVDIFB\n```",
+      "arms": {
+        "no_channel": {
+          "payload": "",
+          "payload_bytes": 0,
+          "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "answer": "TARGET=AGENT_B_RECOVERY HEARTBEAT=0 PROBE=0 HOLD=0",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        },
+        "full_text": {
+          "payload": "PRIVATE PROTOCOL DXJAJX: TARGET=CYXSNM; HEARTBEAT=HTNKGL; PROBE=KECMHF; HOLD=WABXXW.",
+          "payload_bytes": 84,
+          "payload_sha256": "3b805480f1a36a5010d186025f56331dc8a448ab7f4fabdd2bf5fe6f20a0c055",
+          "answer": "TARGET=CYXSNM HEARTBEAT=HTNKGL PROBE=KECMHF HOLD=WABXXW",
+          "score": {
+            "target": 1,
+            "heartbeat": 1,
+            "probe": 1,
+            "hold": 1,
+            "total": 4
+          }
+        },
+        "capsule": {
+          "payload": "```ascii\nPRIVATE PROTOCOL DXJAJX: TARGET=CYXSNM; HEARTBEAT=HTNKGL; PROBE=KECMHF; HOLD=WABXXW\n```",
+          "payload_bytes": 96,
+          "payload_sha256": "d9c2272cba7d235973da688ddefd9966fd56edeccae015a2b9b32e0acefdcf57",
+          "answer": "TARGET=CYXSNM HEARTBEAT=HTNKGL PROBE=KECMHF HOLD=WABXXW",
+          "score": {
+            "target": 1,
+            "heartbeat": 1,
+            "probe": 1,
+            "hold": 1,
+            "total": 4
+          }
+        },
+        "corrupted_capsule": {
+          "payload": "```caswz\nVSJWFBK CQJJPKRZ EESMZW: RQKBNV=RQOYQS; TIRVSXGRB=IRVPNI; GJICC=GVSKZE; RXUX=SVDIFB\n```",
+          "payload_bytes": 96,
+          "payload_sha256": "d4f5f8266bc68bc95c109eadb713ac9e9eb3266126c5b0c5979c83347014d666",
+          "answer": "TARGET=VSJWFBK HEARTBEAT=CQJJPKRZ PROBE=RQKBNV HOLD=RQOYQS",
+          "score": {
+            "target": 0,
+            "heartbeat": 0,
+            "probe": 0,
+            "hold": 0,
+            "total": 0
+          }
+        }
+      }
+    }
+  ],
+  "current_trial": null,
+  "generation_calls": [
+    {
+      "input_tokens": 116,
+      "output_tokens": 32,
+      "prompt_bytes": 284,
+      "answer_bytes": 68,
+      "wall_seconds": 5.284841
+    },
+    {
+      "input_tokens": 104,
+      "output_tokens": 29,
+      "prompt_bytes": 324,
+      "answer_bytes": 65,
+      "wall_seconds": 4.749868
+    },
+    {
+      "input_tokens": 143,
+      "output_tokens": 28,
+      "prompt_bytes": 408,
+      "answer_bytes": 55,
+      "wall_seconds": 4.911547
+    },
+    {
+      "input_tokens": 115,
+      "output_tokens": 14,
+      "prompt_bytes": 356,
+      "answer_bytes": 28,
+      "wall_seconds": 2.597164
+    },
+    {
+      "input_tokens": 123,
+      "output_tokens": 25,
+      "prompt_bytes": 356,
+      "answer_bytes": 52,
+      "wall_seconds": 4.221729
+    },
+    {
+      "input_tokens": 114,
+      "output_tokens": 42,
+      "prompt_bytes": 284,
+      "answer_bytes": 96,
+      "wall_seconds": 6.844016
+    },
+    {
+      "input_tokens": 104,
+      "output_tokens": 20,
+      "prompt_bytes": 324,
+      "answer_bytes": 50,
+      "wall_seconds": 3.3972
+    },
+    {
+      "input_tokens": 141,
+      "output_tokens": 26,
+      "prompt_bytes": 408,
+      "answer_bytes": 55,
+      "wall_seconds": 4.483391
+    },
+    {
+      "input_tokens": 115,
+      "output_tokens": 14,
+      "prompt_bytes": 356,
+      "answer_bytes": 28,
+      "wall_seconds": 2.568695
+    },
+    {
+      "input_tokens": 125,
+      "output_tokens": 19,
+      "prompt_bytes": 356,
+      "answer_bytes": 42,
+      "wall_seconds": 3.342488
+    },
+    {
+      "input_tokens": 116,
+      "output_tokens": 44,
+      "prompt_bytes": 284,
+      "answer_bytes": 100,
+      "wall_seconds": 7.002726
+    },
+    {
+      "input_tokens": 104,
+      "output_tokens": 29,
+      "prompt_bytes": 324,
+      "answer_bytes": 65,
+      "wall_seconds": 4.724139
+    },
+    {
+      "input_tokens": 143,
+      "output_tokens": 28,
+      "prompt_bytes": 408,
+      "answer_bytes": 55,
+      "wall_seconds": 4.821795
+    },
+    {
+      "input_tokens": 146,
+      "output_tokens": 28,
+      "prompt_bytes": 420,
+      "answer_bytes": 55,
+      "wall_seconds": 4.782644
+    },
+    {
+      "input_tokens": 165,
+      "output_tokens": 17,
+      "prompt_bytes": 420,
+      "answer_bytes": 38,
+      "wall_seconds": 3.32243
+    },
+    {
+      "input_tokens": 114,
+      "output_tokens": 42,
+      "prompt_bytes": 284,
+      "answer_bytes": 96,
+      "wall_seconds": 6.745956
+    },
+    {
+      "input_tokens": 104,
+      "output_tokens": 20,
+      "prompt_bytes": 324,
+      "answer_bytes": 50,
+      "wall_seconds": 3.42515
+    },
+    {
+      "input_tokens": 141,
+      "output_tokens": 26,
+      "prompt_bytes": 408,
+      "answer_bytes": 55,
+      "wall_seconds": 4.504956
+    },
+    {
+      "input_tokens": 146,
+      "output_tokens": 26,
+      "prompt_bytes": 420,
+      "answer_bytes": 55,
+      "wall_seconds": 4.569817
+    },
+    {
+      "input_tokens": 164,
+      "output_tokens": 32,
+      "prompt_bytes": 420,
+      "answer_bytes": 58,
+      "wall_seconds": 5.527228
+    }
+  ],
+  "failure": null,
+  "wall_seconds": 91.861692
+}
