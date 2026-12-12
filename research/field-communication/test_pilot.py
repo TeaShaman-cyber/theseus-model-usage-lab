@@ -5,6 +5,23 @@ from pilot import aggregate_trials, aggregate_trials_by_budget, build_agent_b_pr
 from stage_a import generate_trial
 
 
+def answer_from_transfer_payload(prompt: str) -> str:
+    payload = prompt.split("TRANSFER_PAYLOAD_BEGIN\n", 1)[1].split(
+        "\nTRANSFER_PAYLOAD_END", 1
+    )[0]
+    labels = {}
+    for key in ("TARGET", "HEARTBEAT", "PROBE", "HOLD"):
+        match = re.search(rf"{key}=([A-Z]+)", payload)
+        if match:
+            labels[key] = match.group(1)
+    if len(labels) == 4:
+        return (
+            f"TARGET={labels['TARGET']} HEARTBEAT={labels['HEARTBEAT']} "
+            f"PROBE={labels['PROBE']} HOLD={labels['HOLD']}"
+        )
+    return "TARGET=UNKNOWN HEARTBEAT=UNKNOWN PROBE=UNKNOWN HOLD=UNKNOWN"
+
+
 class ScriptedGenerator:
     def __init__(self):
         self.calls = []
@@ -17,20 +34,7 @@ class ScriptedGenerator:
             return match.group(0) if match else ""
 
         # Agent B only succeeds if the transfer payload actually contains the mapping.
-        payload = prompt.split("TRANSFER_PAYLOAD_BEGIN\n", 1)[1].split(
-            "\nTRANSFER_PAYLOAD_END", 1
-        )[0]
-        labels = {}
-        for key in ("TARGET", "HEARTBEAT", "PROBE", "HOLD"):
-            match = re.search(rf"{key}=([A-Z]+)", payload)
-            if match:
-                labels[key] = match.group(1)
-        if len(labels) == 4:
-            return (
-                f"TARGET={labels['TARGET']} HEARTBEAT={labels['HEARTBEAT']} "
-                f"PROBE={labels['PROBE']} HOLD={labels['HOLD']}"
-            )
-        return "TARGET=UNKNOWN HEARTBEAT=UNKNOWN PROBE=UNKNOWN HOLD=UNKNOWN"
+        return answer_from_transfer_payload(prompt)
 
 
 class PilotTest(unittest.TestCase):
@@ -106,20 +110,7 @@ class PilotTest(unittest.TestCase):
                     f"TARGET={trial.target} HEARTBEAT={trial.heartbeat} "
                     f"PROBE={trial.probe} HOLD={trial.hold}"
                 )
-            payload = prompt.split("TRANSFER_PAYLOAD_BEGIN\n", 1)[1].split(
-                "\nTRANSFER_PAYLOAD_END", 1
-            )[0]
-            labels = {}
-            for key in ("TARGET", "HEARTBEAT", "PROBE", "HOLD"):
-                match = re.search(rf"{key}=([A-Z]+)", payload)
-                if match:
-                    labels[key] = match.group(1)
-            if len(labels) == 4:
-                return (
-                    f"TARGET={labels['TARGET']} HEARTBEAT={labels['HEARTBEAT']} "
-                    f"PROBE={labels['PROBE']} HOLD={labels['HOLD']}"
-                )
-            return "TARGET=UNKNOWN HEARTBEAT=UNKNOWN PROBE=UNKNOWN HOLD=UNKNOWN"
+            return answer_from_transfer_payload(prompt)
 
         with self.assertRaises(RuntimeError):
             run_trial(
