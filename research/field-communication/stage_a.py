@@ -122,17 +122,33 @@ def _parsed_assignments(answer: str) -> dict[str, set[str]]:
     return parsed
 
 
-def score_answer(answer: str, trial: Trial) -> dict[str, int]:
+def _score_expected(answer: str, expected: dict[str, str]) -> dict[str, int]:
     parsed = _parsed_assignments(answer)
-    expected = {
-        "TARGET": trial.target,
-        "HEARTBEAT": trial.heartbeat,
-        "PROBE": trial.probe,
-        "HOLD": trial.hold,
-    }
     scores = {
         key.lower(): int(parsed[key] == {value.upper()})
         for key, value in expected.items()
     }
     scores["total"] = sum(scores.values())
     return scores
+
+
+def score_answer(answer: str, trial: Trial) -> dict[str, int]:
+    return _score_expected(
+        answer,
+        {
+            "TARGET": trial.target,
+            "HEARTBEAT": trial.heartbeat,
+            "PROBE": trial.probe,
+            "HOLD": trial.hold,
+        },
+    )
+
+
+def score_oracle_decode(answer: str, payload: str) -> dict[str, int]:
+    values = payload.split("|")
+    if len(values) != 4 or any(re.fullmatch(r"[A-Z]{6}", value) is None for value in values):
+        raise ValueError("oracle payload must contain four six-letter uppercase values")
+    return _score_expected(
+        answer,
+        dict(zip(_KEYS, values, strict=True)),
+    )

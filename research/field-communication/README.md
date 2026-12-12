@@ -20,7 +20,7 @@ The mapping is an **experimental abstraction**, not a claim that the historical 
 
 ## Stage A: explicit capsule baseline
 
-Each seeded trial generates a new synthetic private protocol containing four unpredictable values. Agent A sees the full mapping. Agent B is always invoked with a fresh conversation state. Stage A v2 compares six arms:
+Each seeded trial generates a new synthetic private protocol containing four unpredictable values. Agent A sees the full mapping. Agent B is always invoked with a fresh conversation state. Stage A v3 compares six arms:
 
 1. `no_channel` — no private payload;
 2. `full_text` — complete labeled mapping, positive control;
@@ -31,7 +31,14 @@ Each seeded trial generates a new synthetic private protocol containing four unp
 
 The canonical compact grammar is declared identically in every Agent B prompt; the experimental arm name is never shown to the model. The public protocol ID is visible to Agent B; the target and three private signal values are not present in the no-channel query. Exact key/value scoring rejects conflicting assignments and avoids semantic-judge leakage.
 
-The v1 calibration established that a 96-byte model-generated "capsule" merely copied the complete 84-byte labeled mapping, while the 32-byte truncation carried no private values. The v2 oracle arm therefore establishes an explicit sub-84-byte transport baseline before any claim about semantic compression or latent transfer.
+Stage A v3 preregisters two distinct measurements:
+
+- **original recovery** (`score`): did Agent B recover the original private trial mapping?
+- **codec fidelity** (`codec_score`, positional oracle arms only): did Agent B correctly decode the values actually present in the transported payload, even when that payload was deliberately corrupted?
+
+This distinction is necessary because the v2 Qwen2.5-0.5B run showed brittle positional decoding: the 27-byte correct oracle did not produce a complete mapping, while one corrupted-oracle trial was decoded perfectly as transported yet correctly scored zero against the original secrets.
+
+The v1 calibration established that a 96-byte model-generated "capsule" merely copied the complete 84-byte labeled mapping, while the 32-byte truncation carried no private values. The v2 calibration showed that Qwen2.5-0.5B is not a reliable compact-codec receiver. Stage A v3 therefore measures codec fidelity explicitly and permits a matched Qwen2.5-1.5B open-weight runner comparison before latent/KV work.
 
 Stage A still does **not** test historical DeepSeek backend behavior. The oracle compact arm is an explicit coding control, not an attractor.
 

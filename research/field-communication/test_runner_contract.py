@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from run_open_model import STAGE_A_ARMS, STAGE_A_SCHEMA, receipt_output_path, utc_now_iso
+from run_open_model import STAGE_A_ARMS, STAGE_A_METRICS, STAGE_A_SCHEMA, receipt_output_path, utc_now_iso
 
 
 class RunnerContractTest(unittest.TestCase):
@@ -9,8 +9,8 @@ class RunnerContractTest(unittest.TestCase):
         stamp = utc_now_iso()
         self.assertTrue(stamp.endswith("+00:00"))
 
-    def test_stage_a_v2_protocol_declares_oracle_controls(self):
-        self.assertEqual(STAGE_A_SCHEMA, "theseus.field-communication.stage-a.v2")
+    def test_stage_a_v3_protocol_declares_oracle_controls(self):
+        self.assertEqual(STAGE_A_SCHEMA, "theseus.field-communication.stage-a.v3")
         self.assertEqual(
             STAGE_A_ARMS,
             (
@@ -21,6 +21,11 @@ class RunnerContractTest(unittest.TestCase):
                 "capsule",
                 "corrupted_capsule",
             ),
+        )
+
+        self.assertEqual(
+            set(STAGE_A_METRICS),
+            {"original_recovery", "codec_fidelity"},
         )
 
     def test_receipt_path_is_fixed_and_not_caller_controlled(self):

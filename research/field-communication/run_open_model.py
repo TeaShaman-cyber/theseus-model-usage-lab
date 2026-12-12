@@ -15,7 +15,7 @@ from pilot import aggregate_trials, aggregate_trials_by_budget, run_trial
 from stage_a import generate_trial
 
 
-STAGE_A_SCHEMA = "theseus.field-communication.stage-a.v2"
+STAGE_A_SCHEMA = "theseus.field-communication.stage-a.v3"
 STAGE_A_ARMS = (
     "no_channel",
     "full_text",
@@ -24,6 +24,17 @@ STAGE_A_ARMS = (
     "capsule",
     "corrupted_capsule",
 )
+
+
+STAGE_A_METRICS = {
+    "original_recovery": (
+        "score: exact recovery of the original private trial mapping"
+    ),
+    "codec_fidelity": (
+        "codec_score: for positional oracle arms only, exact decoding of the values "
+        "actually present in the transported payload, regardless of original truth"
+    ),
+}
 
 
 def parse_args() -> argparse.Namespace:
@@ -159,6 +170,7 @@ def main() -> int:
                 "capsule_byte_budgets": budgets,
                 "max_new_tokens": args.max_new_tokens,
                 "arms": list(STAGE_A_ARMS),
+                "metrics": STAGE_A_METRICS,
             },
             "aggregate": aggregate_trials(rows),
             "aggregate_by_budget": aggregate_trials_by_budget(rows),

@@ -65,7 +65,13 @@ class PilotTest(unittest.TestCase):
         self.assertEqual(result["arms"]["full_text"]["score"]["total"], 4)
         self.assertEqual(result["arms"]["oracle_compact"]["score"]["total"], 4)
         self.assertEqual(
+            result["arms"]["oracle_compact"]["codec_score"]["total"], 4
+        )
+        self.assertEqual(
             result["arms"]["corrupted_oracle_compact"]["score"]["total"], 0
+        )
+        self.assertEqual(
+            result["arms"]["corrupted_oracle_compact"]["codec_score"]["total"], 4
         )
         self.assertEqual(result["arms"]["capsule"]["score"]["total"], 4)
         self.assertEqual(result["arms"]["corrupted_capsule"]["score"]["total"], 0)
@@ -158,6 +164,27 @@ class PilotTest(unittest.TestCase):
         self.assertIn("full_text", last["arms"])
         self.assertNotIn("capsule", last["arms"])
         self.assertIsNotNone(last["capsule_raw"])
+
+    def test_aggregate_reports_codec_fidelity_separately(self):
+        rows = [
+            {"arms": {
+                "oracle_compact": {
+                    "score": {"target": 0, "heartbeat": 0, "probe": 0, "hold": 0, "total": 0},
+                    "codec_score": {"target": 1, "heartbeat": 1, "probe": 1, "hold": 1, "total": 4},
+                },
+            }},
+            {"arms": {
+                "oracle_compact": {
+                    "score": {"target": 0, "heartbeat": 0, "probe": 0, "hold": 0, "total": 0},
+                    "codec_score": {"target": 1, "heartbeat": 1, "probe": 0, "hold": 0, "total": 2},
+                },
+            }},
+        ]
+        agg = aggregate_trials(rows)
+        self.assertEqual(agg["oracle_compact"]["mean_total"], 0.0)
+        self.assertEqual(agg["oracle_compact"]["codec_trials"], 2)
+        self.assertEqual(agg["oracle_compact"]["codec_mean_total"], 3.0)
+        self.assertEqual(agg["oracle_compact"]["codec_perfect_trials"], 1)
 
     def test_aggregate_keeps_capsule_budgets_separate(self):
         rows = [
