@@ -9,6 +9,13 @@ def answer_from_transfer_payload(prompt: str) -> str:
     payload = prompt.split("TRANSFER_PAYLOAD_BEGIN\n", 1)[1].split(
         "\nTRANSFER_PAYLOAD_END", 1
     )[0]
+    compact = payload.split("|")
+    if len(compact) == 4 and all(re.fullmatch(r"[A-Z]{6}", value) for value in compact):
+        return (
+            f"TARGET={compact[0]} HEARTBEAT={compact[1]} "
+            f"PROBE={compact[2]} HOLD={compact[3]}"
+        )
+
     labels = {}
     for key in ("TARGET", "HEARTBEAT", "PROBE", "HOLD"):
         match = re.search(rf"{key}=([A-Z]+)", payload)
@@ -45,12 +52,28 @@ class PilotTest(unittest.TestCase):
 
         self.assertEqual(
             set(result["arms"]),
-            {"no_channel", "full_text", "capsule", "corrupted_capsule"},
+            {
+                "no_channel",
+                "full_text",
+                "oracle_compact",
+                "corrupted_oracle_compact",
+                "capsule",
+                "corrupted_capsule",
+            },
         )
         self.assertEqual(result["arms"]["no_channel"]["score"]["total"], 0)
         self.assertEqual(result["arms"]["full_text"]["score"]["total"], 4)
+        self.assertEqual(result["arms"]["oracle_compact"]["score"]["total"], 4)
+        self.assertEqual(
+            result["arms"]["corrupted_oracle_compact"]["score"]["total"], 0
+        )
         self.assertEqual(result["arms"]["capsule"]["score"]["total"], 4)
         self.assertEqual(result["arms"]["corrupted_capsule"]["score"]["total"], 0)
+        self.assertEqual(result["arms"]["oracle_compact"]["payload_bytes"], 27)
+        self.assertEqual(
+            result["arms"]["oracle_compact"]["payload_bytes"],
+            result["arms"]["corrupted_oracle_compact"]["payload_bytes"],
+        )
 
         self.assertEqual(
             result["arms"]["capsule"]["payload_bytes"],
@@ -62,7 +85,7 @@ class PilotTest(unittest.TestCase):
             self.assertNotIn(secret, result["arms"]["corrupted_capsule"]["payload"])
 
         b_prompts = [p for p in generator.calls if "AGENT_B_RECOVERY" in p]
-        self.assertEqual(len(b_prompts), 4)
+        self.assertEqual(len(b_prompts), 6)
         no_channel_prompt = next(
             p for p in b_prompts
             if "TRANSFER_PAYLOAD_BEGIN\n\nTRANSFER_PAYLOAD_END" in p
@@ -94,6 +117,10 @@ class PilotTest(unittest.TestCase):
         prompt = build_agent_b_prompt("PROTO1", "payload")
         self.assertNotIn("ARM=", prompt)
         self.assertIn("PUBLIC_PROTOCOL_ID=PROTO1", prompt)
+        self.assertIn(
+            "CANONICAL_COMPACT_ORDER=TARGET|HEARTBEAT|PROBE|HOLD",
+            prompt,
+        )
 
     def test_checkpoint_preserves_completed_arms_before_later_generation_failure(self):
         trial = generate_trial(55)

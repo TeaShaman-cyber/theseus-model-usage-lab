@@ -64,6 +64,12 @@ def build_full_text(trial: Trial) -> str:
     )
 
 
+def build_oracle_compact(trial: Trial) -> str:
+    return "|".join(
+        (trial.target, trial.heartbeat, trial.probe, trial.hold)
+    )
+
+
 def _deterministic_other(seed: int, attempt: int, index: int, ch: str) -> str:
     if "A" <= ch <= "Z":
         alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

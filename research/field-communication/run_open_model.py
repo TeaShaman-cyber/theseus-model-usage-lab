@@ -15,6 +15,17 @@ from pilot import aggregate_trials, aggregate_trials_by_budget, run_trial
 from stage_a import generate_trial
 
 
+STAGE_A_SCHEMA = "theseus.field-communication.stage-a.v2"
+STAGE_A_ARMS = (
+    "no_channel",
+    "full_text",
+    "oracle_compact",
+    "corrupted_oracle_compact",
+    "capsule",
+    "corrupted_capsule",
+)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
@@ -114,7 +125,7 @@ def main() -> int:
         failure: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         return {
-            "schema": "theseus.field-communication.stage-a.v1",
+            "schema": STAGE_A_SCHEMA,
             "status": status,
             "source": {
                 "git_sha": os.environ.get("GITHUB_SHA"),
@@ -147,12 +158,7 @@ def main() -> int:
                 "seeds": seeds,
                 "capsule_byte_budgets": budgets,
                 "max_new_tokens": args.max_new_tokens,
-                "arms": [
-                    "no_channel",
-                    "full_text",
-                    "capsule",
-                    "corrupted_capsule",
-                ],
+                "arms": list(STAGE_A_ARMS),
             },
             "aggregate": aggregate_trials(rows),
             "aggregate_by_budget": aggregate_trials_by_budget(rows),
