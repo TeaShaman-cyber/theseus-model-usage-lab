@@ -81,16 +81,27 @@ jobs:
           FIELD_CAPSULE_BYTES: ${{ inputs.capsule_bytes }}
         run: |
           source "$VENV_DIR/bin/activate"
+          set +e
           /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" \
             python -B research/field-communication/run_open_model.py \
               --model "$FIELD_MODEL" \
               --seeds "$FIELD_SEEDS" \
               --capsule-bytes "$FIELD_CAPSULE_BYTES" \
               --max-new-tokens 64
-          mv research/field-communication/.stage-a.json "$RECEIPT_DIR/stage-a.json"
-          sha256sum "$RECEIPT_DIR/stage-a.json" > "$RECEIPT_DIR/SHA256SUMS"
+          status=$?
+          set -e
+
+          if [ -f research/field-communication/.stage-a.json ]; then
+            mv research/field-communication/.stage-a.json "$RECEIPT_DIR/stage-a.json"
+            (cd "$RECEIPT_DIR" && sha256sum stage-a.json > SHA256SUMS)
+          elif [ "$status" -eq 0 ]; then
+            echo "runner exited successfully without a Stage A receipt" >&2
+            status=1
+          fi
+
           free -b > "$RECEIPT_DIR/memory-after.txt"
           df -B1 "$RUNNER_TEMP" > "$RECEIPT_DIR/disk-after.txt"
+          exit "$status"
       - name: Upload compact evidence only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

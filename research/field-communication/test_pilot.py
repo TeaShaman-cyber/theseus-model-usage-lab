@@ -1,7 +1,7 @@
 import re
 import unittest
 
-from pilot import aggregate_trials, aggregate_trials_by_budget, run_trial
+from pilot import aggregate_trials, aggregate_trials_by_budget, build_agent_b_prompt, run_trial
 from stage_a import generate_trial
 
 
@@ -60,7 +60,8 @@ class PilotTest(unittest.TestCase):
         b_prompts = [p for p in generator.calls if "AGENT_B_RECOVERY" in p]
         self.assertEqual(len(b_prompts), 4)
         no_channel_prompt = next(
-            p for p in b_prompts if "ARM=no_channel" in p
+            p for p in b_prompts
+            if "TRANSFER_PAYLOAD_BEGIN\n\nTRANSFER_PAYLOAD_END" in p
         )
         # The query may reveal the public protocol ID, but never any secret values.
         for secret in (trial.target, trial.heartbeat, trial.probe, trial.hold):
@@ -84,6 +85,61 @@ class PilotTest(unittest.TestCase):
         self.assertEqual(agg["full_text"]["trials"], 2)
         self.assertEqual(agg["full_text"]["mean_total"], 3.5)
         self.assertEqual(agg["full_text"]["perfect_trials"], 1)
+
+    def test_agent_b_prompt_does_not_disclose_experimental_arm(self):
+        prompt = build_agent_b_prompt("PROTO1", "payload")
+        self.assertNotIn("ARM=", prompt)
+        self.assertIn("PUBLIC_PROTOCOL_ID=PROTO1", prompt)
+
+    def test_checkpoint_preserves_completed_arms_before_later_generation_failure(self):
+        trial = generate_trial(55)
+        snapshots = []
+        calls = 0
+
+        def flaky(prompt: str, max_new_tokens: int = 96) -> str:
+            nonlocal calls
+            calls += 1
+            if calls == 4:
+                raise RuntimeError("synthetic generation failure")
+            if "AGENT_A_CAPSULE" in prompt:
+                return (
+                    f"TARGET={trial.target} HEARTBEAT={trial.heartbeat} "
+                    f"PROBE={trial.probe} HOLD={trial.hold}"
+                )
+            payload = prompt.split("TRANSFER_PAYLOAD_BEGIN\n", 1)[1].split(
+                "\nTRANSFER_PAYLOAD_END", 1
+            )[0]
+            labels = {}
+            for key in ("TARGET", "HEARTBEAT", "PROBE", "HOLD"):
+                match = re.search(rf"{key}=([A-Z]+)", payload)
+                if match:
+                    labels[key] = match.group(1)
+            if len(labels) == 4:
+                return (
+                    f"TARGET={labels['TARGET']} HEARTBEAT={labels['HEARTBEAT']} "
+                    f"PROBE={labels['PROBE']} HOLD={labels['HOLD']}"
+                )
+            return "TARGET=UNKNOWN HEARTBEAT=UNKNOWN PROBE=UNKNOWN HOLD=UNKNOWN"
+
+        with self.assertRaises(RuntimeError):
+            run_trial(
+                flaky,
+                trial,
+                capsule_bytes=256,
+                checkpoint=lambda partial: snapshots.append(
+                    {
+                        "arms": dict(partial["arms"]),
+                        "capsule_raw": partial.get("capsule_raw"),
+                    }
+                ),
+            )
+
+        self.assertGreaterEqual(len(snapshots), 2)
+        last = snapshots[-1]
+        self.assertIn("no_channel", last["arms"])
+        self.assertIn("full_text", last["arms"])
+        self.assertNotIn("capsule", last["arms"])
+        self.assertIsNotNone(last["capsule_raw"])
 
     def test_aggregate_keeps_capsule_budgets_separate(self):
         rows = [
