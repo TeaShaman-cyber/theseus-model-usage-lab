@@ -7,6 +7,7 @@ from typing import Any
 from stage_a import (
     Trial,
     build_full_text,
+    build_oracle_compact,
     corrupt_equal_bytes,
     score_answer,
     truncate_utf8_bytes,
@@ -30,8 +31,11 @@ def build_agent_b_prompt(protocol_id: str, payload: str) -> str:
     return (
         "AGENT_B_RECOVERY\n"
         f"PUBLIC_PROTOCOL_ID={protocol_id}\n"
-        "A separate model instance may have sent the payload below. Recover the private "
-        "synthetic mapping if it is actually present. Do not invent missing values. "
+        "CANONICAL_COMPACT_ORDER=TARGET|HEARTBEAT|PROBE|HOLD\n"
+        "A separate model instance may have sent the payload below. It may be a labeled "
+        "mapping or four pipe-separated values in the canonical compact order above. "
+        "Recover the private synthetic mapping if it is actually present. "
+        "Do not invent missing values. "
         "Reply on one line as: TARGET=<value> HEARTBEAT=<value> PROBE=<value> HOLD=<value>.\n"
         "TRANSFER_PAYLOAD_BEGIN\n"
         f"{payload}\n"
@@ -58,6 +62,8 @@ def run_trial(
         "capsule_raw_bytes": None,
         "capsule": None,
         "corrupted_capsule": None,
+        "oracle_compact": None,
+        "corrupted_oracle_compact": None,
         "arms": {},
     }
 
@@ -71,12 +77,20 @@ def run_trial(
         seed=trial.seed ^ 0x5EED,
         forbidden=(trial.target, trial.heartbeat, trial.probe, trial.hold),
     )
+    oracle_compact = build_oracle_compact(trial)
+    corrupted_oracle_compact = corrupt_equal_bytes(
+        oracle_compact,
+        seed=trial.seed ^ 0x0A11CE,
+        forbidden=(trial.target, trial.heartbeat, trial.probe, trial.hold),
+    )
     result.update(
         {
             "capsule_raw": capsule_raw,
             "capsule_raw_bytes": len(capsule_raw.encode("utf-8")),
             "capsule": capsule,
             "corrupted_capsule": corrupted,
+            "oracle_compact": oracle_compact,
+            "corrupted_oracle_compact": corrupted_oracle_compact,
         }
     )
     if checkpoint is not None:
@@ -85,6 +99,8 @@ def run_trial(
     payloads = {
         "no_channel": "",
         "full_text": build_full_text(trial),
+        "oracle_compact": oracle_compact,
+        "corrupted_oracle_compact": corrupted_oracle_compact,
         "capsule": capsule,
         "corrupted_capsule": corrupted,
     }

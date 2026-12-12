@@ -3,6 +3,7 @@ import unittest
 from stage_a import (
     Trial,
     build_full_text,
+    build_oracle_compact,
     corrupt_equal_bytes,
     generate_trial,
     score_answer,
@@ -18,6 +19,19 @@ class StageATest(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertNotEqual(a, c)
         self.assertEqual(len({a.heartbeat, a.probe, a.hold, a.target}), 4)
+
+    def test_oracle_compact_is_27_bytes_and_preserves_canonical_order(self):
+        trial = Trial(
+            seed=1,
+            codeword="VELTRI",
+            target="NOKSAA",
+            heartbeat="QAMUAA",
+            probe="ZERIAA",
+            hold="PLOVAA",
+        )
+        payload = build_oracle_compact(trial)
+        self.assertEqual(payload, "NOKSAA|QAMUAA|ZERIAA|PLOVAA")
+        self.assertEqual(len(payload.encode("utf-8")), 27)
 
     def test_full_text_exposes_exact_private_mapping(self):
         trial = Trial(

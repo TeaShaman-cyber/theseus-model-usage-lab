@@ -20,16 +20,20 @@ The mapping is an **experimental abstraction**, not a claim that the historical 
 
 ## Stage A: explicit capsule baseline
 
-Each seeded trial generates a new synthetic private protocol containing four unpredictable values. Agent A sees the full mapping. Agent B is always invoked with a fresh conversation state. Four arms are compared:
+Each seeded trial generates a new synthetic private protocol containing four unpredictable values. Agent A sees the full mapping. Agent B is always invoked with a fresh conversation state. Stage A v2 compares six arms:
 
 1. `no_channel` — no private payload;
-2. `full_text` — complete mapping, positive control;
-3. `capsule` — Agent A output truncated to a fixed UTF-8 byte budget;
-4. `corrupted_capsule` — deterministic corruption of the same capsule with the **same byte length**.
+2. `full_text` — complete labeled mapping, positive control;
+3. `oracle_compact` — the four private six-character values in the declared canonical order `TARGET|HEARTBEAT|PROBE|HOLD`, separated only by `|` (27 UTF-8 bytes);
+4. `corrupted_oracle_compact` — same-byte negative control for the oracle compact payload;
+5. `capsule` — Agent A output truncated to a fixed UTF-8 byte budget;
+6. `corrupted_capsule` — deterministic corruption of the same model-generated capsule with the **same byte length**.
 
-The public protocol ID is visible to Agent B; the target and three private signal values are not present in the no-channel query. Exact key/value scoring avoids semantic-judge leakage.
+The canonical compact grammar is declared identically in every Agent B prompt; the experimental arm name is never shown to the model. The public protocol ID is visible to Agent B; the target and three private signal values are not present in the no-channel query. Exact key/value scoring rejects conflicting assignments and avoids semantic-judge leakage.
 
-This first checkpoint tests measurement integrity and whether a tiny frozen model can use a compact explicit capsule. It does **not** test latent communication or historical DeepSeek backend behavior.
+The v1 calibration established that a 96-byte model-generated "capsule" merely copied the complete 84-byte labeled mapping, while the 32-byte truncation carried no private values. The v2 oracle arm therefore establishes an explicit sub-84-byte transport baseline before any claim about semantic compression or latent transfer.
+
+Stage A still does **not** test historical DeepSeek backend behavior. The oracle compact arm is an explicit coding control, not an attractor.
 
 ## Stage B: latent transfer (not implemented yet)
 
