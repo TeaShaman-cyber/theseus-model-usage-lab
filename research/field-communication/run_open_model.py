@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seeds", default="101,202")
     parser.add_argument("--capsule-bytes", default="32,96")
     parser.add_argument("--max-new-tokens", type=int, default=64)
-    parser.add_argument("--output", required=True)
     return parser.parse_args()
 
 
@@ -28,6 +28,13 @@ def csv_ints(value: str) -> list[int]:
     if not out:
         raise ValueError("at least one integer is required")
     return out
+
+
+def receipt_output_path(environ: Mapping[str, str]) -> Path:
+    root = environ.get("RECEIPT_DIR")
+    if not root:
+        raise RuntimeError("RECEIPT_DIR is required")
+    return Path(root) / "stage-a.json"
 
 
 def main() -> int:
@@ -56,7 +63,7 @@ def main() -> int:
         args.model,
         revision=resolved_revision,
         trust_remote_code=False,
-        torch_dtype=torch.float32,
+        dtype=torch.float32,
     )
     model.eval()
 
@@ -144,7 +151,7 @@ def main() -> int:
         "wall_seconds": round(time.monotonic() - started, 6),
     }
 
-    output_path = Path(args.output)
+    output_path = receipt_output_path(os.environ)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = output_path.with_suffix(output_path.suffix + ".tmp")
     tmp.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")

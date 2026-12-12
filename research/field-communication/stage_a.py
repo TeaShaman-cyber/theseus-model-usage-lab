@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-import random
+import hashlib
 import re
 from collections.abc import Iterable
 
@@ -19,17 +19,26 @@ class Trial:
 _ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ"
 
 
-def _token(rng: random.Random, length: int = 6) -> str:
-    return "".join(rng.choice(_ALPHABET) for _ in range(length))
+def _digest(seed: int, namespace: str, counter: int = 0) -> bytes:
+    material = f"{seed}:{namespace}:{counter}".encode("utf-8")
+    return hashlib.sha256(material).digest()
+
+
+def _token(seed: int, namespace: str, length: int = 6) -> str:
+    data = _digest(seed, namespace)
+    return "".join(_ALPHABET[byte % len(_ALPHABET)] for byte in data[:length])
 
 
 def generate_trial(seed: int) -> Trial:
-    rng = random.Random(seed)
     values: list[str] = []
-    while len(values) < 5:
-        candidate = _token(rng)
-        if candidate not in values:
-            values.append(candidate)
+    for slot in ("codeword", "target", "heartbeat", "probe", "hold"):
+        counter = 0
+        while True:
+            candidate = _token(seed, f"{slot}:{counter}")
+            if candidate not in values:
+                values.append(candidate)
+                break
+            counter += 1
     return Trial(
         seed=seed,
         codeword=values[0],
@@ -50,7 +59,7 @@ def build_full_text(trial: Trial) -> str:
     )
 
 
-def _random_other(rng: random.Random, ch: str) -> str:
+def _deterministic_other(seed: int, attempt: int, index: int, ch: str) -> str:
     if "A" <= ch <= "Z":
         alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     elif "a" <= ch <= "z":
@@ -60,7 +69,8 @@ def _random_other(rng: random.Random, ch: str) -> str:
     else:
         return ch
     choices = alphabet.replace(ch, "")
-    return rng.choice(choices)
+    byte = _digest(seed, f"corrupt:{attempt}:{index}:{ord(ch)}")[0]
+    return choices[byte % len(choices)]
 
 
 def corrupt_equal_bytes(
@@ -71,8 +81,10 @@ def corrupt_equal_bytes(
 ) -> str:
     forbidden_values = tuple(value for value in forbidden if value)
     for attempt in range(32):
-        rng = random.Random(seed + attempt * 1_000_003)
-        corrupted = "".join(_random_other(rng, ch) for ch in text)
+        corrupted = "".join(
+            _deterministic_other(seed, attempt, index, ch)
+            for index, ch in enumerate(text)
+        )
         if all(value not in corrupted for value in forbidden_values):
             break
     else:

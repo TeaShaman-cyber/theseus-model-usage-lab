@@ -10,6 +10,9 @@ on:
       model:
         description: Frozen open-weight HF model
         required: true
+        type: choice
+        options:
+          - Qwen/Qwen2.5-0.5B-Instruct
         default: Qwen/Qwen2.5-0.5B-Instruct
       seeds:
         description: Comma-separated deterministic seeds
@@ -67,20 +70,23 @@ jobs:
         run: |
           python3 -m venv "$VENV_DIR"
           source "$VENV_DIR/bin/activate"
-          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
-          python -m pip install --no-cache-dir 'transformers==5.9.0'
+          python -m pip install --no-cache-dir --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          python -m pip install --no-cache-dir --only-binary=:all: 'transformers==5.9.0'
           python -m pip check
           python -m pip freeze > "$RECEIPT_DIR/runtime.txt"
       - name: Run Stage A pilot
+        env:
+          FIELD_MODEL: ${{ inputs.model }}
+          FIELD_SEEDS: ${{ inputs.seeds }}
+          FIELD_CAPSULE_BYTES: ${{ inputs.capsule_bytes }}
         run: |
           source "$VENV_DIR/bin/activate"
           /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" \
             python -B research/field-communication/run_open_model.py \
-              --model '${{ inputs.model }}' \
-              --seeds '${{ inputs.seeds }}' \
-              --capsule-bytes '${{ inputs.capsule_bytes }}' \
-              --max-new-tokens 64 \
-              --output "$RECEIPT_DIR/stage-a.json"
+              --model "$FIELD_MODEL" \
+              --seeds "$FIELD_SEEDS" \
+              --capsule-bytes "$FIELD_CAPSULE_BYTES" \
+              --max-new-tokens 64
           sha256sum "$RECEIPT_DIR/stage-a.json" > "$RECEIPT_DIR/SHA256SUMS"
           free -b > "$RECEIPT_DIR/memory-after.txt"
           df -B1 "$RUNNER_TEMP" > "$RECEIPT_DIR/disk-after.txt"
