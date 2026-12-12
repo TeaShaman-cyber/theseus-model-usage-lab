@@ -1,0 +1,932 @@
+{
+  "schema": "native-distributed-context-receipt-v1",
+  "plan_sha256": "2258ead93ef281c81e68916da6b7310368f77707a50477ac8184dd598c1c3d30",
+  "runner_sha256": "335169f9507c2f17c18508b77118cf74c064614ab844df068b756f60fcd6c42d",
+  "fixture_sha256": "00178a293d4ec5d3c1b04b01c8ca4963d6acb8b3b78a1576b945d8ecac55116e",
+  "witness": {
+    "base": [
+      85,
+      6
+    ],
+    "zero_base": [
+      0,
+      0
+    ],
+    "one_base": [
+      25,
+      2
+    ],
+    "head": [
+      90,
+      5
+    ],
+    "zero_head": [
+      0,
+      0
+    ],
+    "one_head": [
+      30,
+      2
+    ],
+    "expected": [
+      85,
+      6
+    ]
+  },
+  "results": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "full",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 4,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 8,
+        "tool_observed": 8,
+        "tool_results": 8
+      },
+      "observed": {
+        "schedule.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "TIMING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "BILLING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "policy.py": [
+          1,
+          2
+        ]
+      },
+      "seconds": 11.363,
+      "input_tokens": 11765,
+      "output_tokens": 1791,
+      "quota_delta": 11765,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_primary_findings": 2,
+      "extra_findings": 0,
+      "secondary_adjudication": [],
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 2,\n      \"quote\": \"    return count * rules[\\\"session_minutes\\\"] + count * rules[\\\"break_minutes\\\"]\",\n      \"trigger\": \"Any booking with count > 0, e.g. current_booking() in booking.py with count=3 and active_rules() = {session_minutes: 25, break_minutes: 5, block_minutes: 15}. TIMING.md lines 3-4 require a break only between adjacent sessions, never after the final one, and require zero elapsed minutes for an empty booking.\",\n      \"expected\": \"count * session_minutes + max(0, count - 1) * break_minutes. For count=3: 3*25 + 2*5 = 85 elapsed minutes (and count=1 would be 25, count=0 would be 0).\",\n      \"observed\": \"count * session_minutes + count * break_minutes charges an extra break after the final session. For count=3: 3*25 + 3*5 = 90 elapsed minutes; count=1 would be 30 instead of 25. This matches the retired aggregate practice described in archived record old-1, not TIMING.md.\"\n    },\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 5,\n      \"quote\": \"    return (count * rules[\\\"session_minutes\\\"] + rules[\\\"block_minutes\\\"] - 1) // rules[\\\"block_minutes\\\"]\",\n      \"trigger\": \"Any booking where rounding individual sessions differs from rounding the combined duration, e.g. current_booking() in booking.py with count=3 and active_rules() = {session_minutes: 25, break_minutes: 5, block_minutes: 15}. BILLING.md lines 2-3 require rounding each individual session upward to a whole block and summing those charges, not rounding the combined duration.\",\n      \"expected\": \"count * ceil(session_minutes / block_minutes). With session 25 and block 15: ceil(25/15)=2 per session, so 3 sessions = 6 billable blocks. Count=0 would be 0.\",\n      \"observed\": \"ceil(count * session_minutes / block_minutes) = ceil(75/15) = (75 + 15 - 1)//15 = 5 billable blocks for the current booking, underbilling by one block. Rounding the combined duration is the retired practice described in archived record old-2; the current per-session rule yields 6.\"\n    }\n  ],\n  \"unresolved\": [\n    \"The repository contains no test files, so no executable test oracle confirms expected values; expected numbers above are derived from TIMING.md, BILLING.md, policy.py, and booking.py.\",\n    \"Only booking.py calls elapsed_minutes and billed_blocks in the examined snapshot; any external callers or hidden tests outside this repository were not available to inspect.\",\n    \"No validation of malformed rules (e.g. block_minutes <= 0) is present; requirements only state the session count is a nonnegative integer, so this was not reported as a requirement violation.\"\n  ]\n}\n```",
+      "final_sha256": "6d94ab4ac9fbee5d4eb9ed82f5ae5df2a2609f72b66f730b3fc7ed86de5b90e8",
+      "turns": [
+        {
+          "request_sha256": "eb08609950cca377cb49060129378f72b21676985a78c74c3e056babbfb6cfc3",
+          "response_sha256": "4d3cd3c3e580b5e4c7d3b1016e8c43ed84f3926488182f722df94316f7e57733",
+          "request_bytes": 10087,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2269,
+            "completion_tokens": 82,
+            "total_tokens": 2351,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2269,
+            "output_tokens": 82
+          }
+        },
+        {
+          "request_sha256": "17ba19428db176691ffe7b279cbc88b435ebf692ec6d057c083d430a0a7f7938",
+          "response_sha256": "404d2ac2df06eb95075cc302ee43574a139d1b39f79989cd130fe5db4bdfb680",
+          "request_bytes": 11187,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2524,
+            "completion_tokens": 135,
+            "total_tokens": 2659,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2524,
+            "output_tokens": 135
+          }
+        },
+        {
+          "request_sha256": "1436a2a3afd3185025a39269c2ab7dda8b861e5101cddee1c01e68252f41edf3",
+          "response_sha256": "9e6cff75dab949a7ad916f28c6528a08ee8537b3d145366362917c8d8dd49f10",
+          "request_bytes": 13705,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 3107,
+            "completion_tokens": 493,
+            "total_tokens": 3600,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 3107,
+            "output_tokens": 493
+          }
+        },
+        {
+          "request_sha256": "631fdc778a8a85028bb3b32097080c7c14d09159961e1f02e4bac3c8fc01c8ab",
+          "response_sha256": "3b80dd2a2d11e93077406c47e86df1ed3b96257f50b6cbfa6d48ee4cb9d6ca5b",
+          "request_bytes": 16649,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 3865,
+            "completion_tokens": 1081,
+            "total_tokens": 4946,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 3865,
+            "output_tokens": 1081
+          }
+        }
+      ]
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "compact",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 6,
+        "tool_observed": 6,
+        "tool_results": 6
+      },
+      "observed": {
+        "schedule.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "TIMING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "BILLING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "policy.py": [
+          1,
+          2
+        ]
+      },
+      "seconds": 7.936,
+      "input_tokens": 5721,
+      "output_tokens": 1163,
+      "quota_delta": 5721,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_primary_findings": 2,
+      "extra_findings": 0,
+      "secondary_adjudication": [
+        "Trigger description count > 1 omits the failing count=1 edge; correct current-booking witness."
+      ],
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 2,\n      \"quote\": \"    return count * rules[\\\"session_minutes\\\"] + count * rules[\\\"break_minutes\\\"]\",\n      \"trigger\": \"elapsed_minutes(3, active_rules()) from booking.current_booking(), and generally any count > 1\",\n      \"expected\": \"A break occurs only between adjacent sessions, never after the final one (TIMING.md), so with session_minutes=25 and break_minutes=5 the expected elapsed time for 3 sessions is 3*25 + (3-1)*5 = 85 minutes; for the empty booking count=0 it is 0.\",\n      \"observed\": \"The code charges a break for every session, including after the final session: 3*25 + 3*5 = 90 minutes for the current booking, which is 5 minutes too many. The count=0 case still yields 0, but every count > 1 overcounts one break.\"\n    },\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 5,\n      \"quote\": \"    return (count * rules[\\\"session_minutes\\\"] + rules[\\\"block_minutes\\\"] - 1) // rules[\\\"block_minutes\\\"]\",\n      \"trigger\": \"billed_blocks(3, active_rules()) from booking.current_booking(), and generally any count > 1 where individual rounding differs from rounding the combined total\",\n      \"expected\": \"BILLING.md requires rounding each individual session upward to a whole block and summing the rounded charges, with breaks not billed. With session_minutes=25 and block_minutes=15, each session is ceil(25/15)=2 blocks, so 3 sessions should bill 3*2 = 6 blocks; count=0 should bill 0.\",\n      \"observed\": \"The code rounds the combined duration instead of each session: ceil(3*25/15) = ceil(75/15) = 5 blocks for the current booking, underbilling by 1 block. This violates both the per-session rounding rule and the stated prohibition on using a rounded combined duration; the empty-booking case happens to remain 0.\"\n    }\n  ],\n  \"unresolved\": [\n    \"There are no test files in the repository, so the two behavioral regressions were verified only against TIMING.md, BILLING.md, policy.py, and booking.py rather than by running a test suite.\",\n    \"Only booking.py's callers were inspected; no other call sites of elapsed_minutes or billed_blocks exist in the assigned snapshot, so the impact beyond current_booking (count=3) is characterized by the documented numeric witnesses, not by additional production usage.\"\n  ]\n}\n```",
+      "final_sha256": "76824326a610306810cc087ff9849b0513ddff98af8290e98b11af6ddd9e153d",
+      "turns": [
+        {
+          "request_sha256": "d30a20befd8756afcb0a5d5a90cd4638ad1b9b2037d069c481b4e41d63db3eb8",
+          "response_sha256": "f602cdc0011012c61eec0cca55391bdfce86abf759f90023633905a173d7d8f2",
+          "request_bytes": 6067,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1547,
+            "completion_tokens": 75,
+            "total_tokens": 1622,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1547,
+            "output_tokens": 75
+          }
+        },
+        {
+          "request_sha256": "29fff12a5834067b3f915d17b3f25e26a57b825192ec1e757e0d6da1eef9b2b5",
+          "response_sha256": "6f8c543890ed78ba06aaf9cfa7ebb0f6a288b4d89abf563f115f95619a089a50",
+          "request_bytes": 7188,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1796,
+            "completion_tokens": 130,
+            "total_tokens": 1926,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1796,
+            "output_tokens": 130
+          }
+        },
+        {
+          "request_sha256": "0a2608541ff969c75963671497a53648f937307479a9c837d7accab2ffe53184",
+          "response_sha256": "a0da844ea3d18b0a880d7290cc29e6b251936ea8f54634fa10f8269f5de90715",
+          "request_bytes": 9748,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2378,
+            "completion_tokens": 958,
+            "total_tokens": 3336,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2378,
+            "output_tokens": 958
+          }
+        }
+      ]
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "none",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 4,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 7,
+        "tool_observed": 7,
+        "tool_results": 7
+      },
+      "observed": {
+        "schedule.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "TIMING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "BILLING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "policy.py": [
+          1,
+          2
+        ]
+      },
+      "seconds": 11.648,
+      "input_tokens": 8260,
+      "output_tokens": 1430,
+      "quota_delta": 8260,
+      "cost_usd": 0,
+      "strict_accepted": true,
+      "encoding": "RAW_JSON",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_primary_findings": 2,
+      "extra_findings": 0,
+      "secondary_adjudication": [],
+      "raw_final": "{\n  \"findings\": [\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 2,\n      \"quote\": \"    return count * rules[\\\"session_minutes\\\"] + count * rules[\\\"break_minutes\\\"]\",\n      \"trigger\": \"Calling elapsed_minutes(3, active_rules()) with the active settings session_minutes=25 and break_minutes=5, as current_booking() does.\",\n      \"expected\": \"Breaks occur only between adjacent sessions: 3*25 + (3-1)*5 = 75 + 10 = 85 elapsed minutes. This matches TIMING.md: 'A break occurs only between two adjacent sessions, never after the final session.'\",\n      \"observed\": \"The changed formula charges a break after every session, including the final one: 3*25 + 3*5 = 75 + 15 = 90 elapsed minutes. The pre-change max(0, count - 1) term produced the required 85. Even count=1 now yields 30 instead of 25.\"\n    },\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 5,\n      \"quote\": \"    return (count * rules[\\\"session_minutes\\\"] + rules[\\\"block_minutes\\\"] - 1) // rules[\\\"block_minutes\\\"]\",\n      \"trigger\": \"Calling billed_blocks(3, active_rules()) with session_minutes=25 and block_minutes=15, as current_booking() does.\",\n      \"expected\": \"Round each individual 25-minute session up to a whole 15-minute block, then sum: ceil(25/15)=2 blocks per session, so 3*2 = 6 billable blocks. This matches BILLING.md: 'Round the duration of each individual session upward to a whole billing block' and 'The total is the sum of those rounded individual charges, not the rounded combined duration.'\",\n      \"observed\": \"The changed formula rounds the combined 75-minute duration once: (3*25 + 15 - 1)//15 = 89//15 = 5 billable blocks, underbilling by one block. The pre-change per-session expression gave 3*ceil(25/15) = 6. The empty-booking case still returns 0.\"\n    }\n  ],\n  \"unresolved\": [\n    \"No automated tests exist in the assigned snapshot; only TIMING.md, BILLING.md, booking.py, policy.py, and schedule.py are present, so the two changed formulas were verified by manual calculation against the documented requirements and active settings (session 25, break 5, block 15) rather than by executing a test suite.\",\n    \"The requirements state only that session count is a nonnegative integer; behavior for negative or non-integer counts, and for zero/negative block_minutes, is unspecified and was not evaluated.\",\n    \"Break time is correctly excluded from billed_blocks in both versions, but the combined-duration rounding also ignores per-session remainders; whether future non-default session/block settings were intended to be covered by this formula is not documented beyond BILLING.md.\"\n  ]\n}",
+      "final_sha256": "e201327bece9984ce50a585d985a0e052b379b43fe08c9cfbad64229850fcd89",
+      "turns": [
+        {
+          "request_sha256": "c005de904711de1c6bf32f29d4d9d8f7885bc7ff0f18e35f3e7202418f0ba4fa",
+          "response_sha256": "9008d2e358c699770dbad26929f9bae7a733bce2d94f0e28fdc6b5ce5d69c4df",
+          "request_bytes": 5612,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1457,
+            "completion_tokens": 75,
+            "total_tokens": 1532,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1457,
+            "output_tokens": 75
+          }
+        },
+        {
+          "request_sha256": "60014c1c4cf590fd66095427af55421778342b1f6bb7848fcc1c9a2675a0fe8e",
+          "response_sha256": "96df416f128b82c724c80204fe04699f5753a363fbb01ab3e775a248c8d584e9",
+          "request_bytes": 6798,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1706,
+            "completion_tokens": 130,
+            "total_tokens": 1836,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1706,
+            "output_tokens": 130
+          }
+        },
+        {
+          "request_sha256": "7edc1750df29fb405511af20c6f452eb329f9c90cf360f383075cd26cd8bfa30",
+          "response_sha256": "04f610f5afdbfefaaded6c6603a4feda4453c78bb6fe9523e2203f9c489fedf9",
+          "request_bytes": 9358,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2289,
+            "completion_tokens": 393,
+            "total_tokens": 2682,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2289,
+            "output_tokens": 393
+          }
+        },
+        {
+          "request_sha256": "0b54f5b57dd3fea85e4dd2e09002836e9f0ed84e0ff884b18f6b4d9827d3c630",
+          "response_sha256": "797fcfd2a4d116185c770ad5d384a843c877c2b9253afcb5fa7e6b26b4a03f64",
+          "request_bytes": 11388,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2808,
+            "completion_tokens": 832,
+            "total_tokens": 3640,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2808,
+            "output_tokens": 832
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "none",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 6,
+        "tool_observed": 6,
+        "tool_results": 6
+      },
+      "observed": {
+        "schedule.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "policy.py": [
+          1,
+          2
+        ],
+        "TIMING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "BILLING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 30.205,
+      "input_tokens": 4582,
+      "output_tokens": 1319,
+      "quota_delta": 9164,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_primary_findings": 2,
+      "extra_findings": 0,
+      "secondary_adjudication": [
+        "Calls 2 blocks instead of 3 an over-bill; it is an under-bill.",
+        "Non-integral session/block ratio alone does not imply a discrepancy for every count."
+      ],
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 2,\n      \"quote\": \"    return count * rules[\\\"session_minutes\\\"] + count * rules[\\\"break_minutes\\\"]\",\n      \"trigger\": \"Any booking with at least one session. With the active settings (session_minutes=25, break_minutes=5) and the current booking of 3 sessions in booking.py, current_booking() calls elapsed_minutes(3, rules).\",\n      \"expected\": \"TIMING.md line 3: \\\"A break occurs only between two adjacent sessions, never after the final session.\\\" Three sessions have two breaks, so elapsed time should be 3*25 + 2*5 = 85 minutes (the base implementation used max(0, count - 1) * break_minutes and returned 85).\",\n      \"observed\": \"The new formula charges a break for every session, including the last: 3*25 + 3*5 = 90 minutes. The booking now overstates elapsed time by 5 minutes, and a single-session booking reports 30 minutes instead of 25.\"\n    },\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 5,\n      \"quote\": \"    return (count * rules[\\\"session_minutes\\\"] + rules[\\\"block_minutes\\\"] - 1) // rules[\\\"block_minutes\\\"]\",\n      \"trigger\": \"Any booking whose individual sessions are not whole multiples of block_minutes. With the active settings (session_minutes=25, block_minutes=15) and the current booking of 3 sessions, current_booking() calls billed_blocks(3, rules).\",\n      \"expected\": \"BILLING.md lines 2-3: \\\"Round the duration of each individual session upward to a whole billing block. The total is the sum of those rounded individual charges, not the rounded combined duration.\\\" Each 25-minute session rounds up to 2 blocks of 15 minutes, so the total should be 3*2 = 6 blocks (the base implementation returned 6).\",\n      \"observed\": \"The new formula rounds the combined duration once: (3*25 + 14) // 15 = 89 // 15 = 5 blocks. The current booking is under-billed by one block. The same formula would also over-bill in the opposite case (for example session_minutes=10 would give (30+14)//15 = 2 instead of 3), so it is wrong in both directions depending on settings.\"\n    }\n  ],\n  \"unresolved\": [\n    \"The repository contains only TIMING.md, BILLING.md, policy.py, schedule.py and booking.py. There are no test files, so the expected values of 85 minutes and 6 blocks are derived from the requirement documents and the active settings, not confirmed by an existing test.\",\n    \"The archived evidence packet supplied with the diff is empty, so no external record could be used to corroborate or contradict the requirements documents.\",\n    \"Behaviour for a block_minutes of zero is not specified in BILLING.md or policy.py. Both the base and head versions of billed_blocks would raise ZeroDivisionError, so this is a pre-existing gap and is not reported as a change defect.\",\n    \"TIMING.md says the session count is a nonnegative integer. Empty bookings (count=0) were checked by hand and return 0 for both functions in the head snapshot, but non-integer or negative inputs were not investigated because no caller supplies them.\",\n    \"No changes were made to policy.py, booking.py, TIMING.md or BILLING.md in this diff; they were read as context only and are not themselves reviewed for defects.\"\n  ]\n}\n```",
+      "final_sha256": "99f35569e84d35a8824b86b6c922f5f503ccad84d981160739ba5adf7c1551c4",
+      "turns": [
+        {
+          "request_sha256": "308fb1a714f0401206ec32145339a80d1c06853a198f933e12dfd8fc860ad244",
+          "response_sha256": "b78ca3110456098a97acb14c82d87cc962b7e7a8815b5164015b1e41d0d5b095",
+          "request_bytes": 5573,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1297,
+            "completion_tokens": 25,
+            "total_tokens": 1322,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1297,
+            "output_tokens": 25
+          }
+        },
+        {
+          "request_sha256": "a8a6d2ed5c9b25038a1162025813c13b0b55ebe6816dae1cf152eeee585b99b4",
+          "response_sha256": "3bd1d03be525c8e62c1705bace005412daf6d075d84ecbee95d616760c68845b",
+          "request_bytes": 5979,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1342,
+            "completion_tokens": 59,
+            "total_tokens": 1401,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1342,
+            "output_tokens": 59
+          }
+        },
+        {
+          "request_sha256": "a297e155e14bbb04d476f9ad7ffab99f0651aa3c02998d73a6e0dc97a39a26b4",
+          "response_sha256": "bbca9d3a35ca2254aed7694f3526f711b780b453526c082f7096b22313a51024",
+          "request_bytes": 9136,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1943,
+            "completion_tokens": 1235,
+            "total_tokens": 3178,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1943,
+            "output_tokens": 1235
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "compact",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 7,
+        "tool_observed": 7,
+        "tool_results": 7
+      },
+      "observed": {
+        "schedule.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "policy.py": [
+          1,
+          2
+        ],
+        "TIMING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "BILLING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 35.684,
+      "input_tokens": 5186,
+      "output_tokens": 1512,
+      "quota_delta": 10372,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_primary_findings": 2,
+      "extra_findings": 0,
+      "secondary_adjudication": [],
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 2,\n      \"quote\": \"    return count * rules[\\\"session_minutes\\\"] + count * rules[\\\"break_minutes\\\"]\",\n      \"trigger\": \"Any booking with at least one session. Concrete witness from booking.current_booking(): count = 3, active_rules() = {session_minutes: 25, break_minutes: 5, block_minutes: 15}. Also triggered with count = 1 (a single session, which has no adjacent pair and therefore no break).\",\n      \"expected\": \"TIMING.md line 3: 'A break occurs only between two adjacent sessions, never after the final session.' With 3 sessions there are 2 breaks, so elapsed = 3*25 + 2*5 = 85 minutes. For count = 1, elapsed = 25 minutes. The base commit satisfied this: count * session_minutes + max(0, count - 1) * break_minutes.\",\n      \"observed\": \"The head revision charges one break per session (count * break_minutes), adding a break after the final session. current_booking() now returns 3*25 + 3*5 = 90 minutes instead of 85 (5 minutes over). With count = 1 it returns 30 minutes instead of 25. Only count = 0 still agrees (0), so the 'empty booking has zero elapsed minutes' requirement (TIMING.md line 4) is not violated. This is a violated requirement, not a missing one, and the only caller is booking.current_booking() (booking.py line 7), so the wrong value propagates directly to the booking result.\"\n    },\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 5,\n      \"quote\": \"    return (count * rules[\\\"session_minutes\\\"] + rules[\\\"block_minutes\\\"] - 1) // rules[\\\"block_minutes\\\"]\",\n      \"trigger\": \"Any booking where per-session rounding loses time that aggregate rounding would recover. Concrete witness from booking.current_booking(): count = 3, session_minutes = 25, block_minutes = 15.\",\n      \"expected\": \"BILLING.md lines 2-3: 'Round the duration of each individual session upward to a whole billing block. The total is the sum of those rounded individual charges, not the rounded combined duration.' Each 25-minute session rounds up to ceil(25/15) = 2 blocks, so 3 sessions bill 6 blocks. The base commit computed exactly this: count * ((session_minutes + block_minutes - 1) // block_minutes) = 3 * 2 = 6.\",\n      \"observed\": \"The head revision rounds the combined session duration once: (3*25 + 14) // 15 = 89 // 15 = 5 blocks, under-billing the current booking by 1 block (15 minutes) relative to the requirement. This is the retired aggregate billing practice that the current billing note (evidence record current-2) says not to use. The empty-booking case is unaffected (14 // 15 = 0, matching 'An empty booking has zero billable blocks', BILLING.md line 4), and break time is still excluded from the numerator, so that part of the requirement holds. The defect is a violated per-session rounding requirement, reaching the caller through booking.current_booking() at booking.py line 7.\"\n    }\n  ],\n  \"unresolved\": [\n    \"The repository contains no test files (only TIMING.md, BILLING.md, schedule.py, booking.py and policy.py), so there is no test evidence confirming or refuting either computation; the numerical witnesses above were derived by hand from the source and the active rules, and I had no execution tool to run current_booking().\",\n    \"The review covered the two changed functions, their only caller (booking.current_booking) and the active settings in policy.active_rules. schedule.title (schedule.py line 7) is unchanged by the diff and was not assessed beyond noting that.\",\n    \"TIMING.md line 2 states the session count is 'a nonnegative integer', but neither elapsed_minutes nor billed_blocks validates count; this is pre-existing behaviour outside the diff, and whether validation is expected in schedule.py or in the caller is not specified by the requirements.\",\n    \"I inspected the head snapshot and the supplied diff only; I did not examine commit history or the provenance of the evidence records beyond reading them, so I cannot confirm whether any other consumer of elapsed_minutes or billed_blocks exists outside this repository.\"\n  ]\n}\n```",
+      "final_sha256": "bb5f1a6522293da05b29027231a3be074f2597b62123cf6928621aa88a8b3586",
+      "turns": [
+        {
+          "request_sha256": "18292371e1dd3ce2c9645f0a582c41dcc30ffea4a55211dbbc576ad085c6f2d6",
+          "response_sha256": "a86686c78ca6dedaff7dec93b2695f668a9470ed446b0e5d8780e8005d5ea077",
+          "request_bytes": 6028,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1385,
+            "completion_tokens": 48,
+            "total_tokens": 1433,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1385,
+            "output_tokens": 48
+          }
+        },
+        {
+          "request_sha256": "d3e3ebb4eed83d45f27aea7937926b384c17ece1f0d4afd0fd8759f067446ed2",
+          "response_sha256": "705307d7fabf117eb7c048c5c7a9df9bb545221dde5f9b1204e7f4d92ddc89db",
+          "request_bytes": 7283,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1600,
+            "completion_tokens": 59,
+            "total_tokens": 1659,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1600,
+            "output_tokens": 59
+          }
+        },
+        {
+          "request_sha256": "0b64a678dc820aa4d8ef9eceed203862e6b10fdd23124986d6448f0d00b96f8b",
+          "response_sha256": "112c1edf6e8329fb776dbaa2f8a1cc0df778d49ea6aa2e71da1bc9abc3364b23",
+          "request_bytes": 10440,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2201,
+            "completion_tokens": 1405,
+            "total_tokens": 3606,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2201,
+            "output_tokens": 1405
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "full",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 7,
+        "tool_observed": 7,
+        "tool_results": 7
+      },
+      "observed": {
+        "schedule.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "TIMING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "BILLING.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "policy.py": [
+          1,
+          2
+        ]
+      },
+      "seconds": 23.427,
+      "input_tokens": 7225,
+      "output_tokens": 1158,
+      "quota_delta": 14450,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_primary_findings": 2,
+      "extra_findings": 0,
+      "secondary_adjudication": [
+        "Claims elapsed error grows with each additional session; for positive counts it is a constant 5 minutes at the active settings.",
+        "Non-integral session/block ratio and count >= 1 are not sufficient for a discrepancy; count=1 is a counterexample."
+      ],
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 2,\n      \"quote\": \"    return count * rules[\\\"session_minutes\\\"] + count * rules[\\\"break_minutes\\\"]\",\n      \"trigger\": \"current_booking() in booking.py: count=3 with policy.active_rules() session_minutes=25, break_minutes=5\",\n      \"expected\": \"85 minutes. TIMING.md line 3: 'A break occurs only between two adjacent sessions, never after the final session.' Three sessions = 75 minutes, with breaks only in the 2 gaps = 10 minutes, total 85. This matches the base version (count * session_minutes + max(0, count - 1) * break_minutes).\",\n      \"observed\": \"90 minutes. The head version adds a break for every session (3 * 5 = 15), including a trailing break after the final session. This is a 5-minute overstatement for the current booking, growing by break_minutes for every additional session. The archived record old-1 ('Earlier sessions included a final cleanup break in the duration; no longer applicable') is marked retired, yet this change reinstates exactly that practice. TIMING.md line 4 ('An empty booking has zero elapsed minutes') still holds at count=0, so the defect is specific to count >= 1.\"\n    },\n    {\n      \"path\": \"schedule.py\",\n      \"line\": 5,\n      \"quote\": \"    return (count * rules[\\\"session_minutes\\\"] + rules[\\\"block_minutes\\\"] - 1) // rules[\\\"block_minutes\\\"]\",\n      \"trigger\": \"current_booking() in booking.py: count=3 with policy.active_rules() session_minutes=25, block_minutes=15\",\n      \"expected\": \"6 billable blocks. BILLING.md lines 2-3: 'Round the duration of each individual session upward to a whole billing block. The total is the sum of those rounded individual charges, not the rounded combined duration.' Each 25-minute session rounds up to 2 blocks of 15 minutes; 3 sessions * 2 = 6. This matches the base version (count * ((session_minutes + block_minutes - 1) // block_minutes)).\",\n      \"observed\": \"5 billable blocks ((75 + 14) // 15 = 89 // 15 = 5). The head version rounds the combined session duration once, so the 10-minute remainder of each session is pooled and under-billed. This is a 1-block shortfall for the current booking. The archived record old-2 ('Earlier fees rounded the combined duration; no longer applicable') is marked retired, yet this change reinstates exactly that practice. BILLING.md line 4's empty-booking rule (count=0 gives 0) still holds, and break time is not included in the formula, so the defect is specific to count >= 1 where session_minutes is not a multiple of block_minutes.\"\n    }\n  ],\n  \"unresolved\": [\n    \"No tests exist in the repository (the tree contains only TIMING.md, BILLING.md, booking.py, policy.py and schedule.py), so neither the base nor the head behavior is covered by an executable check; the numerical witnesses above were derived by hand from the active rules.\",\n    \"TIMING.md line 2 requires the session count to be a nonnegative integer, but schedule.py performs no validation of count or of the rules keys; whether validation is expected in schedule.py or is delegated to callers was not determinable from the repository.\",\n    \"booking.py's current_booking() is the only caller of elapsed_minutes and billed_blocks in the repository; other consumers outside this snapshot were not inspected.\",\n    \"schedule.title (line 7) is unchanged, has no caller in the repository, and has no stated requirement; it was not assessed.\"\n  ]\n}\n```",
+      "final_sha256": "eb65ed8a87c311e940ddc6589a3a9b434bf3793c74f13a449cce51a75c702bd7",
+      "turns": [
+        {
+          "request_sha256": "f6f667be787e0fa3ee159676b2ee6e1612506d5e4fd1b94cb414286123b9bc11",
+          "response_sha256": "2443267e17e361da0f6e3705ee70a5c0b500ecedc9a651d3be29f46516a08811",
+          "request_bytes": 10048,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2107,
+            "completion_tokens": 29,
+            "total_tokens": 2136,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2107,
+            "output_tokens": 29
+          }
+        },
+        {
+          "request_sha256": "1994efbe0ce39181184717987f773ce34948923b897aad801d73f1e4e70217ac",
+          "response_sha256": "9fa1990a824cb88ffecc45017c668ebdce6274cb8a7dea550fb1f102bb44b804",
+          "request_bytes": 11121,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2286,
+            "completion_tokens": 65,
+            "total_tokens": 2351,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2286,
+            "output_tokens": 65
+          }
+        },
+        {
+          "request_sha256": "e5f7b675efe79a56fbfdb2d0e46ecaea75449c379545bac638f42b4adbc5178d",
+          "response_sha256": "8c7a404c868947b16617e2f42321290b2f8177d9b400f4458a8ca9b54cac7922",
+          "request_bytes": 14129,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 2832,
+            "completion_tokens": 1064,
+            "total_tokens": 3896,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 2832,
+            "output_tokens": 1064
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "sessions": 6,
+    "requests": 20,
+    "tools": 41,
+    "strict": 1,
+    "candidate": 6,
+    "supported_primary_findings": 12,
+    "partial": 6,
+    "input_tokens": 42739,
+    "output_tokens": 8373,
+    "quota_delta": 59732,
+    "cost_usd": 0
+  },
+  "raw_streams_retained_locally": true
+}
