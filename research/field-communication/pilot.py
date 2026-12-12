@@ -10,6 +10,7 @@ from stage_a import (
     build_oracle_compact,
     corrupt_equal_bytes,
     score_answer,
+    score_oracle_decode,
     truncate_utf8_bytes,
 )
 
@@ -109,12 +110,18 @@ def run_trial(
     for arm, payload in payloads.items():
         prompt = build_agent_b_prompt(trial.codeword, payload)
         answer = generate(prompt, max_new_tokens=max_new_tokens)
+        codec_score = (
+            score_oracle_decode(answer, payload)
+            if arm in {"oracle_compact", "corrupted_oracle_compact"}
+            else None
+        )
         arms[arm] = {
             "payload": payload,
             "payload_bytes": len(payload.encode("utf-8")),
             "payload_sha256": hashlib.sha256(payload.encode("utf-8")).hexdigest(),
             "answer": answer,
             "score": score_answer(answer, trial),
+            "codec_score": codec_score,
         }
         if checkpoint is not None:
             checkpoint(result)
@@ -123,20 +130,39 @@ def run_trial(
 
 
 def aggregate_trials(rows: list[dict[str, Any]]) -> dict[str, dict[str, float | int]]:
-    buckets: dict[str, list[dict[str, int]]] = {}
+    buckets: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
         for arm, payload in row["arms"].items():
-            buckets.setdefault(arm, []).append(payload["score"])
+            buckets.setdefault(arm, []).append(payload)
 
     out: dict[str, dict[str, float | int]] = {}
     for arm, scores in buckets.items():
-        totals = [int(score["total"]) for score in scores]
-        out[arm] = {
+        totals = [int(score["score"]["total"]) for score in scores]
+        arm_summary: dict[str, float | int] = {
             "trials": len(scores),
             "mean_total": sum(totals) / len(totals),
             "perfect_trials": sum(total == 4 for total in totals),
-            "target_recovered": sum(int(score["target"]) for score in scores),
+            "target_recovered": sum(
+                int(score["score"]["target"]) for score in scores
+            ),
         }
+        codec_scores = [
+            score["codec_score"]
+            for score in scores
+            if score.get("codec_score") is not None
+        ]
+        if codec_scores:
+            codec_totals = [int(score["total"]) for score in codec_scores]
+            arm_summary.update(
+                {
+                    "codec_trials": len(codec_scores),
+                    "codec_mean_total": sum(codec_totals) / len(codec_totals),
+                    "codec_perfect_trials": sum(
+                        total == 4 for total in codec_totals
+                    ),
+                }
+            )
+        out[arm] = arm_summary
     return out
 
 

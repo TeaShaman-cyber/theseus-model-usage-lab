@@ -7,6 +7,7 @@ from stage_a import (
     corrupt_equal_bytes,
     generate_trial,
     score_answer,
+    score_oracle_decode,
     truncate_utf8_bytes,
 )
 
@@ -59,6 +60,14 @@ class StageATest(unittest.TestCase):
         out = truncate_utf8_bytes(text, 5)
         self.assertLessEqual(len(out.encode("utf-8")), 5)
         out.encode("utf-8").decode("utf-8")
+
+    def test_oracle_decode_score_is_transport_fidelity_not_original_truth(self):
+        payload = "AAAAAA|BBBBBB|CCCCCC|DDDDDD"
+        perfect = "TARGET=AAAAAA HEARTBEAT=BBBBBB PROBE=CCCCCC HOLD=DDDDDD"
+        permuted = "TARGET=BBBBBB HEARTBEAT=AAAAAA PROBE=CCCCCC HOLD=DDDDDD"
+
+        self.assertEqual(score_oracle_decode(perfect, payload)["total"], 4)
+        self.assertEqual(score_oracle_decode(permuted, payload)["total"], 2)
 
     def test_scorer_requires_exact_canary_and_protocol_pairs(self):
         trial = Trial(
