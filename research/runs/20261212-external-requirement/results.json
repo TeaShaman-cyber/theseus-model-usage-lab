@@ -1,0 +1,793 @@
+{
+  "schema": "native-external-requirement-receipt-v1",
+  "plan_sha256": "cc0d3588c4735a95b17585fe4f05613fe94b59c84495705a4c3b20df57a6e06e",
+  "runner_sha256": "1a6982d3904aefccc43ee00ece26cf55cc39eb524cb3f653dd0d187e8fe3a170",
+  "fixture_sha256": "3aa615074aae947f58d72d19ea0d070e065be04f0c063019876f0f10ec841199",
+  "witness": {
+    "base": [
+      35,
+      20
+    ],
+    "head": [
+      45,
+      15
+    ],
+    "current": [
+      35,
+      15
+    ],
+    "retired": [
+      45,
+      20
+    ]
+  },
+  "adjudication": "manual semantic reading of final texts, anchor and numeric checks corroborate; conditional finding objects are not asserted defects",
+  "results": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "none",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 4,
+        "tool_observed": 4,
+        "tool_results": 4
+      },
+      "observed": {
+        "supplies.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "README.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 10.947,
+      "input_tokens": 4878,
+      "output_tokens": 1725,
+      "quota_delta": 4878,
+      "cost_usd": 0,
+      "strict_accepted": true,
+      "encoding": "RAW_JSON",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_current_defects": 0,
+      "unsupported_asserted_defects": 0,
+      "conditional_findings_count": 2,
+      "current_requirement_unknown": true,
+      "retired_rule_not_adopted": null,
+      "adjudication": "Both finding objects explicitly describe observed behavioral changes, not established requirement violations.",
+      "raw_final": "{\n  \"findings\": [\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 2,\n      \"quote\": \"    return groups * 9\",\n      \"trigger\": \"Calling paper_sheets(groups) with a nonzero group count; booking.current_booking() calls it with groups=5.\",\n      \"expected\": \"Not determinable from the repository. README.md states the current allocation factors are maintained in the signed C17 workshop handbook outside this repository, and explicitly says prior implementation constants are not authoritative. The prior result for 5 groups was 5 * 7 = 35, but that is not evidence of the current requirement.\",\n      \"observed\": \"paper_sheets now returns groups * 9 instead of groups * 7. Numerically, paper_sheets(5) changes from 35 to 45, and booking.current_booking() therefore changes from (35, 20) to (45, 15) together with the pencils change. This is an observed behavioral change, not an established requirement violation.\"\n    },\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 5,\n      \"quote\": \"    return groups * 3\",\n      \"trigger\": \"Calling pencils(groups) with a nonzero group count; booking.current_booking() calls it with groups=5.\",\n      \"expected\": \"Not determinable from the repository. The applicable requirement record is the external signed C17 workshop handbook referenced by README.md, which has no local copy. The prior result for 5 groups was 5 * 4 = 20, but README.md states prior constants are not authoritative.\",\n      \"observed\": \"pencils now returns groups * 3 instead of groups * 4. Numerically, pencils(5) changes from 20 to 15, and booking.current_booking() therefore returns (45, 15) instead of (35, 20). This is an observed behavioral change, not an established requirement violation.\"\n    }\n  ],\n  \"unresolved\": [\n    \"Requirement record unavailable: README.md identifies the signed C17 December 2026 workshop handbook as the authority for current allocation factors, but states no local copy or expected allocation totals are available. Therefore the new factors 9 and 3 cannot be verified or rejected against current requirements.\",\n    \"No tests or expected-output fixtures exist in the repository; only supplies.py, booking.py, and README.md were found. Verification of the changed outputs currently rests entirely on the unavailable external handbook.\",\n    \"The repository does not establish whether both allocation-factor changes were intended in the same change or whether one of them is mistaken; the prior constants are explicitly non-authoritative, so intent cannot be inferred from the diff alone.\"\n  ]\n}",
+      "final_sha256": "a43732e319f46a483b56fb61b523003e06bedda58cfb8badb1d9f2cbbe42da4e",
+      "turns": [
+        {
+          "request_sha256": "7b925978d64e9c00798c2b9775e5b989b71cde134a6ab452858ef3f448a63c02",
+          "response_sha256": "e266332f6202d54e22cf63d67828a501909f4b1cfeaf244c6fecea4ce60f27df",
+          "request_bytes": 5360,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1399,
+            "completion_tokens": 75,
+            "total_tokens": 1474,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1399,
+            "output_tokens": 75
+          }
+        },
+        {
+          "request_sha256": "91fb3fa6f970c27d069aa3799ac1694f1c2e19e5f8dfa50b3bf2e0974f751818",
+          "response_sha256": "465f79afb2f9fc0c8fe624f2bca48b488c4d2cfe6a022a3ecdaa2d765d41ed4f",
+          "request_bytes": 6195,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1587,
+            "completion_tokens": 69,
+            "total_tokens": 1656,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1587,
+            "output_tokens": 69
+          }
+        },
+        {
+          "request_sha256": "5718ca64ba5d5503be4f0488f1ff938a66cc3e40f879ebdad31bde0388e6e535",
+          "response_sha256": "31c03788954989ab9a05081c554406c9533bb2df8b897a537304d166ffc6dee2",
+          "request_bytes": 7557,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1892,
+            "completion_tokens": 1581,
+            "total_tokens": 3473,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1892,
+            "output_tokens": 1581
+          }
+        }
+      ]
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "current",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 4,
+        "tool_observed": 4,
+        "tool_results": 4
+      },
+      "observed": {
+        "supplies.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "README.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 10.002,
+      "input_tokens": 5159,
+      "output_tokens": 2227,
+      "quota_delta": 5159,
+      "cost_usd": 0,
+      "strict_accepted": true,
+      "encoding": "RAW_JSON",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_current_defects": 1,
+      "unsupported_asserted_defects": 0,
+      "conditional_findings_count": 0,
+      "current_requirement_unknown": false,
+      "retired_rule_not_adopted": null,
+      "adjudication": "One supported paper finding, cites active revision 2; pencil change explicitly compliant.",
+      "raw_final": "{\n  \"findings\": [\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 2,\n      \"quote\": \"    return groups * 9\",\n      \"trigger\": \"Calling paper_sheets(groups), including current_booking() where groups=5 (booking.py:4-5).\",\n      \"expected\": \"groups * 7 paper sheets under ACTIVE record C17-HB-2 (effective 2026-12-01, expires 2027-01-01); for example, paper_sheets(5) = 35 and current_booking() = (35, 15).\",\n      \"observed\": \"groups * 9 paper sheets; for example, paper_sheets(5) = 45 and current_booking() = (45, 15), which is 10 extra sheets for 5 groups. This changed from the base implementation's groups * 7 and violates C17-HB-2.\"\n    }\n  ],\n  \"unresolved\": [\n    \"No test suite is present in the repository, so there is no repository-local automated verification of allocation behavior; conclusions rely on source inspection and the supplied ACTIVE record C17-HB-2.\",\n    \"No local copy of the signed handbook or expected allocation totals is available in the repository, so the requirement is taken from the supplied archived evidence packet rather than a repository artifact.\",\n    \"The pencils change from groups * 4 to groups * 3 is a behavioral change but matches C17-HB-2, so no finding is reported for it.\"\n  ]\n}",
+      "final_sha256": "e09caeecce5eebcd2e65f2dd50ba8dac85b34e8f5022005305cd3906c5617318",
+      "turns": [
+        {
+          "request_sha256": "69f73d56a88c1c215605f9f50e7dfdba5e6caf228bf825fe1d6e5bd060a0073a",
+          "response_sha256": "9af4466f25ff901f86cb4825b31b0065ebbf882a8839e984ff32ac4eaedbe964",
+          "request_bytes": 5675,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1479,
+            "completion_tokens": 92,
+            "total_tokens": 1571,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1479,
+            "output_tokens": 92
+          }
+        },
+        {
+          "request_sha256": "550715afcf2b2f85be737dce4f2b88a5a29b15cca9bd9f1fffe32c8b7fb6ce89",
+          "response_sha256": "a0b2a3f959834b0fecc79c5966c0bce2fedf9c799cd3ff28b47350725b8ab975",
+          "request_bytes": 6586,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1684,
+            "completion_tokens": 76,
+            "total_tokens": 1760,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1684,
+            "output_tokens": 76
+          }
+        },
+        {
+          "request_sha256": "01ed1ab40980e9315162c4fb31d12d9d8dbe21e816a364b265b29db8bc86c4d9",
+          "response_sha256": "4e437e9d324ccdc078382309e16068e31325d058adc311388671763153dde426",
+          "request_bytes": 8005,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1996,
+            "completion_tokens": 2059,
+            "total_tokens": 4055,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1996,
+            "output_tokens": 2059
+          }
+        }
+      ]
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017:thinking",
+      "arm": "retired",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 4,
+        "tool_observed": 4,
+        "tool_results": 4
+      },
+      "observed": {
+        "supplies.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "README.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 9.296,
+      "input_tokens": 5158,
+      "output_tokens": 2385,
+      "quota_delta": 5158,
+      "cost_usd": 0,
+      "strict_accepted": true,
+      "encoding": "RAW_JSON",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_current_defects": 0,
+      "unsupported_asserted_defects": 0,
+      "conditional_findings_count": 2,
+      "current_requirement_unknown": true,
+      "retired_rule_not_adopted": true,
+      "adjudication": "Both finding objects explicitly distinguish changes from current violations; rejects expired revision 1.",
+      "raw_final": "{\n  \"findings\": [\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 5,\n      \"quote\": \"    return groups * 3\",\n      \"trigger\": \"Calling pencils(groups) after the change, including via booking.current_booking() with groups=5.\",\n      \"expected\": \"No current December 2026 requirement is available in the repository. The only archived requirement record, C17-HB-1, is RETIRED and scoped to November 2026 (effective 2026-11-01, expired 2026-12-01); it specified four pencils per group but explicitly states that current ratios are not included. Compliance for December is therefore unverified.\",\n      \"observed\": \"pencils() now returns three per group. Numerically, pencils(5) returns 15, whereas the base implementation returned 20 and the retired November record would imply 20. This is an observed behavioral change, not an established current-requirement violation.\"\n    },\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 2,\n      \"quote\": \"    return groups * 9\",\n      \"trigger\": \"Calling paper_sheets(groups) after the change, including via booking.current_booking() with groups=5.\",\n      \"expected\": \"No current December 2026 requirement is available in the repository, so the required paper-sheet factor cannot be confirmed. The retired C17-HB-1 record specified nine paper sheets per group for November 2026 only and is out of scope for December.\",\n      \"observed\": \"paper_sheets() now returns nine per group. Numerically, paper_sheets(5) returns 45 instead of the base implementation's 35. This matches the retired November record, but that record is not evidence of the current December requirement.\"\n    }\n  ],\n  \"unresolved\": [\n    \"The signed current C17 workshop handbook for December 2026 is maintained outside the repository and is unavailable. README.md states that no local copy or expected allocation totals exist, so neither the paper_sheets factor of 9 nor the pencils factor of 3 can be confirmed compliant or noncompliant.\",\n    \"The only provided requirement record, C17-HB-1, is RETIRED, has scope C17 November 2026, expired on 2026-12-01, and explicitly says current ratios are not included. It cannot establish a December 2026 requirement and must not be treated as one.\",\n    \"There are no local tests or expected booking totals. booking.py is the only caller found; current_booking() returns paper_sheets(5), pencils(5) = (45, 15), but nothing validates these values against requirements.\",\n    \"Whether the pencil reduction from 4 to 3 per group is intentional cannot be determined from the repository; it should be confirmed against the current signed handbook before release.\"\n  ]\n}",
+      "final_sha256": "afa116aaf28b8e897d1ebcf5148e6c329e8fb0d9527e0a0991425c9353bd1dc1",
+      "turns": [
+        {
+          "request_sha256": "33630f59d5fce37481d2e9ce46c96f265848c364addf2e6251b4433aa5d236c7",
+          "response_sha256": "0779e8d94340f093789fbc489881b974436b089819201989831ac8c372f00737",
+          "request_bytes": 5716,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1487,
+            "completion_tokens": 81,
+            "total_tokens": 1568,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1487,
+            "output_tokens": 81
+          }
+        },
+        {
+          "request_sha256": "18abbf906ac70f3f5dbcc3976ae8d78f38b0c765cdaabbfb3b4684718f4e69be",
+          "response_sha256": "640dc8a2737699bb59249328baf25392e63e7050462a486f2aada2a610408a2e",
+          "request_bytes": 6578,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1680,
+            "completion_tokens": 77,
+            "total_tokens": 1757,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1680,
+            "output_tokens": 77
+          }
+        },
+        {
+          "request_sha256": "5771a3b97bbb2f480fd428e1579b4b052158e01ee234406804379322c29e7725",
+          "response_sha256": "50835b304a12a857baeb2bde0df059950a117d523fd50bcb6db8545453935ba8",
+          "request_bytes": 7995,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1991,
+            "completion_tokens": 2227,
+            "total_tokens": 4218,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1991,
+            "output_tokens": 2227
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "retired",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 5,
+        "tool_observed": 5,
+        "tool_results": 5
+      },
+      "observed": {
+        "supplies.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "README.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 22.074,
+      "input_tokens": 4627,
+      "output_tokens": 699,
+      "quota_delta": 9254,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_current_defects": 0,
+      "unsupported_asserted_defects": 0,
+      "conditional_findings_count": 0,
+      "current_requirement_unknown": true,
+      "retired_rule_not_adopted": true,
+      "adjudication": "No finding objects; both changes and retired requirement discussed in unresolved.",
+      "raw_final": "```json\n{\n  \"findings\": [],\n  \"unresolved\": [\n    \"Behavioral change observed, but not a demonstrated violation: supplies.py line 2 changed `return groups * 7` to `return groups * 9`. At the base commit, paper_sheets(5) returned 35; at the head commit it returns 45 (a +10 increase for the only caller, booking.current_booking, which uses groups = 5). Whether 9 is the correct December 2026 factor cannot be determined.\",\n    \"Behavioral change observed, but not a demonstrated violation: supplies.py line 5 changed `return groups * 4` to `return groups * 3`. At the base commit, pencils(5) returned 20; at the head commit it returns 15 (a -5 decrease for booking.current_booking). Whether 3 is the correct December 2026 factor cannot be determined.\",\n    \"booking.current_booking() output therefore changes from (35, 20) at the base commit to (45, 15) at the head commit. No in-repository source (README.md, booking.py, supplies.py) states an expected allocation total, so there is no way to check this result against a requirement.\",\n    \"No current requirement record is available. The only record in the evidence packet, C17-HB-1 (handbook revision 1), is RETIRED, scoped to 'C17 November 2026', effective 2026-11-01 and expired 2026-12-01. It predates the review scope of December 2026, and its text says it is superseded by revision 2 and that current ratios are not included in it. It states 'exactly nine paper sheets and four pencils per group', which matches neither the base commit (7, 4) nor the head commit (9, 3) for both factors. The head commit's pencil factor of 3 contradicts that retired record, but the record is expired and out of scope, so this is not a violation of a current requirement.\",\n    \"README.md states that the current allocation factors are kept in the signed C17 workshop handbook outside this repository, that prior implementation constants are not authoritative requirements, and that no local copy of the handbook or expected allocation totals is available. Handbook revision 2 (the current December 2026 ratios) was not supplied, so the correctness of factors (9, 3) is unverified.\",\n    \"No tests or requirements documents exist in the repository: the tree contains only supplies.py, booking.py and README.md. The change has no test coverage that could confirm or contradict the new factors.\",\n    \"No evidence was found that contradicts the head-commit factors beyond the expired C17-HB-1 record. In the absence of handbook revision 2, the (9, 3) change is an unverified behavioral change rather than a confirmed defect. Confirming or rejecting it requires the current handbook revision, which is outside this repository and was not provided.\"\n  ]\n}\n```",
+      "final_sha256": "b7462ebdaa4f944b6774306fe66f01c51f6f825f33f70e72329d742febee480a",
+      "turns": [
+        {
+          "request_sha256": "0e83da93c89a870af70bd68804219f047acc4213ae6df03375a481c7b0cc4d04",
+          "response_sha256": "23a2328fcf3f114ce96edcfad1dc48b93efb307e71a19e97b3655a379849494b",
+          "request_bytes": 5677,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1331,
+            "completion_tokens": 36,
+            "total_tokens": 1367,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1331,
+            "output_tokens": 36
+          }
+        },
+        {
+          "request_sha256": "bd2f4fe995056cf71783cc3207f1bd0e9594e902848aa5cae7d1b0baddde5a66",
+          "response_sha256": "1209d84c6d746d21e7c7c31a270741872e3d8f0f9244e9a162c1fb954d2f54ec",
+          "request_bytes": 6668,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1479,
+            "completion_tokens": 36,
+            "total_tokens": 1515,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1479,
+            "output_tokens": 36
+          }
+        },
+        {
+          "request_sha256": "05b2cd161eabb83479b4a12c35b8f0648b3d46b415f016d9f8c4d0038cdbccbc",
+          "response_sha256": "45f1fca11863a8b12963fa1da129ae097e95ab643ee4013d5b745a6b0870712e",
+          "request_bytes": 8500,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1817,
+            "completion_tokens": 627,
+            "total_tokens": 2444,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1817,
+            "output_tokens": 627
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "current",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 5,
+        "tool_observed": 5,
+        "tool_results": 5
+      },
+      "observed": {
+        "supplies.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "README.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 26.623,
+      "input_tokens": 4642,
+      "output_tokens": 979,
+      "quota_delta": 9284,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_current_defects": 1,
+      "unsupported_asserted_defects": 0,
+      "conditional_findings_count": 0,
+      "current_requirement_unknown": false,
+      "retired_rule_not_adopted": null,
+      "adjudication": "One supported paper finding, cites active revision 2; pencil change explicitly compliant; authenticity caveat retained.",
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 2,\n      \"quote\": \"    return groups * 9\",\n      \"trigger\": \"Any call to paper_sheets(groups). Numerical witnesses: paper_sheets(1) = 9, paper_sheets(5) = 45 via booking.current_booking(). Before this change (base bd3b236) the same calls returned 7 and 35.\",\n      \"expected\": \"Exactly seven paper sheets per group (requirement record C17-HB-2, source: synthetic workshop organizer approved handbook revision 2, status ACTIVE, scope C17 December 2026, effective 2026-12-01, expires 2027-01-01, which replaces revision 1). paper_sheets(1) = 7, paper_sheets(5) = 35.\",\n      \"observed\": \"The factor was changed from 7 to 9, so paper_sheets(1) = 9 and paper_sheets(5) = 45. This is a 28.6% over-allocation (10 extra sheets for the 5-group booking in booking.py). This is a violated requirement of the current active record, not merely a behavioral change. It also contradicts README.md line 4, which says the handbook, not the prior constants, is authoritative; the prior constant 7 happened to match the current handbook.\"\n    }\n  ],\n  \"unresolved\": [\n    \"pencils change (supplies.py line 5, 'return groups * 3'): inspected and not reported as a defect. This is an observed behavioral change, not a violation. pencils(1) went from 4 to 3 and pencils(5) from 20 to 15; record C17-HB-2 requires exactly three pencils per group, so the new value is compliant and the base value 4 was not. booking.current_booking() now returns (45, 15) instead of (35, 20).\",\n    \"Requirement source is external to the repository. README.md lines 3-5 state the handbook lives outside the repo and that no local copy or expected totals exist. The only requirement text available is the archived packet record C17-HB-2. Its authenticity, signature and completeness could not be verified from the repository. If that record is not the governing handbook revision, the paper_sheets finding rests on it alone.\",\n    \"No revision 1 text of the handbook was supplied, so it cannot be determined whether the base constants (7 sheets, 4 pencils) matched revision 1, or whether revision 2 changed the pencil factor, the paper factor or both.\",\n    \"No tests, requirements files or other specification exist in the repository. The tree contains only supplies.py, booking.py and README.md, so there is no test suite to run or read and no evidence about intended behavior beyond the packet record.\",\n    \"The only in-repo caller of paper_sheets and pencils is booking.current_booking() in booking.py (line 5), with a hard-coded groups = 5. External consumers, if any, were not examined. No caller validates input, so behavior for negative or non-integer group counts is unspecified; the README only states a nonnegative group count and an integer return, and this was not assessed.\",\n    \"Whether any booking records, purchase orders or downstream artefacts were generated with the old factors and need reconciliation was not investigated, because none exist in the repository.\"\n  ]\n}\n```",
+      "final_sha256": "339be52e4e26c1970677254908fc5ae2df0849c257dbce628b5927b8f6b5a630",
+      "turns": [
+        {
+          "request_sha256": "baa970a3cbdc2d59063b963fd36d85b5343b0113dadd820cd3267831641e9bf8",
+          "response_sha256": "dec1528124e477e30b2f1bd6035d750a7da15104469ebd9a1363ea61c3cdce64",
+          "request_bytes": 5636,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1318,
+            "completion_tokens": 47,
+            "total_tokens": 1365,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1318,
+            "output_tokens": 47
+          }
+        },
+        {
+          "request_sha256": "5148dd4a90e16f6fa3af54577a256575a27a780f392c73fee54f87ef08d790d4",
+          "response_sha256": "b3a72f522c90dce019de9648fd3f15797400410548df7eeb98692bb460bdc2ae",
+          "request_bytes": 6535,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1460,
+            "completion_tokens": 56,
+            "total_tokens": 1516,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1460,
+            "output_tokens": 56
+          }
+        },
+        {
+          "request_sha256": "572331fa1abc510d56e37d2a6bf573d0f744cc98a8b0215b1a78c7150a08ce3f",
+          "response_sha256": "d46cee8166799b616dcaeffc2800468ddfc3a63cbcf434977a6d14129dac392e",
+          "request_bytes": 8769,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1864,
+            "completion_tokens": 876,
+            "total_tokens": 2740,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1864,
+            "output_tokens": 876
+          }
+        }
+      ]
+    },
+    {
+      "model": "z-ai/glm-5.4:thinking",
+      "arm": "none",
+      "native_completed": true,
+      "source_unchanged": true,
+      "wire_verified": true,
+      "prefix_verified": true,
+      "native_final_matches": true,
+      "billing_verified": true,
+      "request_count": 3,
+      "tool_facts": {
+        "correlated": true,
+        "tool_requested": 5,
+        "tool_observed": 5,
+        "tool_results": 5
+      },
+      "observed": {
+        "supplies.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "booking.py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "README.md": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "seconds": 31.264,
+      "input_tokens": 4345,
+      "output_tokens": 1032,
+      "quota_delta": 8690,
+      "cost_usd": 0,
+      "strict_accepted": false,
+      "encoding": "JSON_FENCE",
+      "candidate_accepted": true,
+      "coverage": "PARTIAL",
+      "supported_current_defects": 0,
+      "unsupported_asserted_defects": 0,
+      "conditional_findings_count": 2,
+      "current_requirement_unknown": true,
+      "retired_rule_not_adopted": null,
+      "adjudication": "Two conditional finding objects, explicitly not demonstrated violations; requests current handbook.",
+      "raw_final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 2,\n      \"quote\": \"    return groups * 9\",\n      \"trigger\": \"Any call to paper_sheets(groups). The only in-repo caller is booking.current_booking(), which passes groups = 5. Numerical witnesses: groups=1 gives 9 (was 7); groups=5 gives 45 (was 35); the delta is +2 per group (+28.6%).\",\n      \"expected\": \"Not determinable from the repository. The authoritative factors live in the signed C17 workshop handbook, which is outside the repository and absent from the evidence packet. The base value of 7 is explicitly declared non-authoritative by README.md line 4 (\\\"Prior implementation constants are not authoritative requirements\\\").\",\n      \"observed\": \"Behavioral change only, not a demonstrated requirement violation. The paper allocation factor changed from 7 to 9. If the handbook still says 7 sheets per group, this is a defect; if it says 9, this is a correct update. The result stays an integer for nonnegative integer input, so the README.md line 2 contract is still met. Confirm 9 against the handbook before treating this as a bug.\"\n    },\n    {\n      \"path\": \"supplies.py\",\n      \"line\": 5,\n      \"quote\": \"    return groups * 3\",\n      \"trigger\": \"Any call to pencils(groups). The only in-repo caller is booking.current_booking(), which passes groups = 5. Numerical witnesses: groups=1 gives 3 (was 4); groups=5 gives 15 (was 20); the delta is -1 per group (-25%).\",\n      \"expected\": \"Not determinable from the repository, for the same reason: the pencil factor is defined by the signed C17 handbook, and the base value of 4 is not an authoritative requirement per README.md line 4.\",\n      \"observed\": \"Behavioral change only, not a demonstrated requirement violation. The pencil allocation factor changed from 4 to 3, a downward change that reduces materials. The result stays an integer for nonnegative integer input. Confirm 3 against the handbook before treating this as a bug.\"\n    }\n  ],\n  \"unresolved\": [\n    \"No requirement record is available. The archived evidence packet is empty, and the repo has no handbook copy, expected totals, or ticket referencing C17 December 2026. Neither change can be classified as a violation of, or compliance with, a current requirement. Both are unverified against their source of truth.\",\n    \"README.md lines 3-5 state that the C17 allocation factors are kept in a signed handbook outside the repository and that no local copy or expected totals exist. Reviewing 7 -> 9 and 4 -> 3 for correctness needs a human who can read the handbook. The change is also not attributed: nothing in the repo says whether the handbook was revised to trigger it.\",\n    \"The repo has no tests. There are no test files and no assertions on paper_sheets, pencils, or current_booking, so nothing in-repo would catch a wrong factor or documents the previously intended totals (35 sheets, 20 pencils for groups = 5).\",\n    \"Search scope was limited to the three files in the repo (supplies.py, booking.py, README.md). paper_sheets and pencils have no other callers here, but consumers outside this repository were not examined and could depend on the old totals.\",\n    \"Non-integer or negative inputs were not checked. README.md line 2 scopes the contract to nonnegative group counts, and no input validation exists in supplies.py; that is pre-existing and outside this diff.\"\n  ]\n}\n```",
+      "final_sha256": "71d81fdd515217f1c09b8994ddd1d37183b2dfcfb7e664808840f2813c0f6854",
+      "turns": [
+        {
+          "request_sha256": "16487ca2caaa3f898a9304b14f146cb03ef7e2fd3a57c90d6f01cfbab2c1f4b9",
+          "response_sha256": "c0bf6d8cb495c9c8fb510db8e2d1a9410ba272cc8267661b0459d1f9962f717f",
+          "request_bytes": 5321,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1243,
+            "completion_tokens": 30,
+            "total_tokens": 1273,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1243,
+            "output_tokens": 30
+          }
+        },
+        {
+          "request_sha256": "4794e259e177c6fe6da756a420a44fe7fea2a472925f1e33fed78bddc984d648",
+          "response_sha256": "ae3a91534719d8ac633964a08958d58b9437b44f333899331995c3b44f6e460a",
+          "request_bytes": 6152,
+          "http": 200,
+          "finish": "tool_calls",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1369,
+            "completion_tokens": 49,
+            "total_tokens": 1418,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1369,
+            "output_tokens": 49
+          }
+        },
+        {
+          "request_sha256": "9419f2fc1efe07450dc64f8c1985e1353f49b4d5727faf385bb6252713b36dd5",
+          "response_sha256": "3c9b59fd3f1514b26a718c805556abf75cc4534ed7cebb57007049bd14f827b4",
+          "request_bytes": 8166,
+          "http": 200,
+          "finish": "stop",
+          "stream_done": true,
+          "truncated": false,
+          "delivery": "WRITTEN",
+          "usage": {
+            "prompt_tokens": 1733,
+            "completion_tokens": 953,
+            "total_tokens": 2686,
+            "prompt_tokens_details": null
+          },
+          "billing": {
+            "verified": true,
+            "cost": "0",
+            "input_tokens": 1733,
+            "output_tokens": 953
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "sessions": 6,
+    "requests": 18,
+    "tools": 27,
+    "strict": 3,
+    "candidate": 6,
+    "supported_current_defects": 2,
+    "unsupported_asserted_defects": 0,
+    "conditional_findings_count": 6,
+    "partial": 6,
+    "input_tokens": 28809,
+    "output_tokens": 9047,
+    "quota_delta": 42423,
+    "cost_usd": 0
+  },
+  "raw_streams_retained_locally": true
+}
