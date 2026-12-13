@@ -125,3 +125,5 @@ opposite-direction changes. No new learned channel or historical backend
 claim follows from this explicit-input pilot.
 
 Run the manual `Field open semantic application` workflow on main.
+
+S2 within-family comparison: the existing manual workflow accepts either pinned Qwen2.5 Instruct size (1.5B default or 0.5B). The prompts, cases, qualitative rubric and 128-token cap are unchanged; the actual model and revision are recorded. Compare paired outcomes under the same protocol; model size is not a proxy for release date or proof of a scaling law.

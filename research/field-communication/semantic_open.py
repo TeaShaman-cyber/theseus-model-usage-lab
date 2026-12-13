@@ -60,9 +60,20 @@ REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 MAX_NEW_TOKENS = 128
 
 
-def new_receipt(started, torch_version, transformers_version, git_sha, run_id):
+def select_model(model_size):
+    models = {
+        "1.5b": (MODEL_ID, REVISION),
+        "0.5b": ("Qwen/Qwen2.5-0.5B-Instruct", "7ae557604adf67be50417f59c2c2f167def9a775"),
+    }
+    if model_size not in models:
+        raise ValueError("unsupported model size")
+    return models[model_size]
+
+
+def new_receipt(started, torch_version, transformers_version, git_sha, run_id, *, model_size="1.5b"):
+    model_id, revision = select_model(model_size)
     return {"schema": "theseus.semantic-open.v1", "status": "INCOMPLETE",
-            "model": MODEL_ID, "revision": REVISION, "torch": torch_version,
+            "model": model_id, "revision": revision, "model_size": model_size, "torch": torch_version,
             "transformers": transformers_version, "git_sha": git_sha, "run_id": run_id,
             "rows": [], "max_new_tokens": MAX_NEW_TOKENS,
             "assessment": "PENDING_SEPARATE_QUALITATIVE_CODING",
@@ -88,9 +99,11 @@ def main():
 
     path = Path(os.environ["RECEIPT_DIR"]) / "semantic-open.json"
     path.parent.mkdir(parents=True, exist_ok=True)
+    model_size = os.environ.get("SEMANTIC_MODEL_SIZE", "1.5b")
     receipt = new_receipt(datetime.now(timezone.utc).isoformat(),
                           torch.__version__, transformers.__version__,
-                          os.environ.get("GITHUB_SHA"), os.environ.get("GITHUB_RUN_ID"))
+                          os.environ.get("GITHUB_SHA"), os.environ.get("GITHUB_RUN_ID"),
+                          model_size=model_size)
     started = time.monotonic()
 
     def save(terminal=False):
@@ -103,9 +116,9 @@ def main():
     save()
     try:
         torch.set_num_threads(4)
-        tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=REVISION, trust_remote_code=False)
+        tokenizer = AutoTokenizer.from_pretrained(receipt["model"], revision=receipt["revision"], trust_remote_code=False)
         model = AutoModelForCausalLM.from_pretrained(
-            MODEL_ID, revision=REVISION, trust_remote_code=False, dtype=torch.float32)
+            receipt["model"], revision=receipt["revision"], trust_remote_code=False, dtype=torch.float32)
         model.eval()
         with torch.inference_mode():
             for case in CASES:
