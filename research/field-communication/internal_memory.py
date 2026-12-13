@@ -96,9 +96,9 @@ def main():
         assert all(not p.requires_grad for p in model.parameters())
         block = model.model.layers[BLOCK_INDEX]
         width = model.config.hidden_size
-        bank = torch.nn.Parameter(torch.zeros(2, width))
-        receipt["memory_parameters"] = bank.numel()
-        receipt["memory_bytes_float32"] = bank.numel() * bank.element_size()
+        bank = [torch.nn.Parameter(torch.zeros(width)) for _ in range(2)]
+        receipt["memory_parameters"] = sum(v.numel() for v in bank)
+        receipt["memory_bytes_float32"] = sum(v.numel() * v.element_size() for v in bank)
         active = None
 
         def inject(_module, _inputs, output):
@@ -123,9 +123,9 @@ def main():
             zero = model(**first, use_cache=False).logits[:, -1]
             difference = float((stock - zero).abs().max())
         receipt["zero_vector_max_logit_difference"] = difference
-        if difference != 0.0:
+        if not torch.equal(stock, zero):
             raise RuntimeError("zero vector is not the stock path")
-        optimizer = torch.optim.Adam([bank], lr=LR)
+        optimizers = [torch.optim.Adam([v], lr=LR, weight_decay=0.0) for v in bank]
         for epoch in range(PASSES):
             for idx, (scenario, reflective, structured) in enumerate(TRAIN):
                 prompt = prompt_for(("train", "other", "", scenario), "")
@@ -136,35 +136,42 @@ def main():
                     ids = torch.cat((prefix, tail), dim=1)
                     labels = ids.clone()
                     labels[:, :prefix.shape[1]] = -100
+                    optimizer = optimizers[slot]
+                    other = bank[1-slot].detach().clone()
                     optimizer.zero_grad(set_to_none=True)
                     loss = model(input_ids=ids, attention_mask=torch.ones_like(ids),
                                  labels=labels, use_cache=False).loss
                     if not torch.isfinite(loss):
                         raise RuntimeError("nonfinite training loss")
                     loss.backward()
-                    if bank.grad is None or not torch.isfinite(bank.grad).all():
+                    if bank[slot].grad is None or not torch.isfinite(bank[slot].grad).all():
                         raise RuntimeError("invalid memory gradient")
                     optimizer.step()
+                    if not torch.equal(other, bank[1-slot]):
+                        raise RuntimeError("inactive memory slot changed")
                     receipt["training"].append({"epoch":epoch, "example":idx, "slot":slot,
                                                 "loss":float(loss.detach())})
                     save()
         receipt["backbone_frozen"] = all(not p.requires_grad and p.grad is None for p in model.parameters())
         if not receipt["backbone_frozen"]:
             raise RuntimeError("backbone freeze check failed")
-        receipt["vector_norms"] = bank.detach().norm(dim=1).tolist()
+        receipt["inactive_slot_unchanged"] = True
+        receipt["vector_norms"] = [float(v.detach().norm()) for v in bank]
         receipt["distinct_vectors"] = not torch.equal(bank[0], bank[1])
         if not receipt["distinct_vectors"]:
             raise RuntimeError("slots did not differentiate")
         with tempfile.TemporaryDirectory(prefix="m2a-bank-") as directory:
             checkpoint = Path(directory) / "bank.pt"
-            torch.save(bank.detach(), checkpoint)
+            snapshot = torch.stack([v.detach() for v in bank])
+            torch.save(snapshot, checkpoint)
             receipt["checkpoint_sha256"] = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
             restored = torch.load(checkpoint, weights_only=True, map_location="cpu")
-            receipt["checkpoint_roundtrip_exact"] = torch.equal(bank.detach(), restored)
+            receipt["checkpoint_roundtrip_exact"] = torch.equal(snapshot, restored)
             if not receipt["checkpoint_roundtrip_exact"]:
                 raise RuntimeError("memory checkpoint mismatch")
             with torch.no_grad():
-                bank.copy_(restored)
+                for v, saved in zip(bank, restored):
+                    v.copy_(saved)
         with torch.no_grad():
             for case, mode, prompt in evaluation_plan():
                 active = None if mode == "off" else MODES.index(mode) - 1
