@@ -50,6 +50,12 @@ def validate_coverage(rows):
     return len(rows)
 
 
+def target_token_ids(ids, eos_id):
+    if eos_id is None:
+        raise ValueError("tokenizer has no end token")
+    return list(ids) + [eos_id]
+
+
 def now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -132,7 +138,8 @@ def main():
                 prefix = encode(prompt)["input_ids"]
                 for slot, target in enumerate((reflective, structured)):
                     active = slot
-                    tail = tokenizer(target, add_special_tokens=False, return_tensors="pt")["input_ids"]
+                    target_ids = tokenizer(target, add_special_tokens=False)["input_ids"]
+                    tail = torch.tensor([target_token_ids(target_ids, tokenizer.eos_token_id)], dtype=prefix.dtype)
                     ids = torch.cat((prefix, tail), dim=1)
                     labels = ids.clone()
                     labels[:, :prefix.shape[1]] = -100

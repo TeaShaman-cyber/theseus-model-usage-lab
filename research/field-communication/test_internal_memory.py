@@ -25,3 +25,9 @@ class InternalMemoryTest(unittest.TestCase):
             validate_coverage(rows[:-1])
         with self.assertRaises(ValueError):
             validate_coverage(rows[:-1]+[rows[0]])
+
+    def test_supervision_includes_end_of_answer(self):
+        from internal_memory import target_token_ids
+        self.assertEqual(target_token_ids([1, 2], 3), [1, 2, 3])
+        with self.assertRaises(ValueError):
+            target_token_ids([1, 2], None)
