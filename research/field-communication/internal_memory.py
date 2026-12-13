@@ -60,6 +60,26 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def finish_receipt(receipt):
+    receipt["condition_count"] = validate_coverage(receipt["rows"])
+    receipt["status"] = "COMPLETED"
+
+
+def fail_receipt(receipt, exc):
+    receipt["status"] = "INCOMPLETE"
+    receipt["error_class"] = type(exc).__name__
+
+
+def save_receipt(path, receipt, utc, elapsed, terminal=False):
+    receipt["checkpoint_at_utc"] = utc
+    receipt["wall_seconds"] = elapsed
+    if terminal:
+        receipt["ended_at_utc"] = utc
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(receipt, indent=2) + "\n")
+    tmp.replace(path)
+
+
 def main():
     import torch
     import transformers
@@ -83,13 +103,7 @@ def main():
     started = time.monotonic()
 
     def save(terminal=False):
-        receipt["checkpoint_at_utc"] = now()
-        receipt["wall_seconds"] = time.monotonic() - started
-        if terminal:
-            receipt["ended_at_utc"] = receipt["checkpoint_at_utc"]
-        tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(receipt, indent=2) + "\n")
-        tmp.replace(path)
+        save_receipt(path, receipt, now(), time.monotonic() - started, terminal)
 
     save()
     handle = None
@@ -193,11 +207,10 @@ def main():
                     "wall_seconds":time.monotonic()-before,
                 })
                 save()
-        receipt["condition_count"] = validate_coverage(receipt["rows"])
-        receipt["status"] = "COMPLETED"
+        finish_receipt(receipt)
         save(terminal=True)
     except Exception as exc:
-        receipt["error_class"] = type(exc).__name__
+        fail_receipt(receipt, exc)
         save(terminal=True)
         raise
     finally:

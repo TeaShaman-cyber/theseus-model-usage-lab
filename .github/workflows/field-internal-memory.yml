@@ -39,17 +39,25 @@ jobs:
           source "$VENV_DIR/bin/activate"
           /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/field-communication/internal_memory.py
       - name: Receipt hashes
-        if: always()
+        id: receipts
+        if: always() && env.RECEIPT_DIR != ''
         run: |
+          mkdir -p "$RECEIPT_DIR"
           cd "$RECEIPT_DIR"
           free -b > memory-after.txt
           df -B1 "$RUNNER_TEMP" > disk-after.txt
-          sha256sum ./*.txt ./*.json > SHA256SUMS
+          shopt -s nullglob
+          files=(./*.txt ./*.json)
+          sha256sum "${files[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
       - name: Upload small synthetic evidence
-        if: always()
+        if: always() && steps.receipts.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: field-internal-memory-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/field-internal-memory-receipt
+          path: |
+            ${{ runner.temp }}/field-internal-memory-receipt/*.txt
+            ${{ runner.temp }}/field-internal-memory-receipt/*.json
+            ${{ runner.temp }}/field-internal-memory-receipt/SHA256SUMS
           if-no-files-found: error
           retention-days: 7

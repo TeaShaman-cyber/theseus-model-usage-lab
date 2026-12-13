@@ -31,3 +31,31 @@ class InternalMemoryTest(unittest.TestCase):
         self.assertEqual(target_token_ids([1, 2], 3), [1, 2, 3])
         with self.assertRaises(ValueError):
             target_token_ids([1, 2], None)
+
+    def test_receipt_terminal_states(self):
+        from internal_memory import finish_receipt, fail_receipt
+        receipt = {"status": "INCOMPLETE", "rows": []}
+        with self.assertRaises(ValueError):
+            finish_receipt(receipt)
+        self.assertEqual(receipt["status"], "INCOMPLETE")
+        receipt["rows"] = [{"case":c,"mode":m} for c,m,_ in evaluation_plan()]
+        finish_receipt(receipt)
+        self.assertEqual(receipt["condition_count"], 24)
+        self.assertEqual(receipt["status"], "COMPLETED")
+        fail_receipt(receipt, OSError("write failed"))
+        self.assertEqual(receipt["status"], "INCOMPLETE")
+        self.assertEqual(receipt["error_class"], "OSError")
+
+    def test_atomic_terminal_receipt(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from internal_memory import save_receipt
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "internal-memory.json"
+            receipt = {"status":"INCOMPLETE", "ended_at_utc":None}
+            save_receipt(path, receipt, "t1", 1)
+            self.assertIsNone(json.loads(path.read_text())["ended_at_utc"])
+            save_receipt(path, receipt, "t2", 2, terminal=True)
+            self.assertEqual(json.loads(path.read_text())["ended_at_utc"], "t2")
+            self.assertFalse(path.with_suffix(".tmp").exists())
