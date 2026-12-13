@@ -32,3 +32,7 @@ Disposition: SEMANTIC_DIFFERENTIATION_OBSERVED_IN_SOME_CASES / MEASUREMENT_CONFO
 ## Next checkpoint S2
 
 Use the same benign workshop setting with both policy variants and the same neutral condition, but request an action in the model's own words, with no A/B choices. Preserve explanations and assess against explicitly declared behavioral distinctions, including reasonable alternatives, mixed answers, and uncertainty. Separately compare reversed answer orders if a forced-choice calibration is used. Do not infer semantic failure from a formatting error. Include open-ended examples where a model carries a principle into a different domain rather than matching the source vocabulary. Keep prior receipts unchanged. S1 uses authored summaries, not learned agent-to-agent transfer; neither S1 nor S2 identifies the historical serving mechanism.
+
+## Measurement provenance and longitudinal comparison
+
+Observed runner evaluation step (includes model loading): 2026-12-13T11:13:01Z to 2026-12-13T11:24:37Z, GitHub Actions run 49102422611 step 6. Exact inference-only UTC interval is UNKNOWN. Raw time.txt unchanged. Peak RSS 9,769,444 KiB; elapsed process time 695.71 s. Local Hugging Face model on GitHub-hosted CPU, torch 2.8.0+cpu, transformers 5.9.0, float32. S1 protocol and raw responses remain immutable evidence.
