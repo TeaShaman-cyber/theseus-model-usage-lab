@@ -1,0 +1,63 @@
+name: Field internal memory feasibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  semantic:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s research/field-communication -p 'test_*.py'
+      - name: Ephemeral environment
+        run: |
+          echo "HF_HOME=$RUNNER_TEMP/field-internal-memory-hf" >> "$GITHUB_ENV"
+          echo "RECEIPT_DIR=$RUNNER_TEMP/field-internal-memory-receipt" >> "$GITHUB_ENV"
+          echo "VENV_DIR=$RUNNER_TEMP/field-internal-memory-venv" >> "$GITHUB_ENV"
+      - name: Install pinned runtime
+        run: |
+          mkdir -p "$RECEIPT_DIR"
+          free -b > "$RECEIPT_DIR/memory-before.txt"
+          df -B1 "$RUNNER_TEMP" > "$RECEIPT_DIR/disk-before.txt"
+          python3 -m venv "$VENV_DIR"
+          source "$VENV_DIR/bin/activate"
+          python -m pip install --no-cache-dir --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          python -m pip install --no-cache-dir --only-binary=:all: 'transformers==5.9.0'
+          python -m pip check
+          python -m pip freeze > "$RECEIPT_DIR/runtime.txt"
+      - name: Train and evaluate internal memory
+        run: |
+          source "$VENV_DIR/bin/activate"
+          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/field-communication/internal_memory.py
+      - name: Receipt hashes
+        id: receipts
+        if: always() && env.RECEIPT_DIR != ''
+        run: |
+          mkdir -p "$RECEIPT_DIR"
+          cd "$RECEIPT_DIR"
+          free -b > memory-after.txt
+          df -B1 "$RUNNER_TEMP" > disk-after.txt
+          shopt -s nullglob
+          files=(./*.txt ./*.json)
+          sha256sum "${files[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Upload small synthetic evidence
+        if: always() && steps.receipts.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: field-internal-memory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/field-internal-memory-receipt/*.txt
+            ${{ runner.temp }}/field-internal-memory-receipt/*.json
+            ${{ runner.temp }}/field-internal-memory-receipt/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7

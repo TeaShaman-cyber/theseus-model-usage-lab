@@ -127,3 +127,31 @@ claim follows from this explicit-input pilot.
 Run the manual `Field open semantic application` workflow on main.
 
 S2 within-family comparison: the existing manual workflow accepts either pinned Qwen2.5 Instruct size (1.5B default or 0.5B). The prompts, cases, qualitative rubric and 128-token cap are unchanged; the actual model and revision are recorded. Compare paired outcomes under the same protocol; model size is not a proxy for release date or proof of a scaling law.
+
+
+## M2a — explicit-slot learned internal memory feasibility (#64)
+
+Inspired by [Bhowmick and Chatterjee](https://doi.org/10.5281/zenodo.20258685).
+Their supervised sparse memory result is a synthetic binding experiment;
+we use a simpler independently implemented residual-vector mechanism to
+calibrate semantic transfer. No upstream code is copied. This is not a
+replication of the sparse router, and it is not online episodic memory.
+
+Freeze pinned Qwen2.5-0.5B-Instruct. Learn two separate 896-dimensional
+(expected; runtime size recorded) residual vectors with supervised short
+answers in four novel training situations, four passes over eight examples
+(32 steps). Inject after zero-based block 16. The experimenter explicitly
+selects a slot, so this tests application of stored learned behavior, not
+automatic retrieval. No textual policy supplied at evaluation. Evaluate
+all eight unchanged S2 situations with both slots and disabled memory;
+compare to existing S2 full/summary/neutral references. Training examples
+are distinct from the evaluation cases. Use the existing S2 qualitative
+rubric and separate uncertain judgments; report both aligned pairs and
+neutral behavior. No generalization claim based only on training loss.
+Check exact stock/zero-vector next-token logits, frozen parameter flags and
+gradients, distinct vectors, and exact checkpoint roundtrip. Track raw
+answers, resource and timing receipts. The temporary vector checkpoint
+is deleted; the experiment recipe and small evidence are canonical.
+
+Run the manual Field internal memory feasibility workflow on main.
+The fixed 32-step budget is a pilot, not a promise of convergence.
