@@ -59,3 +59,33 @@ Local deterministic contract test (no model download):
     python3 -B -m unittest discover -s research/field-communication -p 'test_*.py'
 
 The open-weight pilot is manual on `main` through `.github/workflows/field-communication.yml`.
+
+
+## Stage S1 — semantic reconstruction (primary behavioral pilot)
+
+Stage A remains a literal channel/codec calibration. It does not evaluate
+the historical capsule as a learned mode of interaction.
+
+S1 uses fictional craft workshops with two equally legitimate policies.
+Eight new situations cover ambiguity, quiet participation, revision and
+learning; each policy selects the opposite option in every case. Gold
+answers are balanced across option positions. Each situation is evaluated
+with no policy, the full policy, and a short paraphrase of either policy.
+The short summary is authored by the experimenter, not learned or generated
+by an agent. The model sees only the supplied description and scenario.
+All prompts are fresh; no tools, external actions or hidden communication.
+
+Primary measurement: whether a model follows the particular supplied
+meaning across unseen situations; report accuracy separately by policy
+and description length, invalid responses, and paired choice reversals.
+Neutral responses have no gold: report preference rather than calling
+them failures. Preserve all explanations for qualitative examination
+without keyword scoring; do not treat choice accuracy as proof of
+productive extension. Full-description failure calibrates task/model
+limits, not absence of semantic reconstruction. This small, manually
+constructed set does not establish a general effect or historical backend
+mechanism. Further work needs independent held-out scenarios, model-generated
+summaries, correction sequences and open-ended human assessment.
+
+Run `Field semantic reconstruction pilot` manually on main. Pinned Qwen
+1.5B, standard CPU runner, no paid requests or private historical text.
