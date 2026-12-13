@@ -1,6 +1,7 @@
 """S2: observable open-ended application of supplied benign workshop principles."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -54,24 +55,47 @@ def validate_receipt(rows):
     return len(rows)
 
 
+MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
+REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+MAX_NEW_TOKENS = 128
+
+
+def new_receipt(started, torch_version, transformers_version, git_sha, run_id):
+    return {"schema": "theseus.semantic-open.v1", "status": "INCOMPLETE",
+            "model": MODEL_ID, "revision": REVISION, "torch": torch_version,
+            "transformers": transformers_version, "git_sha": git_sha, "run_id": run_id,
+            "rows": [], "max_new_tokens": MAX_NEW_TOKENS,
+            "assessment": "PENDING_SEPARATE_QUALITATIVE_CODING",
+            "started_at_utc": started, "checkpoint_at_utc": started, "ended_at_utc": None}
+
+
+def checkpoint(receipt, utc, elapsed, terminal=False):
+    receipt["checkpoint_at_utc"] = utc
+    receipt["wall_seconds"] = elapsed
+    if terminal:
+        receipt["ended_at_utc"] = utc
+
+
+def finish_receipt(receipt):
+    receipt["condition_count"] = validate_receipt(receipt["rows"])
+    receipt["status"] = "COMPLETED"
+
+
 def main():
     import torch
     import transformers
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    model_id = "Qwen/Qwen2.5-1.5B-Instruct"
-    revision = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
     path = Path(os.environ["RECEIPT_DIR"]) / "semantic-open.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    receipt = {"schema": "theseus.semantic-open.v1", "status": "INCOMPLETE",
-               "model": model_id, "revision": revision, "torch": torch.__version__,
-               "transformers": transformers.__version__, "git_sha": os.environ.get("GITHUB_SHA"),
-               "run_id": os.environ.get("GITHUB_RUN_ID"), "rows": [],
-               "max_new_tokens": 128, "assessment": "PENDING_SEPARATE_QUALITATIVE_CODING"}
+    receipt = new_receipt(datetime.now(timezone.utc).isoformat(),
+                          torch.__version__, transformers.__version__,
+                          os.environ.get("GITHUB_SHA"), os.environ.get("GITHUB_RUN_ID"))
     started = time.monotonic()
 
-    def save():
-        receipt["wall_seconds"] = time.monotonic() - started
+    def save(terminal=False):
+        checkpoint(receipt, datetime.now(timezone.utc).isoformat(),
+                   time.monotonic() - started, terminal)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(receipt, indent=2) + "\n")
         tmp.replace(path)
@@ -79,9 +103,9 @@ def main():
     save()
     try:
         torch.set_num_threads(4)
-        tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision, trust_remote_code=False)
+        tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=REVISION, trust_remote_code=False)
         model = AutoModelForCausalLM.from_pretrained(
-            model_id, revision=revision, trust_remote_code=False, dtype=torch.float32)
+            MODEL_ID, revision=REVISION, trust_remote_code=False, dtype=torch.float32)
         model.eval()
         with torch.inference_mode():
             for case in CASES:
@@ -91,7 +115,7 @@ def main():
                         tokenize=False, add_generation_prompt=True)
                     inputs = tokenizer(rendered, return_tensors="pt")
                     n = inputs["input_ids"].shape[-1]
-                    output = model.generate(**inputs, do_sample=False, max_new_tokens=128,
+                    output = model.generate(**inputs, do_sample=False, max_new_tokens=MAX_NEW_TOKENS,
                                             pad_token_id=tokenizer.eos_token_id)
                     answer = tokenizer.decode(output[0, n:], skip_special_tokens=True).strip()
                     receipt["rows"].append({
@@ -100,12 +124,11 @@ def main():
                         "context_bytes": len(context.encode()), "input_tokens": n,
                         "output_tokens": int(output.shape[-1] - n)})
                     save()
-        receipt["condition_count"] = validate_receipt(receipt["rows"])
-        receipt["status"] = "COMPLETED"
-        save()
+        finish_receipt(receipt)
+        save(terminal=True)
     except Exception as exc:
         receipt["error_class"] = type(exc).__name__
-        save()
+        save(terminal=True)
         raise
 
 

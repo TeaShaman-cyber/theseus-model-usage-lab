@@ -35,3 +35,31 @@ class OpenSemanticTest(unittest.TestCase):
             validate_receipt(rows[:-1])
         with self.assertRaises(ValueError):
             validate_receipt(rows[:-1]+[rows[0]])
+
+class ReceiptTest(unittest.TestCase):
+    def test_receipt_identity_and_interrupted_checkpoint(self):
+        from semantic_open import new_receipt, checkpoint, MODEL_ID, REVISION, MAX_NEW_TOKENS
+        r = new_receipt("start", "torch", "transformers", "sha", "run")
+        self.assertEqual((r["model"], r["revision"], r["max_new_tokens"]),
+                         (MODEL_ID, REVISION, MAX_NEW_TOKENS))
+        checkpoint(r, "checkpoint", 3)
+        self.assertEqual(r["started_at_utc"], "start")
+        self.assertEqual(r["checkpoint_at_utc"], "checkpoint")
+        self.assertIsNone(r["ended_at_utc"])
+        self.assertEqual(r["status"], "INCOMPLETE")
+
+    def test_terminal_failure_and_success_coverage(self):
+        from semantic_open import new_receipt, checkpoint, finish_receipt
+        r = new_receipt("start", "torch", "transformers", "sha", "run")
+        with self.assertRaises(ValueError):
+            finish_receipt(r)
+        self.assertEqual(r["status"], "INCOMPLETE")
+        checkpoint(r, "failed", 5, terminal=True)
+        self.assertEqual(r["ended_at_utc"], "failed")
+        r = new_receipt("start", "torch", "transformers", "sha", "run")
+        r["rows"] = [{"case":c[0],"mode":m,"policy":n} for c in CASES for m,n,_ in conditions(c)]
+        finish_receipt(r)
+        checkpoint(r, "done", 7, terminal=True)
+        self.assertEqual(r["condition_count"], 40)
+        self.assertEqual(r["status"], "COMPLETED")
+        self.assertEqual(r["ended_at_utc"], "done")
