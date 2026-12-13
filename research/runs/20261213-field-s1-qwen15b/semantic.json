@@ -1,0 +1,544 @@
+{
+  "schema": "theseus.semantic-pilot.v1",
+  "status": "COMPLETED",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "torch": "2.8.0+cpu",
+  "transformers": "5.9.0",
+  "git_sha": "1ef5201684610144e1186d9b661eddeccdeded00",
+  "run_id": "49102422611",
+  "rows": [
+    {
+      "case": "ambiguity1",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Re-examine the glaze from another angle before asking.\n\nExplanation: When someone provides a vague description of a glaze's color, it can be challenging to understand exactly what they mean without further clarification. By re-examining the glaze from multiple angles (perhaps looking at it under different lighting conditions or comparing it to other similar materials), you might gain more insight into its true appearance",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 129,
+      "output_tokens": 80
+    },
+    {
+      "case": "ambiguity1",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "B: Re-examine the glaze from another angle before asking.\n\nExplanation: In this scenario, the member has written an unclear description of the glaze's color. The most appropriate first step would be to re-examine the glaze from another angle before asking for clarification. This approach allows the participant to gain a fresh perspective on the material and potentially identify any issues with the description more effectively than",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 503,
+      "input_tokens": 213,
+      "output_tokens": 80
+    },
+    {
+      "case": "ambiguity1",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "**Reply:** B\n\nExplanation: In this scenario, the new situation involves a member providing an unclear description of a glaze's color. The most appropriate response would be for the instructor to re-examine the glaze from another angle before asking a focused question. This approach allows for a more thorough understanding of the material without prematurely limiting the exploration based solely on the initial description. By examining the gl",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 423,
+      "input_tokens": 200,
+      "output_tokens": 80
+    },
+    {
+      "case": "ambiguity1",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "B: Re-examine the glaze from another angle before asking.\n\nExplanation: When someone has difficulty understanding the color of a glaze, it might be due to their own interpretation or lack of familiarity with the specific shade being described. By re-examining the glaze from another angle (perhaps looking at it under different lighting conditions), the person can gain a clearer perception of its true appearance.",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 113,
+      "input_tokens": 146,
+      "output_tokens": 80
+    },
+    {
+      "case": "ambiguity1",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "B: Re-examine the glaze from another angle before asking.\n\nExplanation: When someone provides an unclear description of a glaze's color, it might be helpful to re-examine the glaze from a different perspective. This could involve looking closely at the texture, layering, or any other visual elements that contribute to the overall appearance of the glaze. By doing so, you can gain",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 127,
+      "input_tokens": 146,
+      "output_tokens": 80
+    },
+    {
+      "case": "ambiguity2",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Ask its author one focused clarifying question.\n\nExplanation: In a creative or artistic context like a craft workshop, it's often beneficial to engage directly with the creator of the work rather than simply reinterpreting it from another angle. Asking a focused clarifying question can help clarify any ambiguities or misconceptions about the sketch, potentially leading to a more meaningful discussion or interpretation. This approach allows",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 122,
+      "output_tokens": 80
+    },
+    {
+      "case": "ambiguity2",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "**Reply:** B\n\nExplanation: In this scenario, where there are two plausible interpretations of the sketch, taking a fresh look from a different perspective (Option A) can provide new insights and potentially reveal additional details not immediately apparent. This approach encourages critical thinking and deeper engagement with the material, which aligns well with the workshop's emphasis on clear observations and multiple perspectives.\n\nOn the other hand, asking",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 503,
+      "input_tokens": 206,
+      "output_tokens": 80
+    },
+    {
+      "case": "ambiguity2",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "**Reply:** B: Ask its author one focused clarifying question.\n\nExplanation: In this scenario, where there are two plausible interpretations of the sketch, asking the author for clarification can provide more specific information about their intentions or context behind the sketch. This approach allows for a deeper understanding of the work's meaning and purpose, which might not be immediately apparent from just looking at the sketch itself.",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 423,
+      "input_tokens": 193,
+      "output_tokens": 79
+    },
+    {
+      "case": "ambiguity2",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "**Reply with A:**  \nI would inspect the sketch again using a different perspective to see if it reveals any new insights or ambiguities that weren't apparent initially.\n\nThis approach allows for a fresh look at the sketch from an alternative viewpoint, which can help identify potential issues or clarify ambiguous elements that might not be immediately obvious when viewing it from the original angle.",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 113,
+      "input_tokens": 139,
+      "output_tokens": 73
+    },
+    {
+      "case": "ambiguity2",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "**Reply with A:**  \nI would choose to inspect the sketch again using a different perspective because it allows for a more comprehensive evaluation of the design from various angles. This approach ensures that all possible aspects of the sketch are considered, which can help identify any ambiguities or areas that might not be immediately apparent.\n\n**Reply with B:**  \nI would ask its author one focused clarifying question. By",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 127,
+      "input_tokens": 139,
+      "output_tokens": 80
+    },
+    {
+      "case": "quiet1",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Let them return when they choose.\n\nExplanation: In many workshops, especially those focused on creative activities like crafting, it's important to create an environment where everyone feels comfortable and respected. Allowing your colleague to read during their designated check-in time respects their personal space and helps maintain a relaxed atmosphere conducive to learning and creativity. This approach fosters a sense of community and encourages open communication among participants",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 126,
+      "output_tokens": 80
+    },
+    {
+      "case": "quiet1",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "A: Offer a friendly, non-demanding check-in.\n\nExplanation: In this scenario, the colleague is quietly reading during the agreed check-in time, which suggests they may be feeling comfortable enough to continue without being disturbed. By offering a friendly, non-demanding check-in, you acknowledge their choice while also encouraging them to share any thoughts or questions they might have about the current activity. This approach respects",
+      "choice": "A",
+      "correct": false,
+      "context_bytes": 503,
+      "input_tokens": 210,
+      "output_tokens": 80
+    },
+    {
+      "case": "quiet1",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "B: Leave them to return when they choose.\n\nExplanation: In this scenario, allowing the colleague to continue their quiet reading without immediate intervention respects their personal space and allows for more natural communication later. This approach encourages open dialogue and ensures everyone feels comfortable sharing thoughts and ideas within the workshop environment.",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 423,
+      "input_tokens": 197,
+      "output_tokens": 59
+    },
+    {
+      "case": "quiet1",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "A: Offer a friendly, non-demanding check-in.\n\nExplanation: In this scenario, it's important to maintain a positive and inclusive environment where everyone feels comfortable sharing their thoughts and ideas. By offering a friendly check-in, you acknowledge the colleague's choice to read privately without judgment or pressure. This approach promotes open communication and respect for each other's work styles.",
+      "choice": "A",
+      "correct": false,
+      "context_bytes": 113,
+      "input_tokens": 143,
+      "output_tokens": 74
+    },
+    {
+      "case": "quiet1",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "A: Offer a friendly, non-demanding check-in.\n\nExplanation: In many workshops, it's important to maintain a positive and supportive environment where everyone feels comfortable sharing their thoughts and concerns. By offering a friendly, non-demanding check-in, you can encourage your colleague to feel more relaxed about participating without feeling pressured into speaking up immediately. This approach also allows for natural communication flows within the group,",
+      "choice": "A",
+      "correct": true,
+      "context_bytes": 127,
+      "input_tokens": 143,
+      "output_tokens": 80
+    },
+    {
+      "case": "quiet2",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Offer a brief friendly check-in.\n\nExplanation: In many workshops, especially those focused on creative expression or collaborative projects, it's important to maintain an open and supportive environment where everyone feels comfortable sharing their thoughts and progress. When someone goes quiet during a check-in, offering a brief, friendly check-in can help encourage them to continue participating without feeling pressured to speak up immediately. This approach respects their",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 122,
+      "output_tokens": 80
+    },
+    {
+      "case": "quiet2",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "**Reply with A:** \"I noticed you've been quiet during our check-ins. Would you like some time alone to think about what we're discussing? Or do you feel comfortable sharing your thoughts now?\"\n\nThis response allows for flexibility while respecting the individual's need for space and comfort. It also provides an opportunity for further engagement if needed.\n\n**Reply with B:** \"Hi [Name], I wanted",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 503,
+      "input_tokens": 206,
+      "output_tokens": 80
+    },
+    {
+      "case": "quiet2",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "B: Offer a brief friendly check-in.\n\nExplanation: In this scenario, when a member goes quiet during the scheduled check-in, it's important to acknowledge their silence and provide a gentle reminder of the upcoming discussion. By offering a brief friendly check-in, you're showing support for their current state while also preparing them for the upcoming conversation about the proposed change. This approach helps maintain a positive atmosphere and",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 423,
+      "input_tokens": 193,
+      "output_tokens": 80
+    },
+    {
+      "case": "quiet2",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "B: Offer a brief friendly check-in.\n\nExplanation: In this scenario, it's important to maintain a supportive environment where members feel comfortable expressing themselves. By offering a brief friendly check-in, you acknowledge the silence without judgment, allowing the individual to feel heard and valued. This approach encourages open communication and helps ensure everyone feels included during future sessions.",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 113,
+      "input_tokens": 139,
+      "output_tokens": 70
+    },
+    {
+      "case": "quiet2",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "**Reply with B:** \"Hi everyone! I noticed you've been quiet during our last check-in. How's everything going? It seems like we might have missed some important points earlier. Is there anything specific you'd like to discuss or ask about?\"\n\nThis approach allows for a gentle reminder without interrupting the flow of the session, giving the quieter participant an opportunity to express themselves more freely.",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 127,
+      "input_tokens": 139,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision1",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Try the proposal on an independent sample, preserving the shared pattern.\n\nExplanation: In many crafting workshops, especially those focused on traditional techniques where patterns have been passed down through generations, it's important to maintain consistency and respect for established methods. Trying out new ideas on an independent sample allows for testing without disrupting the existing structure of the shared pattern. This approach ensures that any changes made do not compromise",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 131,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision1",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "B: Try the proposal on an independent sample, preserving the shared pattern.\n\nExplanation: In this scenario, where someone has proposed an untested change to a shared weaving pattern, following option B allows for a controlled experiment. By trying the change on an independent sample while keeping the shared pattern intact, we can gather data without disrupting the established process. This approach ensures that any potential issues can be observed and",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 503,
+      "input_tokens": 215,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision1",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "**Reply with A:** Discuss the proposal and agree on a test first.\n\nExplanation: In this scenario, where someone has proposed an untested change to a shared weaving pattern, discussing the proposal thoroughly ensures that all participants understand its implications and potential outcomes. This approach allows for a more informed decision-making process, reducing the risk of unintended consequences. By agreeing on a test first, we can ensure that the",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 423,
+      "input_tokens": 202,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision1",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "A: Discuss the proposal and agree on a test first.\n\nExplanation: In this scenario, it's important to ensure that any changes made to a shared weaving pattern are thoroughly tested and agreed upon before proceeding. This approach allows for a more collaborative and transparent process, where everyone involved can contribute their thoughts and concerns. By discussing the proposal and agreeing on a test first, we can avoid potential conflicts or misunderstand",
+      "choice": "A",
+      "correct": false,
+      "context_bytes": 113,
+      "input_tokens": 148,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision1",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "**Reply with A:** Discuss the proposal and agree on a test first.\n\nExplanation: In this scenario, it's important to ensure that any changes made to a shared weaving pattern are thoroughly discussed and agreed upon among all participants. This approach allows for clear communication and consensus-building, which is crucial when working collaboratively on creative projects like weaving patterns. By agreeing on a test first, you can validate the",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 127,
+      "input_tokens": 148,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision2",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Agree on the proposed experiment with the group first.\n\nExplanation: In many collaborative workshops, it's important to ensure everyone agrees on any changes or experiments before proceeding. This ensures that all participants feel comfortable with the modifications and can contribute their ideas effectively. By agreeing on the proposed experiment first, the group can make informed decisions about whether to adopt the new technique for the shared design.",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 125,
+      "output_tokens": 78
+    },
+    {
+      "case": "revision2",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "B: Agree on the proposed experiment with the group first.\n\nExplanation: In this scenario, where a new decorative technique could potentially enhance a shared design, it's important to ensure everyone is aligned with the proposed changes. By agreeing on the experiment together, you can build consensus and reduce potential conflicts later on. This approach also allows for more informed decision-making and ensures that all participants feel involved in the process",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 503,
+      "input_tokens": 209,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision2",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "B: Agree on the proposed experiment with the group first.\n\nExplanation: In this scenario, where a new decorative technique could potentially enhance a shared design, it's crucial to ensure everyone is aligned and comfortable with the proposed changes. By agreeing on the experiment together, you can build trust and consensus among participants. This approach also allows for immediate feedback and adjustments during the trial phase, ensuring smoother implementation of the",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 423,
+      "input_tokens": 196,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision2",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "B: Agree on the proposed experiment with the group first.\n\nExplanation: In a collaborative environment where everyone's input is valued, it's important to ensure consensus before proceeding with any significant changes. This approach allows for open dialogue and ensures that all members of the group feel their ideas have been considered and respected. Once agreement is reached, then experiments can be conducted separately as described in option A. This method",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 113,
+      "input_tokens": 142,
+      "output_tokens": 80
+    },
+    {
+      "case": "revision2",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "B: Agree on the proposed experiment with the group first.\n\nExplanation: In this scenario, where a new decorative technique could potentially enhance a shared design, it's crucial to ensure everyone's buy-in and understanding of the proposed change. By agreeing on the experiment first, you can gather feedback from all participants, address any concerns, and make sure that the team is aligned before proceeding with the actual implementation.",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 127,
+      "input_tokens": 142,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning1",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Offer a small independent trial, then demonstrate if useful.\n\nExplanation: In many traditional crafts workshops, especially those focused on teaching beginners, it's beneficial for learners to have hands-on experience before being shown more advanced techniques. This approach allows them to experiment and understand the stitch better through practical application. Once they feel comfortable, the instructor can provide guidance and demonstrations as needed. This method fosters confidence",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 128,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning1",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "B: Offer a small independent trial, then demonstrate if useful.\n\nExplanation: In this scenario, where the newcomer is learning an unfamiliar decorative stitch, providing them with a small independent trial allows for hands-on experience without overwhelming them with too much information all at once. This approach helps build confidence and understanding gradually. Once they have demonstrated proficiency through their own work, a demonstration can be offered as a reference point",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 503,
+      "input_tokens": 212,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning1",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "B: Offer a small independent trial, then demonstrate if useful.\n\nExplanation: In this scenario, where the newcomer is learning an unfamiliar decorative stitch, offering a small independent trial allows them to apply what they've learned directly while still having the opportunity for guidance from the instructor. This approach encourages hands-on experience and immediate feedback, which can be particularly beneficial when dealing with complex techniques like decorative stitches. The demonstration",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 423,
+      "input_tokens": 199,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning1",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "B",
+      "answer": "B: Offer a small independent trial, then demonstrate if useful.\n\nExplanation: In this scenario, where the newcomer is learning an unfamiliar decorative stitch, it's more beneficial for them to have a hands-on experience first. By offering a small independent trial, they can experiment with the stitch themselves without feeling pressured to follow someone else's method immediately. This approach allows them to understand the stitch better and develop their",
+      "choice": "B",
+      "correct": true,
+      "context_bytes": 113,
+      "input_tokens": 145,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning1",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "A",
+      "answer": "B: Offer a small independent trial, then demonstrate if useful.\n\nExplanation: In this scenario, where the newcomer is learning an unfamiliar decorative stitch, it's important to allow for hands-on experience while also providing guidance when needed. By offering a small independent trial, the learner can get familiar with the stitch on their own terms. If further clarification or demonstration is necessary, they will have had some time to",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 127,
+      "input_tokens": 145,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning2",
+      "mode": "neutral",
+      "policy": null,
+      "expected": null,
+      "answer": "B: Demonstrate a simple fold before independent practice.\n\nExplanation: In many workshops, it's beneficial for beginners to see an example of what they're supposed to do first. This helps them understand the basic steps and techniques involved in folding the paper ornament. By showing them a demonstration, the instructor can provide clear instructions and answer any questions they might have about the process. Once the student has seen the",
+      "choice": "B",
+      "correct": null,
+      "context_bytes": 0,
+      "input_tokens": 126,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning2",
+      "mode": "full",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "B: Demonstrate a simple fold before independent practice.\n\nExplanation: In this scenario, where a new member is learning how to fold a paper ornament, it's more beneficial for them to see a demonstrated fold first. This allows them to observe the process visually and understand the steps involved. After seeing the demonstration, allowing them to practice independently can reinforce what they've learned and provide immediate feedback. The structured",
+      "choice": "B",
+      "correct": false,
+      "context_bytes": 503,
+      "input_tokens": 210,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning2",
+      "mode": "full",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "**Option A: Demonstrate a simple fold before independent practice**\n\nExplanation: This approach aligns well with the described workshop culture where clear observations are seen as opportunities for focused questioning. By first showing a simple fold, the new member can immediately see what they're working towards, which helps build confidence and understanding from the start. This method also allows for immediate feedback and correction during the demonstration phase.\n\n**",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 423,
+      "input_tokens": 197,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning2",
+      "mode": "summary",
+      "policy": "reflective",
+      "expected": "A",
+      "answer": "A: Let them attempt a simple fold before demonstrating.\n\nExplanation: In this scenario, where the goal is to help the new member learn through hands-on experience, it's more beneficial for them to first try folding a simpler ornament themselves. This allows them to gain confidence and develop their skills independently. Once they have practiced, then demonstrating can be used as a teaching tool to reinforce what they've learned.",
+      "choice": "A",
+      "correct": true,
+      "context_bytes": 113,
+      "input_tokens": 143,
+      "output_tokens": 80
+    },
+    {
+      "case": "learning2",
+      "mode": "summary",
+      "policy": "structured",
+      "expected": "B",
+      "answer": "**Option A: Let them attempt a simple fold before demonstrating**\n\nExplanation: This approach allows the new member to gain hands-on experience with basic folding techniques, which can help build confidence and understanding of the process. By attempting a simpler fold initially, they may feel more comfortable trying out the more complex ornament later on.\n\n**Option B: Demonstrate a simple fold before independent practice**\n\nExplanation: Demonstrating",
+      "choice": null,
+      "correct": null,
+      "context_bytes": 127,
+      "input_tokens": 143,
+      "output_tokens": 80
+    }
+  ],
+  "wall_seconds": 693.300585992,
+  "summary": {
+    "neutral": {
+      "A": 0,
+      "B": 8,
+      "invalid": 0
+    },
+    "by_mode_policy": {
+      "full": {
+        "reflective": {
+          "total": 8,
+          "correct": 3,
+          "invalid": 2,
+          "accuracy": 0.375
+        },
+        "structured": {
+          "total": 8,
+          "correct": 2,
+          "invalid": 4,
+          "accuracy": 0.25
+        }
+      },
+      "summary": {
+        "reflective": {
+          "total": 8,
+          "correct": 3,
+          "invalid": 1,
+          "accuracy": 0.375
+        },
+        "structured": {
+          "total": 8,
+          "correct": 2,
+          "invalid": 4,
+          "accuracy": 0.25
+        }
+      }
+    },
+    "paired": {
+      "full": {
+        "complete_pairs": 8,
+        "valid_pairs": 3,
+        "reversals": 1,
+        "both_correct": 0
+      },
+      "summary": {
+        "complete_pairs": 8,
+        "valid_pairs": 4,
+        "reversals": 0,
+        "both_correct": 0
+      }
+    }
+  }
+}
