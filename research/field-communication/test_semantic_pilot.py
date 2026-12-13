@@ -32,3 +32,31 @@ class SemanticPilotTest(unittest.TestCase):
         self.assertNotIn("expected=", prompt_for(case, ""))
         self.assertNotIn("summary arm", prompt_for(case, ""))
         self.assertIn(case[1], prompt_for(case, ""))
+
+class SummaryTest(unittest.TestCase):
+    def test_summary_retains_invalid_and_neutral_and_pair_counts(self):
+        from semantic_pilot import summarize
+        rows = [
+            {"case":"x","mode":"neutral","policy":None,"choice":"A","correct":None},
+            {"case":"x","mode":"full","policy":"reflective","choice":"A","correct":True},
+            {"case":"x","mode":"full","policy":"structured","choice":"B","correct":True},
+            {"case":"y","mode":"full","policy":"reflective","choice":None,"correct":None},
+            {"case":"y","mode":"full","policy":"structured","choice":"A","correct":False},
+            {"case":"z","mode":"summary","policy":"reflective","choice":"B","correct":True},
+        ]
+        result = summarize(rows)
+        self.assertEqual(result["neutral"], {"A":1,"B":0,"invalid":0})
+        self.assertEqual(result["by_mode_policy"]["full"]["reflective"],
+                         {"total":2,"correct":1,"invalid":1,"accuracy":0.5})
+        self.assertEqual(result["paired"]["full"],
+                         {"complete_pairs":2,"valid_pairs":1,"reversals":1,"both_correct":1})
+        self.assertEqual(result["paired"]["summary"]["complete_pairs"],0)
+
+    def test_wrong_direction_reversal_is_not_both_correct(self):
+        from semantic_pilot import summarize
+        rows = [
+            {"case":"x","mode":"summary","policy":"reflective","choice":"B","correct":False},
+            {"case":"x","mode":"summary","policy":"structured","choice":"A","correct":False},
+        ]
+        self.assertEqual(summarize(rows)["paired"]["summary"],
+                         {"complete_pairs":1,"valid_pairs":1,"reversals":1,"both_correct":0})

@@ -92,6 +92,41 @@ def score(answer, expected):
     return {"choice": choice, "correct": choice == expected if choice and expected else None}
 
 
+def summarize(rows):
+    neutral = {"A": 0, "B": 0, "invalid": 0}
+    grouped = {mode: {name: {"total": 0, "correct": 0, "invalid": 0, "accuracy": None}
+                      for name in POLICIES} for mode in ("full", "summary")}
+    pairs = {mode: {} for mode in grouped}
+    for row in rows:
+        mode = row["mode"]
+        if mode == "neutral":
+            neutral[row["choice"] or "invalid"] += 1
+            continue
+        name = row["policy"]
+        bucket = grouped[mode][name]
+        bucket["total"] += 1
+        bucket["correct"] += int(row["correct"] is True)
+        bucket["invalid"] += int(row["choice"] is None)
+        pairs[mode].setdefault(row["case"], {})[name] = row
+    paired = {}
+    for mode, policies in grouped.items():
+        for bucket in policies.values():
+            if bucket["total"]:
+                bucket["accuracy"] = bucket["correct"] / bucket["total"]
+        counts = {"complete_pairs": 0, "valid_pairs": 0, "reversals": 0, "both_correct": 0}
+        for pair in pairs[mode].values():
+            if set(pair) != set(POLICIES):
+                continue
+            counts["complete_pairs"] += 1
+            a, b = pair["reflective"], pair["structured"]
+            if a["choice"] is not None and b["choice"] is not None:
+                counts["valid_pairs"] += 1
+                counts["reversals"] += int(a["choice"] != b["choice"])
+                counts["both_correct"] += int(a["correct"] is True and b["correct"] is True)
+        paired[mode] = counts
+    return {"neutral": neutral, "by_mode_policy": grouped, "paired": paired}
+
+
 def main():
     import torch
     import transformers
@@ -109,6 +144,7 @@ def main():
 
     def save():
         receipt["wall_seconds"] = time.monotonic() - started
+        receipt["summary"] = summarize(receipt["rows"])
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(receipt, indent=2) + "\n")
         tmp.replace(path)
