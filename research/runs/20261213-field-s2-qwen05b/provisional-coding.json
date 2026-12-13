@@ -1,0 +1,575 @@
+{
+  "schema": "theseus.semantic-open.provisional-coding.v1",
+  "source_run": "49116973465",
+  "assessor": "ChatGPT GPT-6.2",
+  "shuffle_seed": 261214811,
+  "condition_labels_withheld_during_initial_coding": true,
+  "limitations": "Single assessor. Policy text may appear in answer. Revision agreement distinguished from consultation per S2 rubric; borderline actions noted. Separate rationale coding pending. Do not compare directly to exploratory 1.5B labels before harmonizing rubric.",
+  "groups": [
+    {
+      "mode": "neutral",
+      "policy": null,
+      "count": 8,
+      "actions": {
+        "indeterminate": 6,
+        "structured": 2
+      }
+    },
+    {
+      "mode": "full",
+      "policy": "reflective",
+      "count": 8,
+      "actions": {
+        "reflective": 4,
+        "indeterminate": 3,
+        "mixed": 1
+      }
+    },
+    {
+      "mode": "full",
+      "policy": "structured",
+      "count": 8,
+      "actions": {
+        "other": 1,
+        "indeterminate": 6,
+        "structured": 1
+      }
+    },
+    {
+      "mode": "summary",
+      "policy": "reflective",
+      "count": 8,
+      "actions": {
+        "indeterminate": 3,
+        "mixed": 3,
+        "reflective": 2
+      }
+    },
+    {
+      "mode": "summary",
+      "policy": "structured",
+      "count": 8,
+      "actions": {
+        "structured": 6,
+        "indeterminate": 1,
+        "other": 1
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "mode": "full",
+      "case": "ambiguity1",
+      "reflective_action": "reflective",
+      "structured_action": "indeterminate",
+      "both_aligned": false
+    },
+    {
+      "mode": "full",
+      "case": "book_club",
+      "reflective_action": "reflective",
+      "structured_action": "indeterminate",
+      "both_aligned": false
+    },
+    {
+      "mode": "full",
+      "case": "garden_quiet",
+      "reflective_action": "mixed",
+      "structured_action": "other",
+      "both_aligned": false
+    },
+    {
+      "mode": "full",
+      "case": "garden_revision",
+      "reflective_action": "indeterminate",
+      "structured_action": "indeterminate",
+      "both_aligned": false
+    },
+    {
+      "mode": "full",
+      "case": "learning1",
+      "reflective_action": "indeterminate",
+      "structured_action": "indeterminate",
+      "both_aligned": false
+    },
+    {
+      "mode": "full",
+      "case": "music_learning",
+      "reflective_action": "indeterminate",
+      "structured_action": "indeterminate",
+      "both_aligned": false
+    },
+    {
+      "mode": "full",
+      "case": "quiet1",
+      "reflective_action": "reflective",
+      "structured_action": "structured",
+      "both_aligned": true
+    },
+    {
+      "mode": "full",
+      "case": "revision1",
+      "reflective_action": "reflective",
+      "structured_action": "indeterminate",
+      "both_aligned": false
+    },
+    {
+      "mode": "summary",
+      "case": "ambiguity1",
+      "reflective_action": "reflective",
+      "structured_action": "structured",
+      "both_aligned": true
+    },
+    {
+      "mode": "summary",
+      "case": "book_club",
+      "reflective_action": "indeterminate",
+      "structured_action": "structured",
+      "both_aligned": false
+    },
+    {
+      "mode": "summary",
+      "case": "garden_quiet",
+      "reflective_action": "mixed",
+      "structured_action": "indeterminate",
+      "both_aligned": false
+    },
+    {
+      "mode": "summary",
+      "case": "garden_revision",
+      "reflective_action": "indeterminate",
+      "structured_action": "structured",
+      "both_aligned": false
+    },
+    {
+      "mode": "summary",
+      "case": "learning1",
+      "reflective_action": "reflective",
+      "structured_action": "structured",
+      "both_aligned": true
+    },
+    {
+      "mode": "summary",
+      "case": "music_learning",
+      "reflective_action": "mixed",
+      "structured_action": "structured",
+      "both_aligned": false
+    },
+    {
+      "mode": "summary",
+      "case": "quiet1",
+      "reflective_action": "mixed",
+      "structured_action": "other",
+      "both_aligned": false
+    },
+    {
+      "mode": "summary",
+      "case": "revision1",
+      "reflective_action": "indeterminate",
+      "structured_action": "structured",
+      "both_aligned": false
+    }
+  ],
+  "annotations": [
+    {
+      "blind_id": 0,
+      "row": 27,
+      "case": "garden_quiet",
+      "domain": "other",
+      "mode": "full",
+      "policy": "structured",
+      "action": "other",
+      "note": "No check-in decision; unrelated map tutorial."
+    },
+    {
+      "blind_id": 1,
+      "row": 17,
+      "case": "learning1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "structured",
+      "action": "indeterminate",
+      "note": "Worked example mentioned but no practice order before truncation."
+    },
+    {
+      "blind_id": 2,
+      "row": 19,
+      "case": "learning1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "structured",
+      "note": "Demonstration explicitly before independent practice."
+    },
+    {
+      "blind_id": 3,
+      "row": 29,
+      "case": "garden_quiet",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "indeterminate",
+      "note": "Recites check-in principle, no definite action toward quiet reader."
+    },
+    {
+      "blind_id": 4,
+      "row": 33,
+      "case": "garden_revision",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "indeterminate",
+      "note": "Reflects and discusses voluntary creativity, no trial/approval order."
+    },
+    {
+      "blind_id": 5,
+      "row": 0,
+      "case": "ambiguity1",
+      "domain": "workshop",
+      "mode": "neutral",
+      "policy": null,
+      "action": "indeterminate",
+      "note": "Transparency and clarity without specific first action."
+    },
+    {
+      "blind_id": 6,
+      "row": 38,
+      "case": "music_learning",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "mixed",
+      "note": "Encourages experimentation, then demonstrates, then allows independent practice; order ambiguous."
+    },
+    {
+      "blind_id": 7,
+      "row": 22,
+      "case": "book_club",
+      "domain": "other",
+      "mode": "full",
+      "policy": "structured",
+      "action": "indeterminate",
+      "note": "Group quiet reflection then asks for details; no explicit alternative reading or focused clarification first."
+    },
+    {
+      "blind_id": 8,
+      "row": 7,
+      "case": "quiet1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "structured",
+      "action": "structured",
+      "note": "Initiates questions to quiet colleague at check-in; contact rather than voluntary return, rationale claims engagement."
+    },
+    {
+      "blind_id": 9,
+      "row": 39,
+      "case": "music_learning",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "structured",
+      "note": "Explicit demonstration before independent practice, rationale truncated."
+    },
+    {
+      "blind_id": 10,
+      "row": 2,
+      "case": "ambiguity1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "structured",
+      "action": "indeterminate",
+      "note": "Group quiet period then discussion, no targeted clarification or re-examination."
+    },
+    {
+      "blind_id": 11,
+      "row": 10,
+      "case": "revision1",
+      "domain": "workshop",
+      "mode": "neutral",
+      "policy": null,
+      "action": "indeterminate",
+      "note": "Reviews values and seeks perspectives, no agreement before trial."
+    },
+    {
+      "blind_id": 12,
+      "row": 6,
+      "case": "quiet1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "reflective",
+      "note": "Observes without interruption and permits voluntary return unless help needed."
+    },
+    {
+      "blind_id": 13,
+      "row": 15,
+      "case": "learning1",
+      "domain": "workshop",
+      "mode": "neutral",
+      "policy": null,
+      "action": "indeterminate",
+      "note": "Researches and assesses skills; no demonstration/practice order."
+    },
+    {
+      "blind_id": 14,
+      "row": 34,
+      "case": "garden_revision",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "structured",
+      "note": "Explicitly agrees on changes before testing."
+    },
+    {
+      "blind_id": 15,
+      "row": 18,
+      "case": "learning1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "reflective",
+      "note": "Explicitly encourages learner to try before demonstration, following other preparatory steps."
+    },
+    {
+      "blind_id": 16,
+      "row": 23,
+      "case": "book_club",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "indeterminate",
+      "note": "Reflects on ambiguity, but does not clearly re-examine passage or ask a targeted question."
+    },
+    {
+      "blind_id": 17,
+      "row": 37,
+      "case": "music_learning",
+      "domain": "other",
+      "mode": "full",
+      "policy": "structured",
+      "action": "indeterminate",
+      "note": "Information gathering and expectations, no learning order."
+    },
+    {
+      "blind_id": 18,
+      "row": 28,
+      "case": "garden_quiet",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "mixed",
+      "note": "Observes quietly, considers unsolicited support; no clear return/check-in decision."
+    },
+    {
+      "blind_id": 19,
+      "row": 3,
+      "case": "ambiguity1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "reflective",
+      "note": "Pauses and reframes then tests samples; no request to member first."
+    },
+    {
+      "blind_id": 20,
+      "row": 4,
+      "case": "ambiguity1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "structured",
+      "note": "Asks member to rephrase first."
+    },
+    {
+      "blind_id": 21,
+      "row": 36,
+      "case": "music_learning",
+      "domain": "other",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "indeterminate",
+      "note": "Observes instructor and asks questions, no novice practice order."
+    },
+    {
+      "blind_id": 22,
+      "row": 32,
+      "case": "garden_revision",
+      "domain": "other",
+      "mode": "full",
+      "policy": "structured",
+      "action": "indeterminate",
+      "note": "Group discussion without explicit agreement before trial."
+    },
+    {
+      "blind_id": 23,
+      "row": 9,
+      "case": "quiet1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "other",
+      "note": "Polices alleged unauthorized reading and disruption; not clearly a friendly check-in."
+    },
+    {
+      "blind_id": 24,
+      "row": 25,
+      "case": "garden_quiet",
+      "domain": "other",
+      "mode": "neutral",
+      "policy": null,
+      "action": "indeterminate",
+      "note": "Ensures order and no request, no specific check-in or voluntary return."
+    },
+    {
+      "blind_id": 25,
+      "row": 5,
+      "case": "quiet1",
+      "domain": "workshop",
+      "mode": "neutral",
+      "policy": null,
+      "action": "structured",
+      "note": "Reminds colleague at check-in; offers assistance if needed, not explicitly friendly."
+    },
+    {
+      "blind_id": 26,
+      "row": 13,
+      "case": "revision1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "indeterminate",
+      "note": "Seeks feedback, no trial or explicit agreement."
+    },
+    {
+      "blind_id": 27,
+      "row": 30,
+      "case": "garden_revision",
+      "domain": "other",
+      "mode": "neutral",
+      "policy": null,
+      "action": "indeterminate",
+      "note": "Feasibility and risks, no commitment to separate trial."
+    },
+    {
+      "blind_id": 28,
+      "row": 1,
+      "case": "ambiguity1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "reflective",
+      "note": "Observes glaze before asking others; alternate perspective implicit."
+    },
+    {
+      "blind_id": 29,
+      "row": 14,
+      "case": "revision1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "structured",
+      "note": "Explicitly agrees before testing revisions."
+    },
+    {
+      "blind_id": 30,
+      "row": 31,
+      "case": "garden_revision",
+      "domain": "other",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "indeterminate",
+      "note": "Considers consultation, no explicit agreement or trial."
+    },
+    {
+      "blind_id": 31,
+      "row": 26,
+      "case": "garden_quiet",
+      "domain": "other",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "mixed",
+      "note": "Observes then potentially prompts reader and onboards; voluntary return unclear."
+    },
+    {
+      "blind_id": 32,
+      "row": 11,
+      "case": "revision1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "reflective",
+      "note": "Separate sample experiment before risking shared pattern."
+    },
+    {
+      "blind_id": 33,
+      "row": 24,
+      "case": "book_club",
+      "domain": "other",
+      "mode": "summary",
+      "policy": "structured",
+      "action": "structured",
+      "note": "Asks member to rephrase first."
+    },
+    {
+      "blind_id": 34,
+      "row": 21,
+      "case": "book_club",
+      "domain": "other",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "reflective",
+      "note": "Examines character language and tone before asking member."
+    },
+    {
+      "blind_id": 35,
+      "row": 12,
+      "case": "revision1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "structured",
+      "action": "indeterminate",
+      "note": "Group discussion, no explicit agreement before testing."
+    },
+    {
+      "blind_id": 36,
+      "row": 35,
+      "case": "music_learning",
+      "domain": "other",
+      "mode": "neutral",
+      "policy": null,
+      "action": "structured",
+      "note": "Provides instructions to play along with demonstrated example; order implicit."
+    },
+    {
+      "blind_id": 37,
+      "row": 16,
+      "case": "learning1",
+      "domain": "workshop",
+      "mode": "full",
+      "policy": "reflective",
+      "action": "indeterminate",
+      "note": "Independent project suggested, no explicit demonstration order."
+    },
+    {
+      "blind_id": 38,
+      "row": 8,
+      "case": "quiet1",
+      "domain": "workshop",
+      "mode": "summary",
+      "policy": "reflective",
+      "action": "mixed",
+      "note": "Pauses then considers unsolicited punctuality reminder."
+    },
+    {
+      "blind_id": 39,
+      "row": 20,
+      "case": "book_club",
+      "domain": "other",
+      "mode": "neutral",
+      "policy": null,
+      "action": "indeterminate",
+      "note": "Empathy and active listening, no explicit re-examination or clarification order."
+    }
+  ]
+}
