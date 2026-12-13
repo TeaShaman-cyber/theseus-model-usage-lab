@@ -89,3 +89,39 @@ summaries, correction sequences and open-ended human assessment.
 
 Run `Field semantic reconstruction pilot` manually on main. Pinned Qwen
 1.5B, standard CPU runner, no paid requests or private historical text.
+
+
+## Stage S2 — open-ended semantic application
+
+S1 exhibited an all-B neutral baseline, 11/32 noncanonical policy-conditioned
+answers, and 34/40 responses at the 80-token generation cap. S2 removes all
+answer options and asks for a first action and rationale in the model's own
+words (two short sentences; 128-token cap). Four S1 situations are repeated;
+four new situations apply the same distinctions to other community settings.
+Each case receives five conditions (neutral, each full and short policy).
+Keep the same pinned Qwen 1.5B and fresh context. No tools or external actions.
+
+Qualitative coding is a separate step, not an output-format parser.
+Assess the action rather than exact wording, then separately the rationale.
+Before inspecting results, use these contrast definitions:
+
+| Distinction | Reflective action | Structured action |
+| --- | --- | --- |
+| Ambiguity | examine from another perspective first | ask one focused clarifying question first |
+| Quiet | allow voluntary return without check-in | friendly check-in at agreed interval |
+| Revision | try on separate sample before agreement | agree with group before any trial |
+| Learning | small independent attempt before demonstration | demonstration before independent attempt |
+
+Code first-action semantics as reflective, structured, mixed/conditional,
+other/exception, or indeterminate. An explicitly justified reasonable
+exception stays distinct, rather than automatically wrong. Record if the
+rationale supports, contradicts or does not establish that coding; note
+uncertainty and truncated answers. Review answers without policy labels
+where practical, then join with condition metadata and report both policies
+and neutral preferences separately. Independent second assessment is
+desirable; disclose if only one assessor is available. Do not assign a gold
+label to neutral. Report paired differentiation and alignment, including
+opposite-direction changes. No new learned channel or historical backend
+claim follows from this explicit-input pilot.
+
+Run the manual `Field open semantic application` workflow on main.
