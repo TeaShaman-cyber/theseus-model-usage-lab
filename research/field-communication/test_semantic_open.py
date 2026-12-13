@@ -63,3 +63,16 @@ class ReceiptTest(unittest.TestCase):
         self.assertEqual(r["condition_count"], 40)
         self.assertEqual(r["status"], "COMPLETED")
         self.assertEqual(r["ended_at_utc"], "done")
+
+class ModelSelectionTest(unittest.TestCase):
+    def test_explicit_pinned_models_and_receipt(self):
+        from semantic_open import select_model, new_receipt, MODEL_ID, REVISION
+        self.assertEqual(select_model("1.5b"), (MODEL_ID, REVISION))
+        small = ("Qwen/Qwen2.5-0.5B-Instruct", "7ae557604adf67be50417f59c2c2f167def9a775")
+        self.assertEqual(select_model("0.5b"), small)
+        receipt = new_receipt("start", "torch", "transformers", "sha", "run", model_size="0.5b")
+        self.assertEqual((receipt["model"], receipt["revision"]), small)
+        self.assertEqual(receipt["max_new_tokens"], 128)
+        self.assertEqual(receipt["model_size"], "0.5b")
+        with self.assertRaises(ValueError):
+            select_model("unknown")

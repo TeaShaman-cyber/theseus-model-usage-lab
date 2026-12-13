@@ -1,6 +1,14 @@
 name: Field open semantic application
 on:
   workflow_dispatch:
+    inputs:
+      model_size:
+        description: Pinned Qwen2.5 Instruct model size
+        type: choice
+        options:
+          - '1.5b'
+          - '0.5b'
+        default: '1.5b'
 permissions:
   contents: read
 jobs:
@@ -9,6 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
+      SEMANTIC_MODEL_SIZE: ${{ inputs.model_size }}
       HF_HUB_DISABLE_TELEMETRY: '1'
       OMP_NUM_THREADS: '4'
       PYTHONDONTWRITEBYTECODE: '1'
