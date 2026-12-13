@@ -59,3 +59,19 @@ Local deterministic contract test (no model download):
     python3 -B -m unittest discover -s research/field-communication -p 'test_*.py'
 
 The open-weight pilot is manual on `main` through `.github/workflows/field-communication.yml`.
+
+
+## Stage B0: same-context KV continuation control
+
+Before testing any learned representation, use the frozen, pinned Qwen 0.5B
+model on four existing synthetic seeds. Compare next-token logits for an
+identical token sequence computed with full prefill versus prefix prefill
+and ordinary cache continuation. Require finite logits, matching argmax,
+and maximum absolute logit difference <= 0.002 (float32). A different,
+equal-length prefix is a sensitivity control. Count logical K/V tensor
+bytes before continuation separately from int64 prefix token bytes;
+neither count is a compressed wire payload. The comparison is not a
+claim of semantic transfer across independent sessions, compression,
+or historical DeepSeek behavior. No weights or activations are exported.
+Dispatch `Field KV continuation control` on main; preserve the compact
+JSON and resource receipts in Git after independent inspection.
