@@ -1,0 +1,33 @@
+{
+  "request_sha256": "6176a9b9d919f53c507ef959e517081bb60b1b1f58a1f0148c4fc6e94c2313fa",
+  "response_sha256": "88b4041e759664f34414ea5a501c9cba0db5ded3fbe78c41236dd537aac6df07",
+  "literal_read": true,
+  "frames": {
+    "errors": 0,
+    "empty": 35,
+    "tool_chunks": 0
+  },
+  "terminal": {
+    "bytes": 8334,
+    "capture_status": "NOT_SAVED",
+    "downstream_delivery": "FAILED",
+    "finish": null,
+    "http": 200,
+    "network_timeout_kind": "BODY_TIMEOUT",
+    "outcome": "timeout",
+    "reasoning_tokens": null,
+    "response_sha256": "88b4041e759664f34414ea5a501c9cba0db5ded3fbe78c41236dd537aac6df07",
+    "schema": 1,
+    "stream_done": false,
+    "timing_truncated": false,
+    "transport_error_class": "TimeoutError",
+    "truncated": false,
+    "usage": null
+  },
+  "billing_lookup": {
+    "status": 200,
+    "cost": "0",
+    "input_tokens": 2333,
+    "output_tokens": 55
+  }
+}
