@@ -43,10 +43,10 @@ class Audit:
     error: str | None = None
 
 
-def _counter(raw: dict, paths: Paths) -> int | None:
-    values = set()
+def _counter(raw: dict[str, Any], paths: Paths) -> int | None:
+    values: set[int] = set()
     for path in paths:
-        cursor = raw
+        cursor: Any = raw
         for key in path:
             if not isinstance(cursor, dict):
                 raise TypeError(f"invalid parent for {'.'.join(path)}")
@@ -62,21 +62,53 @@ def _counter(raw: dict, paths: Paths) -> int | None:
     return next(iter(values), None)
 
 
-def _buckets(raw: dict, schema: str) -> tuple[int | None, ...]:
+def _prompt_buckets(
+    inp: int | None, read: int | None, write: int | None, schema: str
+) -> tuple[int | None, int | None, int]:
+    known_cache = (read or 0) + (write or 0)
+    if schema == "chat":
+        prompt = inp
+        minimum_prompt = prompt if prompt is not None else known_cache
+        if prompt is not None and known_cache > prompt:
+            raise ValueError("cache exceeds prompt")
+        uncached = (
+            prompt - known_cache
+            if prompt is not None and read is not None and write is not None
+            else None
+        )
+    else:
+        uncached = inp
+        minimum_prompt = (inp or 0) + known_cache
+        prompt = (
+            minimum_prompt
+            if inp is not None and read is not None and write is not None
+            else None
+        )
+    return prompt, uncached, minimum_prompt
+
+
+def _validate_total(
+    prompt: int | None, output: int | None, total: int | None, minimum_prompt: int
+) -> None:
+    if total is not None and minimum_prompt + (output or 0) > total:
+        raise ValueError("known counts exceed total")
+    if (
+        prompt is not None
+        and output is not None
+        and total is not None
+        and prompt + output != total
+    ):
+        raise ValueError("total inconsistent with prompt and output")
+
+
+def _buckets(
+    raw: dict[str, Any], schema: str
+) -> tuple[int | None, int | None, int | None, int | None, int | None]:
     fields = CHAT if schema == "chat" else ANTHROPIC
     inp, output, read, write = (_counter(raw, paths) for paths in fields.values())
     total = _counter(raw, (("total_tokens",),))
-    if schema == "chat":
-        prompt = inp
-        known_cache = (read or 0) + (write or 0)
-        if prompt is not None and known_cache > prompt:
-            raise ValueError("cache exceeds prompt")
-        uncached = prompt - known_cache if None not in (prompt, read, write) else None
-    else:
-        uncached = inp
-        prompt = inp + read + write if None not in (inp, read, write) else None
-    if None not in (prompt, output, total) and prompt + output != total:
-        raise ValueError("total inconsistent with prompt and output")
+    prompt, uncached, minimum_prompt = _prompt_buckets(inp, read, write, schema)
+    _validate_total(prompt, output, total, minimum_prompt)
     return prompt, uncached, output, read, write
 
 

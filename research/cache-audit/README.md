@@ -10,3 +10,11 @@ counts. Unknown fields are retained in a defensive snapshot. The receipt is
 a JSON value, with no arbitrary Python objects. No API calls or production integration.
 
 Run python -m unittest discover -s research/cache-audit from repo root.
+
+The total is checked against the sum of all known disjoint components, including
+when the total cannot be reconstructed exactly. Exhaustive small-domain tests
+enumerate feasible receipts independently of the validator. Run
+`python3 -B research/cache-audit/mutation.py` for ten targeted mutations.
+A present null, non-integer counter or non-object nested counter container is
+malformed, even if another alias provides a number. Provider-specific routes
+must verify the inclusive/exclusive contract before selecting the schema.

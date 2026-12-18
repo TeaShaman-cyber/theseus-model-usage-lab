@@ -1,3 +1,4 @@
+import itertools
 import unittest
 
 from usage import audit_usage
@@ -60,6 +61,67 @@ class AuditTests(unittest.TestCase):
                 self.assertIsNone(result.uncached)
                 self.assertEqual(result.raw, raw)
 
+    def test_incomplete_impossible_total(self):
+        for raw, schema in [
+            ({"prompt_tokens": 10, "total_tokens": 5}, "chat"),
+            ({"completion_tokens": 10, "total_tokens": 5}, "chat"),
+            ({"prompt_cache_hit_tokens": 6, "total_tokens": 5}, "chat"),
+            (
+                {"input_tokens": 5, "cache_read_input_tokens": 6, "total_tokens": 10},
+                "anthropic",
+            ),
+        ]:
+            with self.subTest(raw=raw):
+                result = audit_usage(raw, schema)
+                self.assertEqual(result.status, "invalid")
+                self.assertIsNone(result.prompt)
+
+    def test_negative_independent_buckets(self):
+        for key in (
+            "completion_tokens",
+            "prompt_cache_hit_tokens",
+            "cache_write_tokens",
+            "total_tokens",
+        ):
+            self.assertEqual(audit_usage({key: -1}, "chat").status, "invalid")
+
+    def test_partial_receipts_against_enumeration(self):
+        # Exhaustive small-domain oracle: enumerate possible nonnegative
+        # input/cache/output partitions and project them to each wire schema.
+        for schema in ("chat", "anthropic"):
+            keys = (
+                (
+                    "prompt_tokens",
+                    "prompt_cache_hit_tokens",
+                    "cache_write_tokens",
+                    "completion_tokens",
+                    "total_tokens",
+                )
+                if schema == "chat"
+                else (
+                    "input_tokens",
+                    "cache_read_input_tokens",
+                    "cache_creation_input_tokens",
+                    "output_tokens",
+                    "total_tokens",
+                )
+            )
+            feasible = set()
+            for u, r, w, o in itertools.product(range(9), repeat=4):
+                if u + r + w + o > 8:
+                    continue
+                full = (u + r + w if schema == "chat" else u, r, w, o, u + r + w + o)
+                for known in itertools.product((False, True), repeat=5):
+                    feasible.add(
+                        tuple(v if present else None for v, present in zip(full, known))
+                    )
+            for receipt in itertools.product((None, 0, 1, 2), repeat=5):
+                raw = {k: v for k, v in zip(keys, receipt) if v is not None}
+                result = audit_usage(raw, schema)
+                self.assertEqual(
+                    result.status != "invalid", receipt in feasible, (schema, raw)
+                )
+
     def test_bad_values(self):
         for v in [True, -1, 1.5, "1", None, [], {}]:
             self.assertEqual(
@@ -102,6 +164,20 @@ class AuditTests(unittest.TestCase):
             "chat",
         )
         self.assertEqual((result.status, result.read), ("valid", 4))
+
+    def test_chat_aliases_and_malformed_parent(self):
+        raw = {
+            "prompt_tokens": 10,
+            "completion_tokens": 2,
+            "cache_read_input_tokens": 4,
+            "cache_creation_input_tokens": 1,
+        }
+        self.assertEqual(audit_usage(raw, "chat").uncached, 5)
+        for parent in (None, [], 5):
+            self.assertEqual(
+                audit_usage({**raw, "prompt_tokens_details": parent}, "chat").status,
+                "invalid",
+            )
 
     def test_snapshot(self):
         raw = {"prompt_tokens_details": {"cached_tokens": 2}}
