@@ -1,0 +1,11 @@
+--- a/repository_relay.py
++++ b/repository_relay.py
+@@ -210,6 +210,8 @@
+             if self.server.budget.provider == "nanogpt":
+                 body["model"] = getattr(self.server.budget, "model", None) or NANO_MODEL
+                 body["messages"] = nanogpt_messages(body["messages"])
++                if body["model"] == "deepseek/deepseek-v4.1-flash-1214:thinking":
++                    body["parallel_tool_calls"] = True
+                 if body["model"] == MIMO_MODEL:
+                     body["parallel_tool_calls"] = False
+             wire = json.dumps(body).encode()
