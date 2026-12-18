@@ -1,0 +1,816 @@
+{
+  "m4-O0": {
+    "timeouts": [],
+    "seconds": 15.605,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true
+    ]
+  },
+  "deepseek-OS": {
+    "timeouts": [],
+    "seconds": 72.19,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "deepseek-SO": {
+    "timeouts": [],
+    "seconds": 39.507,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "glm-S0": {
+    "timeouts": [],
+    "seconds": 36.74,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m32-SO": {
+    "timeouts": [],
+    "seconds": 31.778,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "ergo-SO": {
+    "timeouts": [],
+    "seconds": 133.272,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m4-OO": {
+    "timeouts": [],
+    "seconds": 33.238,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "ergo-OO": {
+    "timeouts": [],
+    "seconds": 122.102,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-SS": {
+    "timeouts": [],
+    "seconds": 22.152,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "glm-SO": {
+    "timeouts": [],
+    "seconds": 21.25,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "ergo-SS": {
+    "timeouts": [],
+    "seconds": 113.157,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-O0": {
+    "timeouts": [],
+    "seconds": 36.363,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "deepseek-S0": {
+    "timeouts": [],
+    "seconds": 54.939,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m32-OS": {
+    "timeouts": [],
+    "seconds": 59.051,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true
+    ]
+  },
+  "glm-OO": {
+    "timeouts": [],
+    "seconds": 28.876,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "glm-SS": {
+    "timeouts": [],
+    "seconds": 31.684,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "ergo-O0": {
+    "timeouts": [],
+    "seconds": 57.465,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-OO": {
+    "timeouts": [],
+    "seconds": 19.75,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m4-SS": {
+    "timeouts": [],
+    "seconds": 10.877,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true
+    ]
+  },
+  "new-OS": {
+    "timeouts": [],
+    "seconds": 22.731,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "deepseek-SS": {
+    "timeouts": [],
+    "seconds": 61.315,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-S0": {
+    "timeouts": [],
+    "seconds": 22.342,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "deepseek-OO": {
+    "timeouts": [],
+    "seconds": 42.874,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "ergo-OS": {
+    "timeouts": [],
+    "seconds": 141.041,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m4-OS": {
+    "timeouts": [],
+    "seconds": 24.261,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-SO": {
+    "timeouts": [],
+    "seconds": 17.841,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "glm-O0": {
+    "timeouts": [],
+    "seconds": 47.798,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m4-SO": {
+    "timeouts": [],
+    "seconds": 15.726,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "ergo-S0": {
+    "timeouts": [],
+    "seconds": 90.889,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m32-S0": {
+    "timeouts": [
+      "BODY_TIMEOUT"
+    ],
+    "seconds": 185.123,
+    "delivery": [
+      "WRITTEN",
+      "FAILED"
+    ],
+    "done": [
+      true,
+      false
+    ]
+  },
+  "m4-S0": {
+    "timeouts": [],
+    "seconds": 15.886,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true
+    ]
+  },
+  "deepseek-O0": {
+    "timeouts": [],
+    "seconds": 42.165,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "glm-OS": {
+    "timeouts": [],
+    "seconds": 36.321,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "m32-OO": {
+    "timeouts": [],
+    "seconds": 17.756,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true
+    ]
+  },
+  "m32-O0": {
+    "timeouts": [
+      "BODY_TIMEOUT"
+    ],
+    "seconds": 188.268,
+    "delivery": [
+      "WRITTEN",
+      "FAILED"
+    ],
+    "done": [
+      true,
+      false
+    ]
+  },
+  "m32-SS": {
+    "timeouts": [],
+    "seconds": 121.284,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "FAILED"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "new-S02": {
+    "timeouts": [],
+    "seconds": 27.286,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-O03": {
+    "timeouts": [],
+    "seconds": 36.951,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-S01": {
+    "timeouts": [],
+    "seconds": 36.4,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "new-O00": {
+    "timeouts": [],
+    "seconds": 32.628,
+    "delivery": [
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN",
+      "WRITTEN"
+    ],
+    "done": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

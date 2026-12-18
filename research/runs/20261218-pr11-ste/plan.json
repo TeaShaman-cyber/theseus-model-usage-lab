@@ -1,0 +1,462 @@
+{
+  "base": "3d7f19b0c4cdba29e694b63e6881b6fa0a845373",
+  "head": "ae68cffce113cd3e57c4610ca173bdaa9d47ac9a",
+  "manifest": {
+    ".coderabbit.yaml": {
+      "bytes": 208,
+      "sha256": "50548c5663c9da17016c2ee358698b32242a456269aa0c20013576ace148ea54"
+    },
+    ".coderabbit/instructions/behavior.md": {
+      "bytes": 612,
+      "sha256": "4bd2a0d6464d88c35dae458f4c116fec75d10401a580c1b989590e7ba0fcc8dc"
+    },
+    ".coderabbit/instructions/qa-evidence.md": {
+      "bytes": 551,
+      "sha256": "79c5eeaec4def0a935478560016c7624d5fd10f5dc77cd657773818823e00c1e"
+    },
+    ".coderabbit/pre-merge-checks/behavior-evidence.md": {
+      "bytes": 505,
+      "sha256": "2ab110453f04ab22ace01b2d20db313dbbcfe9f12b0afea85ab4f16b370fa8ff"
+    },
+    ".github/workflows/canonical-qa.yml": {
+      "bytes": 313,
+      "sha256": "bc38d0b7bcfb4c50abb4ba96e7baaaf88b5d74c038b0e69e9b97f0992070d63d"
+    },
+    ".github/workflows/crap.yml": {
+      "bytes": 3721,
+      "sha256": "f52ff3a590eab28ebfe81e3f764098eeba7e19f1a8545584ab0a0cdd4ad01d5c"
+    },
+    ".github/workflows/dependency-security.yml": {
+      "bytes": 305,
+      "sha256": "21c002395e73822af7d1e22b5afa9b69055c5b35b2da805fe2382849b0179bfe"
+    },
+    ".github/workflows/heavy-python.yml": {
+      "bytes": 284,
+      "sha256": "23e47fba616585163f2023cc31af856b58c6bdc5ab00f249a182f68769787029"
+    },
+    ".github/workflows/mutation-test.yml": {
+      "bytes": 521,
+      "sha256": "d2217a1ce0bbe53a68188b73ce4c74636ce8b0310a04367e74b0b9643ae5a5f7"
+    },
+    ".github/workflows/property-test.yml": {
+      "bytes": 287,
+      "sha256": "806f728992feefc22761abebf58408090c58e7f480a3e13c1815d37f1a7bfe6e"
+    },
+    ".github/workflows/review-gate.yml": {
+      "bytes": 5689,
+      "sha256": "ceb295ef91188909f97eab495a3f77d12f1ce6a70f702470c76dfc4959126faf"
+    },
+    ".github/workflows/workflow-security.yml": {
+      "bytes": 299,
+      "sha256": "7bfce3a61c2990b44fef0c842cb8867b598fb08fbd7651e6cf318e07e7cf621d"
+    },
+    ".gitignore": {
+      "bytes": 132,
+      "sha256": "849332fccc41a19a537d6b10eb22af6fd1d7e58d2990459196cbd5f1abc2599c"
+    },
+    "AGENTS.md": {
+      "bytes": 975,
+      "sha256": "6735ddef4bdac44036df9081fee77d4b7b90b55a37dd1546912fb84d621c1459"
+    },
+    "LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "README.md": {
+      "bytes": 955,
+      "sha256": "d826c7aaa81fa2f70fd16308dc46b93cd815c8e3b6e20e5cb845a29baa0838e6"
+    },
+    "config/dependency-security.inputs": {
+      "bytes": 214,
+      "sha256": "84d809026ec46b7064ca4430f59bbeac6a3b741db1f1920fe0ecaab70e834140"
+    },
+    "docs/qa.md": {
+      "bytes": 9275,
+      "sha256": "7969efbfa748298d83bfa3b4c164c3cefb7152da0393642527ba969bcb155b3b"
+    },
+    "pyproject.toml": {
+      "bytes": 670,
+      "sha256": "575de5630580951d22e2be4f06d1f81fad8946e22f6b43e110cf7531b5660932"
+    },
+    "qa/crap/report.py": {
+      "bytes": 5201,
+      "sha256": "767e1803d7286fcf70963efbc04b44a5923b9e6ebc953c4de39c2880deb91dff"
+    },
+    "qa/crap/requirements.txt": {
+      "bytes": 71,
+      "sha256": "f98f063b1c698f7c3a0c55bfce9d71b488bbedebb81861b39418e87bbe121db6"
+    },
+    "qa/crap/run.sh": {
+      "bytes": 1067,
+      "sha256": "4ecb623ff1a9f22f7afbb22b20766d1a93b13b48ec46215c4408c2e4883905a5"
+    },
+    "qa/crap/sonar_scope.py": {
+      "bytes": 2564,
+      "sha256": "542921e4367cc0c6bc8787f3f0423e2473bbb2df2cf2e63c78a3db018c64a4f2"
+    },
+    "qa/crap/test_report.py": {
+      "bytes": 2118,
+      "sha256": "abaca5d240766b23c0d93729ae8714fe7ed8c44f0b81e8ad1a9df54147ad79fb"
+    },
+    "qa/crap/test_sonar_scope.py": {
+      "bytes": 2860,
+      "sha256": "89f8608a989ec3b153737f4a5e69db78be9675fbd73bbc365ce5e77b61176f65"
+    },
+    "requirements/ci-crap.txt": {
+      "bytes": 13493,
+      "sha256": "3e6dd9f3e87273527b3d810e26caa4c1b0b9709891b8743adc83bbda85f09a68"
+    },
+    "requirements/ci-heavy.txt": {
+      "bytes": 837,
+      "sha256": "cefb0f7a186317f59132913063a4559c90f4024fe3e265c0acd897e7deaac42f"
+    },
+    "requirements/ci-mutation.txt": {
+      "bytes": 33727,
+      "sha256": "0ee5d5933fc9223e68f084ae574d3834f2adf360c95ee0a5bac56da7137bf1d2"
+    },
+    "requirements/ci-property.txt": {
+      "bytes": 263,
+      "sha256": "837fae8ad9834bf4e7de2342b54584af66824afea729b48e349d8d342c7b0c9a"
+    },
+    "requirements/ci-workflow-security.txt": {
+      "bytes": 153,
+      "sha256": "212835672e3be6917b8982ad02686dff7cdaca854a8365cbc13c5341bee8fe7e"
+    },
+    "scripts/alternative_review_status.py": {
+      "bytes": 7067,
+      "sha256": "c2a6c3edd497bd265ff26a85eec4fe0a2099d61838c7c88e587bcded1dc20101"
+    },
+    "scripts/codex_review_bounded_status.py": {
+      "bytes": 1697,
+      "sha256": "11a6dd553391bcaa6b5fa96fb82bd07e7d4548b340665960c8518a884f6d4079"
+    },
+    "scripts/codex_review_changed_files.py": {
+      "bytes": 2389,
+      "sha256": "087e18b70b5de5e9fc73962e2e2f1600d9b75d8e076e0e7f4a54243005e416c8"
+    },
+    "scripts/codex_review_status.py": {
+      "bytes": 6894,
+      "sha256": "0b5a772bcb5cb1433a6500444c4f257be9d64056af5b427bb3a3f91872a967c7"
+    },
+    "scripts/review_gate_required.py": {
+      "bytes": 1766,
+      "sha256": "5d10f7a3a7b85d0e753d3cb6366853e6382c04edd82820684e0aed0b1e553ef7"
+    },
+    "scripts/write_mutation_receipt.py": {
+      "bytes": 3507,
+      "sha256": "af0a720156eaca89e239546a81dd298538caa462ce7b739d0794fe22658d0019"
+    },
+    "sonar-project.properties": {
+      "bytes": 311,
+      "sha256": "4063a52950784ab3b0ab54cfb675ef38c4e0a7f1a20d2a5d2a4999d39e654e79"
+    },
+    "src/theseus_semantic_evidence/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "src/theseus_semantic_evidence/access.py": {
+      "bytes": 3446,
+      "sha256": "7ee6f799f355996d820793e1080410b67006a5fc07bdc308fe05775adc21a913"
+    },
+    "src/theseus_semantic_evidence/cfg.py": {
+      "bytes": 6043,
+      "sha256": "a3bda28fca61673c054dd5bfb56cf396ddbb722e234de0c091d32ea8dc6764d6"
+    },
+    "src/theseus_semantic_evidence/evaluator.py": {
+      "bytes": 8092,
+      "sha256": "f111e619b016e20260ee4a91e1e235b0e60c282261d62d3a3afad83b2d651e83"
+    },
+    "src/theseus_semantic_evidence/fusion.py": {
+      "bytes": 3829,
+      "sha256": "d320fc04a50826a27bfbb8cce13af05eef474191571f5bf98d66553bab188ed3"
+    },
+    "tests/fixtures/access/README.md": {
+      "bytes": 735,
+      "sha256": "0190a994f193d2314cec1a95cc34edae20846bd26ae03d7a9fa5bc76032e6114"
+    },
+    "tests/fixtures/access/replay.jsonl": {
+      "bytes": 59318,
+      "sha256": "955c5e3d689f8218ad527157557a89fd5378c731f521b09122b72a7781b0862a"
+    },
+    "tests/fixtures/cfg/README.md": {
+      "bytes": 892,
+      "sha256": "ef64b67f1f0207238e5596ffaf419731670761bfdd8e04c59c355ad045ece07f"
+    },
+    "tests/fixtures/cfg/join.bin.packet.json": {
+      "bytes": 5426,
+      "sha256": "265cad664ce51adf8b5edd407789bae3b726e04c9cfb3dcc29725d3d69b745ee"
+    },
+    "tests/fixtures/cfg/loop.bin.packet.json": {
+      "bytes": 8478,
+      "sha256": "105778ad421331e21d38d452b8ff86b92cb627317929f5afe85817259a07c621"
+    },
+    "tests/fixtures/cfg/manifest.json": {
+      "bytes": 1899,
+      "sha256": "da697e5b61e798852fd2bac32da017e758920528fb16d937196a845f15c391a4"
+    },
+    "tests/fixtures/cfg/recapture/loop.bin.packet.json": {
+      "bytes": 8478,
+      "sha256": "fd93a99763b1c0e8a0cba23d4200cec43516209dbc42fab20c24490970eb2cee"
+    },
+    "tests/fixtures/cfg/swap.bin.packet.json": {
+      "bytes": 11528,
+      "sha256": "7cc0a4e411f3952c55a8039a470383a5b928f3ac64834a5e88adc3cd9e305f16"
+    },
+    "tests/fixtures/cfg/swap_mov.bin.packet.json": {
+      "bytes": 9847,
+      "sha256": "19e25e13c79da7f7c3f5f8ee0dba0944443902b62833e47136c82b2f343edd7a"
+    },
+    "tests/property/test_access_properties.py": {
+      "bytes": 1239,
+      "sha256": "52e538aabe6b78b1b2767d732ed1e0ce2b1fd6bcb0244e03ef0468cfcc57a953"
+    },
+    "tests/property/test_cfg_properties.py": {
+      "bytes": 1434,
+      "sha256": "3390d4039aa18a551f5f7d0521f31e84dc92738742e06f17dfc1aae21b174d8b"
+    },
+    "tests/property/test_evaluator_properties.py": {
+      "bytes": 1122,
+      "sha256": "d14476f3504c01efaf13eb9d4cfa85400e620bdef41eb58c0ae1e69108c090a5"
+    },
+    "tests/property/test_fusion_properties.py": {
+      "bytes": 1768,
+      "sha256": "428558cabaf6485d135f5a1629a71ebf2a7b1e6d112ed131bf0b91aec75ff196"
+    },
+    "tests/test_access.py": {
+      "bytes": 6256,
+      "sha256": "e5d26ad85ebaca801bc253f46e2f02e576790a53f2379598e4a4a21442aee3e7"
+    },
+    "tests/test_access_replay.py": {
+      "bytes": 2263,
+      "sha256": "21a8d8ed5629209d4c65a92d706d21da5a4b65511a22fc169fba611f6217ce5c"
+    },
+    "tests/test_alternative_review_status.py": {
+      "bytes": 7269,
+      "sha256": "502e347e3af5e81996b5949a2fb39bfc96a7efa58d3bd8d6fec2943ba66089f6"
+    },
+    "tests/test_cfg.py": {
+      "bytes": 9718,
+      "sha256": "7f428a68804e1f3027eeeb678a49a7da30c5ca009b060bdf0b506e70c45db7dc"
+    },
+    "tests/test_codex_review_status.py": {
+      "bytes": 11243,
+      "sha256": "1313dfab3e240fbb459bba8f12f5bd9ddf5748adf73a0e0ab2f3144bcd92a971"
+    },
+    "tests/test_evaluator.py": {
+      "bytes": 16345,
+      "sha256": "a06c9aafefe046433cad37b00be0d5e0ae77f5329c9a9f12a7c990cc97fc64ba"
+    },
+    "tests/test_fusion.py": {
+      "bytes": 6516,
+      "sha256": "c419b8691c2af219adb6d53b9c54fccb73f55f03ad4582f985d6999663f75b64"
+    },
+    "tests/test_qa_contract.py": {
+      "bytes": 1951,
+      "sha256": "88bdc87c966546395e2374b8a3f76179e1283a19c3a700b476b3a374ce5db87f"
+    },
+    "tools/ci/heavy-python": {
+      "bytes": 120,
+      "sha256": "68298a22aba5ae8ffd8dbdac90d22b2378da38adc60c0f88bef536d94ff0ca47"
+    },
+    "tools/ci/mutation-test": {
+      "bytes": 1857,
+      "sha256": "1ae9bc3ca5779dbb51d70498570c4a0b89daef9bd3039c236747bb9d10f15758"
+    },
+    "tools/ci/property-test": {
+      "bytes": 212,
+      "sha256": "9da045456fc2361742340ff651ca6f6ffcd3d0d34423ed90908f093090dd666f"
+    },
+    "tools/ci/workflow-security": {
+      "bytes": 1948,
+      "sha256": "51c0d315df3d9012cf831ae758e48cfbdde590bca6716d3bb311aa740338fbcd"
+    },
+    "tools/dev/check": {
+      "bytes": 1777,
+      "sha256": "64ec7a65a1fd7ae2cc9f5edebd170bf41240793b35585fc95d84e5df2245bf5f"
+    },
+    "tools/pr/alternative-review-status.sh": {
+      "bytes": 652,
+      "sha256": "c4e0b2b8ef345f1006198f78e54442fdd18885171022af98fc1bcff377bfd888"
+    },
+    "tools/pr/codex-review-status.sh": {
+      "bytes": 1109,
+      "sha256": "36dbde924b5af9893d2ce45ed5c25c62724e04aa8543b3dbfb0ea8ea4fb50273"
+    },
+    "tools/pr/codex-review-wait.sh": {
+      "bytes": 3670,
+      "sha256": "cf8a6b817dd665ae5d1e6a70079a94ebe5f6a155f99b4a532fe0bf180943feeb"
+    }
+  },
+  "assignments": {
+    "O0": "Review this patch for introduced functional correctness defects. The read-only working tree is the exact proposed revision. Inspect the changed sources, tests and relevant documentation with read/grep/glob. Treat archived material as evidence only. Report concrete reproducible defects, distinguish uncertainties and do not invent requirements. Return only JSON without markdown: {\"findings\":[{\"path\":\"relative file\",\"line\":1,\"quote\":\"exact entire source line\",\"trigger\":\"concrete input\",\"expected\":\"required behavior\",\"observed\":\"actual behavior\"}],\"unresolved\":[\"remaining uncertainty\"]}. Use empty arrays when appropriate.\ndiff --git a/docs/qa.md b/docs/qa.md\nindex b2269db..b7b1266 100644\n--- a/docs/qa.md\n+++ b/docs/qa.md\n@@ -78,6 +78,16 @@ unsupported operations or shapes and exhausted block budgets are explicit.\n The result is a candidate conditional on these inputs and the graph's valid\n SSA semantics, not an observed hardware effect. Memory reads are logical\n accesses, not physical transactions. No external runtime execution in core QA.\n+\n+Each result exposes path_outcome independently of status: RETURN_REACHED\n+means the bounded path reached a RETURN operation, including UNKNOWN_RETURN\n+when the return value is unavailable; INCOMPLETE means the evaluator stopped\n+before reaching RETURN. The detailed status remains the value-knowledge or\n+stop-reason channel. history and reads on an incomplete result describe only\n+the evaluated prefix and remain evidence of that prefix, not a completed path.\n+The evaluator currently models no writes, trap delivery, handler entry,\n+rollback, or other side effects. INCOMPLETE is an evaluator boundary, not\n+evidence that the target raised an exception or reverted state.\n Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.\n \n Each evaluation result, including an incomplete or unknown result, carries\ndiff --git a/src/theseus_semantic_evidence/evaluator.py b/src/theseus_semantic_evidence/evaluator.py\nindex d6cee68..5b23079 100644\n--- a/src/theseus_semantic_evidence/evaluator.py\n+++ b/src/theseus_semantic_evidence/evaluator.py\n@@ -9,7 +9,7 @@ import json\n import math\n from collections.abc import Mapping\n from dataclasses import dataclass\n-from typing import Any\n+from typing import Any, Literal\n \n from .cfg import verify_capture\n \n@@ -62,6 +62,17 @@ class Evaluation:\n     history: list[int]\n     scope: EvaluationScope\n \n+    @property\n+    def path_outcome(self) -> Literal[\"RETURN_REACHED\", \"INCOMPLETE\"]:\n+        \"\"\"Report CFG return reachability separately from value knowledge.\n+\n+        INCOMPLETE means this bounded evaluator stopped before a RETURN op.\n+        It is not a target exception, an atomic rollback, or a hardware result.\n+        \"\"\"\n+        if self.status in (\"RETURN\", \"UNKNOWN_RETURN\"):\n+            return \"RETURN_REACHED\"\n+        return \"INCOMPLETE\"\n+\n \n def _bounded(value: object, size: int) -> int | None:\n     if type(value) is int and 0 <= value < 1 << (size * 8):\ndiff --git a/tests/test_evaluator.py b/tests/test_evaluator.py\nindex 1c67c6c..fc66bd5 100644\n--- a/tests/test_evaluator.py\n+++ b/tests/test_evaluator.py\n@@ -85,6 +85,34 @@ class EvaluatorTests(unittest.TestCase):\n         with self.assertRaisesRegex(ValueError, \"^capture digest$\"):\n             evaluate(raw + b\" \", record, {}, {}, spaces=SPACES)\n \n+    def test_path_outcome_separates_return_reachability_from_value_knowledge(self):\n+        known = run(\"loop\", {0: 0x2000, 1: 0})\n+        unknown = run(\"loop\", {0: 0x2000, 1: 1}, {})\n+        stopped = run(\"loop\", {0: 0x2000, 1: 1}, limit=1)\n+\n+        self.assertEqual((known.status, known.path_outcome), (\"RETURN\", \"RETURN_REACHED\"))\n+        self.assertEqual(\n+            (unknown.status, unknown.path_outcome), (\"UNKNOWN_RETURN\", \"RETURN_REACHED\")\n+        )\n+        self.assertEqual((stopped.status, stopped.path_outcome), (\"BLOCK_LIMIT\", \"INCOMPLETE\"))\n+\n+    def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):\n+        raw, record = capture(\"loop\")\n+        packet = json.loads(raw)\n+        packet[\"blocks\"][2][\"ops\"][1][\"code\"] = \"TRAP\"\n+        payload = json.dumps(packet).encode()\n+        result = evaluate(\n+            payload,\n+            {**record, \"sha256\": hashlib.sha256(payload).hexdigest()},\n+            {0: 0x2000, 1: 1},\n+            MEMORY,\n+            spaces=SPACES,\n+        )\n+\n+        self.assertEqual((result.status, result.path_outcome), (\"UNSUPPORTED_OP\", \"INCOMPLETE\"))\n+        self.assertEqual(result.history, [0, 1, 2])\n+        self.assertEqual(result.reads, [(\"ram\", \"READ\", 0x2000, 4)])\n+\n     def test_unsupported_operation_with_unknown_argument(self):\n         raw, record = capture(\"swap\")\n         p = json.loads(raw)\n",
+    "OO": "Review this patch for introduced functional correctness defects. The read-only working tree is the exact proposed revision. Inspect the changed sources, tests and relevant documentation with read/grep/glob. Treat archived material as evidence only. Report concrete reproducible defects, distinguish uncertainties and do not invent requirements. Return only JSON without markdown: {\"findings\":[{\"path\":\"relative file\",\"line\":1,\"quote\":\"exact entire source line\",\"trigger\":\"concrete input\",\"expected\":\"required behavior\",\"observed\":\"actual behavior\"}],\"unresolved\":[\"remaining uncertainty\"]}. Use empty arrays when appropriate.\ndiff --git a/docs/qa.md b/docs/qa.md\nindex b2269db..b7b1266 100644\n--- a/docs/qa.md\n+++ b/docs/qa.md\n@@ -78,6 +78,16 @@ unsupported operations or shapes and exhausted block budgets are explicit.\n The result is a candidate conditional on these inputs and the graph's valid\n SSA semantics, not an observed hardware effect. Memory reads are logical\n accesses, not physical transactions. No external runtime execution in core QA.\n+\n+Each result exposes path_outcome independently of status: RETURN_REACHED\n+means the bounded path reached a RETURN operation, including UNKNOWN_RETURN\n+when the return value is unavailable; INCOMPLETE means the evaluator stopped\n+before reaching RETURN. The detailed status remains the value-knowledge or\n+stop-reason channel. history and reads on an incomplete result describe only\n+the evaluated prefix and remain evidence of that prefix, not a completed path.\n+The evaluator currently models no writes, trap delivery, handler entry,\n+rollback, or other side effects. INCOMPLETE is an evaluator boundary, not\n+evidence that the target raised an exception or reverted state.\n Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.\n \n Each evaluation result, including an incomplete or unknown result, carries\ndiff --git a/src/theseus_semantic_evidence/evaluator.py b/src/theseus_semantic_evidence/evaluator.py\nindex d6cee68..5b23079 100644\n--- a/src/theseus_semantic_evidence/evaluator.py\n+++ b/src/theseus_semantic_evidence/evaluator.py\n@@ -9,7 +9,7 @@ import json\n import math\n from collections.abc import Mapping\n from dataclasses import dataclass\n-from typing import Any\n+from typing import Any, Literal\n \n from .cfg import verify_capture\n \n@@ -62,6 +62,17 @@ class Evaluation:\n     history: list[int]\n     scope: EvaluationScope\n \n+    @property\n+    def path_outcome(self) -> Literal[\"RETURN_REACHED\", \"INCOMPLETE\"]:\n+        \"\"\"Report CFG return reachability separately from value knowledge.\n+\n+        INCOMPLETE means this bounded evaluator stopped before a RETURN op.\n+        It is not a target exception, an atomic rollback, or a hardware result.\n+        \"\"\"\n+        if self.status in (\"RETURN\", \"UNKNOWN_RETURN\"):\n+            return \"RETURN_REACHED\"\n+        return \"INCOMPLETE\"\n+\n \n def _bounded(value: object, size: int) -> int | None:\n     if type(value) is int and 0 <= value < 1 << (size * 8):\ndiff --git a/tests/test_evaluator.py b/tests/test_evaluator.py\nindex 1c67c6c..fc66bd5 100644\n--- a/tests/test_evaluator.py\n+++ b/tests/test_evaluator.py\n@@ -85,6 +85,34 @@ class EvaluatorTests(unittest.TestCase):\n         with self.assertRaisesRegex(ValueError, \"^capture digest$\"):\n             evaluate(raw + b\" \", record, {}, {}, spaces=SPACES)\n \n+    def test_path_outcome_separates_return_reachability_from_value_knowledge(self):\n+        known = run(\"loop\", {0: 0x2000, 1: 0})\n+        unknown = run(\"loop\", {0: 0x2000, 1: 1}, {})\n+        stopped = run(\"loop\", {0: 0x2000, 1: 1}, limit=1)\n+\n+        self.assertEqual((known.status, known.path_outcome), (\"RETURN\", \"RETURN_REACHED\"))\n+        self.assertEqual(\n+            (unknown.status, unknown.path_outcome), (\"UNKNOWN_RETURN\", \"RETURN_REACHED\")\n+        )\n+        self.assertEqual((stopped.status, stopped.path_outcome), (\"BLOCK_LIMIT\", \"INCOMPLETE\"))\n+\n+    def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):\n+        raw, record = capture(\"loop\")\n+        packet = json.loads(raw)\n+        packet[\"blocks\"][2][\"ops\"][1][\"code\"] = \"TRAP\"\n+        payload = json.dumps(packet).encode()\n+        result = evaluate(\n+            payload,\n+            {**record, \"sha256\": hashlib.sha256(payload).hexdigest()},\n+            {0: 0x2000, 1: 1},\n+            MEMORY,\n+            spaces=SPACES,\n+        )\n+\n+        self.assertEqual((result.status, result.path_outcome), (\"UNSUPPORTED_OP\", \"INCOMPLETE\"))\n+        self.assertEqual(result.history, [0, 1, 2])\n+        self.assertEqual(result.reads, [(\"ram\", \"READ\", 0x2000, 4)])\n+\n     def test_unsupported_operation_with_unknown_argument(self):\n         raw, record = capture(\"swap\")\n         p = json.loads(raw)\n\nHistorical issue comment 2026-12-06T12:25:13Z #7457353203\n## Bounded evaluator: distinguish return reachability from incomplete prefix\n\nMotivation/evidence: Research #155's controlled Ghidra 12.2 experiment showed that execution can apply stack writes before an unsupported `trap` userop stops the emulator. This is not a normal return and not an atomic rollback. The current semantic-evidence evaluator already preserves block history and logical reads on early stops, but exposes only one status string; callers must infer whether the CFG reached RETURN from a mix of status values.\n\nIntended invariant: expose an explicit, derived `path_outcome` that is `RETURN_REACHED` for both `RETURN` and `UNKNOWN_RETURN`, and `INCOMPLETE` for every other evaluator status. Preserve the detailed `status` as the reason/value-knowledge channel. Prefix `history` and `reads` remain available on incomplete results. This is bounded abstract CFG evaluation only: it does not model writes, trap delivery, handler entry, rollback, hardware execution or physical transactions.\n\nAcceptance:\n- focused regression proves a known return and unknown-valued return both reach RETURN;\n- a synthetic LOAD followed by an unsupported op yields INCOMPLETE while retaining the prefix block/read evidence;\n- block-budget stop is INCOMPLETE;\n- existing evaluator/fusion contracts remain unchanged;\n- canonical QA, strict typing/lint, property and relevant mutation receipts, exact-head hosted required gates and review evidence pass before promotion;\n- update QA documentation with the explicit boundary and read back the merged source.\n\nNo new runtime dependency, provider adapter, hardware action, or mandatory reviewer gate.",
+    "OS": "Review this patch for introduced functional correctness defects. The read-only working tree is the exact proposed revision. Inspect the changed sources, tests and relevant documentation with read/grep/glob. Treat archived material as evidence only. Report concrete reproducible defects, distinguish uncertainties and do not invent requirements. Return only JSON without markdown: {\"findings\":[{\"path\":\"relative file\",\"line\":1,\"quote\":\"exact entire source line\",\"trigger\":\"concrete input\",\"expected\":\"required behavior\",\"observed\":\"actual behavior\"}],\"unresolved\":[\"remaining uncertainty\"]}. Use empty arrays when appropriate.\ndiff --git a/docs/qa.md b/docs/qa.md\nindex b2269db..b7b1266 100644\n--- a/docs/qa.md\n+++ b/docs/qa.md\n@@ -78,6 +78,16 @@ unsupported operations or shapes and exhausted block budgets are explicit.\n The result is a candidate conditional on these inputs and the graph's valid\n SSA semantics, not an observed hardware effect. Memory reads are logical\n accesses, not physical transactions. No external runtime execution in core QA.\n+\n+Each result exposes path_outcome independently of status: RETURN_REACHED\n+means the bounded path reached a RETURN operation, including UNKNOWN_RETURN\n+when the return value is unavailable; INCOMPLETE means the evaluator stopped\n+before reaching RETURN. The detailed status remains the value-knowledge or\n+stop-reason channel. history and reads on an incomplete result describe only\n+the evaluated prefix and remain evidence of that prefix, not a completed path.\n+The evaluator currently models no writes, trap delivery, handler entry,\n+rollback, or other side effects. INCOMPLETE is an evaluator boundary, not\n+evidence that the target raised an exception or reverted state.\n Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.\n \n Each evaluation result, including an incomplete or unknown result, carries\ndiff --git a/src/theseus_semantic_evidence/evaluator.py b/src/theseus_semantic_evidence/evaluator.py\nindex d6cee68..5b23079 100644\n--- a/src/theseus_semantic_evidence/evaluator.py\n+++ b/src/theseus_semantic_evidence/evaluator.py\n@@ -9,7 +9,7 @@ import json\n import math\n from collections.abc import Mapping\n from dataclasses import dataclass\n-from typing import Any\n+from typing import Any, Literal\n \n from .cfg import verify_capture\n \n@@ -62,6 +62,17 @@ class Evaluation:\n     history: list[int]\n     scope: EvaluationScope\n \n+    @property\n+    def path_outcome(self) -> Literal[\"RETURN_REACHED\", \"INCOMPLETE\"]:\n+        \"\"\"Report CFG return reachability separately from value knowledge.\n+\n+        INCOMPLETE means this bounded evaluator stopped before a RETURN op.\n+        It is not a target exception, an atomic rollback, or a hardware result.\n+        \"\"\"\n+        if self.status in (\"RETURN\", \"UNKNOWN_RETURN\"):\n+            return \"RETURN_REACHED\"\n+        return \"INCOMPLETE\"\n+\n \n def _bounded(value: object, size: int) -> int | None:\n     if type(value) is int and 0 <= value < 1 << (size * 8):\ndiff --git a/tests/test_evaluator.py b/tests/test_evaluator.py\nindex 1c67c6c..fc66bd5 100644\n--- a/tests/test_evaluator.py\n+++ b/tests/test_evaluator.py\n@@ -85,6 +85,34 @@ class EvaluatorTests(unittest.TestCase):\n         with self.assertRaisesRegex(ValueError, \"^capture digest$\"):\n             evaluate(raw + b\" \", record, {}, {}, spaces=SPACES)\n \n+    def test_path_outcome_separates_return_reachability_from_value_knowledge(self):\n+        known = run(\"loop\", {0: 0x2000, 1: 0})\n+        unknown = run(\"loop\", {0: 0x2000, 1: 1}, {})\n+        stopped = run(\"loop\", {0: 0x2000, 1: 1}, limit=1)\n+\n+        self.assertEqual((known.status, known.path_outcome), (\"RETURN\", \"RETURN_REACHED\"))\n+        self.assertEqual(\n+            (unknown.status, unknown.path_outcome), (\"UNKNOWN_RETURN\", \"RETURN_REACHED\")\n+        )\n+        self.assertEqual((stopped.status, stopped.path_outcome), (\"BLOCK_LIMIT\", \"INCOMPLETE\"))\n+\n+    def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):\n+        raw, record = capture(\"loop\")\n+        packet = json.loads(raw)\n+        packet[\"blocks\"][2][\"ops\"][1][\"code\"] = \"TRAP\"\n+        payload = json.dumps(packet).encode()\n+        result = evaluate(\n+            payload,\n+            {**record, \"sha256\": hashlib.sha256(payload).hexdigest()},\n+            {0: 0x2000, 1: 1},\n+            MEMORY,\n+            spaces=SPACES,\n+        )\n+\n+        self.assertEqual((result.status, result.path_outcome), (\"UNSUPPORTED_OP\", \"INCOMPLETE\"))\n+        self.assertEqual(result.history, [0, 1, 2])\n+        self.assertEqual(result.reads, [(\"ram\", \"READ\", 0x2000, 4)])\n+\n     def test_unsupported_operation_with_unknown_argument(self):\n         raw, record = capture(\"swap\")\n         p = json.loads(raw)\n\nHistorical issue comment 2026-12-06T12:25:13Z #7457353203\nBounded evaluator\nMake a distinction between a path that reaches RETURN and an incomplete prefix.\n\nReason\nResearch #155 used Ghidra 12.2 in a controlled test.\nThe emulator can write to the stack before an unsupported trap userop stops the emulator.\nThis stop is not a normal return.\nThis stop is not an atomic rollback.\nThe evaluator keeps the block history and the logical reads after an early stop.\nThe evaluator gives only one status string.\nCallers must use different status values to determine if the CFG reached RETURN.\n\nIntended rule\nAdd an explicit path_outcome property.\nGet path_outcome from status.\nIf status is RETURN or UNKNOWN_RETURN, set path_outcome to RETURN_REACHED.\nFor all other status values, set path_outcome to INCOMPLETE.\nKeep the detailed status to show the stop reason or the availability of the value.\nKeep history and reads available for incomplete results.\nThis rule applies only to bounded abstract CFG evaluation.\nThe evaluator does not model writes, trap delivery, handler entry, rollback, hardware execution or physical transactions.\n\nAcceptance\nUse a regression test to verify that a known return and an unknown-valued return both reach RETURN.\nUse a synthetic LOAD before an unsupported operation.\nVerify that the result is INCOMPLETE.\nVerify that the result keeps the prefix blocks and reads.\nVerify that a block budget stop gives INCOMPLETE.\nDo not change the existing evaluator and fusion contracts.\nBefore promotion, verify that canonical QA, strict type checks and lint checks pass.\nVerify the property test results and applicable mutation test results before promotion.\nVerify the required hosted checks and review evidence for the exact revision before promotion.\nAdd the explicit boundary to the QA documentation.\nRead the merged source again.\n\nDo not add a runtime dependency.\nDo not add a provider adapter.\nDo not add a hardware action.\nDo not add a mandatory reviewer check.",
+    "S0": "Check this patch for new functional defects.\nThe read-only files show the exact proposed revision.\nUse read, grep and glob to examine the changed source files.\nExamine the tests.\nExamine the applicable documentation.\nUse archive material only as evidence.\nReport only defects that you can reproduce.\nIdentify uncertainties separately.\nDo not add requirements.\nGive the result in JSON only.\nDo not use Markdown.\nUse an empty array if there are no items.\n{\"findings\":[{\"path\":\"relative file\",\"line\":1,\"quote\":\"exact entire source line\",\"trigger\":\"concrete input\",\"expected\":\"required behavior\",\"observed\":\"actual behavior\"}],\"unresolved\":[\"remaining uncertainty\"]}\ndiff --git a/docs/qa.md b/docs/qa.md\nindex b2269db..b7b1266 100644\n--- a/docs/qa.md\n+++ b/docs/qa.md\n@@ -78,6 +78,16 @@ unsupported operations or shapes and exhausted block budgets are explicit.\n The result is a candidate conditional on these inputs and the graph's valid\n SSA semantics, not an observed hardware effect. Memory reads are logical\n accesses, not physical transactions. No external runtime execution in core QA.\n+\n+Each result exposes path_outcome independently of status: RETURN_REACHED\n+means the bounded path reached a RETURN operation, including UNKNOWN_RETURN\n+when the return value is unavailable; INCOMPLETE means the evaluator stopped\n+before reaching RETURN. The detailed status remains the value-knowledge or\n+stop-reason channel. history and reads on an incomplete result describe only\n+the evaluated prefix and remain evidence of that prefix, not a completed path.\n+The evaluator currently models no writes, trap delivery, handler entry,\n+rollback, or other side effects. INCOMPLETE is an evaluator boundary, not\n+evidence that the target raised an exception or reverted state.\n Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.\n \n Each evaluation result, including an incomplete or unknown result, carries\ndiff --git a/src/theseus_semantic_evidence/evaluator.py b/src/theseus_semantic_evidence/evaluator.py\nindex d6cee68..5b23079 100644\n--- a/src/theseus_semantic_evidence/evaluator.py\n+++ b/src/theseus_semantic_evidence/evaluator.py\n@@ -9,7 +9,7 @@ import json\n import math\n from collections.abc import Mapping\n from dataclasses import dataclass\n-from typing import Any\n+from typing import Any, Literal\n \n from .cfg import verify_capture\n \n@@ -62,6 +62,17 @@ class Evaluation:\n     history: list[int]\n     scope: EvaluationScope\n \n+    @property\n+    def path_outcome(self) -> Literal[\"RETURN_REACHED\", \"INCOMPLETE\"]:\n+        \"\"\"Report CFG return reachability separately from value knowledge.\n+\n+        INCOMPLETE means this bounded evaluator stopped before a RETURN op.\n+        It is not a target exception, an atomic rollback, or a hardware result.\n+        \"\"\"\n+        if self.status in (\"RETURN\", \"UNKNOWN_RETURN\"):\n+            return \"RETURN_REACHED\"\n+        return \"INCOMPLETE\"\n+\n \n def _bounded(value: object, size: int) -> int | None:\n     if type(value) is int and 0 <= value < 1 << (size * 8):\ndiff --git a/tests/test_evaluator.py b/tests/test_evaluator.py\nindex 1c67c6c..fc66bd5 100644\n--- a/tests/test_evaluator.py\n+++ b/tests/test_evaluator.py\n@@ -85,6 +85,34 @@ class EvaluatorTests(unittest.TestCase):\n         with self.assertRaisesRegex(ValueError, \"^capture digest$\"):\n             evaluate(raw + b\" \", record, {}, {}, spaces=SPACES)\n \n+    def test_path_outcome_separates_return_reachability_from_value_knowledge(self):\n+        known = run(\"loop\", {0: 0x2000, 1: 0})\n+        unknown = run(\"loop\", {0: 0x2000, 1: 1}, {})\n+        stopped = run(\"loop\", {0: 0x2000, 1: 1}, limit=1)\n+\n+        self.assertEqual((known.status, known.path_outcome), (\"RETURN\", \"RETURN_REACHED\"))\n+        self.assertEqual(\n+            (unknown.status, unknown.path_outcome), (\"UNKNOWN_RETURN\", \"RETURN_REACHED\")\n+        )\n+        self.assertEqual((stopped.status, stopped.path_outcome), (\"BLOCK_LIMIT\", \"INCOMPLETE\"))\n+\n+    def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):\n+        raw, record = capture(\"loop\")\n+        packet = json.loads(raw)\n+        packet[\"blocks\"][2][\"ops\"][1][\"code\"] = \"TRAP\"\n+        payload = json.dumps(packet).encode()\n+        result = evaluate(\n+            payload,\n+            {**record, \"sha256\": hashlib.sha256(payload).hexdigest()},\n+            {0: 0x2000, 1: 1},\n+            MEMORY,\n+            spaces=SPACES,\n+        )\n+\n+        self.assertEqual((result.status, result.path_outcome), (\"UNSUPPORTED_OP\", \"INCOMPLETE\"))\n+        self.assertEqual(result.history, [0, 1, 2])\n+        self.assertEqual(result.reads, [(\"ram\", \"READ\", 0x2000, 4)])\n+\n     def test_unsupported_operation_with_unknown_argument(self):\n         raw, record = capture(\"swap\")\n         p = json.loads(raw)\n",
+    "SO": "Check this patch for new functional defects.\nThe read-only files show the exact proposed revision.\nUse read, grep and glob to examine the changed source files.\nExamine the tests.\nExamine the applicable documentation.\nUse archive material only as evidence.\nReport only defects that you can reproduce.\nIdentify uncertainties separately.\nDo not add requirements.\nGive the result in JSON only.\nDo not use Markdown.\nUse an empty array if there are no items.\n{\"findings\":[{\"path\":\"relative file\",\"line\":1,\"quote\":\"exact entire source line\",\"trigger\":\"concrete input\",\"expected\":\"required behavior\",\"observed\":\"actual behavior\"}],\"unresolved\":[\"remaining uncertainty\"]}\ndiff --git a/docs/qa.md b/docs/qa.md\nindex b2269db..b7b1266 100644\n--- a/docs/qa.md\n+++ b/docs/qa.md\n@@ -78,6 +78,16 @@ unsupported operations or shapes and exhausted block budgets are explicit.\n The result is a candidate conditional on these inputs and the graph's valid\n SSA semantics, not an observed hardware effect. Memory reads are logical\n accesses, not physical transactions. No external runtime execution in core QA.\n+\n+Each result exposes path_outcome independently of status: RETURN_REACHED\n+means the bounded path reached a RETURN operation, including UNKNOWN_RETURN\n+when the return value is unavailable; INCOMPLETE means the evaluator stopped\n+before reaching RETURN. The detailed status remains the value-knowledge or\n+stop-reason channel. history and reads on an incomplete result describe only\n+the evaluated prefix and remain evidence of that prefix, not a completed path.\n+The evaluator currently models no writes, trap delivery, handler entry,\n+rollback, or other side effects. INCOMPLETE is an evaluator boundary, not\n+evidence that the target raised an exception or reverted state.\n Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.\n \n Each evaluation result, including an incomplete or unknown result, carries\ndiff --git a/src/theseus_semantic_evidence/evaluator.py b/src/theseus_semantic_evidence/evaluator.py\nindex d6cee68..5b23079 100644\n--- a/src/theseus_semantic_evidence/evaluator.py\n+++ b/src/theseus_semantic_evidence/evaluator.py\n@@ -9,7 +9,7 @@ import json\n import math\n from collections.abc import Mapping\n from dataclasses import dataclass\n-from typing import Any\n+from typing import Any, Literal\n \n from .cfg import verify_capture\n \n@@ -62,6 +62,17 @@ class Evaluation:\n     history: list[int]\n     scope: EvaluationScope\n \n+    @property\n+    def path_outcome(self) -> Literal[\"RETURN_REACHED\", \"INCOMPLETE\"]:\n+        \"\"\"Report CFG return reachability separately from value knowledge.\n+\n+        INCOMPLETE means this bounded evaluator stopped before a RETURN op.\n+        It is not a target exception, an atomic rollback, or a hardware result.\n+        \"\"\"\n+        if self.status in (\"RETURN\", \"UNKNOWN_RETURN\"):\n+            return \"RETURN_REACHED\"\n+        return \"INCOMPLETE\"\n+\n \n def _bounded(value: object, size: int) -> int | None:\n     if type(value) is int and 0 <= value < 1 << (size * 8):\ndiff --git a/tests/test_evaluator.py b/tests/test_evaluator.py\nindex 1c67c6c..fc66bd5 100644\n--- a/tests/test_evaluator.py\n+++ b/tests/test_evaluator.py\n@@ -85,6 +85,34 @@ class EvaluatorTests(unittest.TestCase):\n         with self.assertRaisesRegex(ValueError, \"^capture digest$\"):\n             evaluate(raw + b\" \", record, {}, {}, spaces=SPACES)\n \n+    def test_path_outcome_separates_return_reachability_from_value_knowledge(self):\n+        known = run(\"loop\", {0: 0x2000, 1: 0})\n+        unknown = run(\"loop\", {0: 0x2000, 1: 1}, {})\n+        stopped = run(\"loop\", {0: 0x2000, 1: 1}, limit=1)\n+\n+        self.assertEqual((known.status, known.path_outcome), (\"RETURN\", \"RETURN_REACHED\"))\n+        self.assertEqual(\n+            (unknown.status, unknown.path_outcome), (\"UNKNOWN_RETURN\", \"RETURN_REACHED\")\n+        )\n+        self.assertEqual((stopped.status, stopped.path_outcome), (\"BLOCK_LIMIT\", \"INCOMPLETE\"))\n+\n+    def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):\n+        raw, record = capture(\"loop\")\n+        packet = json.loads(raw)\n+        packet[\"blocks\"][2][\"ops\"][1][\"code\"] = \"TRAP\"\n+        payload = json.dumps(packet).encode()\n+        result = evaluate(\n+            payload,\n+            {**record, \"sha256\": hashlib.sha256(payload).hexdigest()},\n+            {0: 0x2000, 1: 1},\n+            MEMORY,\n+            spaces=SPACES,\n+        )\n+\n+        self.assertEqual((result.status, result.path_outcome), (\"UNSUPPORTED_OP\", \"INCOMPLETE\"))\n+        self.assertEqual(result.history, [0, 1, 2])\n+        self.assertEqual(result.reads, [(\"ram\", \"READ\", 0x2000, 4)])\n+\n     def test_unsupported_operation_with_unknown_argument(self):\n         raw, record = capture(\"swap\")\n         p = json.loads(raw)\n\nHistorical issue comment 2026-12-06T12:25:13Z #7457353203\n## Bounded evaluator: distinguish return reachability from incomplete prefix\n\nMotivation/evidence: Research #155's controlled Ghidra 12.2 experiment showed that execution can apply stack writes before an unsupported `trap` userop stops the emulator. This is not a normal return and not an atomic rollback. The current semantic-evidence evaluator already preserves block history and logical reads on early stops, but exposes only one status string; callers must infer whether the CFG reached RETURN from a mix of status values.\n\nIntended invariant: expose an explicit, derived `path_outcome` that is `RETURN_REACHED` for both `RETURN` and `UNKNOWN_RETURN`, and `INCOMPLETE` for every other evaluator status. Preserve the detailed `status` as the reason/value-knowledge channel. Prefix `history` and `reads` remain available on incomplete results. This is bounded abstract CFG evaluation only: it does not model writes, trap delivery, handler entry, rollback, hardware execution or physical transactions.\n\nAcceptance:\n- focused regression proves a known return and unknown-valued return both reach RETURN;\n- a synthetic LOAD followed by an unsupported op yields INCOMPLETE while retaining the prefix block/read evidence;\n- block-budget stop is INCOMPLETE;\n- existing evaluator/fusion contracts remain unchanged;\n- canonical QA, strict typing/lint, property and relevant mutation receipts, exact-head hosted required gates and review evidence pass before promotion;\n- update QA documentation with the explicit boundary and read back the merged source.\n\nNo new runtime dependency, provider adapter, hardware action, or mandatory reviewer gate.",
+    "SS": "Check this patch for new functional defects.\nThe read-only files show the exact proposed revision.\nUse read, grep and glob to examine the changed source files.\nExamine the tests.\nExamine the applicable documentation.\nUse archive material only as evidence.\nReport only defects that you can reproduce.\nIdentify uncertainties separately.\nDo not add requirements.\nGive the result in JSON only.\nDo not use Markdown.\nUse an empty array if there are no items.\n{\"findings\":[{\"path\":\"relative file\",\"line\":1,\"quote\":\"exact entire source line\",\"trigger\":\"concrete input\",\"expected\":\"required behavior\",\"observed\":\"actual behavior\"}],\"unresolved\":[\"remaining uncertainty\"]}\ndiff --git a/docs/qa.md b/docs/qa.md\nindex b2269db..b7b1266 100644\n--- a/docs/qa.md\n+++ b/docs/qa.md\n@@ -78,6 +78,16 @@ unsupported operations or shapes and exhausted block budgets are explicit.\n The result is a candidate conditional on these inputs and the graph's valid\n SSA semantics, not an observed hardware effect. Memory reads are logical\n accesses, not physical transactions. No external runtime execution in core QA.\n+\n+Each result exposes path_outcome independently of status: RETURN_REACHED\n+means the bounded path reached a RETURN operation, including UNKNOWN_RETURN\n+when the return value is unavailable; INCOMPLETE means the evaluator stopped\n+before reaching RETURN. The detailed status remains the value-knowledge or\n+stop-reason channel. history and reads on an incomplete result describe only\n+the evaluated prefix and remain evidence of that prefix, not a completed path.\n+The evaluator currently models no writes, trap delivery, handler entry,\n+rollback, or other side effects. INCOMPLETE is an evaluator boundary, not\n+evidence that the target raised an exception or reverted state.\n Mutation scope includes evaluator.py/test_evaluator.py and all earlier modules.\n \n Each evaluation result, including an incomplete or unknown result, carries\ndiff --git a/src/theseus_semantic_evidence/evaluator.py b/src/theseus_semantic_evidence/evaluator.py\nindex d6cee68..5b23079 100644\n--- a/src/theseus_semantic_evidence/evaluator.py\n+++ b/src/theseus_semantic_evidence/evaluator.py\n@@ -9,7 +9,7 @@ import json\n import math\n from collections.abc import Mapping\n from dataclasses import dataclass\n-from typing import Any\n+from typing import Any, Literal\n \n from .cfg import verify_capture\n \n@@ -62,6 +62,17 @@ class Evaluation:\n     history: list[int]\n     scope: EvaluationScope\n \n+    @property\n+    def path_outcome(self) -> Literal[\"RETURN_REACHED\", \"INCOMPLETE\"]:\n+        \"\"\"Report CFG return reachability separately from value knowledge.\n+\n+        INCOMPLETE means this bounded evaluator stopped before a RETURN op.\n+        It is not a target exception, an atomic rollback, or a hardware result.\n+        \"\"\"\n+        if self.status in (\"RETURN\", \"UNKNOWN_RETURN\"):\n+            return \"RETURN_REACHED\"\n+        return \"INCOMPLETE\"\n+\n \n def _bounded(value: object, size: int) -> int | None:\n     if type(value) is int and 0 <= value < 1 << (size * 8):\ndiff --git a/tests/test_evaluator.py b/tests/test_evaluator.py\nindex 1c67c6c..fc66bd5 100644\n--- a/tests/test_evaluator.py\n+++ b/tests/test_evaluator.py\n@@ -85,6 +85,34 @@ class EvaluatorTests(unittest.TestCase):\n         with self.assertRaisesRegex(ValueError, \"^capture digest$\"):\n             evaluate(raw + b\" \", record, {}, {}, spaces=SPACES)\n \n+    def test_path_outcome_separates_return_reachability_from_value_knowledge(self):\n+        known = run(\"loop\", {0: 0x2000, 1: 0})\n+        unknown = run(\"loop\", {0: 0x2000, 1: 1}, {})\n+        stopped = run(\"loop\", {0: 0x2000, 1: 1}, limit=1)\n+\n+        self.assertEqual((known.status, known.path_outcome), (\"RETURN\", \"RETURN_REACHED\"))\n+        self.assertEqual(\n+            (unknown.status, unknown.path_outcome), (\"UNKNOWN_RETURN\", \"RETURN_REACHED\")\n+        )\n+        self.assertEqual((stopped.status, stopped.path_outcome), (\"BLOCK_LIMIT\", \"INCOMPLETE\"))\n+\n+    def test_incomplete_result_preserves_prefix_reads_before_unsupported_operation(self):\n+        raw, record = capture(\"loop\")\n+        packet = json.loads(raw)\n+        packet[\"blocks\"][2][\"ops\"][1][\"code\"] = \"TRAP\"\n+        payload = json.dumps(packet).encode()\n+        result = evaluate(\n+            payload,\n+            {**record, \"sha256\": hashlib.sha256(payload).hexdigest()},\n+            {0: 0x2000, 1: 1},\n+            MEMORY,\n+            spaces=SPACES,\n+        )\n+\n+        self.assertEqual((result.status, result.path_outcome), (\"UNSUPPORTED_OP\", \"INCOMPLETE\"))\n+        self.assertEqual(result.history, [0, 1, 2])\n+        self.assertEqual(result.reads, [(\"ram\", \"READ\", 0x2000, 4)])\n+\n     def test_unsupported_operation_with_unknown_argument(self):\n         raw, record = capture(\"swap\")\n         p = json.loads(raw)\n\nHistorical issue comment 2026-12-06T12:25:13Z #7457353203\nBounded evaluator\nMake a distinction between a path that reaches RETURN and an incomplete prefix.\n\nReason\nResearch #155 used Ghidra 12.2 in a controlled test.\nThe emulator can write to the stack before an unsupported trap userop stops the emulator.\nThis stop is not a normal return.\nThis stop is not an atomic rollback.\nThe evaluator keeps the block history and the logical reads after an early stop.\nThe evaluator gives only one status string.\nCallers must use different status values to determine if the CFG reached RETURN.\n\nIntended rule\nAdd an explicit path_outcome property.\nGet path_outcome from status.\nIf status is RETURN or UNKNOWN_RETURN, set path_outcome to RETURN_REACHED.\nFor all other status values, set path_outcome to INCOMPLETE.\nKeep the detailed status to show the stop reason or the availability of the value.\nKeep history and reads available for incomplete results.\nThis rule applies only to bounded abstract CFG evaluation.\nThe evaluator does not model writes, trap delivery, handler entry, rollback, hardware execution or physical transactions.\n\nAcceptance\nUse a regression test to verify that a known return and an unknown-valued return both reach RETURN.\nUse a synthetic LOAD before an unsupported operation.\nVerify that the result is INCOMPLETE.\nVerify that the result keeps the prefix blocks and reads.\nVerify that a block budget stop gives INCOMPLETE.\nDo not change the existing evaluator and fusion contracts.\nBefore promotion, verify that canonical QA, strict type checks and lint checks pass.\nVerify the property test results and applicable mutation test results before promotion.\nVerify the required hosted checks and review evidence for the exact revision before promotion.\nAdd the explicit boundary to the QA documentation.\nRead the merged source again.\n\nDo not add a runtime dependency.\nDo not add a provider adapter.\nDo not add a hardware action.\nDo not add a mandatory reviewer check."
+  },
+  "assignment_sha256": {
+    "O0": "d1bd1fe25af873b04119cf37bcabc3f4cadebe6e419cad016a43a4e74d900c93",
+    "OO": "7ac94596ec03276f496e217c9c2c0c0cdeea9e4f823e8a490151f1e181f20464",
+    "OS": "9da212a2222125fb444b77bbf894dd1681195fc43ccc13e2056308c1c719c85d",
+    "S0": "34b58ecbf91f02a48aed0ab24f0a08c2737a17aa5e6bbaa1a71923267aead7ac",
+    "SO": "a77a3c56ce9c7b33250fa984113e6d086ba6a4585774c2456322135b62419718",
+    "SS": "5dd9f2f08c4b48e663dd8d5c3b6e2302c4bacf5a4870fded83502deb58c0c270"
+  },
+  "models": {
+    "deepseek": "deepseek/deepseek-v4.1-flash-1017:thinking",
+    "glm": "z-ai/glm-5.4:thinking",
+    "new": "deepseek/deepseek-v4.1-flash-1214:thinking",
+    "ergo": "amazon/ergo-1.0",
+    "m4": "mistralai/mistral-small-4-119b-2603:thinking",
+    "m32": "mistralai/mistral-small-3.2-24b-instruct"
+  },
+  "order": [
+    [
+      "ergo",
+      "O0"
+    ],
+    [
+      "ergo",
+      "SS"
+    ],
+    [
+      "ergo",
+      "SO"
+    ],
+    [
+      "ergo",
+      "OS"
+    ],
+    [
+      "ergo",
+      "OO"
+    ],
+    [
+      "ergo",
+      "S0"
+    ],
+    [
+      "m4",
+      "SS"
+    ],
+    [
+      "m4",
+      "SO"
+    ],
+    [
+      "m4",
+      "OS"
+    ],
+    [
+      "m4",
+      "OO"
+    ],
+    [
+      "m4",
+      "S0"
+    ],
+    [
+      "m4",
+      "O0"
+    ],
+    [
+      "m32",
+      "SO"
+    ],
+    [
+      "m32",
+      "OS"
+    ],
+    [
+      "m32",
+      "OO"
+    ],
+    [
+      "m32",
+      "S0"
+    ],
+    [
+      "m32",
+      "O0"
+    ],
+    [
+      "m32",
+      "SS"
+    ],
+    [
+      "new",
+      "OS"
+    ],
+    [
+      "new",
+      "OO"
+    ],
+    [
+      "new",
+      "S0"
+    ],
+    [
+      "new",
+      "O0"
+    ],
+    [
+      "new",
+      "SS"
+    ],
+    [
+      "new",
+      "SO"
+    ],
+    [
+      "glm",
+      "OO"
+    ],
+    [
+      "glm",
+      "S0"
+    ],
+    [
+      "glm",
+      "O0"
+    ],
+    [
+      "glm",
+      "SS"
+    ],
+    [
+      "glm",
+      "SO"
+    ],
+    [
+      "glm",
+      "OS"
+    ],
+    [
+      "deepseek",
+      "S0"
+    ],
+    [
+      "deepseek",
+      "O0"
+    ],
+    [
+      "deepseek",
+      "SS"
+    ],
+    [
+      "deepseek",
+      "SO"
+    ],
+    [
+      "deepseek",
+      "OS"
+    ],
+    [
+      "deepseek",
+      "OO"
+    ]
+  ],
+  "max_requests": 12,
+  "output_cap": 16384
+}
