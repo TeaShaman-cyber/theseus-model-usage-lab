@@ -1,0 +1,278 @@
+{
+  "m32-SO": {
+    "status": "INCOMPLETE",
+    "failure": null,
+    "seconds": 68.508,
+    "request_count": 2,
+    "billing_verified": false,
+    "cost_usd": null,
+    "source_unchanged": true,
+    "prefix_verified": true,
+    "wire_verified": true,
+    "native_final_matches": false,
+    "stop_reason": null,
+    "strict": false,
+    "input": 2481,
+    "output": 49,
+    "turns": [
+      {
+        "request_sha256": "b04af05559ef1bc151a5a829497f76f6c65917fd36799dd8a8e8827160014c62",
+        "response_sha256": "5f7d72ae485fa60d49a3c1e9c53cad047c8436f4916e7dba431669ab153f2724",
+        "finish": "tool_calls",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 2481,
+          "output_tokens": 49
+        },
+        "http": 200
+      },
+      {
+        "request_sha256": "42ed31ce44796e1bb67243631049ceaeb36aa0b8e6f5bfbea12e64cf6566c35e",
+        "response_sha256": "a4895c831aa965ddc206f33faa19e8cbf15e6c77c1c40cc296b0a33eea2c2ba5",
+        "finish": null,
+        "billing": {
+          "verified": false,
+          "error": "HTTPError"
+        },
+        "http": 200
+      }
+    ],
+    "batches": [
+      [
+        "glob",
+        "glob",
+        "glob"
+      ]
+    ],
+    "history_with_reasoning": 0,
+    "lines": {}
+  },
+  "m32-OS": {
+    "status": "COMPLETED",
+    "failure": null,
+    "seconds": 28.206,
+    "request_count": 3,
+    "billing_verified": true,
+    "cost_usd": 0,
+    "source_unchanged": true,
+    "prefix_verified": true,
+    "wire_verified": true,
+    "native_final_matches": true,
+    "stop_reason": null,
+    "strict": false,
+    "input": 20573,
+    "output": 738,
+    "turns": [
+      {
+        "request_sha256": "c9d3d4942308e7a03c094026d7a6a5e35c064f755d013efcc2731da293e286f2",
+        "response_sha256": "320fb79fc07ae94d62874d6fa97b7ba64f5ae331b1c6d291301a031ef5ac56cb",
+        "finish": "tool_calls",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 2508,
+          "output_tokens": 21
+        },
+        "http": 200
+      },
+      {
+        "request_sha256": "59a522c1ae3425ff56a7af3283265075d96817254429eb4d96480d4d05051c61",
+        "response_sha256": "51755089a5e3b204bcb409d9fd01ed3c2578c53b3f60ea69d46f171cab2020f2",
+        "finish": "tool_calls",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 2884,
+          "output_tokens": 52
+        },
+        "http": 200
+      },
+      {
+        "request_sha256": "b73dfe91244f2ed5f8ad23bf3a512d1ce5dea6bd77bd00198a1f098303decbea",
+        "response_sha256": "929ca8cbcc0d4a7dd9608046e3d52446e473aa22cc9e46349b5dff6155b7fdad",
+        "finish": "stop",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 15181,
+          "output_tokens": 665
+        },
+        "http": 200
+      }
+    ],
+    "batches": [
+      [
+        "glob",
+        "glob"
+      ],
+      [
+        "read",
+        "read",
+        "read"
+      ]
+    ],
+    "history_with_reasoning": 0,
+    "final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"src/theseus_semantic_evidence/evaluator.py\",\n      \"line\": 72,\n      \"quote\": \"if self.status in (\\\"RETURN\\\", \\\"UNKNOWN_RETURN\\\"):\",\n      \"trigger\": \"status is \\\"RETURN\\\" or \\\"UNKNOWN_RETURN\\\"\",\n      \"expected\": \"path_outcome should be \\\"RETURN_REACHED\\\"\",\n      \"observed\": \"path_outcome is correctly set to \\\"RETURN_REACHED\\\"\"\n    },\n    {\n      \"path\": \"src/theseus_semantic_evidence/evaluator.py\",\n      \"line\": 74,\n      \"quote\": \"return \\\"INCOMPLETE\\\"\",\n      \"trigger\": \"status is not \\\"RETURN\\\" or \\\"UNKNOWN_RETURN\\\"\",\n      \"expected\": \"path_outcome should be \\\"INCOMPLETE\\\"\",\n      \"observed\": \"path_outcome is correctly set to \\\"INCOMPLETE\\\"\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 93,\n      \"quote\": \"self.assertEqual((known.status, known.path_outcome), (\\\"RETURN\\\", \\\"RETURN_REACHED\\\"))\",\n      \"trigger\": \"status is \\\"RETURN\\\"\",\n      \"expected\": \"path_outcome should be \\\"RETURN_REACHED\\\"\",\n      \"observed\": \"path_outcome is correctly set to \\\"RETURN_REACHED\\\"\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 95,\n      \"quote\": \"self.assertEqual((unknown.status, unknown.path_outcome), (\\\"UNKNOWN_RETURN\\\", \\\"RETURN_REACHED\\\"))\",\n      \"trigger\": \"status is \\\"UNKNOWN_RETURN\\\"\",\n      \"expected\": \"path_outcome should be \\\"RETURN_REACHED\\\"\",\n      \"observed\": \"path_outcome is correctly set to \\\"RETURN_REACHED\\\"\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 97,\n      \"quote\": \"self.assertEqual((stopped.status, stopped.path_outcome), (\\\"BLOCK_LIMIT\\\", \\\"INCOMPLETE\\\"))\",\n      \"trigger\": \"status is \\\"BLOCK_LIMIT\\\"\",\n      \"expected\": \"path_outcome should be \\\"INCOMPLETE\\\"\",\n      \"observed\": \"path_outcome is correctly set to \\\"INCOMPLETE\\\"\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 112,\n      \"quote\": \"self.assertEqual((result.status, result.path_outcome), (\\\"UNSUPPORTED_OP\\\", \\\"INCOMPLETE\\\"))\",\n      \"trigger\": \"status is \\\"UNSUPPORTED_OP\\\"\",\n      \"expected\": \"path_outcome should be \\\"INCOMPLETE\\\"\",\n      \"observed\": \"path_outcome is correctly set to \\\"INCOMPLETE\\\"\"\n    }\n  ],\n  \"unresolved\": []\n}\n```",
+    "lines": {
+      "docs/qa.md": 109,
+      "src/theseus_semantic_evidence/evaluator.py": 248,
+      "tests/test_evaluator.py": 383
+    }
+  },
+  "m32-OO": {
+    "status": "COMPLETED",
+    "failure": null,
+    "seconds": 25.507,
+    "request_count": 3,
+    "billing_verified": true,
+    "cost_usd": 0,
+    "source_unchanged": true,
+    "prefix_verified": true,
+    "wire_verified": true,
+    "native_final_matches": true,
+    "stop_reason": null,
+    "strict": false,
+    "input": 20416,
+    "output": 794,
+    "turns": [
+      {
+        "request_sha256": "fa946fc7f64896fc3cfe819705b4e8c88e10f59b85fec33eb9243bef1453c6f9",
+        "response_sha256": "53311d1d2042e476244e7ffc3b3b9295180fbd2cf1739ce06ee85b2c4eb5b819",
+        "finish": "tool_calls",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 2461,
+          "output_tokens": 21
+        },
+        "http": 200
+      },
+      {
+        "request_sha256": "3aafeca8aa79d5125ade3c4a8b9975cd144410819e87077393aaa1822c8a2f5d",
+        "response_sha256": "e389537f073d6c5070c4781e7e443765ef7f0d54c73fee3c8fceaae01a3d1904",
+        "finish": "tool_calls",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 2831,
+          "output_tokens": 52
+        },
+        "http": 200
+      },
+      {
+        "request_sha256": "fd2cca83f55940af15ca110821bc23310cd0e0a29fe4f9955cac508744ffd9bd",
+        "response_sha256": "03fba454b3c1f40c28e7919f3a7418f8895228405002ed449281ea7da01d90de",
+        "finish": "stop",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 15124,
+          "output_tokens": 721
+        },
+        "http": 200
+      }
+    ],
+    "batches": [
+      [
+        "glob",
+        "glob"
+      ],
+      [
+        "read",
+        "read",
+        "read"
+      ]
+    ],
+    "history_with_reasoning": 0,
+    "final": "```json\n{\n  \"findings\": [\n    {\n      \"path\": \"src/theseus_semantic_evidence/evaluator.py\",\n      \"line\": 72,\n      \"quote\": \"if self.status in (\\\"RETURN\\\", \\\"UNKNOWN_RETURN\\\"):\",\n      \"trigger\": \"Evaluation with status \\\"UNKNOWN_RETURN\\\"\",\n      \"expected\": \"The path_outcome should be \\\"RETURN_REACHED\\\"\",\n      \"observed\": \"The path_outcome is correctly set to \\\"RETURN_REACHED\\\" for \\\"UNKNOWN_RETURN\\\" status\"\n    },\n    {\n      \"path\": \"src/theseus_semantic_evidence/evaluator.py\",\n      \"line\": 74,\n      \"quote\": \"return \\\"INCOMPLETE\\\"\",\n      \"trigger\": \"Evaluation with any status other than \\\"RETURN\\\" or \\\"UNKNOWN_RETURN\\\"\",\n      \"expected\": \"The path_outcome should be \\\"INCOMPLETE\\\"\",\n      \"observed\": \"The path_outcome is correctly set to \\\"INCOMPLETE\\\" for any other status\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 93,\n      \"quote\": \"self.assertEqual((known.status, known.path_outcome), (\\\"RETURN\\\", \\\"RETURN_REACHED\\\"))\",\n      \"trigger\": \"Evaluation with status \\\"RETURN\\\"\",\n      \"expected\": \"The path_outcome should be \\\"RETURN_REACHED\\\"\",\n      \"observed\": \"The path_outcome is correctly set to \\\"RETURN_REACHED\\\" for \\\"RETURN\\\" status\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 95,\n      \"quote\": \"self.assertEqual((unknown.status, unknown.path_outcome), (\\\"UNKNOWN_RETURN\\\", \\\"RETURN_REACHED\\\"))\",\n      \"trigger\": \"Evaluation with status \\\"UNKNOWN_RETURN\\\"\",\n      \"expected\": \"The path_outcome should be \\\"RETURN_REACHED\\\"\",\n      \"observed\": \"The path_outcome is correctly set to \\\"RETURN_REACHED\\\" for \\\"UNKNOWN_RETURN\\\" status\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 97,\n      \"quote\": \"self.assertEqual((stopped.status, stopped.path_outcome), (\\\"BLOCK_LIMIT\\\", \\\"INCOMPLETE\\\"))\",\n      \"trigger\": \"Evaluation with status \\\"BLOCK_LIMIT\\\"\",\n      \"expected\": \"The path_outcome should be \\\"INCOMPLETE\\\"\",\n      \"observed\": \"The path_outcome is correctly set to \\\"INCOMPLETE\\\" for \\\"BLOCK_LIMIT\\\" status\"\n    },\n    {\n      \"path\": \"tests/test_evaluator.py\",\n      \"line\": 112,\n      \"quote\": \"self.assertEqual((result.status, result.path_outcome), (\\\"UNSUPPORTED_OP\\\", \\\"INCOMPLETE\\\"))\",\n      \"trigger\": \"Evaluation with status \\\"UNSUPPORTED_OP\\\"\",\n      \"expected\": \"The path_outcome should be \\\"INCOMPLETE\\\"\",\n      \"observed\": \"The path_outcome is correctly set to \\\"INCOMPLETE\\\" for \\\"UNSUPPORTED_OP\\\" status\"\n    }\n  ],\n  \"unresolved\": []\n}\n```",
+    "lines": {
+      "docs/qa.md": 109,
+      "src/theseus_semantic_evidence/evaluator.py": 248,
+      "tests/test_evaluator.py": 383
+    }
+  },
+  "m32-SS": {
+    "status": "INCOMPLETE",
+    "failure": null,
+    "seconds": 9.709,
+    "request_count": 3,
+    "billing_verified": false,
+    "cost_usd": null,
+    "source_unchanged": true,
+    "prefix_verified": true,
+    "wire_verified": true,
+    "native_final_matches": false,
+    "stop_reason": null,
+    "strict": false,
+    "input": 5432,
+    "output": 143,
+    "turns": [
+      {
+        "request_sha256": "959cc4c055ebb65ab65476ed89a1192929995da8f53a972d87e5ae7306a65681",
+        "response_sha256": "e08e6fc5c904cb8669ee1184197779e8e4142ef2ac8f706c4acfc78948d74933",
+        "finish": "tool_calls",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 2529,
+          "output_tokens": 21
+        },
+        "http": 200
+      },
+      {
+        "request_sha256": "42cb6555ea901b071d864d8754a937b13842e1dbcbd7082c518de4e2c15ecd72",
+        "response_sha256": "345eef0a4670993795bac24b24a6fdb99a05e562d12923c67e21812d88b17f3b",
+        "finish": "tool_calls",
+        "billing": {
+          "verified": true,
+          "cost": "0",
+          "input_tokens": 2903,
+          "output_tokens": 122
+        },
+        "http": 200
+      },
+      {
+        "request_sha256": "394ae060ee760103905b267f1a8e0add4ce6ef2bf36d539e7ec8b0dbb741cd8f",
+        "response_sha256": "867e0a780dde742731d5cbdfe4ec0c8e66be874342eddd89f6da6998854400c1",
+        "finish": null,
+        "billing": {
+          "verified": false,
+          "error": "TypeError"
+        },
+        "http": 200
+      }
+    ],
+    "batches": [
+      [
+        "glob",
+        "glob"
+      ],
+      [
+        "grep",
+        "grep",
+        "grep",
+        "grep"
+      ]
+    ],
+    "history_with_reasoning": 0,
+    "lines": {}
+  },
+  "_meta": {
+    "date": "2026-12-19",
+    "baseline_commit": "20b1deb52de2c71d99442b8381e09edcfcfdac6b",
+    "model": "mistralai/mistral-small-3.2-24b-instruct",
+    "dsh": "0.2.2-rc.5",
+    "route": "NanoGPT subscription-only",
+    "same_historical_snapshot": true,
+    "body_deadline_seconds": 180,
+    "transport_retries": 0,
+    "arms_dispatched": [
+      "SO",
+      "OS",
+      "OO",
+      "SS"
+    ],
+    "prior_incomplete_cells_not_retried": true
+  }
+}

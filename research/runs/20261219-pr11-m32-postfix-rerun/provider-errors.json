@@ -1,0 +1,28 @@
+{
+  "m32-SO": {
+    "observed_terminal": "SSE finish_reason=error; HTTP-level response 200",
+    "provider_error": {
+      "status": 504,
+      "code": "upstream_timeout"
+    },
+    "usage_endpoint": "HTTP 404 for the provider request receipt",
+    "billing_conclusion": "UNKNOWN for the failed request; first request verified cost 0",
+    "stream_signature": "explicit upstream timeout after 68.508 seconds; no 180-second empty-delta watchdog signature"
+  },
+  "m32-SS": {
+    "observed_terminal": "SSE finish_reason=error; HTTP-level response 200",
+    "provider_error": {
+      "status": 502,
+      "type": "invalid_response_error",
+      "code": "malformed_tool_call"
+    },
+    "provider_usage_endpoint": {
+      "verified": true,
+      "cost_usd": 0,
+      "input_tokens": 3250,
+      "output_tokens": 116
+    },
+    "billing_conclusion": "Provider usage is accounted at zero; strict harness receipt remains incomplete because no successful stream terminal/[DONE] was received",
+    "stream_signature": "explicit malformed-tool-call error after 9.709 seconds; no 180-second empty-delta watchdog signature"
+  }
+}
